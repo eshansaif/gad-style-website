@@ -291,9 +291,9 @@ const Navbar = ({ data }) => {
   }
 
   const handleSearchChange = (e) => {
-    const value = e.target.value
-    setKeyword(value)
-    setSearchText(value)
+    // const value = e.target.value
+    // setKeyword(value)
+    // setSearchText(value)
 
     if (debounceRef.current) {
       clearTimeout(debounceRef.current)
@@ -329,16 +329,14 @@ const Navbar = ({ data }) => {
       <div
         className={`transition-all duration-300 ease-in-out transform ${
           showTopHeader ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-        } ${isScrolled ? "fixed top-0 left-0 right-0 z-[100]" : "relative"}`}
+        } `}
       >
         <TopHeader />
       </div>
 
       {/* Main Navbar - Always Sticky */}
       <div
-        className={`w-full py-3 bg-[#000000] sticky top-0 left-0 right-0 z-[99] transition-all duration-300 ease-in-out ${
-          isScrolled ? "shadow-2xl" : "shadow-lg"
-        }`}
+        className={`w-full py-3 bg-[#000000] transition-all duration-300 ease-in-out transform left-0 right-0 z-[99] ${isScrolled ? "fixed top-0 left-0 right-0 z-[100]" : "relative"}`}
       >
         {/* Desktop menu */}
         <div className="flex gap-4 lg:gap-16 justify-between items-center text-[#1203F4] w-11/12 mx-auto">
@@ -409,7 +407,7 @@ const Navbar = ({ data }) => {
           <div className="hidden lg:flex flex-1 justify-center max-w-2xl mx-4">
             <div className="relative w-full">
               <input
-                ref={searchInputRef}
+                // ref={searchInputRef}
                 onFocus={() => {
                   setfocused(true)
                   if (keyword.trim() !== "") {
@@ -417,7 +415,7 @@ const Navbar = ({ data }) => {
                   }
                 }}
                 onChange={handleSearchChange}
-                value={keyword}
+                // value={keyword}
                 onBlur={() => setfocused(false)}
                 type="text"
                 placeholder="Search for products, brands, categories..."
@@ -867,7 +865,7 @@ const Navbar = ({ data }) => {
       <div
         className={`transition-all duration-300 ease-in-out transform ${
           showBottomNavbar ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-        } ${isScrolled ? "fixed bottom-0 left-0 right-0 z-[100]" : "relative"}`}
+        } `}
       >
         <BottomNavbar
           setIsLoginModal={setIsLoginModal}

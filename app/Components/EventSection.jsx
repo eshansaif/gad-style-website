@@ -110,7 +110,7 @@ export default function EventSection() {
         {/* Sunglasses */}
         <div className="absolute top-36 right-80 animate-float-delayed">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-800 to-blue-900 rounded-lg shadow-2xl flex items-center justify-center transform -rotate-12">
-            <Sunglasses className="w-6 h-6 text-white" />
+            <Sunglasses className="w-8 h-8 text-white" />
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function EventSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 container mx-auto px-4 py-16">
+      <div className="relative z-10 container mx-auto px-4 py-16 pb-10">
         {/* Header */}
         <div className="text-center mb-12">
           <h1

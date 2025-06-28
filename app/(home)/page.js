@@ -1,6 +1,8 @@
 import Categories from "../Components/Categories";
 import EventSection from "../Components/EventSection";
+import FlashDeals from "../Components/FlashDeals";
 import HeroPage from "../Components/HeroPage";
+import InfiniteProducts from "../Components/InfiniteProducts";
 
 
 export const userId = 188;
@@ -41,6 +43,8 @@ export default async function Home() {
      <HeroPage slider={slider} banner={banner} data={categories}/>
         <Categories></Categories>
         <EventSection></EventSection>
+        <FlashDeals></FlashDeals>
+        <InfiniteProducts></InfiniteProducts>
        
       
         

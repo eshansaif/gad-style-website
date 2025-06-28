@@ -55,13 +55,20 @@ const BottomNavbar = ({ data, openCart, setOpenCart, setIsLoginModal }) => {
   const total = items?.reduce((acc, curr) => (acc += curr.quantity), 0) || 0;
 
   return (
-    <div className="relative">
+    <div className="relative bg-black">
       {/* desktop menu */}
 
-      <div className="bg-black text-white">
-        <div className="w-11/12 mx-auto py-1">
-        Categories name
-      </div>
+      <div className="w-11/12 mx-auto text-white flex items-center gap-10">
+        <h1 className="  py-1">
+        All Categories
+      </h1>
+      <hr className="h-4 border" />
+
+      <h4>Just for you</h4>
+      <h4>Flash sale</h4>
+      <h4>Fashion</h4>
+      <h4>Gadget</h4>
+      <h4>New Arrivval</h4>
       </div>
       
 
