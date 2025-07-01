@@ -23,39 +23,39 @@ const geistMono = localFont({
 export const metadata = {
   title: "Gadget & Cheap",
   description: "Get all kind of next gen gadget",
-  
 };
 
-
 export default async function RootLayout({ children }) {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API}/public/categories/${userId}`,{cache : 'no-cache'});
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/categories/${userId}`,
+    { cache: "no-cache" }
+  );
   const data = await res.json();
   return (
     <html lang="en">
       <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="/" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/" />
-</head>
+        <link rel="apple-touch-icon" sizes="180x180" href="/" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/" />
+      </head>
 
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased nunito`}
       >
-        
-      <StoreProvider>
+        <StoreProvider>
           <Suspense>
-          <div>
-           <Navbar data={data}/>
-          </div>
+            <div>
+              <Navbar data={data} />
+            </div>
 
-          <div className="bg-[#F9F9F7]">
-            {children}
-         
-            {/* <AvatarChat /> */}
-          </div>
-          <Footer/>
+            <div className="bg-[#F9F9F7]">
+              {children}
+
+              {/* <AvatarChat /> */}
+            </div>
+            <Footer />
           </Suspense>
-      </StoreProvider>
+        </StoreProvider>
       </body>
     </html>
   );
