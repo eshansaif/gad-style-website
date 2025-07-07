@@ -131,7 +131,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
               <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-lg px-4 py-3 pb-4 rounded-t-xl">
                 New User, UP TO 90% Off
               </div>
-              <div className="grid grid-cols-2 overflow-x-auto justify-center items-center gap-3 p-3 scrollbar-hide relative bottom-2 bg-white rounded-xl">
+              <div className="grid grid-cols-2 overflow-x-auto justify-center items-center gap-3 p-3 bottom-2 bg-white rounded-xl">
                 {products?.data?.data?.slice(0,4)?.map((item) => (
                   <div key={item.id} className="text-start">
                     <Image
@@ -274,7 +274,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             </div>
 
             {/* Tablet Coupon Card */}
-            <div className="flex-1">
+            <div>
               <CouponCard />
             </div>
           </div>

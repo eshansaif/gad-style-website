@@ -243,10 +243,10 @@ const BottomNavbar = ({ data, cartItems : items }) => {
   ]
 
   return (
-    <div className="relative">
+    <div>
       {/* Desktop Category Navigation - Hidden on mobile */}
-      <div className="hidden lg:block bg-slate-900/95 backdrop-blur-sm border-b border-slate-700/50">
-        <div className="w-full max-w-7xl mx-auto px-4">
+      <div className="hidden lg:block bg-slate-900/95 backdrop-blur-sm border-b border-slate-700/50 relative -z-30 inset-0">
+        <div className="w-11/12 mx-auto px-4">
           <div className="flex items-center gap-0 py-3">
             {/* All Categories Dropdown */}
             <div className="relative" ref={categoryRef}>

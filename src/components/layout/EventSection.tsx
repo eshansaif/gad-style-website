@@ -83,7 +83,7 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[100px]">
+    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[350px]">
       {/* Background with overlay */}
       <div
         className="absolute inset-0"
@@ -128,24 +128,27 @@ export default function EventSection() {
       <div className="relative z-10 container mx-auto px-4 py-8 sm:py-12 lg:py-16 pb-6 lg:pb-10">
         {/* Header */}
         <div className="text-center mb-8 lg:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black flex flex-col sm:flex-row items-center justify-center gap-2 mb-4 lg:mb-6">
-            <span
-              style={{ fontFamily: '"Pacifico", cursive' }}
-              className="bg-gradient-to-r from-blue-700 via-red-400 to-yellow-400 bg-clip-text text-transparent drop-shadow-2xl"
-            >
-              Summer
-            </span>
-            <br className="sm:hidden" />
-            <span
-              style={{ fontFamily: '"Pacifico", cursive' }}
-              className="bg-gradient-to-r from-yellow-400 via-red-400 to-blue-800 bg-clip-text text-transparent drop-shadow-2xl"
-            >
-              Sale
-            </span>
-          </h1>
+          <h1 className="text-center mb-4 lg:mb-6">
+  <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black flex xl:flex-col  items-center justify-center gap-2 sm:gap-3">
+    <span
+      style={{ fontFamily: '"Pacifico", cursive' }}
+      className="bg-gradient-to-r from-blue-700 via-red-400 to-yellow-400 bg-clip-text text-transparent drop-shadow-xl"
+    >
+      Summer
+    </span>
+    <br className="sm:hidden" />
+    <span
+      style={{ fontFamily: '"Pacifico", cursive' }}
+      className="bg-gradient-to-r from-yellow-400 via-red-400 to-blue-800 bg-clip-text text-transparent drop-shadow-xl"
+    >
+      Sale
+    </span>
+  </div>
+</h1>
+
 
           {/* Countdown Timer */}
-          <div className="flex justify-center items-center gap-2 mb-6 lg:mb-8">
+          <div className="flex justify-center items-center gap-4 mb-6 lg:mb-8">
             <div className="flex gap-1 sm:gap-2">
               {Object.entries(timeLeft).map(([unit, value]) => (
                 <div
@@ -161,7 +164,7 @@ export default function EventSection() {
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-10 mb-8 lg:mb-12 w-full sm:w-11/12 lg:w-10/12 mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-10 mb-8 lg:mb-12 w-full sm:w-11/12 lg:w-10/12 mx-auto">
           {products.map((product, index) => (
             <div
               key={product.id}

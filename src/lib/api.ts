@@ -48,3 +48,24 @@ export async function getSlidersFromServer() {
   const json = await res.json()
   return json.data // Assuming the API wraps actual data under "data"
 }
+
+export async function getBannerFromServer() {
+  const BASE_API_URL = process.env.NEXT_PUBLIC_API!
+  const DEFAULT_USER_ID = process.env.NEXT_PUBLIC_USER_ID!
+  const url = `${BASE_API_URL}/get-banners/${DEFAULT_USER_ID}`
+
+  console.log("Fetching banner from:", url)
+
+  const res = await fetch(url, {
+    next: { revalidate: 60 },
+  })
+
+  if (!res.ok) {
+    const errorText = await res.text()
+    console.error("Failed to fetch sliders:", res.status, errorText)
+    throw new Error("Failed to fetch sliders")
+  }
+
+  const json = await res.json()
+  return json.data // Assuming the API wraps actual data under "data"
+}

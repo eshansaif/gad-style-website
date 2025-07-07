@@ -172,7 +172,7 @@ export default function FlashDeals() {
 
   return (
     <div className="w-full bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
-      <div className="w-full max-w-7xl mx-auto px-4">
+      <div className="w-11/12 mx-auto">
         <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
           {/* Flash Deals Sidebar */}
           <div className="w-full lg:w-64 flex-shrink-0">

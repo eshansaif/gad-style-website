@@ -323,7 +323,7 @@ export function Header() {
             </div>
 
             <div className="relative z-10 py-1 lg:py-1.5">
-              <div className="w-full max-w-7xl mx-auto px-4 flex items-center justify-between">
+              <div className="w-11/12 mx-auto px-4 flex items-center justify-between">
                 <div className="flex items-center gap-2 lg:gap-4">
                   <div className="flex items-center gap-1.5">
                     <div className="relative">
@@ -372,7 +372,7 @@ export function Header() {
 
         {/* Top Header Links - Smaller height */}
         <div className="bg-slate-800/95 backdrop-blur-sm border-b border-slate-700/50">
-          <div className="w-full max-w-7xl mx-auto px-4 py-1">
+          <div className="w-11/12 mx-auto px-4 py-1">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <Link
@@ -455,7 +455,7 @@ export function Header() {
 
         {/* Content - Smaller padding */}
         <div className="relative z-10 py-2.5 lg:py-3">
-          <div className="flex gap-2 lg:gap-4 justify-between items-center w-full max-w-7xl mx-auto px-4">
+          <div className="flex gap-2 lg:gap-4 justify-between items-center w-11/12 mx-auto px-4">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
               <div className="p-2 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 group border border-slate-700/50 hover:border-slate-600/50">
@@ -465,19 +465,19 @@ export function Header() {
 
             {/* Mobile Sidebar */}
             <div
-              className={`fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-slate-900 text-slate-100 shadow-2xl z-[150] transform transition-all duration-500 ease-out border-r border-slate-700/50 ${
+              className={`fixed top-0 left-0 h-screen bg-white w-80 max-w-[85vw] text-slate-100 shadow-2xl z-[999999] transform transition-all duration-500 ease-out border-r border-slate-700/50 ${
                 isSidebarOpen ? "translate-x-0" : "-translate-x-full"
               }`}
             >
               {/* Sidebar Header - Smaller */}
-              <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-4 border-b border-slate-700/50">
+              <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-4 border-b border-slate-700/50 z-[899999]">
                 <div className="flex justify-between items-center">
                   <Image
                     width={100}
                     height={35}
                     src={companyLogo || "/placeholder.svg"}
                     alt="ECommerce Logo"
-                    className="w-auto h-auto filter brightness-0 invert"
+                    className="w-20 h-auto filter brightness-0 invert"
                   />
                   <button
                     onClick={toggleSidebar}
@@ -489,8 +489,8 @@ export function Header() {
               </div>
 
               {/* Sidebar Content - Smaller */}
-              <div className="p-4">
-                <h3 className="text-base font-bold text-slate-100 mb-4 flex items-center">
+              <div className="p-4 bg-white text-black">
+                <h3 className="text-base font-bold mb-4 flex items-center ">
                   <div className="w-1 h-5 bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full mr-2"></div>
                   Categories
                 </h3>
@@ -506,7 +506,7 @@ export function Header() {
                       className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-300 group-hover:text-white font-medium transition-colors duration-300 text-sm">
+                        <span className="text-slate-800 group-hover:text-white font-medium transition-colors duration-300 text-sm">
                           {item.name}
                         </span>
                         <span className="text-xs bg-slate-800 group-hover:bg-blue-600 px-2 py-0.5 rounded-full text-slate-400 group-hover:text-white transition-all duration-300">
@@ -791,11 +791,12 @@ export function Header() {
 
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
-                    <div className="absolute top-full right-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 z-[9999] animate-in slide-in-from-top-2 duration-200">
+                   
+                    <div className="absolute top-full right-0 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
                       {!session ? (
-                        <>
+                        <div className="z-[9999999]">
                           {/* Promotion Section */}
-                          <div className="bg-gradient-to-r from-orange-400 to-red-500 p-4 rounded-t-xl text-white text-center">
+                          <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
                             <div className="flex items-center justify-center gap-2 mb-2">
                               <Gift className="w-5 h-5" />
                               <span className="font-bold text-lg">$15 off for New users</span>
@@ -806,7 +807,7 @@ export function Header() {
                           <div className="p-4 space-y-3">
                             <Link
                               href="/auth/signup"
-                              className="w-full bg-gradient-to-r from-orange-400 to-red-500 hover:from-orange-500 hover:to-red-600 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 text-center block"
+                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-3 px-4 rounded-lg transition duration-500 text-center block"
                               onClick={() => setShowUserDropdown(false)}
                             >
                               Join free
@@ -819,7 +820,7 @@ export function Header() {
                               Sign in
                             </Link>
                           </div>
-                        </>
+                        </div>
                       ) : (
                         <div className="p-4">
                           <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-200">
@@ -835,11 +836,11 @@ export function Header() {
                       )}
 
                       {/* Menu Items */}
-                      <div className="px-4 pb-4">
-                        <div className="space-y-1">
+                      <div className="px-4 pb-4 overflow-y-auto h-80">
+                        <div className="space-y-1 ">
                           <Link
                             href="/my-account"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <User className="w-4 h-4" />
@@ -930,6 +931,7 @@ export function Header() {
                         )}
                       </div>
                     </div>
+
                   )}
                 </div>
 
