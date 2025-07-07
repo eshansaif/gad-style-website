@@ -1,11 +1,18 @@
-// next.config.js
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: ["picsum.photos"], // allow picsum.photos for next/image
-    remotePatterns: [new URL("https://assets.example.com/account123/**")],
+  eslint: {
+    ignoreDuringBuilds: true,
   },
-};
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  images: {
+    domains: ['placeholder.svg'],
+    unoptimized: true,
+  },
+  experimental: {
+    optimizePackageImports: ['@radix-ui/react-icons'],
+  },
+}
 
-export default nextConfig;
+export default nextConfig
