@@ -100,7 +100,7 @@ export default function Categories() {
   const categories = [
     {
       name: "Charger",
-      image: "/adapter (1).png",
+      image: "/charger_v2.png",
       alt: "Charger",
     },
     {
@@ -125,7 +125,7 @@ export default function Categories() {
     },
     {
       name: "Gadgets",
-      image: "/gadgets.png",
+      image: "/gadgets_v1.png",
       alt: "Gadgets",
     },
     {
@@ -135,17 +135,17 @@ export default function Categories() {
     },
     {
       name: "Kids",
-      image: "/donate.png",
+      image: "/kids_v2.png",
       alt: "Kids",
     },
     {
       name: "Phone Cover",
-      image: "/tempered-glass.png",
+      image: "/phone_cover_v1.png",
       alt: "Phone Cover",
     },
     {
       name: "Watch",
-      image: "/wrist-watch.png",
+      image: "/smart_watch_v1.png",
       alt: "Watch",
     },
   ]
@@ -170,8 +170,8 @@ export default function Categories() {
                 <Image
                   src={category.image || "/placeholder.svg"}
                   alt={category.alt}
-                  width={40}
-                  height={40}
+                  width={50}
+                  height={50}
                   className="object-contain group-hover:scale-110 transition-transform duration-300"
                 />
               </div>

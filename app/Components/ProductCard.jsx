@@ -153,7 +153,7 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
                   className="flex-1 bg-white/90 backdrop-blur-sm text-gray-800 hover:bg-white font-semibold rounded-full shadow-lg border-0 transition-all duration-300 hover:scale-105 text-xs sm:text-sm py-2 sm:py-2.5"
                 >
                   <Eye className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
-                  <span className="hidden sm:inline">Quick View</span>
+                  <span className="hidden sm:inline">View Product</span>
                   <span className="sm:hidden">View</span>
                 </Button>
                 <Button
@@ -194,7 +194,7 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
 
           {/* Price Section */}
           <div className="flex items-center justify-between">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+            <div className="flex flex-row items-center-safe sm:items-center gap-1 sm:gap-2">
               <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
                 ${product.price}
               </span>
