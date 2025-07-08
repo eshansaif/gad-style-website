@@ -83,7 +83,7 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[350px]">
+    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[700px]">
       {/* Background with overlay */}
       <div
         className="absolute inset-0"
@@ -97,22 +97,24 @@ export default function EventSection() {
 
       {/* Floating 3D Elements - Hidden on mobile for better performance */}
       <div className="absolute inset-0 pointer-events-none hidden lg:block">
+
+
         {/* Camera */}
-        <div className="absolute top-20 left-80 animate-float">
+        <div className="absolute top-32 left-96 animate-float">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl shadow-2xl flex items-center justify-center transform rotate-12">
             <Camera className="w-8 h-8 text-white" />
           </div>
         </div>
 
         {/* Sunglasses */}
-        <div className="absolute top-36 right-80 animate-float-delayed">
+        <div className="absolute top-36 right-96 animate-float-delayed">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-800 to-cyan-800 rounded-lg shadow-2xl flex items-center justify-center transform -rotate-12">
             <Sunglasses className="w-8 h-8 text-white" />
           </div>
         </div>
 
         {/* Ice cream cone */}
-        <div className="absolute top-40 right-52 animate-bounce-slow">
+        <div className="absolute top-40 right-64 animate-bounce-slow">
           <div className="w-20 h-20 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full shadow-2xl"></div>
         </div>
 
@@ -164,14 +166,14 @@ export default function EventSection() {
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-10 mb-8 lg:mb-12 w-full sm:w-11/12 lg:w-10/12 mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-10 mb-8 lg:mb-10 w-full sm:w-11/12 lg:w-9/12 mx-auto">
           {products.map((product, index) => (
             <div
               key={product.id}
-              className="group relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-3xl"
+              className="group cursor-pointer relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-3xl"
             >
               {/* Product Image */}
-              <div className="relative h-40 sm:h-44 lg:h-48 overflow-hidden">
+              <div className="relative h-40 sm:h-44 lg:h-44 overflow-hidden">
                 <img
                   src={product.image || "/placeholder.svg"}
                   alt={product.title}
@@ -193,13 +195,13 @@ export default function EventSection() {
         </div>
 
         {/* CTA Button */}
-        <div className="text-center flex justify-center items-center">
+        <div className="text-center flex justify-center transition items-center w-full">
           <Button
             size="lg"
-            className="flex justify-center items-center bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-serif font-semibold text-base sm:text-lg lg:text-xl px-8 sm:px-12 lg:px-20 py-3 sm:py-4 lg:py-6 rounded-full shadow-2xl hover:scale-105 transition-all duration-300"
+            className="flex justify-center items-center bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent border hover:from-cyan-400 hover:to-blue-500 font-semibold text-base border-cyan-400 sm:text-lg lg:text-xl px-8 sm:px-12 w-full lg:px-20 py-3 sm:py-4 lg:py-6 rounded-full shadow-2xl hover:tracking-wider hover:transition duration-1000 libertinus"
           >
             UP TO 70% OFF
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 ml-2 lg:ml-3" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-500 lg:w-6 lg:h-6 ml-1" />
           </Button>
         </div>
       </div>

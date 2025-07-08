@@ -9,7 +9,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import Image from "next/image";
 
-/* ───────────── Types (optional) ───────────── */
 interface ArrivalItem {
   id: string;
   title?: string;
@@ -19,15 +18,15 @@ interface ArrivalItem {
   original_price?: string | number;
   discount?: number;
 }
+
 interface NewArrivalProps {
   newArrivals: {
     data?: { data?: ArrivalItem[] };
   };
+  bannerData?: any; // If needed later
 }
 
-export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps) {
-    // console.log(bannerData[0]);
-  /* 1. Adapt backend data ----------------------------------------------- */
+export default function NewArrival({ newArrivals }: NewArrivalProps) {
   const products = useMemo(() => {
     const list = newArrivals?.data?.data ?? [];
     return list.map((item) => ({
@@ -44,12 +43,12 @@ export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps)
     }));
   }, [newArrivals]);
 
-  /* 2. (Example) countdown timer ---------------------------------------- */
   const [timeLeft, setTimeLeft] = useState({
     hours: 72,
     minutes: 58,
     seconds: 0,
   });
+
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -64,21 +63,18 @@ export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps)
     return () => clearInterval(timer);
   }, []);
 
-  /* 3. Swiper navigation refs ------------------------------------------- */
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
-
-  /* 4. Hide arrows if there’s ≤ 1 slide --------------------------------- */
   const showNav = products.length > 1;
 
   return (
     <div className="w-full bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
       <div className="w-11/12 mx-auto px-4">
-      <h4 className="text-xl font-medium mb-2">New Arrival</h4>
+        <h4 className="text-xl font-medium mb-4">New Arrival</h4>
+
         <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
-          {/* ───────────── Slider ───────────── */}
           <div className="flex-1 relative overflow-hidden">
-            {/* Navigation buttons (desktop only) */}
+            {/* Navigation */}
             <Button
               ref={prevRef}
               variant="outline"
@@ -121,7 +117,7 @@ export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps)
               }
               onBeforeInit={(swiper) => {
                 if (!showNav) return;
-                // @ts-ignore Swiper typings
+                // @ts-ignore
                 swiper.params.navigation.prevEl = prevRef.current;
                 // @ts-ignore
                 swiper.params.navigation.nextEl = nextRef.current;
@@ -130,50 +126,51 @@ export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps)
             >
               {products.map((p, idx) => (
                 <SwiperSlide key={`${p.id}-${idx}`}>
-  <div
-    className="bg-white rounded-lg overflow-hidden shadow-sm group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 h-60 flex flex-col"
-    style={{
-      animation: `slideInUp 0.6s ease-out ${idx * 0.1}s both`,
-    }}
-  >
-    {/* Image */}
-    <div className="relative w-full h-[60%]">
-      <img
-        src={p.image}
-        alt={p.title}
-        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-      />
-      {p.discount !== undefined && (
-        <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded">
-          {p.discount}% OFF
-        </span>
-      )}
-    </div>
+                  <div
+                    className="bg-white rounded-lg overflow-hidden shadow-sm group
+                               hover:shadow-lg hover:-translate-y-1.5 transition
+                               duration-300 flex flex-col"
+                  >
+                    {/* Image */}
+                    <div className="relative w-full aspect-[4/4] p-4">
+                      <Image
+                        src={p.image}
+                        alt={p.title}
+                        fill
+                        sizes="(max-width: 640px) 50vw,
+                               (max-width: 1024px) 33vw,
+                               16vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        priority={idx < 2}
+                      />
+                      {p.discount !== undefined && (
+                        <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded">
+                          {p.discount}% OFF
+                        </span>
+                      )}
+                    </div>
 
-    {/* Body */}
-    <div className="p-3 flex flex-col gap-1 h-[40%] justify-between">
-      <h3 className="text-sm font-medium leading-tight line-clamp-2">
-        {p.title}
-      </h3>
-      <div className="flex items-end gap-2">
-        <span className="text-base font-semibold text-gray-900">
-          ${p.currentPrice.toFixed(2)}
-        </span>
-        {p.originalPrice !== undefined &&
-          p.originalPrice > p.currentPrice && (
-            <span className="text-xs line-through text-gray-400">
-              ${p.originalPrice.toFixed(2)}
-            </span>
-          )}
-      </div>
-    </div>
-  </div>
-</SwiperSlide>
-
+                    {/* Body */}
+                    <div className="p-3 flex flex-col justify-between grow">
+                      <h3 className="text-sm font-medium line-clamp-2">{p.title}</h3>
+                      <div className="flex items-end gap-2 mt-1">
+                        <span className="text-base font-semibold text-gray-900">
+                          ${p.currentPrice.toFixed(2)}
+                        </span>
+                        {p.originalPrice !== undefined &&
+                          p.originalPrice > p.currentPrice && (
+                            <span className="text-xs line-through text-gray-400">
+                              ${p.originalPrice.toFixed(2)}
+                            </span>
+                          )}
+                      </div>
+                    </div>
+                  </div>
+                </SwiperSlide>
               ))}
             </Swiper>
 
-            {/* Mobile scroll hint */}
+            {/* Mobile hint */}
             {showNav && (
               <div className="flex justify-center mt-2 sm:hidden">
                 <div className="flex items-center gap-1 text-xs text-gray-500">
@@ -185,30 +182,6 @@ export default function NewArrival({ newArrivals, bannerData }: NewArrivalProps)
           </div>
         </div>
       </div>
-
-      {/* Animations */}
-      <style jsx>{`
-        @keyframes slideInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .swiper-slide {
-          transition: all 0.3s ease;
-        }
-        .swiper-slide:hover {
-          z-index: 2;
-        }
-      `}</style>
-
-      {/* banner */}
-
-      
     </div>
   );
 }

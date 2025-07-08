@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import Image from "next/image"
 
 export default function Footer() {
   const [email, setEmail] = useState("")
@@ -90,7 +91,7 @@ export default function Footer() {
                 </div>
                 <Button
                   type="submit"
-                  className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2"
+                  className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold px-8 py-4 xl:py-7 rounded-2xl shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2"
                 >
                   {isSubscribed ? (
                     <>
@@ -110,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Stats Section */}
-        <div className="border-b border-slate-700/50">
+        {/* <div className="border-b border-slate-700/50">
           <div className="container mx-auto w-11/12 py-12">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
               {stats.map((stat, index) => (
@@ -128,16 +129,14 @@ export default function Footer() {
               ))}
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Main Content */}
         <div className="container mx-auto w-11/12 py-16">
           {/* Header Section */}
           <div className="mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl">
-                <Zap className="w-8 h-8 text-white" />
-              </div>
+              <Image alt="logo" width={50} height={50} src='/gadcheap-07.png'></Image>
               <h2 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
                 Gadget & Cheap
               </h2>
@@ -148,28 +147,13 @@ export default function Footer() {
             <p className="text-gray-300 text-base lg:text-lg leading-relaxed max-w-5xl">
               Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
               connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
-              offers 30+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
+              offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
               for seamless global trade.
             </p>
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="group p-6 bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-300 hover:transform hover:-translate-y-1"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="p-3 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 rounded-xl group-hover:from-blue-600/30 group-hover:to-cyan-600/30 transition-all duration-300">
-                    <feature.icon className="w-6 h-6 text-cyan-400" />
-                  </div>
-                </div>
-                <h4 className="text-lg font-semibold text-white mb-2">{feature.title}</h4>
-                <p className="text-gray-400 text-sm">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
+         
 
           {/* Links Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">

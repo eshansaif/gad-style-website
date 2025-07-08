@@ -10,29 +10,29 @@ import { Button } from "@/components/ui/button"
 
 export default function Categories() {
   const categories = [
+    // {
+    //   name: "Charger",
+    //   image: "/charger_v2.png",
+    //   alt: "Charger",
+    // },
     {
-      name: "Charger",
-      image: "/charger_v2.png",
-      alt: "Charger",
-    },
-    {
-      name: "Security Camera",
-      image: "/cctv.png",
+      name: "Camera",
+      image: "/security-camera.png",
       alt: "Camera",
     },
     {
       name: "Earbuds",
-      image: "/earphone.png",
+      image: "/airpods (1).png",
       alt: "Earbuds",
     },
     {
-      name: "Fan",
-      image: "/fan.png",
-      alt: "Fan",
+      name: "Watch Strap",
+      image: "/watch-strap.png",
+      alt: "watchStrap",
     },
     {
       name: "Gift",
-      image: "/gift.png",
+      image: "/surprise.png",
       alt: "Gift",
     },
     {
@@ -42,7 +42,7 @@ export default function Categories() {
     },
     {
       name: "Power Bank",
-      image: "/power-bank.png",
+      image: "/power-bank (1).png",
       alt: "Power Bank",
     },
     {
@@ -78,7 +78,7 @@ export default function Categories() {
               key={index}
               className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
             >
-              <div className="w-20 h-20 xl:w-24 xl:h-24 rounded-full border-2 border-gray-200 flex items-center justify-center mb-3 group-hover:border-blue-300 group-hover:shadow-lg group-hover:shadow-blue-100 transition-all duration-300 bg-white p-4 xl:p-5 group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-cyan-50">
+              <div className="w-20 h-20 xl:w-24 xl:h-24 rounded-full border-2 border-gray-200 flex items-center justify-center mb-3 group-hover:border-blue-300 group-hover:shadow-lg group-hover:shadow-blue-100 transition-all duration-300 bg-white p-5 xl:p-6 group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-cyan-50">
                 <Image
                   src={category.image || "/placeholder.svg"}
                   alt={category.alt}
@@ -87,7 +87,7 @@ export default function Categories() {
                   className="object-contain group-hover:scale-110 transition-transform duration-300"
                 />
               </div>
-              <span className="text-xs xl:text-sm font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300 max-w-16 xl:max-w-20">
+              <span className="text-xs xl:text-sm font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300 max-w-16 xl:max-w-32">
                 {category.name}
               </span>
             </div>

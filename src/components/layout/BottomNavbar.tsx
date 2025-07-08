@@ -245,20 +245,20 @@ const BottomNavbar = ({ data, cartItems : items }) => {
   return (
     <div>
       {/* Desktop Category Navigation - Hidden on mobile */}
-      <div className="hidden lg:block bg-slate-900/95 backdrop-blur-sm border-b border-slate-700/50 relative -z-30 inset-0">
-        <div className="w-11/12 mx-auto px-4">
-          <div className="flex items-center gap-0 py-3">
+      <div className="hidden lg:block bg-black backdrop-blur-sm border-b border-slate-700/50 relative inset-0">
+        <div className="w-11/12 relative mx-auto px-4">
+          <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
             <div className="relative" ref={categoryRef}>
               <button
                 onClick={toggleCategories}
-                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/25 group min-w-[200px] border border-blue-500/20"
+                className="flex items-center gap-3 text-white rounded-lg transition-all duration-300 shadow-lg  group min-w-[200px]"
               >
                 <Grid3X3 size={20} className="group-hover:rotate-12 transition-transform duration-300" />
-                <span className="font-semibold text-sm">ALL CATEGORIES</span>
+                <span className="font-medium text-xs">ALL CATEGORIES</span>
                 <ChevronDown
                   size={16}
-                  className={`ml-auto transition-transform duration-300 ${showCategory ? "rotate-180" : ""}`}
+                  className={`ml-2 transition-transform duration-300 ${showCategory ? "rotate-180" : ""}`}
                 />
               </button>
 
@@ -364,18 +364,18 @@ const BottomNavbar = ({ data, cartItems : items }) => {
             </div>
 
             {/* Vertical Divider */}
-            <div className="h-8 w-px bg-slate-700/50 mx-4"></div>
+            {/* <div className="h-8 w-px bg-slate-700/50 mx-4"></div> */}
 
             {/* Navigation Links */}
-            <div className="flex items-center gap-0">
+            <div className="flex items-center gap-3">
               {navigationItems.map((item, idx) => (
                 <Link
                   key={idx}
                   href={item.href}
-                  className={`text-slate-300 ${item.hoverColor} font-semibold transition-all duration-300 relative group flex items-center gap-2 px-4 py-3 rounded-lg ${item.bgHover} border border-transparent hover:border-slate-600/30`}
+                  className={`text-slate-300 ${item.hoverColor} font-semibold transition-all duration-300 relative group flex items-center gap-2 px-3 py-2 rounded-lg ${item.bgHover} border border-transparent hover:border-slate-600/30`}
                 >
                   <item.icon size={16} className={item.color} />
-                  <span className="relative text-sm">
+                  <span className="relative text-xs">
                     {item.name}
                     {item.badge && (
                       <span

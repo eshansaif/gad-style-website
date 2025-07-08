@@ -92,31 +92,29 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
   const sliderData =  slider[0]?.image_path?.length > 0 ? slider[0]?.image_path : fallbackSlider
 
   return (
-    <div className="w-full bg-white">
-      {/* Desktop Layout */}
-      <div className="hidden md:block">
-        <div className="w-11/12 mx-auto h-[70vh] bg-white flex overflow-hidden">
-          {/* === Left Side Swiper Slider === */}
-          <div className="w-full md:w-[60%] h-full relative group overflow-hidden rounded-2xl mt-2">
+     <div className="w-full bg-white py-4">
+      <div className="w-11/12 h-[45vh] lg:h-[70vh] relative overflow-hidden mx-auto grid gap-4 md:grid-cols-4">
+
+
+        {/* Slider + New User Promo Section (2 Columns) */}
+        <div className="col-span-full md:col-span-3 grid gap-4 md:grid-cols-3">
+          {/* Slider (Takes 2 columns in inner grid) */}
+          <div className="md:col-span-2 h-[45vh] lg:h-[70vh] relative overflow-hidden rounded-2xl">
             <Swiper
-              direction="horizontal"
               autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={true}
+              loop
               speed={700}
-              pagination={{
-                dynamicBullets: true,
-                clickable: true,
-              }}
+              pagination={{ dynamicBullets: true, clickable: true }}
               modules={[Autoplay, Pagination]}
-              className="w-full h-full mySwiper"
+              className="w-full h-full"
             >
-              {sliderData?.map((img, idx) => (
+              {sliderData.map((img, idx) => (
                 <SwiperSlide key={idx} className="relative w-full h-full">
                   <Image
                     src={img || "/placeholder.svg?height=400&width=800"}
                     alt={`slide ${idx + 1}`}
                     fill
-                    className="object-cover w-full h-full"
+                    className="object-cover"
                     priority={idx === 0}
                   />
                 </SwiperSlide>
@@ -124,160 +122,40 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             </Swiper>
           </div>
 
-          {/* === Right Side Content === */}
-          <div className="w-3/5 flex items-center mx-auto justify-center p-4 pr-0 gap-3 space-y-4">
-            {/* === New User Promo Section === */}
-            <div className="bg-white rounded-lg shadow-sm w-2/4 h-full">
-              <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-lg px-4 py-3 pb-4 rounded-t-xl">
-                New User, UP TO 90% Off
-              </div>
-              <div className="grid grid-cols-2 overflow-x-auto justify-center items-center gap-3 p-3 bottom-2 bg-white rounded-xl">
-                {products?.data?.data?.slice(0,4)?.map((item) => (
-                  <div key={item.id} className="text-start">
-                    <Image
-                      src={item.image_path || "/placeholder.svg"}
-                      alt="product"
-                      width={100}
-                      height={100}
-                      className="rounded h-40 w-xl object-cover"
-                    />
-                    <p className="text-blue-600 text-sm font-semibold mt-1">
-                      ৳{item.retails_price} <span className="line-through text-xs text-gray-400 ml-1">৳{item.retails_price}</span>
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* New User Promo */}
+          <div className="md:col-span-1 h-full bg-white rounded-lg shadow-sm flex flex-col">
+  {/* Header */}
+  <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-base lg:text-lg px-4 py-3 rounded-t-lg text-center">
+    New User, UP TO 90% Off
+  </div>
 
-            <div className="w-2/4">
-              <CouponCard />
-            </div>
-          </div>
-        </div>
+  {/* Product Grid */}
+  <div className="grid grid-cols-2 gap-3 p-3 lg:p-4 flex-grow">
+    {products?.data?.data?.slice(0, 4)?.map((item) => (
+      <div key={item.id} className="text-start border px-1 rounded-sm flex flex-col">
+        <Image
+          src={item.image_path || "/placeholder.svg"}
+          alt="product"
+          width={120}
+          height={120}
+          className="rounded w-full h-24 md:h-28 lg:h-32 object-cover"
+        />
+        <p className="text-blue-600 text-xs lg:text-sm font-semibold mt-auto mb-2 px-2">
+          ৳{item.retails_price}
+          <span className="line-through text-[10px] text-gray-400 ml-1 mt-auto">
+            ৳{item.retails_price}
+          </span>
+        </p>
       </div>
+    ))}
+  </div>
+</div>
 
-      {/* Mobile Layout */}
-      <div className="md:hidden bg-white">
-        <div className="w-full px-4 py-4 space-y-4">
-          {/* Mobile Slider */}
-          <div className="w-full h-[40vh] relative group overflow-hidden rounded-2xl">
-            <Swiper
-              direction="horizontal"
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={true}
-              speed={700}
-              pagination={{
-                dynamicBullets: true,
-                clickable: true,
-              }}
-              modules={[Autoplay, Pagination]}
-              className="w-full h-full mySwiper"
-            >
-              {sliderData?.map((img, idx) => (
-                <SwiperSlide key={idx} className="relative w-full h-full">
-                  <Image
-                    src={img || "/placeholder.svg?height=320&width=640"}
-                    alt={`slide ${idx + 1}`}
-                    fill
-                    className="object-cover w-full h-full"
-                    priority={idx === 0}
-                  />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-
-          {/* Mobile New User Promo */}
-          <div className="bg-white rounded-lg shadow-lg border border-gray-100">
-            <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-base px-4 py-3 rounded-t-lg">
-              New User, UP TO 90% Off
-            </div>
-            <div className="grid grid-cols-2 gap-3 p-4 bg-white rounded-b-lg">
-              {products?.data?.data?.slice(0,4)?.map((item) => (
-                <div key={item.id} className="text-start">
-                  <Image
-                    src={item.image_path || "/placeholder.svg"}
-                    alt="product"
-                    width={120}
-                    height={120}
-                    className="rounded h-32 w-full object-cover"
-                  />
-                  <p className="text-blue-600 text-sm font-semibold mt-2">
-                    ৳{item.retails_price} <span className="line-through text-xs text-gray-400 ml-1">৳{item.retails_price}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Mobile Coupon Card */}
-          <div className="w-full flex justify-center items-center">
-            <CouponCard />
-          </div>
         </div>
-      </div>
 
-      {/* Tablet Layout */}
-      <div className="hidden sm:block md:hidden bg-white">
-        <div className="w-full px-6 py-6 space-y-6">
-          {/* Tablet Slider */}
-          <div className="w-full h-[50vh] relative group overflow-hidden rounded-2xl">
-            <Swiper
-              direction="horizontal"
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={true}
-              speed={700}
-              pagination={{
-                dynamicBullets: true,
-                clickable: true,
-              }}
-              modules={[Autoplay, Pagination]}
-              className="w-full h-full mySwiper"
-            >
-              {sliderData?.map((img, idx) => (
-                <SwiperSlide key={idx} className="relative w-full h-full">
-                  <Image
-                    src={img || "/placeholder.svg?height=400&width=800"}
-                    alt={`slide ${idx + 1}`}
-                    fill
-                    className="object-cover w-full h-full"
-                    priority={idx === 0}
-                  />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-
-          {/* Tablet Content Row */}
-          <div className="flex gap-6">
-            {/* Tablet New User Promo */}
-            <div className="bg-white rounded-lg shadow-lg border border-gray-100 flex-1">
-              <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-lg px-6 py-4 rounded-t-lg">
-                New User, UP TO 90% Off
-              </div>
-              <div className="grid grid-cols-2 gap-4 p-6 bg-white rounded-b-lg">
-                {products?.data?.data?.slice(0,4)?.map((item) => (
-                  <div key={item.id} className="text-start">
-                    <Image
-                      src={item.image_path || "/placeholder.svg"}
-                      alt="product"
-                      width={140}
-                      height={140}
-                      className="rounded h-36 w-full object-cover"
-                    />
-                    <p className="text-blue-600 text-sm font-semibold mt-2">
-                      ৳{item.retails_price} <span className="line-through text-xs text-gray-400 ml-1">{item.retails_price}</span>
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tablet Coupon Card */}
-            <div>
-              <CouponCard />
-            </div>
-          </div>
+       
+        <div className="col-span-full md:col-span-1 flex justify-center md:items-start">
+          <CouponCard />
         </div>
       </div>
     </div>

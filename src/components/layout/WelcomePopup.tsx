@@ -31,7 +31,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+    <div className="fixed  z-[9999] flex items-center justify-center p-4 inset-0">
       {/* Backdrop */}
       <div
         className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 ${
@@ -52,30 +52,30 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
           <div className="relative bg-gradient-to-r from-gray-800 via-gray-900 to-black px-8 py-8 text-center overflow-hidden">
             {/* Sparkle Effects */}
             <div className="absolute top-4 left-6">
-              <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-blue-600 animate-pulse" />
             </div>
             <div className="absolute top-6 right-8">
-              <Sparkles className="w-3 h-3 text-yellow-200 animate-pulse delay-300" />
+              <Sparkles className="w-3 h-3 text-cyan-400 animate-pulse delay-300" />
             </div>
             <div className="absolute bottom-4 left-8">
-              <Sparkles className="w-3 h-3 text-yellow-400 animate-pulse delay-700" />
+              <Sparkles className="w-3 h-3 text-blue-600 animate-pulse delay-700" />
             </div>
             <div className="absolute bottom-6 right-6">
-              <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse delay-500" />
+              <Sparkles className="w-4 h-4 text-cyan-600 animate-pulse delay-500" />
             </div>
             <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
-              <Sparkles className="w-2 h-2 text-yellow-200 animate-pulse delay-1000" />
+              <Sparkles className="w-2 h-2 text-blue-600 animate-pulse delay-1000" />
             </div>
 
             {/* Additional scattered sparkles */}
             <div className="absolute top-12 right-12">
-              <div className="w-1 h-1 bg-yellow-300 rounded-full animate-pulse delay-200"></div>
+              <div className="w-1 h-1 bg-blue-600 rounded-full animate-pulse delay-200"></div>
             </div>
             <div className="absolute bottom-8 left-12">
-              <div className="w-1 h-1 bg-yellow-400 rounded-full animate-pulse delay-600"></div>
+              <div className="w-1 h-1 bg-blue-600  rounded-full animate-pulse delay-600"></div>
             </div>
             <div className="absolute top-10 left-10">
-              <div className="w-1.5 h-1.5 bg-yellow-200 rounded-full animate-pulse delay-800"></div>
+              <div className="w-1.5 h-1.5 bg-cyan-400  rounded-full animate-pulse delay-800"></div>
             </div>
 
             {/* Header Text */}
@@ -86,7 +86,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
           </div>
 
           {/* Orange Congratulations Section */}
-          <div className="bg-gradient-to-r from-orange-400 to-red-500 px-8 py-8 text-center text-white relative overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-600 to-cyan-400 px-8 py-8 text-center text-white relative overflow-hidden">
             {/* Decorative curves on sides */}
             <div className="absolute -left-4 top-0 bottom-0 w-8">
               <div className="w-full h-full bg-white rounded-r-full opacity-20"></div>
@@ -112,16 +112,18 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
           </div>
 
           {/* Close Button */}
-          <button
+          <div className="flex relative inset-1 z-[9999] -bottom-1 justify-center items-center justify-items-center">
+            <button
             onClick={onClose}
-            className="absolute bottom-4 right-4 w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-md"
+            className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-md"
           >
             <X className="w-4 h-4 text-gray-600" />
           </button>
+          </div>
         </div>
 
         {/* Floating Gift Icon */}
-        <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+        <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-full flex items-center justify-center shadow-lg animate-bounce">
           <Gift className="w-6 h-6 text-white" />
         </div>
       </div>

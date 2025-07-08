@@ -15,11 +15,13 @@ import InfiniteProducts from "@/src/components/layout/InfiniteProducts"
 import NewArrival from "@/src/components/layout/NewArrival"
 import BannerSection from "@/src/components/layout/BannerSection"
 import BigSave from "@/src/components/layout/BigSave"
+import Feature from "@/src/components/layout/Feature"
 
 async function HeroSection() {
   try {
     const sliderData = await getSlidersFromServer()
     const productsData = await getNewArrivalsFromServer()
+    // console.log(productsData);
     return <HeroPage slider={sliderData} products={productsData} />
   } catch (error) {
     console.error("Failed to fetch slider data:", error)
@@ -47,6 +49,7 @@ export default async function HomePage() {
       <EventSection />
       <FlashDeals />
       <InfiniteProducts />
+      <Feature></Feature>
       {/* Featured Products with Suspense */}
       {/* <Suspense fallback={<ProductsLoading />}>
         <FeaturedProducts />

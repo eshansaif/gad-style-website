@@ -58,7 +58,7 @@ export function Header() {
   const [showUserDropdown, setShowUserDropdown] = useState(false)
 
   // User ID constant - replace with your actual user ID
-  const userId = process.env.NEXT_PUBLIC_USER_ID || "188"
+  const userId = process.env.NEXT_PUBLIC_USER_ID || 215
 
   // Enhanced scroll states
   const [isScrolled, setIsScrolled] = useState(false)
@@ -371,7 +371,7 @@ export function Header() {
         )}
 
         {/* Top Header Links - Smaller height */}
-        <div className="bg-slate-800/95 backdrop-blur-sm border-b border-slate-700/50">
+        <div className="bg-black backdrop-blur-sm border-b border-slate-700/50">
           <div className="w-11/12 mx-auto px-4 py-1">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
@@ -445,17 +445,17 @@ export function Header() {
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full transition-all duration-500 ease-in-out transform ${
-          isScrolled ? "fixed top-0 left-0 right-0 z-[100] shadow-2xl backdrop-blur-md" : "relative"
+        className={`w-full transition-all duration-500 z-[9999] ease-in-out transform ${
+          isScrolled ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md" : "relative"
         }`}
       >
         {/* Sophisticated dark background */}
         <div className="absolute inset-0 bg-slate-900/98 backdrop-blur-sm"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-800/40 to-slate-900/80"></div>
+        <div className="absolute inset-0 bg-black"></div>
 
         {/* Content - Smaller padding */}
-        <div className="relative z-10 py-2.5 lg:py-3">
-          <div className="flex gap-2 lg:gap-4 justify-between items-center w-11/12 mx-auto px-4">
+        <div className="relative z-10 py-2">
+          <div className="flex gap-2 justify-between items-center w-11/12 mx-auto px-4">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
               <div className="p-2 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 group border border-slate-700/50 hover:border-slate-600/50">
@@ -529,13 +529,13 @@ export function Header() {
 
             {/* Logo - Smaller */}
             <Link href="/" className="flex-shrink-0 group">
-              <div className="p-1.5 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 border border-slate-700/50 hover:border-slate-600/50">
+              <div className="">
                 <Image
                   src={companyLogo || "/placeholder.svg"}
                   alt="ECommerce"
-                  height={28}
-                  width={60}
-                  className=" group-hover:scale-105 transition-transform duration-300"
+                  height={100}
+                  width={100}
+                  className=" group-hover:scale-105 transition-transform duration-300 w-24"
                 />
               </div>
             </Link>
@@ -557,7 +557,7 @@ export function Header() {
                     onBlur={() => setfocused(false)}
                     type="text"
                     placeholder="Search for products, brands, categories..."
-                    className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-white bg-slate-800/60 backdrop-blur-sm text-sm rounded-xl border-2 border-slate-700/50 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 transition-all duration-300 hover:bg-slate-800/80 group-hover:border-slate-600/50"
+                    className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-white bg-slate-800/60 backdrop-blur-xl text-sm rounded-xl border-2 border-slate-700/50 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 transition-all duration-300 hover:bg-slate-800/80 group-hover:border-slate-600/50"
                   />
                   <button className="absolute right-1.5 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white p-2.5 rounded-lg transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
                     <IoSearchSharp size={14} />
@@ -568,14 +568,14 @@ export function Header() {
                 {showBar && keyword && (
                   <div
                     ref={searchResultsRef}
-                    className="absolute top-full mt-2 bg-slate-800/98 backdrop-blur-md rounded-xl shadow-2xl border border-slate-700/50 z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[140%] lg:left-[-20%] animate-in slide-in-from-top-4 duration-300"
+                    className="absolute top-full mt-2 bg-slate-800/98 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300"
                   >
                     <div className="flex">
                       {/* Categories Sidebar */}
                       {getUniqueCategories()?.length > 0 && (
-                        <div className="w-1/3 border-r border-slate-700/50 bg-slate-900/50">
+                        <div className="w-1/3 border-r border-slate-700/50 bg-white backdrop-blur-lg">
                           <div className="p-4">
-                            <h4 className="text-sm font-bold text-slate-200 mb-3 flex items-center">
+                            <h4 className="text-sm font-bold text-slate-800 mb-3 flex items-center">
                               <div className="w-1.5 h-1.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mr-2"></div>
                               Categories
                             </h4>
@@ -594,12 +594,12 @@ export function Header() {
                                     setSearchedItem([])
                                     setShowBar(false)
                                   }}
-                                  className="block p-3 rounded-lg hover:bg-slate-700/50 transition-all duration-300 group border border-transparent hover:border-slate-600/50"
+                                  className="block p-3 rounded-lg hover:bg-slate-200/50 transition-all duration-300 group border border-transparent  backdrop-blur-xl"
                                 >
-                                  <p className="text-sm text-slate-300 font-semibold group-hover:text-cyan-400 transition-colors duration-300">
+                                  <p className="text-sm text-slate-900 font-semibold transition-colors duration-300">
                                     {category.name}
                                   </p>
-                                  <p className="text-xs text-slate-500 mt-0.5 group-hover:text-cyan-400/70 transition-colors duration-300">
+                                  <p className="text-xs text-slate-900 mt-0.5 transition-colors duration-300">
                                     {searchedItem?.filter((item) => item.category?.id === category.id).length} products
                                   </p>
                                 </Link>
@@ -642,7 +642,7 @@ export function Header() {
                                   key={idx}
                                   href={`/products/${sanitizeSlug(item?.name)}/${item?.id}`}
                                   onClick={() => handleProductClick(item)}
-                                  className="flex flex-col bg-slate-700/30 border border-slate-600/30 rounded-lg p-3 hover:bg-slate-700/50 hover:shadow-xl transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 group"
+                                  className="flex flex-col border border-slate-400/30 rounded-lg p-3 hover:shadow-xl transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 group"
                                 >
                                   <div className="relative w-full h-28 bg-slate-800/50 rounded-lg overflow-hidden mb-2">
                                     <Image
@@ -660,7 +660,7 @@ export function Header() {
                                   </div>
 
                                   <div className="flex-1">
-                                    <h4 className="text-sm font-semibold text-slate-200 line-clamp-2 mb-1.5 group-hover:text-cyan-400 transition-colors duration-300">
+                                    <h4 className="text-sm font-semibold text-slate-800 line-clamp-2 mb-1.5 transition-colors duration-300">
                                       {item.name}
                                     </h4>
 
@@ -670,7 +670,7 @@ export function Header() {
                                     </p>
 
                                     {item.retails_price && (
-                                      <p className="text-sm font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                                      <p className="text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
                                         ৳ {item.retails_price.toLocaleString()}
                                       </p>
                                     )}
@@ -792,9 +792,9 @@ export function Header() {
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
                    
-                    <div className="absolute top-full right-0 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
+                    <div className="z-[999999] absolute top-full right-0 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
                       {!session ? (
-                        <div className="z-[9999999]">
+                        <div>
                           {/* Promotion Section */}
                           <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
                             <div className="flex items-center justify-center gap-2 mb-2">
@@ -1135,7 +1135,7 @@ export function Header() {
       )}
 
       {/* Bottom Navbar - Always visible on mobile with smaller height */}
-      <div className="relative z-[9999] isolate">
+      <div className={`${!showUserDropdown && !keyword ? "relative isolate z-[9999]" : "isolate z-[9999]" } `}>
         <BottomNavbar data={categoriesData} user={session?.user} />
       </div>
     </div>
