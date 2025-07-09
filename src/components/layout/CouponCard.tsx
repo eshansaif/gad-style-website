@@ -1,108 +1,83 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Tag, Copy, Clock } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Gift } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
-const CouponCard = () => {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText("SUMMER25")
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (err) {
-      console.error("Failed to copy text: ", err)
-    }
-  }
-
+export default function CouponCard() {
   return (
-    <div className="flex justify-center items-center w-full">
-      <div className="">
-        {/* Main coupon card */}
-        <div className="bg-white  h-[45vh] lg:h-[70vh]  overflow-hidden rounded-2xl border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
-          {/* Header section with discount */}
-          <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 px-4 xl:px-4 py-4 text-white relative overflow-hidden">
-            {/* Background decoration */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-white/5 rounded-full"></div>
-            <div className="absolute -bottom-2 -left-2 w-16 h-16 bg-white/5 rounded-full"></div>
+    <div className="bg-gradient-to-b from-cyan-500/20 to-blue-700/20 relative overflow-hidden rounded-xl h-fit">
+      <div className="relative z-10 flex flex-col justify-between items-center h-full px-4 sm:px-6 md:px-10 py-6 text-center">
+        {/* Top Content */}
+        <div className="flex flex-col items-center">
+          {/* Logo */}
+          <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-white text-white rounded-full flex items-center justify-center mb-4 shadow-md">
+            <Image alt="logo" width={100} height={100} src='/gadcheap-07.png' className="w-10"></Image>
+          </div>
 
-            {/* Content */}
-            <div className="relative flex items-start gap-0 justify-center">
-              <div className="text-center flex-1">
-                <div className="text-2xl lg:text-3xl font-black mb-1 text-white drop-shadow-lg">
-                  25% OFF
-                </div>
-                <div className="text-sm lg:text-base font-semibold text-blue-100 tracking-wide">
-                  Summer Sale
-                </div>
+          {/* Welcome Text */}
+          <h1 className="text-lg sm:text-xl md:text-2xl xl:text-3xl font-semibold text-black mb-4">
+            Welcome to Gadget Chaep
+          </h1>
+
+          {/* Coupon Banner */}
+          <div className="w-full max-w-md">
+            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-2xl p-3 xl:p-4 relative overflow-hidden">
+              {/* Decorative edges */}
+            
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-              <div className="flex mt-1">
-                <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
-                  <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              <div className="absolute left-0 top-1/1 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+              <div className="absolute left-0 top-3/4 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+
+              {/* right side */}
+              <div className="absolute right-0 top-1/1 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              
+              <div className="absolute right-0 top-3/4 -translate-y-1/2 w-2 h-5">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+
+              {/* Content */}
+              <div className="flex items-center justify-between">
+                <div className="flex-1 text-left">
+                  <div className="text-white text-xl sm:text-2xl lg:text-3xl font-semibold mb-1">
+                    $15
+                  </div>
+                  <div className="text-white text-sm sm:text-base opacity-90">
+                    Coupon Pack
+                  </div>
+                </div>
+                <div>
+                  <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 sm:px-5 sm:py-2 rounded-full text-sm sm:text-base font-medium">
+                    Get Now
+                  </Button>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Content section */}
-          <div className="p-3 sm:p-4 lg:p-5 space-y-4 sm:space-y-5">
-            <div className="text-center">
-              <h3 className="text-sm sm:text-lg lg:text-xl font-bold text-gray-800 mb-2 leading-tight">
-                Get 25% off your next purchase
-              </h3>
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                Valid on all items. Minimum purchase of $50 required.
-              </p>
-            </div>
-
-            {/* Coupon code */}
-            <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl lg:p-4 p-2 border-2 border-dashed border-gray-200 hover:border-blue-300 transition-colors duration-200">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">
-                    Coupon Code
-                  </div>
-                  <div className="text-sm lg:text-lg font-mono font-black text-gray-800 tracking-wider">
-                    SUMMER25
-                  </div>
-                </div>
-                <Button
-                  onClick={handleCopy}
-                  variant="outline"
-                  size="sm"
-                  className={`flex items-center gap-2 transition-all duration-200 px-3 py-2 sm:px-4 sm:py-2 ${
-                    copied
-                      ? "bg-green-50 border-green-300 text-green-700 shadow-md"
-                      : "bg-white hover:bg-blue-50 border-gray-300 hover:border-blue-400 shadow-sm hover:shadow-md"
-                  }`}
-                >
-                  <Copy className="w-3 h-3 sm:w-4 sm:h-4" />
-                  <span className="text-xs sm:text-sm font-semibold">{copied ? "Copied!" : "Copy"}</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Expiry info */}
-            <div className="flex items-center justify-center gap-2 text-sm sm:text-base text-gray-500 bg-gray-50 rounded-lg py-2 px-4">
-              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-              <span className="font-medium">Expires: July 31, 2024</span>
-            </div>
-
-            {/* CTA Button */}
-            <button className="w-full bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 hover:from-blue-500 hover:via-blue-600 hover:to-cyan-500 text-white font-semibold py-2 sm:py-2 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.02] text-sm sm:text-base lg:text-lg tracking-wide">
-              <span className="flex items-center justify-center gap-2">
-                Claim Offer
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-              </span>
-            </button>
-          </div>
+        {/* Bottom Buttons */}
+        <div className="w-full max-w-md flex flex-col gap-3 mt-4">
+          <button className="w-full bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:opacity-95 text-white font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg">
+            Join Free
+          </button>
+          <button className="w-full border border-cyan-700 bg-white hover:bg-cyan-50 text-cyan-800 font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg">
+            Sign In
+          </button>
         </div>
       </div>
     </div>
-  )
+  );
 }
-
-export default CouponCard

@@ -34,7 +34,7 @@ import BottomNavbar from "./BottomNavbar"
 import { useGetNewArrivalsQuery } from "@/src/store/services/productsApi"
 
 // Static company logo - you can replace with your actual logo
-const companyLogo = "/gadcheap-01.png"
+const companyLogo = "/gadcheap [Converted].png"
 const noImg = "/placeholder.svg?height=64&width=64"
 
 export function Header() {
@@ -347,7 +347,7 @@ export function Header() {
                 <div className="flex items-center gap-1.5">
                   <Link
                     href="/flash-sale"
-                    className="group relative bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full font-bold text-xs transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-cyan-500/25 border border-cyan-400/20"
+                    className="group relative bg-black hover:from-cyan-400 hover:to-blue-500 text-white px-2.5 py-1.5 lg:px-3 lg:py-1.5 rounded-full font-semibold text-xs transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-cyan-500/25 border border-cyan-400/20"
                   >
                     <span className="relative z-10">
                       <span className="hidden sm:inline">SHOP NOW</span>
@@ -372,9 +372,9 @@ export function Header() {
 
         {/* Top Header Links - Smaller height */}
         <div className="bg-black backdrop-blur-sm border-b border-slate-700/50">
-          <div className="w-11/12 mx-auto px-4 py-1">
+          <div className="w-11/12 mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
+              {/* <div className="flex items-center gap-4">
                 <Link
                   className="flex items-center gap-0.5 text-slate-300 hover:text-cyan-400 transition-colors duration-300"
                   href="/order-tracking"
@@ -389,15 +389,16 @@ export function Header() {
                   <CiPhone size={16} />
                   <span className="text-xs font-medium">+8801753486337</span>
                 </Link>
-              </div>
+              </div> */}
+              <div></div>
 
               <div className="flex items-center gap-1 lg:gap-2">
                 <Link
                   href="/ip-protection"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
-                  <Shield className="w-2.5 h-2.5 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
-                  <span className="text-slate-300 group-hover:text-white text-xs font-medium transition-colors">
+                  <Shield className="w-4 h-4 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
+                  <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
                     <span className="hidden xl:inline">IP Protection</span>
                     <span className="xl:hidden hidden lg:inline">IP</span>
                   </span>
@@ -407,10 +408,10 @@ export function Header() {
                   href="/buyer-protection"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
-                  <div className="w-2.5 h-2.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center">
                     <span className="text-white text-xs font-bold">✓</span>
                   </div>
-                  <span className="text-slate-300 group-hover:text-white text-xs font-medium transition-colors">
+                  <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
                     <span className="hidden xl:inline">Buyer Protection</span>
                     <span className="xl:hidden hidden lg:inline">Buyer</span>
                   </span>
@@ -420,8 +421,8 @@ export function Header() {
                   href="/support"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
-                  <Headphones className="w-2.5 h-2.5 text-green-400 group-hover:text-green-300 transition-colors" />
-                  <span className="text-slate-300 group-hover:text-white text-xs font-medium transition-colors">
+                  <Headphones className="w-4 h-4 text-green-400 group-hover:text-green-300 transition-colors" />
+                  <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
                     <span className="hidden xl:inline">Customer Service</span>
                     <span className="xl:hidden hidden lg:inline">Help</span>
                   </span>
@@ -431,8 +432,8 @@ export function Header() {
                   href="/save-more"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
-                  <Gift className="w-2.5 h-2.5 text-purple-400 group-hover:text-purple-300 transition-colors" />
-                  <span className="text-slate-300 group-hover:text-white text-xs font-medium transition-colors">
+                  <Gift className="w-4 h-4 text-purple-400 group-hover:text-purple-300 transition-colors" />
+                  <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
                     <span className="hidden xl:inline">Save more</span>
                     <span className="xl:hidden">Save</span>
                   </span>
@@ -454,7 +455,7 @@ export function Header() {
         <div className="absolute inset-0 bg-black"></div>
 
         {/* Content - Smaller padding */}
-        <div className="relative z-10 py-2">
+        <div className="relative z-10 py-1">
           <div className="flex gap-2 justify-between items-center w-11/12 mx-auto px-4">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
@@ -535,13 +536,13 @@ export function Header() {
                   alt="ECommerce"
                   height={100}
                   width={100}
-                  className=" group-hover:scale-105 transition-transform duration-300 w-24"
+                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32"
                 />
               </div>
             </Link>
 
             {/* Desktop Search Bar - Smaller */}
-            <div className="hidden lg:flex flex-1 justify-center max-w-4xl mx-3">
+            <div className="hidden lg:flex flex-1 justify-center max-w-2xl mx-3">
               <div className="relative w-full">
                 <div className="relative group">
                   <input
@@ -557,10 +558,10 @@ export function Header() {
                     onBlur={() => setfocused(false)}
                     type="text"
                     placeholder="Search for products, brands, categories..."
-                    className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-white bg-slate-800/60 backdrop-blur-xl text-sm rounded-xl border-2 border-slate-700/50 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 transition-all duration-300 hover:bg-slate-800/80 group-hover:border-slate-600/50"
+                    className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-gray-500 bg-white backdrop-blur-xl text-sm rounded-full border border-slate-700/50 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 group-hover:border-slate-600/50"
                   />
-                  <button className="absolute right-1.5 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white p-2.5 rounded-lg transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
-                    <IoSearchSharp size={14} />
+                  <button className="absolute right-1.5 top-1/2 transform -translate-y-1/2 bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:from-cyan-400 hover:to-blue-500 text-white p-2 px-4 rounded-3xl transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
+                    <IoSearchSharp size={22} />
                   </button>
                 </div>
 
@@ -752,15 +753,15 @@ export function Header() {
                   onMouseEnter={() => setShowUserDropdown(true)}
                   onMouseLeave={() => setShowUserDropdown(false)}
                 >
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 border border-slate-700/50 hover:border-slate-600/50 cursor-pointer">
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl transition-all duration-300 hover:border-slate-600/50 cursor-pointer">
                     {session ? (
                       <>
-                        <div className="p-0.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600">
-                          <CircleUser size={20} className="text-white" />
+                        <div className="p-1 rounded-full bg-gradient-to-r from-cyan-500 to-blue-800">
+                          <CircleUser size={25} className="text-white" />
                         </div>
-                        <div className="text-xs text-slate-300">
-                          <p className="font-semibold text-xs">Welcome</p>
-                          <span className="text-xs text-slate-400">{session.user?.name}</span>
+                        <div className="text-sm text-slate-300">
+                          <p className="font-semibold text-sm">Welcome</p>
+                          <span className="text-sm text-slate-400">{session.user?.name}</span>
                         </div>
                         <ChevronDown
                           size={12}
@@ -844,7 +845,7 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <User className="w-4 h-4" />
-                            <span className="text-sm font-medium">My DHgate</span>
+                            <span className="text-sm font-medium">My GadCheap</span>
                           </Link>
                           <Link
                             href="/my-orders"
@@ -884,7 +885,7 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <FileText className="w-4 h-4" />
-                            <span className="text-sm font-medium">My Buying Request</span>
+                            <span className="text-base font-medium">My Buying Request</span>
                           </Link>
                         </div>
 
@@ -895,7 +896,7 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <MessageCircle className="w-4 h-4" />
-                            <span className="text-sm font-medium">Customer Service</span>
+                            <span className="text-base font-medium">Customer Service</span>
                           </Link>
                           <Link
                             href="/ip-protection"
@@ -903,7 +904,7 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Shield className="w-4 h-4" />
-                            <span className="text-sm font-medium">IP Protection Portal</span>
+                            <span className="text-base font-medium">IP Protection Portal</span>
                           </Link>
                         </div>
 
@@ -937,31 +938,31 @@ export function Header() {
 
                 {/* History */}
                 <Link href="/history" className="group">
-                  <div className="p-2.5 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 border border-slate-700/50 hover:border-slate-600/50">
+                  <div className="p-2.5 rounded-xl transition-all duration-300">
                     <Clock
-                      size={20}
-                      className="text-slate-400 group-hover:text-purple-400 transition-colors duration-300"
+                      size={30}
+                      className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
                     />
                   </div>
                 </Link>
 
                 {/* Wishlist */}
                 <Link href="/wishlist" className="group">
-                  <div className="p-2.5 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 border border-slate-700/50 hover:border-slate-600/50">
+                  <div className="p-2.5 rounded-xl transition-all duration-300">
                     <Heart
-                      size={20}
-                      className="text-slate-400 group-hover:text-red-400 transition-colors duration-300"
+                      size={30}
+                      className="text-slate-200 group-hover:text-red-400 transition-colors duration-300"
                     />
                   </div>
                 </Link>
 
                 {/* Cart */}
                 <Link href="/cart" className="relative group">
-                  <div className="flex items-center gap-1.5 p-2.5 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 border border-slate-700/50 hover:border-slate-600/50">
+                  <div className="flex items-center gap-1.5 p-2.5 rounded-xl transition-all duration-300 hover:border-slate-600/50">
                     <div className="relative">
                       <ShoppingBag
-                        size={20}
-                        className="text-slate-400 group-hover:text-emerald-400 transition-colors duration-300"
+                        size={28}
+                        className="text-slate-200 group-hover:text-emerald-400 transition-colors duration-300"
                       />
                       {cartItemCount > 0 && (
                         <span className="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold shadow-lg animate-pulse border border-blue-400/30">
@@ -970,7 +971,7 @@ export function Header() {
                       )}
                     </div>
 
-                    <span className="text-xs font-semibold text-slate-300 group-hover:text-emerald-400 transition-colors duration-300">
+                    <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400 transition-colors duration-300">
                       <span className="hidden xl:inline">Cart</span>
                       <span className="xl:hidden">{cartItemCount > 99 ? "99+" : cartItemCount}</span>
                     </span>

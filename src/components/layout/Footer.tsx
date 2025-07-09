@@ -51,7 +51,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
+    <footer className="relative bg-black text-white overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-blue-600/5 via-cyan-600/5 to-blue-600/5"></div>
@@ -61,8 +61,8 @@ export default function Footer() {
 
       <div className="relative z-10">
         {/* Newsletter Section */}
-        <div className="border-b border-slate-700/50 bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-sm">
-          <div className="container mx-auto w-11/12 py-12">
+        {/* <div className="border-b border-slate-700/50 bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-sm">
+          <div className="mx-auto w-11/12 py-12">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
               <div className="text-center lg:text-left">
                 <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
@@ -108,7 +108,7 @@ export default function Footer() {
               </form>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Stats Section */}
         {/* <div className="border-b border-slate-700/50">
@@ -132,19 +132,17 @@ export default function Footer() {
         </div> */}
 
         {/* Main Content */}
-        <div className="container mx-auto w-11/12 py-16">
+        <div className="mx-auto w-11/12 pt-16 pb-5">
           {/* Header Section */}
           <div className="mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <Image alt="logo" width={50} height={50} src='/gadcheap-07.png'></Image>
-              <h2 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                Gadget & Cheap
-              </h2>
+              <Image alt="logo" width={200} height={200} src='/gadcheap [Converted].png'></Image>
+            
             </div>
-            <h3 className="text-xl lg:text-2xl font-semibold text-cyan-400 mb-6">
+            <h3 className="text-xl lg:text-2xl font-semibold  mb-6">
               Top-notch Bangladeshi Wholesale Marketplace
             </h3>
-            <p className="text-gray-300 text-base lg:text-lg leading-relaxed max-w-5xl">
+            <p className="text-gray-300 text-base lg:text-sm leading-relaxed max-w-5xl">
               Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
               connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
               offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
@@ -159,7 +157,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">
             {/* Dispatch & Delivery */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <Truck className="w-5 h-5" />
                 Dispatch & Delivery
               </h3>
@@ -180,7 +178,7 @@ export default function Footer() {
 
             {/* Refund & Return */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <Shield className="w-5 h-5" />
                 Refund & Return
               </h3>
@@ -201,7 +199,7 @@ export default function Footer() {
 
             {/* Customer Service */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <Phone className="w-5 h-5" />
                 Customer Service
               </h3>
@@ -222,7 +220,7 @@ export default function Footer() {
 
             {/* Policy */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <Globe className="w-5 h-5" />
                 Policy
               </h3>
@@ -243,7 +241,7 @@ export default function Footer() {
 
             {/* Partnership & Payment */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <CreditCard className="w-5 h-5" />
                 Partnership
               </h3>
@@ -260,25 +258,12 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-              <h4 className="font-semibold text-base mb-4 text-cyan-400">Payment</h4>
-              <ul className="space-y-3 text-sm">
-                {["Payment Methods", "Coupons & Deals"].map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href="#"
-                      className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
-                    >
-                      <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+             
             </div>
 
             {/* Resources */}
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                 <Star className="w-5 h-5" />
                 Resources
               </h3>
@@ -295,22 +280,15 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-              <h4 className="font-semibold text-base mb-4 text-cyan-400">IP Protection</h4>
-              <Link
-                href="#"
-                className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link text-sm"
-              >
-                <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                Protection Portal
-              </Link>
+             
             </div>
           </div>
 
           {/* Bottom Section */}
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12 pt-12 border-t border-slate-700/50">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12 pt-5 border-t border-slate-700/50">
             {/* Community */}
             <div>
-              <h3 className="font-semibold text-xl mb-6 text-cyan-400 flex items-center gap-2">
+              <h3 className="font-semibold text-xl mb-6 flex items-center gap-2">
                 <Users className="w-6 h-6" />
                 Join Our Community
               </h3>
@@ -323,64 +301,26 @@ export default function Footer() {
                   <Link
                     key={index}
                     href="#"
-                    className="group w-12 h-12 bg-gradient-to-r from-slate-700 to-slate-600 rounded-2xl flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
+                    className="group w-12 h-12 bg-white rounded-full flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
                     aria-label={social.label}
                   >
-                    <social.icon className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors duration-300" />
+                    <social.icon className="w-6 h-6 text-gray-800 group-hover:text-black transition-colors duration-300" />
                   </Link>
                 ))}
 
-                {/* Additional Social Icons */}
-                <Link
-                  href="#"
-                  className="group w-12 h-12 bg-gradient-to-r from-slate-700 to-slate-600 rounded-2xl flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
-                  aria-label="Pinterest"
-                >
-                  <svg
-                    className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors duration-300"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.221.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.747 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z" />
-                  </svg>
-                </Link>
-
-                <Link
-                  href="#"
-                  className="group w-12 h-12 bg-gradient-to-r from-slate-700 to-slate-600 rounded-2xl flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
-                  aria-label="Twitter/X"
-                >
-                  <svg
-                    className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors duration-300"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                </Link>
+               
               </div>
             </div>
 
             {/* Mobile App Section */}
             <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8">
               <div className="text-center lg:text-left">
-                <h3 className="font-semibold text-xl mb-2 text-cyan-400">Get Our Mobile App</h3>
+                <h3 className="font-semibold text-xl mb-2">Get Our Mobile App</h3>
                 <p className="text-gray-400 text-sm mb-4">Shop on the go with exclusive mobile deals</p>
               </div>
 
               {/* QR Code */}
-              <div className="relative group">
-                <div className="w-24 h-24 bg-white p-3 rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
-                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-cyan-600 rounded-lg flex items-center justify-center">
-                    <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM13 13h2v2h-2v-2zM15 15h2v2h-2v-2zM13 17h2v2h-2v-2zM15 19h2v2h-2v-2zM17 13h2v2h-2v-2zM19 15h2v2h-2v-2zM17 17h2v2h-2v-2zM19 19h2v2h-2v-2z" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">!</span>
-                </div>
-              </div>
+            
 
               {/* App Store Buttons */}
               <div className="flex flex-col gap-3">
@@ -418,21 +358,49 @@ export default function Footer() {
           </div>
         </div>
 
+        <div>
+          <div className="relative mx-auto h-[180px] my-2 lg:hidden block">
+        <Image
+          src={"/paymentLarge.jpg"}
+          alt="ssl-banner"
+          fill
+          className="object-contain"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+          priority
+        ></Image>
+      </div>
+
+      
+   <div className="lg:block hidden mt-4">
+        <Image
+          src={"/paymentSm.jpg"}
+          alt="ssl-banner-mobile"
+          height={400}
+          width={400}
+          className="h-full w-full rounded-md"
+        />
+      </div>
+        </div>
+
         {/* Copyright Section */}
-        <div className="border-t border-slate-700/50 bg-slate-900/50">
-          <div className="container mx-auto w-11/12 py-8">
+        <div className="border-t border-slate-700/50 bg-black">
+          <div className="mx-auto w-11/12 py-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full animate-pulse"></div>
-                <span>© 2024 Gadget & Cheap. All rights reserved.</span>
+                <span>© 2025 Gadget & Cheap. All rights reserved.</span>
               </div>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-1">
                 <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">
                   Privacy Policy
                 </Link>
+
+             <div className="w-px h-3 bg-gray-500 mx-4"></div>
+
                 <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">
                   Terms of Service
                 </Link>
+                <div className="w-px h-3 bg-gray-500 mx-4"></div>
                 <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">
                   Sitemap
                 </Link>

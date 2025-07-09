@@ -83,12 +83,12 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[700px]">
+    <section className="relative w-full px-4 lg:w-11/12 mx-auto min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[100px]">
       {/* Background with overlay */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `url('/summerSale.png')`,
+          backgroundImage: `url('/summerSale.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundBlendMode: "overlay",
@@ -100,7 +100,7 @@ export default function EventSection() {
 
 
         {/* Camera */}
-        <div className="absolute top-32 left-96 animate-float">
+        <div className="absolute top-32 left-60 animate-float">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl shadow-2xl flex items-center justify-center transform rotate-12">
             <Camera className="w-8 h-8 text-white" />
           </div>
@@ -127,7 +127,7 @@ export default function EventSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 container mx-auto px-4 py-8 sm:py-12 lg:py-16 pb-6 lg:pb-10">
+      <div className="relative z-10 mx-auto px-4 py-8 sm:py-12 lg:py-5 lg:pb-14 pb-6">
         {/* Header */}
         <div className="text-center mb-8 lg:mb-12">
           <h1 className="text-center mb-4 lg:mb-6">
@@ -196,13 +196,13 @@ export default function EventSection() {
 
         {/* CTA Button */}
         <div className="text-center flex justify-center transition items-center w-full">
-          <Button
-            size="lg"
-            className="flex justify-center items-center bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent border hover:from-cyan-400 hover:to-blue-500 font-semibold text-base border-cyan-400 sm:text-lg lg:text-xl px-8 sm:px-12 w-full lg:px-20 py-3 sm:py-4 lg:py-6 rounded-full shadow-2xl hover:tracking-wider hover:transition duration-1000 libertinus"
+          <button
+           
+            className="flex justify-center items-center bg-gradient-to-r from-blue-500 to-cyan-500 border hover:from-cyan-400 hover:to-blue-500 font-semibold text-base text-white border-cyan-400 sm:text-lg lg:text-xl px-8 sm:px-12 lg:px-40 py-2 sm:py-3 lg:py-3 rounded-full shadow-2xl hover:tracking-wider ease-in-out hover:transition duration-1000 libertinus"
           >
             UP TO 70% OFF
             <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-500 lg:w-6 lg:h-6 ml-1" />
-          </Button>
+          </button>
         </div>
       </div>
 

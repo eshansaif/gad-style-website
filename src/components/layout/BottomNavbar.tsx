@@ -375,15 +375,15 @@ const BottomNavbar = ({ data, cartItems : items }) => {
                   className={`text-slate-300 ${item.hoverColor} font-semibold transition-all duration-300 relative group flex items-center gap-2 px-3 py-2 rounded-lg ${item.bgHover} border border-transparent hover:border-slate-600/30`}
                 >
                   <item.icon size={16} className={item.color} />
-                  <span className="relative text-xs">
+                  <span className="relative text-sm">
                     {item.name}
-                    {item.badge && (
+                    {/* {item.badge && (
                       <span
                         className={`absolute -top-2 -right-6 text-xs bg-gradient-to-r ${item.badgeColor} text-white px-2 py-0.5 rounded-full font-bold animate-pulse shadow-lg`}
                       >
                         {item.badge}
                       </span>
-                    )}
+                    )} */}
                   </span>
                   <div
                     className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r ${item.color.replace("text-", "from-")} to-transparent group-hover:w-full transition-all duration-300`}
