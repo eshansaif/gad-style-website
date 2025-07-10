@@ -45,12 +45,12 @@
 
 import type React from "react"
 import { Provider } from "react-redux"
-import { SessionProvider } from "next-auth/react"
+// import { SessionProvider } from "next-auth/react"
 import { Toaster } from "react-hot-toast"
-import { store } from "@/src/store/store"
+import { store } from "@/store/store"
 import { useEffect } from "react"
-import { useAppDispatch } from "@/src/store/hooks"
-import { loadCartFromStorage } from "@/src/store/slices/cartSlice"
+import { useAppDispatch } from "@/store/hooks"
+import { loadCartFromStorage } from "@/store/slices/cartSlice"
 
 function CartInitializer() {
   const dispatch = useAppDispatch()
@@ -67,13 +67,13 @@ function CartInitializer() {
 
 export function ClientProviders({
   children,
-  session,
+  // session,
 }: {
   children: React.ReactNode
-  session: any
+  // session: any
 }) {
   return (
-    <SessionProvider session={session} refetchInterval={0} refetchOnWindowFocus={false}>
+    // <SessionProvider session={session} refetchInterval={0} refetchOnWindowFocus={false}>
       <Provider store={store}>
         <CartInitializer />
         <Toaster
@@ -104,6 +104,6 @@ export function ClientProviders({
         />
         {children}
       </Provider>
-    </SessionProvider>
+    // </SessionProvider>
   )
 }

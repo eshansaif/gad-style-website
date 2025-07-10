@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
-import type { Cart, CartItem } from "@/src/types"
-import { cartStorage } from "@/src/lib/localStorage"
+import type { Cart, CartItem } from "@/types"
+import { cartStorage } from "@/lib/localStorage"
 
 const initialState: Cart = {
   items: [],
