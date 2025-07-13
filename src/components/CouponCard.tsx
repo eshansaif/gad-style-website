@@ -17,7 +17,7 @@ export default function CouponCard() {
 
           {/* Welcome Text */}
           <h1 className="text-lg sm:text-xl md:text-2xl xl:text-3xl font-semibold text-black mb-4">
-            Welcome to Gadget Chaep
+            Welcome to Gadget Cheap
           </h1>
 
           {/* Coupon Banner */}

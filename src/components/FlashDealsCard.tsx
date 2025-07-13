@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function FlashDealsCard({ product }) {
   return (
-    <div className="flex-shrink-0 w-48 bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+    <div className="flex-shrink-0 w-52 h-60 bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="relative">
         <Image
           src={product.image || "/placeholder.svg"}

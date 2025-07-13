@@ -16,49 +16,49 @@ export default function Categories() {
     //   alt: "Charger",
     // },
     {
-      name: "Camera",
-      image: "/security-camera.png",
-      alt: "Camera",
+      name: "Humidifier",
+      image: "/1.png",
+      alt: "Humidifier",
     },
     {
-      name: "Earbuds",
-      image: "/airpods (1).png",
-      alt: "Earbuds",
+      name: "Eyewear",
+      image: "/2.png",
+      alt: "Eyewear",
     },
     {
-      name: "Watch Strap",
-      image: "/watch-strap.png",
-      alt: "watchStrap",
+      name: "Lighter",
+      image: "/3.png",
+      alt: "Lighter",
     },
     {
-      name: "Gift",
-      image: "/surprise.png",
-      alt: "Gift",
+      name: "Flashlight",
+      image: "/10.jpg",
+      alt: "Flashlight",
     },
     {
-      name: "Gadgets",
-      image: "/gadgets_v1.png",
-      alt: "Gadgets",
+      name: "Toys",
+      image: "/4.png",
+      alt: "Toys",
     },
     {
-      name: "Power Bank",
-      image: "/power-bank (1).png",
-      alt: "Power Bank",
+      name: "Card Holder",
+      image: "/5.png",
+      alt: "Card Holder",
     },
     {
-      name: "Kids",
-      image: "/kids_v2.png",
-      alt: "Kids",
+      name: "Umbrella",
+      image: "/6.png",
+      alt: "Umbrella",
     },
     {
-      name: "Phone Cover",
-      image: "/phone_cover_v1.png",
-      alt: "Phone Cover",
+      name: "Office file",
+      image: "/7.png",
+      alt: "Office file",
     },
     {
-      name: "Watch",
-      image: "/smart_watch_v1.png",
-      alt: "Watch",
+      name: "Digital Clock",
+      image: "/8.png",
+      alt: "Digital Clock",
     },
   ]
 
@@ -78,13 +78,13 @@ export default function Categories() {
               key={index}
               className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
             >
-              <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-5 xl:p-6">
+              <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
                 <Image
                   src={category.image || "/placeholder.svg"}
                   alt={category.alt}
-                  width={50}
-                  height={50}
-                  className="object-contain group-hover:scale-105 transition-transform duration-300"
+                  width={90}
+                  height={90}
+                  className="object-contain group-hover:scale-105 transition-transform rounded-full duration-300 border-2 border-white"
                 />
               </div>
               <span className="text-xs uppercase font-medium text-gray-700 text-center leading-tight group-hover:text-cyan-600 transition-colors duration-300">

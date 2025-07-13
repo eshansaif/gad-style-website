@@ -21,10 +21,12 @@ import {
   Car,
   Stethoscope,
   ArrowRight,
+  History,
 } from "lucide-react"
 import Image from "next/image"
 import loginLogo from "../../public/user.jpg"
-
+import { MdHistory } from "react-icons/md";
+import { TbClearAll } from "react-icons/tb";
 // Static megamenu data
 const megaMenuData = [
   {
@@ -206,9 +208,9 @@ const BottomNavbar = ({ cartItems : items  }) => {
       badgeColor: "from-orange-500 to-red-500",
     },
     {
-      name: "Pet Oasis",
-      href: "/pet-oasis",
-      icon: Heart,
+      name: "Offer",
+      href: "/offer",
+      icon: Gift,
       color: "text-pink-400",
       hoverColor: "hover:text-pink-300",
       bgHover: "hover:bg-pink-500/10",
@@ -222,17 +224,17 @@ const BottomNavbar = ({ cartItems : items  }) => {
       bgHover: "hover:bg-cyan-500/10",
     },
     {
-      name: "Groomer",
-      href: "/groomer",
-      icon: Sparkles,
+      name: "Pre-Order",
+      href: "/pre-Order",
+      icon: History,
       color: "text-purple-400",
       hoverColor: "hover:text-purple-300",
       bgHover: "hover:bg-purple-500/10",
     },
     {
-      name: "Influencers' Picks",
-      href: "/influencers-picks",
-      icon: Crown,
+      name: "Clearance Salse",
+      href: "/clearance-salse",
+      icon: TbClearAll,
       color: "text-yellow-400",
       hoverColor: "hover:text-yellow-300",
       bgHover: "hover:bg-yellow-500/10",

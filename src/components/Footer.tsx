@@ -139,7 +139,7 @@ export default function Footer() {
             <h3 className="text-xl lg:text-2xl font-semibold  mb-6">
               Top-notch Bangladeshi Wholesale Marketplace
             </h3>
-            <p className="text-gray-300 text-base lg:text-sm leading-relaxed max-w-5xl">
+            <p className="text-gray-300 text-base lg:text-sm leading-relaxed">
               Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
               connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
               offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
@@ -149,29 +149,115 @@ export default function Footer() {
 
           {/* Features Grid */}
          
+<div className="text-white pb-16 text-sm ">
+  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-12 text-center">
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Smart watches</a>
+      <span className="text-gray-500 ml-16"> | </span>
+      
+    </div>
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Earbuds</a>
+      <span className="text-gray-500 ml-16"> | </span>
+     
+    </div>
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Power Banks</a>
+      <span className="text-gray-500 ml-16"> | </span>
+     
+    </div>
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Mini Fans</a>
+      <span className="text-gray-500 ml-16"> | </span>
+     
+    </div>
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Alarm Clocks</a>
+      <span className="text-gray-500 ml-16"> | </span>
+      
+    </div>
+    <div>
+      <a href="#" className="text-gray-300 hover:text-white transition">Projectors</a>
+     
+    </div>
+  </div>
+</div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">
-            {/* Dispatch & Delivery */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-20 mb-16 justify-between">
+
+            
             <div className="group">
-              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
-                <Truck className="w-5 h-5" />
-                Dispatch & Delivery
-              </h3>
-              <ul className="space-y-3 text-sm">
-                {["Delivery Options", "Customs & Import Tax", "Tracking Your Items"].map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href="#"
-                      className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
-                    >
-                      <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+ <div className="flex flex-col items-start gap-8">
+              <div className="text-center lg:text-left">
+                <h3 className="font-semibold text-xl mb-2">Get Our Mobile App</h3>
+                <p className="text-gray-400 text-sm mb-4">Shop on the go with exclusive mobile deals</p>
+              </div>
+
+            
+              {/* App Store Buttons */}
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="#"
+                  className="group flex items-center gap-3 bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 rounded-2xl px-6 py-3 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-slate-600/50 hover:border-slate-500/50"
+                >
+                  <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+                      Download on the
+                    </div>
+                    <div className="text-base font-semibold text-white">App Store</div>
+                  </div>
+                </Link>
+
+                <Link
+                  href="#"
+                  className="group flex items-center gap-3 bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 rounded-2xl px-6 py-3 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-slate-600/50 hover:border-slate-500/50"
+                >
+                  <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+                      Get it on
+                    </div>
+                    <div className="text-base font-semibold text-white">Google Play</div>
+                  </div>
+                </Link>
+              </div>
             </div>
+            </div>
+
+            <div className="group">
+            <div>
+              <h3 className="font-semibold text-xl mb-6 flex items-center gap-2">
+                <Users className="w-6 h-6" />
+                Join Our Community
+              </h3>
+              <div className="flex space-x-4">
+                {[
+                  { icon: Facebook, label: "Facebook" },
+                  { icon: Instagram, label: "Instagram" },
+                  { icon: Youtube, label: "YouTube" },
+                ].map((social, index) => (
+                  <Link
+                    key={index}
+                    href="#"
+                    className="group w-12 h-12 bg-white rounded-full flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-6 h-6 text-gray-800 group-hover:text-black transition-colors duration-300" />
+                  </Link>
+                ))}
+
+               
+              </div>
+            </div>
+
+            </div>
+           
 
             {/* Refund & Return */}
             <div className="group">
@@ -236,123 +322,12 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Partnership & Payment */}
-            <div className="group">
-              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
-                <CreditCard className="w-5 h-5" />
-                Partnership
-              </h3>
-              <ul className="space-y-3 text-sm mb-6">
-                {["Affiliate Program", "Supplier Portal"].map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href="#"
-                      className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
-                    >
-                      <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-             
-            </div>
+        
 
-            {/* Resources */}
-            <div className="group">
-              <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
-                <Star className="w-5 h-5" />
-                Resources
-              </h3>
-              <ul className="space-y-3 text-sm mb-6">
-                {["Shopping Guides", "Market Insights", "Trend Reports"].map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href="#"
-                      className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
-                    >
-                      <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-             
-            </div>
+        
           </div>
 
-          {/* Bottom Section */}
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12 pt-5 border-t border-slate-700/50">
-            {/* Community */}
-            <div>
-              <h3 className="font-semibold text-xl mb-6 flex items-center gap-2">
-                <Users className="w-6 h-6" />
-                Join Our Community
-              </h3>
-              <div className="flex space-x-4">
-                {[
-                  { icon: Facebook, label: "Facebook" },
-                  { icon: Instagram, label: "Instagram" },
-                  { icon: Youtube, label: "YouTube" },
-                ].map((social, index) => (
-                  <Link
-                    key={index}
-                    href="#"
-                    className="group w-12 h-12 bg-white rounded-full flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-6 h-6 text-gray-800 group-hover:text-black transition-colors duration-300" />
-                  </Link>
-                ))}
-
-               
-              </div>
-            </div>
-
-            {/* Mobile App Section */}
-            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8">
-              <div className="text-center lg:text-left">
-                <h3 className="font-semibold text-xl mb-2">Get Our Mobile App</h3>
-                <p className="text-gray-400 text-sm mb-4">Shop on the go with exclusive mobile deals</p>
-              </div>
-
-              {/* QR Code */}
-            
-
-              {/* App Store Buttons */}
-              <div className="flex flex-col gap-3">
-                <Link
-                  href="#"
-                  className="group flex items-center gap-3 bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 rounded-2xl px-6 py-3 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-slate-600/50 hover:border-slate-500/50"
-                >
-                  <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                  </svg>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                      Download on the
-                    </div>
-                    <div className="text-base font-semibold text-white">App Store</div>
-                  </div>
-                </Link>
-
-                <Link
-                  href="#"
-                  className="group flex items-center gap-3 bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 rounded-2xl px-6 py-3 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-slate-600/50 hover:border-slate-500/50"
-                >
-                  <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                  </svg>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                      Get it on
-                    </div>
-                    <div className="text-base font-semibold text-white">Google Play</div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
+         
         </div>
 
         <div>

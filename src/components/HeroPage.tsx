@@ -395,7 +395,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             </div>
 
             {/* New User Promo (1 column on desktop) */}
-            <div className="bg-white border relative rounded-lg shadow-md flex flex-col h-full w-full ">
+            <div className="bg-white border relative rounded-lg shadow-md flex flex-col h-full w-full">
               {/* Header strip */}
               <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-sm sm:text-base md:text-lg px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 rounded-t-lg text-center">
                 New User, UP TO 90% Off
@@ -403,13 +403,13 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
 
               {/* Product grid */}
               <div
-                className="grid gap-2 sm:gap-3 md:gap-4 p-3 sm:p-4 md:p-5 flex-grow
-                           grid-cols-2 justify-center items-center justify-items-center md:grid-cols-2 xl:grid-cols-2  overflow-y-auto"
+                className="grid gap-2 sm:gap-3 md:gap-4 p-3 sm:p-3 md:p-3 flex-grow
+                           grid-cols-3 justify-center items-center justify-items-center  rounded-xl md:grid-cols-2 xl:grid-cols-2  overflow-y-auto md:absolute bottom-1 bg-white"
               >
                 {products?.data?.data
                   ?.slice(0, 4)
                   ?.map((item: any) => (
-                    <div key={item.id}>
+                    <div className="shadow-sm p-2 rounded-lg border border-gray-200" key={item.id}>
                       <div>
                         <Image
                           src={item.image_path || "/placeholder.svg"}

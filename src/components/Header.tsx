@@ -23,6 +23,8 @@ import {
   MessageCircle,
   FileText,
   HelpCircle,
+  Truck,
+  Download,
 } from "lucide-react"
 import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5"
 import { CiLocationOn, CiPhone } from "react-icons/ci"
@@ -33,10 +35,10 @@ import axios from "axios"
 import BottomNavbar from "./BottomNavbar"
 import { useGetNewArrivalsQuery } from "@/store/services/productsApi"
 import { useAppSelector } from "@/store/hooks"
+import TopHeader from "./TopHeader"
 
 // Static company logo - you can replace with your actual logo
 const companyLogo = "/gadcheap [Converted].png"
-const noImg = "/placeholder.svg?height=64&width=64"
 
 export function Header() {
   // const { data: session, status } = useSession()
@@ -328,8 +330,9 @@ export function Header() {
             <div className="absolute inset-0 opacity-5">
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent transform -skew-x-12 animate-pulse"></div>
             </div>
+            <TopHeader></TopHeader>
 
-            <div className="relative z-10 py-1 lg:py-1.5">
+            {/* <div className="relative z-10 py-1 lg:py-1.5">
               <div className="w-11/12 mx-auto px-4 flex items-center justify-between">
                 <div className="flex items-center gap-2 lg:gap-4">
                   <div className="flex items-center gap-1.5">
@@ -373,7 +376,7 @@ export function Header() {
                   </button>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
         )}
 
@@ -402,15 +405,15 @@ export function Header() {
               <div className="flex items-center gap-1 lg:gap-2">
                
                 <Link
-                  href="/buyer-protection"
+                  href="/download-app"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
                   <div className="w-4 h-4 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">✓</span>
+                    <Download size={10} color="white"></Download>
                   </div>
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
-                    <span className="hidden xl:inline">Buyer Protection</span>
-                    <span className="xl:hidden hidden lg:inline">Buyer</span>
+                    <span className="hidden xl:inline">Download App</span>
+                    <span className="xl:hidden hidden lg:inline">Download</span>
                   </span>
                 </Link>
 
@@ -426,13 +429,13 @@ export function Header() {
                 </Link>
 
                 <Link
-                  href="/save-more"
+                  href="/order-tracking"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
                 >
-                  <Gift className="w-4 h-4 text-purple-400 group-hover:text-purple-300 transition-colors" />
+                  <Truck className="w-4 h-4 text-purple-400 group-hover:text-purple-300 transition-colors" />
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
-                    <span className="hidden xl:inline">Save more</span>
-                    <span className="xl:hidden">Save</span>
+                    <span className="hidden xl:inline">Track Order</span>
+                    <span className="xl:hidden">Track</span>
                   </span>
                 </Link>
               </div>
@@ -542,7 +545,7 @@ export function Header() {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-  <div className="fixed h-screen inset-0 top-20 z-10 backdrop-blur-sm bg-black/10 transition ease-linear duration-300"></div>
+  <div className="fixed h-screen inset-0 top-20 z-10 bg-black/60 transition ease-in-out duration-300"></div>
 )}
 
 <div className="relative z-20"> {/* z-20 to stay above overlay */}

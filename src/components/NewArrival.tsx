@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -75,10 +75,12 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
       <div className="w-11/12 mx-auto">
         
         <div className="flex justify-between">
-          <h4 className="text-xl font-medium mb-4">New Arrival</h4>
-        <div className="items-center flex gap-1">
-          <Link className="text-xs hover:underline transition ease-linear" href='/'>View All</Link>
-          <IoIosArrowForward size={13}></IoIosArrowForward>
+          <h4 className="text-xl font-semibold text-gray-800 mb-4 jamjuree uppercase">New Arrivals</h4>
+        <div className="items-center flex gap-1.5">
+          <Link className="text-xs hover:scale-105 duration-300 transition ease-linear font-semibold" href='/'>View More</Link>
+          <div className="bg-gray-200 p-2 rounded-full">
+            <ArrowRight size={13}></ArrowRight>
+          </div>
         </div>
         </div>
 

@@ -14,7 +14,6 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
 
   useEffect(() => {
     if (isOpen) {
-      // Small delay for smooth animation
       const timer = setTimeout(() => setIsVisible(true), 100)
       return () => clearTimeout(timer)
     } else {
@@ -23,7 +22,6 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
   }, [isOpen])
 
   const handleGetNow = () => {
-    // You can add logic here to redirect to offers page or apply coupon
     console.log("User clicked Get Now!")
     onClose()
   }
@@ -31,10 +29,10 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed  z-[9999] flex items-center justify-center p-4 inset-0">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         onClick={onClose}
@@ -48,7 +46,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
       >
         {/* Main Popup */}
         <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl">
-          {/* Header Section with Dark Background */}
+          {/* Header Section */}
           <div className="relative bg-gradient-to-r from-gray-800 via-gray-900 to-black px-8 py-8 text-center overflow-hidden">
             {/* Sparkle Effects */}
             <div className="absolute top-4 left-6">
@@ -67,15 +65,15 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
               <Sparkles className="w-2 h-2 text-blue-600 animate-pulse delay-1000" />
             </div>
 
-            {/* Additional scattered sparkles */}
+            {/* Additional sparkles */}
             <div className="absolute top-12 right-12">
               <div className="w-1 h-1 bg-blue-600 rounded-full animate-pulse delay-200"></div>
             </div>
             <div className="absolute bottom-8 left-12">
-              <div className="w-1 h-1 bg-blue-600  rounded-full animate-pulse delay-600"></div>
+              <div className="w-1 h-1 bg-blue-600 rounded-full animate-pulse delay-600"></div>
             </div>
             <div className="absolute top-10 left-10">
-              <div className="w-1.5 h-1.5 bg-cyan-400  rounded-full animate-pulse delay-800"></div>
+              <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse delay-800"></div>
             </div>
 
             {/* Header Text */}
@@ -85,9 +83,8 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
             </div>
           </div>
 
-          {/* Orange Congratulations Section */}
+          {/* Coupon Section */}
           <div className="bg-gradient-to-r from-blue-600 to-cyan-400 px-8 py-8 text-center text-white relative overflow-hidden">
-            {/* Decorative curves on sides */}
             <div className="absolute -left-4 top-0 bottom-0 w-8">
               <div className="w-full h-full bg-white rounded-r-full opacity-20"></div>
             </div>
@@ -101,7 +98,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
             </div>
           </div>
 
-          {/* Bottom Section with Button */}
+          {/* CTA Section */}
           <div className="bg-white px-8 py-8">
             <Button
               onClick={handleGetNow}
@@ -110,16 +107,16 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
               Get Now
             </Button>
           </div>
+        </div>
 
-          {/* Close Button */}
-          <div className="flex relative inset-1 z-[9999] -bottom-1 justify-center items-center justify-items-center">
-            <button
+        {/* Close Button Positioned Outside */}
+        <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 z-[10000]">
+          <button
             onClick={onClose}
-            className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-md"
+            className="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center transition cursor-pointer duration-300 hover:scale-110 shadow-md group "
           >
-            <X className="w-4 h-4 text-gray-600" />
+            <X className="w-4 h-4 text-gray-100 group-hover:rotate-90 transition duration-300" />
           </button>
-          </div>
         </div>
 
         {/* Floating Gift Icon */}
