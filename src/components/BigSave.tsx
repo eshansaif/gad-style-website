@@ -216,7 +216,7 @@ export default function BigSave() {
             </div>
 
             {/* Desktop Layout - Vertical */}
-            <div className="hidden lg:flex bg-gradient-to-br from-gray-600 to-blue-600 rounded-2xl p-4 sm:p-6 text-white h-full min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
+            <div className="hidden lg:flex bg-gradient-to-br from-gray-800 to-blue-600 rounded-2xl p-4 sm:p-6 text-white h-full min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
                   Big Save

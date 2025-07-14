@@ -58,7 +58,12 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Gadget Cheap",
   description: "A modern e-commerce application built with Next.js 15",
+  icons: {
+    icon: "/favicon.ico", // or "/favicon.png" or ".svg"
+  },
 };
+
+
 
 export default async function RootLayout({
   children,
@@ -76,6 +81,8 @@ export default async function RootLayout({
 
 return (
     <html lang="en" suppressHydrationWarning>
+
+      
       <head>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />

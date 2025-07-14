@@ -320,7 +320,7 @@ export function Header() {
     <div className="relative pb-0">
       {/* Top Header with smooth hide/show animation */}
       <div
-        className={`transition-all duration-500 ease-in-out transform ${
+        className={` ${
           showTopHeader ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         }`}
       >
@@ -446,7 +446,7 @@ export function Header() {
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full transition-all duration-500 z-[9999] ease-in-out transform ${
+        className={`w-full z-[9999] ${
           isScrolled ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md" : "relative"
         }`}
       >

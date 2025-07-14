@@ -11,7 +11,7 @@ export default function FlashDealsCard({ product }) {
           height={144}
           className="w-full h-36 object-cover"
         />
-        <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
+        <div className="absolute top-2 left-2 bg-gradient-to-br from-cyan-400 to-blue-700 text-white text-xs font-semibold px-2 py-1 rounded">
           -{product.discount}%
         </div>
       </div>

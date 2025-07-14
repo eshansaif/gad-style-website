@@ -134,7 +134,7 @@ export default function Footer() {
         {/* Main Content */}
         <div className="mx-auto w-11/12 pt-14 pb-5">
           {/* Header Section */}
-          <div className="mb-16">
+          <div className="mb-10">
            
             <h3 className="text-xl lg:text-2xl font-semibold  mb-6">
               Top-notch Bangladeshi Wholesale Marketplace
@@ -149,45 +149,39 @@ export default function Footer() {
 
           {/* Features Grid */}
          
-<div className="text-white pb-16 text-sm ">
-  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-12 text-center">
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Smart watches</a>
-      <span className="text-gray-500 ml-16"> | </span>
-      
-    </div>
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Earbuds</a>
-      <span className="text-gray-500 ml-16"> | </span>
-     
-    </div>
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Power Banks</a>
-      <span className="text-gray-500 ml-16"> | </span>
-     
-    </div>
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Mini Fans</a>
-      <span className="text-gray-500 ml-16"> | </span>
-     
-    </div>
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Alarm Clocks</a>
-      <span className="text-gray-500 ml-16"> | </span>
-      
-    </div>
-    <div>
-      <a href="#" className="text-gray-300 hover:text-white transition">Projectors</a>
-     
-    </div>
+<div className="text-white pb-10 text-sm">
+  <div className="flex flex-wrap justify-between items-center gap-x-6">
+    {[
+      "Smart Watches",
+      "Earbuds",
+      "Power Banks",
+      "Mini Fans",
+      "Cromebook Charger",
+      "Alarm Clocks",
+      "Gadgets",
+      "Beauty",
+      "Phone & Accessories",
+      "Projectors"
+    ].map((item, index, arr) => (
+      <div key={index} className="flex items-center">
+        <a href="#" className="text-gray-300 hover:text-white transition duration-200">
+          {item}
+        </a>
+        {index !== arr.length - 1 && (
+          <span className="ml-8 text-gray-500">|</span>
+        )}
+      </div>
+    ))}
   </div>
 </div>
 
+
+
           {/* Links Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-20 mb-16 justify-between">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap mb-16 justify-between">
 
             
-            <div className="group">
+            <div className="group col-span-2">
  <div className="flex flex-col items-start gap-8">
               <div className="text-center lg:text-left">
                 <h3 className="font-semibold text-xl mb-2">Get Our Mobile App</h3>
@@ -196,7 +190,7 @@ export default function Footer() {
 
             
               {/* App Store Buttons */}
-              <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
                 <Link
                   href="#"
                   className="group flex items-center gap-3 bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 rounded-2xl px-6 py-3 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-slate-600/50 hover:border-slate-500/50"
@@ -227,6 +221,8 @@ export default function Footer() {
                   </div>
                 </Link>
               </div>
+
+
             </div>
             </div>
 
@@ -234,7 +230,7 @@ export default function Footer() {
             <div>
               <h3 className="font-semibold text-xl mb-6 flex items-center gap-2">
                 <Users className="w-6 h-6" />
-                Join Our Community
+                Stay Connected
               </h3>
               <div className="flex space-x-4">
                 {[
@@ -253,6 +249,10 @@ export default function Footer() {
                 ))}
 
                
+              </div>
+
+              <div className="border flex items-center gap-4 border-white p-3 w-fit pr-10 pl-4 text-sm rounded-4xl mt-5">
+              <Phone></Phone> <hr className="w-0.5 h-6 bg-white" />  09678148148
               </div>
             </div>
 

@@ -177,7 +177,7 @@ export default function FlashDeals() {
           {/* Flash Deals Sidebar */}
           <div className="w-full lg:w-64 flex-shrink-0">
             {/* Mobile Layout - Horizontal */}
-            <div className="lg:hidden bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl p-3 text-white shadow-lg mb-4">
+            <div className="lg:hidden bg-gradient-to-r from-blue-600 to-gray-700 rounded-xl p-3 text-white shadow-lg mb-4">
               <div className="flex items-center justify-between">
                 <div className="flex-1">
                   <h2 className="text-lg font-bold mb-1">Flash Deals</h2>
@@ -216,7 +216,7 @@ export default function FlashDeals() {
             </div>
 
             {/* Desktop Layout - Vertical */}
-            <div className="hidden lg:flex bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-4 sm:p-6 text-white h-full min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
+            <div className="hidden lg:flex bg-gradient-to-br from-blue-600 to-gray-800 rounded-2xl p-4 sm:p-6 text-white h-full min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
                   Flash Deals

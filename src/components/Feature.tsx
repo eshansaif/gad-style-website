@@ -16,15 +16,17 @@ const Feature = () => {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group p-6 bg-white backdrop-blur-sm rounded-2xl border border-slate-300/50 hover:border-cyan-500/30 transition-all duration-300 hover:transform hover:-translate-y-1"
+                className="group p-6 bg-white backdrop-blur-sm rounded-2xl border border-slate-300/50 hover:border-cyan-500/30 transition-all duration-300 hover:transform hover:-translate-y-1 flex items-center gap-2"
               >
-                <div className="flex items-center gap-4 mb-4">
+                <div className="flex items-center  gap-2">
                   <div className="p-3 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 rounded-xl group-hover:from-blue-600/30 group-hover:to-cyan-600/30 transition-all duration-300">
                     <feature.icon className="w-6 h-6 text-blue-600" />
                   </div>
                 </div>
-                <h4 className="text-lg font-semibold text-black mb-2">{feature.title}</h4>
+               <div>
+                 <h4 className="text-lg font-semibold text-black mb-2">{feature.title}</h4>
                 <p className="text-gray-470 text-sm">{feature.desc}</p>
+               </div>
               </div>
             ))}
           </div>

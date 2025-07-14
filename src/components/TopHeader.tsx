@@ -3,7 +3,7 @@
 import { X } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
-import topHeader from "../../public/topHeader.jpeg"
+import topHeader from "../../public/top-bar.png"
 
 const TopHeader = () => {
   const [showPromoBanner, setShowPromoBanner] = useState(true)

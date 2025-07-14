@@ -137,14 +137,14 @@ export default function EventSection() {
       </div>
 
       {/* Swiper Product Slider */}
-      <div className="relative px-4 lg:px-12 py-6 z-10">
+      <div className="relative xl:w-6xl mx-auto w-11/12 py-6 z-10">
         {/* Navigation Buttons */}
-        <div className="absolute top-1/2 -translate-y-1/2 left-2 lg:left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 left-2 lg:-left-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="swiper-button-prev-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
             <ChevronLeft className="w-6 h-6 text-gray-700" />
           </div>
         </div>
-        <div className="absolute top-1/2 -translate-y-1/2 right-2 lg:right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 right-2 lg:-right-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="swiper-button-next-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
             <ChevronRight className="w-6 h-6 text-gray-700" />
           </div>
@@ -152,7 +152,7 @@ export default function EventSection() {
 
         <Swiper
           modules={[Navigation, Autoplay]}
-          spaceBetween={20}
+          spaceBetween={25}
           slidesPerView={4}
           breakpoints={{
             640: { slidesPerView: 2 },
@@ -162,13 +162,13 @@ export default function EventSection() {
             nextEl: ".swiper-button-next-custom",
             prevEl: ".swiper-button-prev-custom",
           }}
-          autoplay={{ delay: 2500, disableOnInteraction: false }}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
           loop
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 h-72">
-                <div className="relative h-44 overflow-hidden">
+              <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 h-80">
+                <div className="relative h-52 overflow-hidden">
                   <Image
                     fill
                     src={product.image}
