@@ -25,6 +25,7 @@ import {
   HelpCircle,
   Truck,
   Download,
+  RefreshCcw,
 } from "lucide-react"
 import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5"
 import { CiLocationOn, CiPhone } from "react-icons/ci"
@@ -435,7 +436,7 @@ export function Header() {
                   <Truck className="w-4 h-4 text-purple-400 group-hover:text-purple-300 transition-colors" />
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
                     <span className="hidden xl:inline">Track Order</span>
-                    <span className="xl:hidden">Track</span>
+                    {/* <span className="xl:hidden">Track</span> */}
                   </span>
                 </Link>
               </div>
@@ -545,7 +546,7 @@ export function Header() {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-  <div className="fixed h-screen inset-0 top-20 z-10 bg-black/60 transition ease-in-out duration-300"></div>
+  <div className="fixed h-screen inset-0 top-32 z-10 bg-black/60 transition ease-in-out duration-300"></div>
 )}
 
 <div className="relative z-20"> {/* z-20 to stay above overlay */}
@@ -573,11 +574,52 @@ export function Header() {
 
 
                 {/* Desktop Search Results */}
-                {showBar && keyword && (
-                  <div
-                    ref={searchResultsRef}
-                    className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300"
-                  >
+
+                {
+  focused && !(showBar && keyword) ? (
+    // 🔥 Hot Searches Section
+    <div>
+      <div
+        ref={searchResultsRef}
+        className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
+      >
+        <div className="flex justify-between items-center mb-2">
+          <h2 className="text-base font-semibold text-black">Hot Searches</h2>
+          <button className="text-gray-500 cursor-pointer hover:text-black transition">
+            <RefreshCcw></RefreshCcw>
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {[
+            "wallet",
+            "sunglasses for women",
+            "shoes",
+            "labubu",
+            "bags",
+            "purse",
+            "heels",
+            "sunglasses",
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className="flex items-center gap-1 bg-gray-100 px-3 py-1.5 rounded-full text-sm text-black hover:bg-gray-200 cursor-pointer transition"
+            >
+              <span className="text-red-500">🔥</span>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  ) : showBar && keyword ? (
+    
+    <div
+      ref={searchResultsRef}
+      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300"
+    >
+      {/* Your whole search result section here (categories, product list, etc.) */}
+      
                     <div className="flex">
                       {/* Categories Sidebar */}
                       {getUniqueCategories()?.length > 0 && (
@@ -733,7 +775,13 @@ export function Header() {
                       </div>
                     </div>
                   </div>
-                )}
+    
+  ) : null
+}
+
+                
+              
+
               </div>
             </div>
 

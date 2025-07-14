@@ -177,7 +177,7 @@ export default function BigSave() {
           {/* Flash Deals Sidebar */}
           <div className="w-full lg:w-64 flex-shrink-0">
             {/* Mobile Layout - Horizontal */}
-            <div className="lg:hidden bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl p-3 text-white shadow-lg mb-4">
+            <div className="lg:hidden flash rounded-xl p-3 text-white shadow-lg mb-4">
               <div className="flex items-center justify-between">
                 <div className="flex-1">
                   <h2 className="text-lg font-bold mb-1">Big Save</h2>
@@ -185,30 +185,30 @@ export default function BigSave() {
                 </div>
                 <div className="flex items-center gap-1">
                   <div className="bg-white bg-opacity-20 rounded-md px-2 py-1 text-center min-w-[35px]">
-                    <div className="text-gray-900 text-sm font-bold">
+                    <div className="text-[#fc3450] text-sm font-bold">
                       {timeLeft.hours.toString().padStart(2, "0")}
                     </div>
-                    <div className="text-xs text-gray-900 opacity-75">H</div>
+                    <div className="text-xs text-[#fc3450] opacity-75">H</div>
                   </div>
-                  <div className="text-gray-900 text-sm font-bold">:</div>
+                  <div className="text-[#fc3450] text-sm font-bold">:</div>
                   <div className="bg-white bg-opacity-20 rounded-md px-2 py-1 text-center min-w-[35px]">
-                    <div className="text-gray-900 text-sm font-bold">
+                    <div className="text-[#fc3450] text-sm font-bold">
                       {timeLeft.minutes.toString().padStart(2, "0")}
                     </div>
-                    <div className="text-xs text-gray-900 opacity-75">M</div>
+                    <div className="text-xs text-[#fc3450] opacity-75">M</div>
                   </div>
-                  <div className="text-gray-900 text-sm font-bold">:</div>
+                  <div className="text-[#fc3450] text-sm font-bold">:</div>
                   <div className="bg-white bg-opacity-20 rounded-md px-2 py-1 text-center min-w-[35px]">
-                    <div className="text-gray-900 text-sm font-bold">
+                    <div className="text-[#fc3450] text-sm font-bold">
                       {timeLeft.seconds.toString().padStart(2, "0")}
                     </div>
-                    <div className="text-xs text-gray-900 opacity-75">S</div>
+                    <div className="text-xs text-[#fc3450] opacity-75">S</div>
                   </div>
                 </div>
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="bg-white text-blue-600 hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 ml-3 text-xs px-3 py-1"
+                  className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 ml-3 text-xs px-3 py-1"
                 >
                   View All
                 </Button>
@@ -216,7 +216,7 @@ export default function BigSave() {
             </div>
 
             {/* Desktop Layout - Vertical */}
-            <div className="hidden lg:flex bg-gradient-to-br from-gray-800 to-blue-600 rounded-2xl p-4 sm:p-6 text-white h-full min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
+            <div className="hidden flash lg:flex rounded-2xl p-4 sm:p-6 text-white h-full w-fit min-h-[180px] sm:min-h-[200px]  flex-col justify-between shadow-lg">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
                   Big Save
@@ -224,24 +224,24 @@ export default function BigSave() {
                 <div className="mb-4 sm:mb-6">
                   <p className="text-sm opacity-90 mb-2 sm:mb-3">Ends In</p>
                   <div className="flex gap-1 sm:gap-2">
-                    <div className="bg-white text-black rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
-                      <div className="text-black text-base sm:text-lg font-bold">
+                    <div className="bg-white  rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
+                      <div className="text-[#fc3450] text-base sm:text-lg font-bold">
                         {timeLeft.hours.toString().padStart(2, "0")}
                       </div>
                     </div>
                     <div className="flex items-center text-white text-base sm:text-lg font-bold">
                       :
                     </div>
-                    <div className="bg-white text-black rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
-                      <div className="text-black text-base sm:text-lg font-bold">
+                    <div className="bg-white text-[#fc3450] rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
+                      <div className="text-[#fc3450] text-base sm:text-lg font-bold">
                         {timeLeft.minutes.toString().padStart(2, "0")}
                       </div>
                     </div>
                     <div className="flex items-center text-white text-base sm:text-lg font-bold">
                       :
                     </div>
-                    <div className="bg-white text-black rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
-                      <div className="text-black text-base sm:text-lg font-bold">
+                    <div className="bg-white text-[#fc3450] rounded-lg px-2 sm:px-3 py-1 sm:py-2 text-center min-w-[40px] sm:min-w-[50px]">
+                      <div className="text-[#fc3450] text-base sm:text-lg font-bold">
                         {timeLeft.seconds.toString().padStart(2, "0")}
                       </div>
                     </div>
@@ -250,7 +250,7 @@ export default function BigSave() {
               </div>
               <Button
                 variant="secondary"
-                className="bg-white text-blue-600 hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105"
+                className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105"
               >
                 View All →
               </Button>

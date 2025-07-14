@@ -64,7 +64,7 @@ export default function Categories() {
 
   return (
     <div className="w-full bg-white py-2 lg:py-4">
-      <div className="w-full max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-11/12 mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-2 lg:mb-4">
           <h2 className="text-lg  lg:text-xl font-bold text-gray-800 mb-1">Shop by Category</h2>
@@ -72,7 +72,7 @@ export default function Categories() {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden lg:flex justify-center items-center gap-6 xl:gap-8">
+        <div className="hidden lg:grid xl:grid-cols-10 lg:grid-cols-9 md:grid-cols-5 grid-cols-4 justify-center items-center gap-6 xl:gap-8 overflow-x-auto">
           {categories.map((category, index) => (
             <div
               key={index}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import noImg from '../../public/no-image.jpg'
+import { IoMdFlash } from "react-icons/io";
 
 export default function FlashDealsCard({ product }) {
   return (
@@ -12,7 +13,8 @@ export default function FlashDealsCard({ product }) {
           height={144}
           className="w-40 h-40 pt-3 object-cover"
         />
-        <div className="absolute top-2 left-2 bg-gradient-to-br from-cyan-400 to-blue-700 text-white text-xs font-semibold px-2 py-1 rounded">
+        <div className="absolute top-2 left-2 flashBg text-white text-xs font-semibold px-2 py-1 rounded flex items-center gap-0.5">
+          <IoMdFlash size={15}></IoMdFlash>
           -{product.discount}%
         </div>
       </div>

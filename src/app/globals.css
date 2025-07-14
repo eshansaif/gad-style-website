@@ -4,9 +4,63 @@
 
 @custom-variant dark (&:is(.dark *));
 
+body{
+  overflow-x: hidden;
+}
+
+.flash{
+  background-image: url("https://js.dhresource.com/buyerassets/image/home/newBuyerFlashDealbg.png");
+}
+.flashBg{
+  background: linear-gradient(90deg,#ff9634,#ff3450 47%,#ff3489);
+}
 .jamjuree{
  font-family: "Bai Jamjuree", sans-serif;
 }
+
+/* Target Swiper pagination */
+.swiper-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  bottom: 10px !important; /* adjust vertical position */
+  gap: 6px;
+}
+
+/* Inactive bullet */
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: white;
+  opacity: 1;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Active (center) dynamic bullet */
+.swiper-pagination-bullet-active-main {
+  width: 24px;
+  height: 8px;
+  background: #006eff; /* yellow */
+  border-radius: 8px;
+}
+
+/* Optional: handle left/right shrinking bullets (dynamic) */
+.swiper-pagination-bullet-active-prev,
+.swiper-pagination-bullet-active-next {
+  transform: scale(0.9);
+  /* opacity: 0.8; */
+}
+
+
+.custom-swiper .swiper-pagination-bullet {
+  @apply w-3 h-3 bg-black opacity-70 rounded-full;
+}
+
+.custom-swiper .swiper-pagination-bullet-active-main {
+  @apply w-4 h-2 opacity-100 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full;
+}
+
 
 @theme inline {
   --color-background: var(--background);
