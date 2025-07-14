@@ -1,15 +1,16 @@
 import Image from "next/image";
+import noImg from '../../public/no-image.jpg'
 
 export default function FlashDealsCard({ product }) {
   return (
-    <div className="flex-shrink-0 w-52 h-60 bg-white rounded-lg border border-gray-200 overflow-hidden">
-      <div className="relative">
+    <div className="flex-shrink-0 w-48 h-64 bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="relative flex justify-center items-center">
         <Image
-          src={product.image || "/placeholder.svg"}
+          src={product?.image || noImg}
           alt={product.title}
           width={192}
           height={144}
-          className="w-full h-36 object-cover"
+          className="w-40 h-40 pt-3 object-cover"
         />
         <div className="absolute top-2 left-2 bg-gradient-to-br from-cyan-400 to-blue-700 text-white text-xs font-semibold px-2 py-1 rounded">
           -{product.discount}%

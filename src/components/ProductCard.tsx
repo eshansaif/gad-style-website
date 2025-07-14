@@ -178,27 +178,27 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
         <Button
           variant="ghost"
           size="icon"
-          className="w-7 h-7 bg-white/90 backdrop-blur-sm hover:bg-white border rounded-full shadow flex justify-center items-center"
+          className="w-7 h-7 cursor-pointer bg-white/90 backdrop-blur-sm hover:bg-white border rounded-full shadow flex justify-center items-center"
           onClick={() => onWishlistToggle(product.id)}
         >
           <Heart
             className={`w-4 h-4 transition-all duration-300 ${
               isWishlisted
-                ? "fill-red-500 text-red-500 scale-110"
-                : "text-gray-900 hover:text-red-500 hover:scale-110"
+                ? "fill-blue-500 text-blue-500 scale-110"
+                : "text-gray-900 hover:text-blue-500 hover:scale-110"
             }`}
           />
         </Button>
       </div>
 
       {/* Product Image */}
-      <div className="relative">
+      <div className="relative flex justify-center items-center pt-2">
         <Image
           src={product.image || "/placeholder.svg"}
           alt={product.title}
           width={192}
           height={144}
-          className="w-full h-36 object-cover"
+          className="h-40 w-40 object-cover rounded-sm"
         />
         {/* {discountPercentage > 0 && (
           <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">

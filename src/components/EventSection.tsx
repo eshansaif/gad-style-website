@@ -65,7 +65,7 @@ export default function EventSection() {
       id: 5,
       title: "Trendy Watches",
       subtitle: "Timepieces",
-      image: "/p-9 .jpg",
+      image: "/p-9.jpg",
       originalPrice: "$199.99",
       salePrice: "$89.99",
       discount: "55% OFF",
@@ -92,7 +92,7 @@ export default function EventSection() {
       id: 8,
       title: "Tech Bundles",
       subtitle: "Gadget Kits",
-      image: "/p-11.jpg",
+      image: "/p-15.jpg",
       originalPrice: "$499.99",
       salePrice: "$349.99",
       discount: "30% OFF",
@@ -140,54 +140,55 @@ export default function EventSection() {
       <div className="relative xl:w-6xl mx-auto w-11/12 py-6 z-10">
         {/* Navigation Buttons */}
         <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 left-2 lg:-left-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="swiper-button-prev-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
+          <div className="swiper-button-prev-custom p-2 rounded-full border border-white backdrop-blur-sm shadow-md hover:scale-110 transition">
+            <ChevronLeft className="w-6 h-6 text-gray-100" />
           </div>
         </div>
         <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 right-2 lg:-right-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="swiper-button-next-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
-            <ChevronRight className="w-6 h-6 text-gray-700" />
+          <div className="swiper-button-next-custom p-2 rounded-full border-white border backdrop-blur-sm shadow-md hover:scale-110 transition">
+            <ChevronRight className="w-6 h-6 text-gray-100" />
           </div>
         </div>
 
         <Swiper
-          modules={[Navigation, Autoplay]}
-          spaceBetween={25}
-          slidesPerView={4}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 4 },
-          }}
-          navigation={{
-            nextEl: ".swiper-button-next-custom",
-            prevEl: ".swiper-button-prev-custom",
-          }}
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          loop
-        >
-          {products.map((product) => (
-            <SwiperSlide key={product.id}>
-              <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 h-80">
-                <div className="relative h-52 overflow-hidden">
-                  <Image
-                    fill
-                    src={product.image}
-                    alt={product.title}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-                <div className="p-3">
-                  <h3 className="font-semibold text-lg text-gray-900 mb-1">{product.title}</h3>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl font-bold text-gray-900">{product.salePrice}</span>
-                    <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
-                  </div>
-                  <div className="text-xs text-pink-600 font-bold">{product.discount}</div>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+  modules={[Navigation, Autoplay]}
+  spaceBetween={25}
+  breakpoints={{
+    0: { slidesPerView: 2 },
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 4 },
+  }}
+  navigation={{
+    nextEl: ".swiper-button-next-custom",
+    prevEl: ".swiper-button-prev-custom",
+  }}
+  autoplay={{ delay: 4000, disableOnInteraction: false }}
+  loop
+>
+  {products.map((product) => (
+    <SwiperSlide key={product.id}>
+      <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 md:h-80 h-64">
+        <div className="relative md:h-56 h-40 overflow-hidden">
+          <Image
+            fill
+            src={product.image}
+            alt={product.title}
+            className="object-cover w-full h-full"
+          />
+        </div>
+        <div className="p-3 pt-1">
+          <h3 className="font-semibold text-lg text-gray-900 mb-1">{product.title}</h3>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-xl font-bold text-gray-900">{product.salePrice}</span>
+            <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
+          </div>
+          <div className="text-xs text-pink-600 font-bold">{product.discount}</div>
+        </div>
+      </div>
+    </SwiperSlide>
+  ))}
+</Swiper>
+
       </div>
 
       {/* CTA Button */}

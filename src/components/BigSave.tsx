@@ -19,7 +19,7 @@ const sampleProducts = [
     currentPrice: 66.22,
     originalPrice: 74.4,
     discount: 11,
-    image: "/p-5.jpg",
+    image: "/p-1.jpg",
   },
   {
     id: "2",
@@ -27,7 +27,7 @@ const sampleProducts = [
     currentPrice: 3.94,
     originalPrice: 4.48,
     discount: 12,
-    image: "/p1.jpg",
+    image: "/p-2.jpg",
   },
   {
     id: "3",
@@ -35,7 +35,7 @@ const sampleProducts = [
     currentPrice: 8.47,
     originalPrice: 12.64,
     discount: 33,
-    image: "/p2.jpg",
+    image: "/p-3.jpg",
   },
   {
     id: "4",
@@ -43,7 +43,7 @@ const sampleProducts = [
     currentPrice: 35.39,
     originalPrice: 39.76,
     discount: 11,
-    image: "/p4.jpg",
+    image: "/p-4.jpg",
   },
   {
     id: "5",
@@ -51,7 +51,7 @@ const sampleProducts = [
     currentPrice: 1.33,
     originalPrice: 1.4,
     discount: 5,
-    image: "/p-8.jpg",
+    image: "/p-5.jpg",
   },
   {
     id: "6",
@@ -67,7 +67,7 @@ const sampleProducts = [
     currentPrice: 30.32,
     originalPrice: 33.69,
     discount: 10,
-    image: "/p2.jpg",
+    image: "/p-7.jpg",
   },
   {
     id: "8",
@@ -75,7 +75,7 @@ const sampleProducts = [
     currentPrice: 25.99,
     originalPrice: 35.99,
     discount: 28,
-    image: "/p-6.jpg",
+    image: "/p-8.jpg",
   },
   {
     id: "9",
@@ -83,7 +83,7 @@ const sampleProducts = [
     currentPrice: 66.22,
     originalPrice: 74.4,
     discount: 11,
-    image: "/p-5.jpg",
+    image: "/p-9.jpg",
   },
   {
     id: "10",
@@ -91,7 +91,7 @@ const sampleProducts = [
     currentPrice: 3.94,
     originalPrice: 4.48,
     discount: 12,
-    image: "/p1.jpg",
+    image: "/p-10.jpg",
   },
   {
     id: "11",
@@ -99,7 +99,7 @@ const sampleProducts = [
     currentPrice: 8.47,
     originalPrice: 12.64,
     discount: 33,
-    image: "/p2.jpg",
+    image: "/p-1.jpg",
   },
   {
     id: "12",
@@ -107,7 +107,7 @@ const sampleProducts = [
     currentPrice: 35.39,
     originalPrice: 39.76,
     discount: 11,
-    image: "/p4.jpg",
+    image: "/p-12.jpg",
   },
   {
     id: "13",
@@ -115,7 +115,7 @@ const sampleProducts = [
     currentPrice: 1.33,
     originalPrice: 1.4,
     discount: 5,
-    image: "/p-8.jpg",
+    image: "/p-13.jpg",
   },
   {
     id: "14",
@@ -123,7 +123,7 @@ const sampleProducts = [
     currentPrice: 18.21,
     originalPrice: 19.17,
     discount: 5,
-    image: "/p-6.jpg",
+    image: "/p-14.jpg",
   },
   {
     id: "15",
@@ -131,7 +131,7 @@ const sampleProducts = [
     currentPrice: 30.32,
     originalPrice: 33.69,
     discount: 10,
-    image: "/p2.jpg",
+    image: "/p-15.jpg",
   },
   {
     id: "16",
@@ -139,7 +139,7 @@ const sampleProducts = [
     currentPrice: 25.99,
     originalPrice: 35.99,
     discount: 28,
-    image: "/p-6.jpg",
+    image: "/p-1.jpg",
   },
 ];
 
@@ -327,7 +327,7 @@ export default function BigSave() {
                   <div
                     className="transform transition-all duration-300"
                     style={{
-                      animation: `slideInUp 0.6s ease-out ${index * 0.1}s both`,
+                      animation: `slideInUp 0.3s ease-out ${index * 0.1}s both`,
                     }}
                   >
                     <FlashDealsCard product={product} />
