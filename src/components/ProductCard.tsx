@@ -165,6 +165,7 @@
 import { Heart } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export default function ProductCard({ product, isWishlisted, onWishlistToggle }) {
   const discountPercentage = Math.round(
@@ -172,7 +173,8 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
   )
 
   return (
-    <div className="flex-shrink-0 md:w-48 w-40 bg-white rounded-lg shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
+    <Link href={`/products/${product.id}`}>
+      <div className="flex-shrink-0 md:w-48 w-40 bg-white rounded-lg shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
       {/* Wishlist Icon */}
       <div className="absolute top-2 right-2 z-10">
         <Button
@@ -222,5 +224,6 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
         </div>
       </div>
     </div>
+    </Link>
   )
 }
