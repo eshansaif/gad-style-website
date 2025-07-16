@@ -172,7 +172,7 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
   )
 
   return (
-    <div className="flex-shrink-0 md:w-48 w-40 bg-white rounded-lg shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
+    <div className="flex-shrink-0 md:w-52 w-40 bg-white rounded-lg shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
       {/* Wishlist Icon */}
       <div className="absolute top-2 right-2 z-10">
         <Button
@@ -192,13 +192,13 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
       </div>
 
       {/* Product Image */}
-      <div className="relative flex justify-center items-center pt-2">
+      <div className="relative flex justify-center items-center xl:pt-4 pt-0">
         <Image
           src={product.image || "/placeholder.svg"}
           alt={product.title}
           width={192}
           height={144}
-          className="h-40 w-40 object-cover rounded-sm"
+          className="h-44 w-44 object-cover rounded-sm"
         />
         {/* {discountPercentage > 0 && (
           <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">

@@ -100,7 +100,7 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative group w-full lg:w-11/12 mx-auto min-h-[60vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[100px]">
+    <section className="relative group w-full lg:w-11/12 mx-auto min-h-[60vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-[100px]">
       {/* Background */}
       <div
         className="absolute inset-0"

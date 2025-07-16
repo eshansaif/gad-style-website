@@ -140,7 +140,7 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
                 <SwiperSlide key={`${p.id}-${idx}`}>
                   <div
                     className="bg-white rounded-lg overflow-hidden shadow-sm group
-                               hover:shadow-lg hover:-translate-y-1.5 transition
+                               hover:shadow-lg hover:-translate-y-1.5 border border-gray-200 transition
                                duration-300 flex flex-col"
                   >
                     {/* Image */}

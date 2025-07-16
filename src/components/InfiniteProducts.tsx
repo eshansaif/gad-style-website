@@ -4,22 +4,34 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Sparkles, TrendingUp } from "lucide-react"
 import ProductCard from "./ProductCard"
+import Image from "next/image"
 
+const PRODUCTS_PER_PAGE = 20
+const AUTO_LOAD_LIMIT = 100
+const MOCK_COUNT = 1000
 
-const PRODUCTS_PER_PAGE = 20             
-const AUTO_LOAD_LIMIT   = 100
-const MOCK_COUNT        = 1000           
+const categoryData = [
+  { name: "Humidifier", image: "/1.png" },
+  { name: "Eyewear", image: "/2.png" },
+  { name: "Lighter", image: "/3.png" },
+  { name: "Flashlight", image: "/4.png" },
+  { name: "Toys", image: "/5.png" },
+  { name: "Card holder", image: "/6.png" },
+  { name: "Umbrella", image: "/7.png" },
+  { name: "Office file", image: "/8.png" },
+  { name: "Digital clock", image: "/9.png" },
+]
 
 const generateProducts = (count) => {
-  const categories = ["Electronics", "Clothing", "Gadgets", "Gift", "Toys", "Beauty", "Books", "Sports", "Phone"]
   const products = []
   for (let i = 1; i <= count; i++) {
+    const category = categoryData[i % categoryData.length]
     products.push({
       id: i,
-      title: `Product ${i} – ${categories[i % categories.length]}`,
+      title: `Product ${i} – ${category.name}`,
       price: Math.floor(Math.random() * 500) + 20,
       originalPrice: Math.floor(Math.random() * 200) + Math.floor(Math.random() * 500) + 20,
-      category: categories[i % categories.length],
+      category,
       image: `https://picsum.photos/300/300?random=${i}`,
       rating: Math.floor(Math.random() * 5) + 1,
       reviews: Math.floor(Math.random() * 500) + 10,
@@ -31,53 +43,56 @@ const generateProducts = (count) => {
   return products
 }
 
-
 export default function InfiniteProducts() {
-  /* ─ State ─ */
-  const [allProducts]      = useState(generateProducts(MOCK_COUNT))
+  const [allProducts] = useState(generateProducts(MOCK_COUNT))
   const [displayedProducts, setDisplayedProducts] = useState([])
   const [wishlist, setWishlist] = useState(new Set())
-  const [activeCategory, setActiveCategory] = useState("All")
-  const [currentPage,  setCurrentPage]  = useState(1)
-  const [isLoading,    setIsLoading]    = useState(false)
-  const [isSticky,     setIsSticky]     = useState(false)
+  const [activeCategory, setActiveCategory] = useState("For you")
+  const [currentPage, setCurrentPage] = useState(1)
+  const [isLoading, setIsLoading] = useState(false)
+  const [isSticky, setIsSticky] = useState(false)
   const [isSectionVisible, setIsSectionVisible] = useState(false)
 
-  const sectionRef   = useRef(null)
-  const tabsRef      = useRef(null)
-  const sentinelRef  = useRef(null)          
-  const tabsOffset   = useRef(0)
+  const sectionRef = useRef(null)
+  const tabsRef = useRef(null)
+  const sentinelRef = useRef(null)
+  const tabsOffset = useRef(0)
 
+  const categories = [
+    { name: "For you", image: "/9.png" },
+    ...Array.from(
+      new Map(allProducts.map((p) => [p.category.name, p.category])).values()
+    ),
+  ]
 
-  const categories = ["All", ...new Set(allProducts.map((p) => p.category))]
   const shouldShowLoadMore =
     displayedProducts.length >= AUTO_LOAD_LIMIT &&
     displayedProducts.length % PRODUCTS_PER_PAGE === 0
 
   const loadProducts = (page, category) => {
-    const source = category === "All"
-      ? allProducts
-      : allProducts.filter((p) => p.category === category)
+    const source =
+      category === "For you"
+        ? allProducts
+        : allProducts.filter((p) => p.category.name === category)
 
     const start = (page - 1) * PRODUCTS_PER_PAGE
-    const end   = start + PRODUCTS_PER_PAGE
+    const end = start + PRODUCTS_PER_PAGE
     const chunk = []
 
     for (let i = start; i < end; i++) {
       const idx = i % source.length
       chunk.push({
         ...source[idx],
-        id: `${source[idx].id}-${Math.floor(i / source.length)}-${i}`, 
+        id: `${source[idx].id}-${Math.floor(i / source.length)}-${i}`,
       })
     }
     return chunk
   }
 
   useEffect(() => {
-    setDisplayedProducts(loadProducts(1, "All"))
+    setDisplayedProducts(loadProducts(1, "For you"))
   }, [])
 
-  
   useEffect(() => {
     if (!sentinelRef.current) return
     const observer = new IntersectionObserver(
@@ -86,12 +101,11 @@ export default function InfiniteProducts() {
         const needAuto = displayedProducts.length < AUTO_LOAD_LIMIT
         if (first.isIntersecting && needAuto && !isLoading) loadMoreProducts()
       },
-      { rootMargin: "400px" }       
+      { rootMargin: "400px" }
     )
     observer.observe(sentinelRef.current)
     return () => observer.disconnect()
-  }, [displayedProducts.length, isLoading])   
-
+  }, [displayedProducts.length, isLoading])
 
   useEffect(() => {
     const options = { root: null, threshold: 0.1 }
@@ -117,10 +131,9 @@ export default function InfiniteProducts() {
     }
   }, [isSectionVisible])
 
-
   const loadMoreProducts = async () => {
     setIsLoading(true)
-    await new Promise((r) => setTimeout(r, 800))   
+    await new Promise((r) => setTimeout(r, 800))
     setDisplayedProducts((prev) => [
       ...prev,
       ...loadProducts(currentPage + 1, activeCategory),
@@ -143,11 +156,9 @@ export default function InfiniteProducts() {
     })
   }
 
-
   return (
     <div ref={sectionRef} className="w-full bg-gradient-to-br from-gray-50 to-white py-6 sm:py-8 lg:py-10">
       <div className="mx-auto w-11/12 px-4">
-      
         <div className="mb-6 text-center">
           <div className="mb-3 flex items-center gap-2">
             <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
@@ -159,39 +170,61 @@ export default function InfiniteProducts() {
           </div>
         </div>
 
-       
+        {/* ✅ Fixed Tab UI */}
         <div
           ref={tabsRef}
-          className={`transition-all duration-300 ${isSticky && isSectionVisible ? "fixed inset-x-0 top-0 z-50" : "relative"}`}
+          className={`transition-all duration-300 ${
+            isSticky && isSectionVisible ? "fixed inset-x-0 top-0 z-50" : "relative"
+          }`}
         >
-          <div className={`${isSticky ? "mx-auto w-11/12 px-4 pt-20 bg-white pb-5 rounded-lg" : "mb-10 sm:mb-8"}`}>
+          <div
+            className={`${
+              isSticky
+                ? "mx-auto w-11/12 px-4 pt-20 bg-white pb-5 rounded-lg"
+                : "mb-10 sm:mb-8"
+            }`}
+          >
             <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
-              
+              {/* Mobile Scroll Tabs */}
               <div className="mb-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
                 {categories.map((c) => (
                   <button
-                    key={c}
-                    onClick={() => handleCategoryChange(c)}
-                    className={`flex-shrink-0 rounded-full px-3 py-2 text-sm font-medium transition-all ${
-                      activeCategory === c
+                    key={c.name}
+                    onClick={() => handleCategoryChange(c.name)}
+                    className={`flex-shrink-0 flex md:flex-row flex-col items-center gap-2 rounded-full w-16 px-1 md:px-3 py-3.5 md:py-2 text-sm font-medium transition-all ${
+                      activeCategory === c.name
                         ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25"
-                        : "border border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50"
+                        : "border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
                     }`}
                   >
-                    {c}
+                    <Image
+                      src={c.image}
+                      alt={c.name}
+                      width={24}
+                      height={24}
+                      className="rounded-full object-cover"
+                    />
+                   <h5 className="md:text-sm text-xs">{c.name}</h5>
                   </button>
                 ))}
               </div>
 
-              
+              {/* Desktop Grid Tabs */}
               <TabsList className="hidden w-full grid-cols-10 rounded-2xl bg-transparent p-2 lg:grid">
                 {categories.map((c) => (
                   <TabsTrigger
-                    key={c}
-                    value={c}
-                    className="relative rounded-full px-4 py-3 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white"
+                    key={c.name}
+                    value={c.name}
+                    className="relative flex md:flex-row flex-col items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white"
                   >
-                    {c}
+                    <Image
+                      src={c.image}
+                      alt={c.name}
+                      width={26}
+                      height={26}
+                      className="rounded-full border-2 border-white object-cover"
+                    />
+                    {c.name}
                   </TabsTrigger>
                 ))}
               </TabsList>
@@ -199,14 +232,13 @@ export default function InfiniteProducts() {
           </div>
         </div>
 
-        
         {isSticky && isSectionVisible && <div className="h-20 lg:h-24" />}
 
-       
+        {/* Product Grid */}
         <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
           {categories.map((c) => (
-            <TabsContent key={c} value={c} className="mt-0">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 justify-center items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-6 xl:grid-cols-6">
+            <TabsContent key={c.name} value={c.name} className="mt-0">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 justify-center items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
                 {displayedProducts.map((p, i) => (
                   <div
                     key={p.id}
@@ -249,7 +281,6 @@ export default function InfiniteProducts() {
                 </div>
               )}
 
-           
               {displayedProducts.length > 0 && (
                 <div className="mx-1 mt-6 rounded-2xl border border-gray-200 bg-white/60 p-4 text-center shadow-sm backdrop-blur-sm sm:mx-0 sm:mt-8 sm:p-6">
                   <div className="flex flex-col items-center justify-center gap-2 text-sm sm:flex-row sm:gap-4">
@@ -260,7 +291,7 @@ export default function InfiniteProducts() {
                         <span className="font-semibold text-gray-800">{displayedProducts.length}</span>&nbsp;products
                       </span>
                     </div>
-                    {activeCategory !== "All" && (
+                    {activeCategory !== "For you" && (
                       <>
                         <div className="hidden h-4 w-1 rounded-full bg-gray-300 sm:block" />
                         <span className="text-gray-600">
@@ -280,7 +311,6 @@ export default function InfiniteProducts() {
         </Tabs>
       </div>
 
-     
       <style jsx>{`
         @keyframes fadeInUp {
           from {
