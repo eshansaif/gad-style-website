@@ -158,7 +158,7 @@ export default function InfiniteProducts() {
 
   return (
     <div ref={sectionRef} className="w-full bg-gradient-to-br from-gray-50 to-white py-6 sm:py-8 lg:py-10">
-      <div className="mx-auto w-11/12 px-4">
+      <div className="mx-auto w-11/12">
         <div className="mb-6 text-center">
           <div className="mb-3 flex items-center gap-2">
             <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
@@ -187,41 +187,49 @@ export default function InfiniteProducts() {
             <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
               {/* Mobile Scroll Tabs */}
               <div className="mb-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
-                {categories.map((c) => (
-                  <button
-                    key={c.name}
-                    onClick={() => handleCategoryChange(c.name)}
-                    className={`flex-shrink-0 flex md:flex-row flex-col items-center gap-2 rounded-full w-16 px-1 md:px-3 py-3.5 md:py-2 text-sm font-medium transition-all ${
-                      activeCategory === c.name
-                        ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25"
-                        : "border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
-                    }`}
-                  >
-                    <Image
-                      src={c.image}
-                      alt={c.name}
-                      width={24}
-                      height={24}
-                      className="rounded-full object-cover"
-                    />
-                   <h5 className="md:text-sm text-xs">{c.name}</h5>
-                  </button>
-                ))}
-              </div>
+  {categories.map((c) => (
+    <button
+      key={c.name}
+      onClick={() => handleCategoryChange(c.name)}
+      className={`flex-shrink-0 min-w-[20%] flex flex-col md:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-4" : "py-2"} ${
+        activeCategory === c.name
+          ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25"
+          : "border border-gray-100 bg-white hover:border-gray-300 hover:bg-gray-50"
+      }`}
+    >
+      <div className="flex gap-5 justify-between flex-col">
+        
+        {
+           !isSticky  ? 
+<Image
+        src={c.image}
+        alt={c.name}
+        width={50}
+        height={50}
+        className="rounded-full border-2 border-white object-cover"
+      /> : ""
+        }
+        
+      <h5 className="md:text-sm text-xs text-center">{c.name}</h5>
+      </div>
+    </button>
+  ))}
+</div>
+
 
               {/* Desktop Grid Tabs */}
-              <TabsList className="hidden w-full grid-cols-10 rounded-2xl bg-transparent p-2 lg:grid">
+              <TabsList className="hidden w-full grid-cols-10 justify-between rounded-2xl bg-transparent p-2 lg:grid">
                 {categories.map((c) => (
                   <TabsTrigger
                     key={c.name}
                     value={c.name}
-                    className="relative flex md:flex-row flex-col items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white"
+                    className="relative flex md:flex-row justify-center flex-col items-center gap-2 rounded-full px-3 pr-4 py-1 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white"
                   >
                     <Image
                       src={c.image}
                       alt={c.name}
-                      width={26}
-                      height={26}
+                      width={35}
+                      height={35}
                       className="rounded-full border-2 border-white object-cover"
                     />
                     {c.name}
@@ -238,7 +246,7 @@ export default function InfiniteProducts() {
         <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
           {categories.map((c) => (
             <TabsContent key={c.name} value={c.name} className="mt-0">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 justify-center items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
+              <div className="grid grid-cols-2 gap-3 gap-y-5 sm:grid-cols-3 justify-center items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
                 {displayedProducts.map((p, i) => (
                   <div
                     key={p.id}

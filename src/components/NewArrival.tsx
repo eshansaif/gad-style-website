@@ -75,7 +75,7 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
       <div className="w-11/12 mx-auto">
         
         <div className="flex justify-between">
-          <h4 className="text-xl font-semibold text-gray-800 mb-4 jamjuree uppercase">New Arrivals</h4>
+          <h4 className="md:text-xl font-semibold text-gray-800 md:mb-4 jamjuree uppercase">New Arrivals</h4>
         <div className="items-center flex gap-1.5">
           <Link className="text-xs hover:scale-105 duration-300 transition ease-linear font-semibold" href='/'>View More</Link>
           <div className="bg-gray-200 p-2 rounded-full">

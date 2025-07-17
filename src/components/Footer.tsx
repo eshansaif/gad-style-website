@@ -22,10 +22,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import Image from "next/image";
+import { IoIosArrowDown } from "react-icons/io";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
+const [isExpanded, setIsExpanded] = useState(false);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -49,21 +51,38 @@ export default function Footer() {
         {/* Main Content */}
         <div className="mx-auto w-11/12 pt-14 pb-5">
           {/* Header Section */}
-          <div className="mb-10">
-            <h3 className="text-xl lg:text-2xl font-semibold mb-6">
-              Top-notch Bangladeshi Wholesale Marketplace
-            </h3>
-            <p className="text-gray-300 text-base lg:text-sm leading-relaxed">
-              Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
-              connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
-              offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
-              for seamless global trade.
-            </p>
-          </div>
+          <div className="mb-10 md:text-start text-center">
+      <h3 className="text-xl lg:text-2xl font-semibold mb-6">
+        Top-notch Bangladeshi Wholesale Marketplace
+      </h3>
+
+      <p
+        className={`text-gray-300 text-base lg:text-sm leading-relaxed transition-all duration-300 ${
+          isExpanded ? "" : "line-clamp-2"
+        }`}
+      >
+        Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
+        connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
+        offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
+        for seamless global trade.
+      </p>
+
+      <button
+        onClick={() => setIsExpanded(!isExpanded)}
+        className="mt-2 flex items-center gap-1 text-blue-400 hover:underline font-medium mx-auto md:mx-0 md:hidden"
+      >
+        {isExpanded ? "See Less" : "See More"}
+        <IoIosArrowDown
+          className={`transition-transform duration-300 ${
+            isExpanded ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+    </div>
 
           {/* Feature Links */}
           <div className="text-white pb-10 text-sm">
-            <div className="flex flex-wrap gap-x-4 gap-y-3 justify-start md:justify-between">
+            <div className="flex flex-wrap gap-x-4 gap-y-3 justify-center md:justify-between">
               {[
                 "Smart Watches",
                 "Earbuds",
@@ -88,9 +107,9 @@ export default function Footer() {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16 justify-center items-center justify-items-center md:justify-start">
             {/* Mobile App */}
-            <div className="group col-span-2">
+            <div className="group col-span-2 hidden md:block">
               <div className="flex flex-col items-start gap-8">
                 <div className="text-left">
                   <h3 className="font-semibold text-xl mb-2">Get Our Mobile App</h3>
@@ -140,7 +159,7 @@ export default function Footer() {
                     </Link>
                   ))}
                 </div>
-                <div className="border flex items-center gap-4 border-white p-3 w-fit pr-10 pl-4 text-sm rounded-4xl mt-5">
+                <div className="border md:flex items-center gap-4 border-white p-3 w-fit pr-10 pl-4 text-sm rounded-4xl mt-5 hidden ">
                   <Phone size={17} />
                   <hr className="w-0.5 h-6 bg-white" /> 09678148148
                 </div>
@@ -153,7 +172,7 @@ export default function Footer() {
               { title: "Customer Service", icon: Phone, items: ["Customer Service", "US Local Services", "Live Chat Support"] },
               { title: "Policy", icon: Globe, items: ["Terms of Use", "Privacy Policy", "Cookie Policy", "Compliance"] },
             ].map((section, idx) => (
-              <div className="group" key={idx}>
+              <div className="group hidden md:block" key={idx}>
                 <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                   <section.icon className="w-5 h-5" />
                   {section.title}
@@ -177,9 +196,9 @@ export default function Footer() {
 
           {/* Payment Banner Section */}
           <div className="flex flex-col lg:flex-row w-11/12 mx-auto gap-5 items-center mb-5 mt-6 text-center">
-            <div className="flex flex-col sm:flex-row items-center gap-2">
+            <div className="flex flex-row items-center gap-2">
               <Image width={100} height={100} alt="footer_logo" src='/gadcheap [Converted].png' />
-              <span className="font-semibold">Accept:</span>
+              <span className="font-semibold mt-0.5">Accept:</span>
             </div>
             <Image
               src={"/SSLCommerz-Pay-With-logo-All-Size-01.png"}

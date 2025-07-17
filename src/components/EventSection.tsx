@@ -100,7 +100,7 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative group w-full lg:w-11/12 mx-auto min-h-[60vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-[100px]">
+    <section className="relative group w-11/12 mx-auto min-h-[60vh] overflow-hidden mt-6 lg:mt-10 md:rounded-[100px] rounded-3xl">
       {/* Background */}
       <div
         className="absolute inset-0"
@@ -115,7 +115,7 @@ export default function EventSection() {
       {/* Floating Elements (same as before, omitted here for brevity) */}
 
       {/* Header */}
-      <div className="relative z-10 mx-auto px-4 py-8 text-center">
+      <div className="relative z-10 mx-auto px-4 md:py-8 pt-8 text-center">
         <h1 className="text-5xl font-black">
           <span className="bg-gradient-to-r from-blue-700 via-red-400 to-yellow-400 bg-clip-text text-transparent" style={{ fontFamily: '"Pacifico", cursive' }}>
             Summer
@@ -193,7 +193,7 @@ export default function EventSection() {
 
       {/* CTA Button */}
       <div className="text-center z-10 relative mt-4 mb-10 flex flex-col justify-center items-center ">
-        <button className="flex justify-center items-center bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-cyan-400 hover:to-blue-500 text-white text-lg px-16 py-3 rounded-full shadow-xl hover:tracking-wider transition-all duration-700">
+        <button className="flex justify-center items-center bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-cyan-400 hover:to-blue-500 text-white text-lg md:px-16 px-24 py-3 rounded-full shadow-xl hover:tracking-wider transition-all duration-700">
           UP TO 70% OFF <ArrowRight className="w-5 h-5 ml-2 text-cyan-200" />
         </button>
       </div>

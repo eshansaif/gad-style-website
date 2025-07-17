@@ -171,7 +171,7 @@ export default function BigSave() {
   }, []);
 
   return (
-    <div className="w-full bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5 pb-20">
+    <div className="w-full bg-gray-50 text-black py-4 sm:py-6 md:mt-4 mt-10 sm:mt-5 md:py-14 md:pb-5">
       <div className="w-11/12 mx-auto">
         <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row mb-10">
           {/* Flash Deals Sidebar */}

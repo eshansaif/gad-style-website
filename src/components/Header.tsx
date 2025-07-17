@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { RiMenu2Line } from "react-icons/ri";
 import { useSearchParams } from "next/navigation"
 import {
   CircleUser,
@@ -26,6 +27,12 @@ import {
   Truck,
   Download,
   RefreshCcw,
+  NotebookPen,
+  ArrowDownToLine,
+  CalendarClock,
+  Search,
+  ShoppingCart,
+  Trash2,
 } from "lucide-react"
 import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5"
 import { CiLocationOn, CiPhone } from "react-icons/ci"
@@ -40,7 +47,14 @@ import TopHeader from "./TopHeader"
 
 // Static company logo - you can replace with your actual logo
 const companyLogo = "/gadcheap [Converted].png"
-
+const hotSearches = [
+  "sunglasses",
+  "sunglasses for women",
+  "tote bag",
+  "heels",
+  "watch",
+  "mens wallet",
+];
 export function Header() {
   // const { data: session, status } = useSession()
   const session = {
@@ -85,6 +99,24 @@ export function Header() {
   const searchResultsRef = useRef(null)
   const categoryRef = useRef(null)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  const [open, setOpen] = useState(false);
+ 
+  const [history, setHistory] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (open) {
+      const saved = JSON.parse(localStorage.getItem("searchHistory") || "[]");
+      setHistory(saved);
+    }
+  }, [open]);
+
+  const saveSearch = (value: string) => {
+    const existing = JSON.parse(localStorage.getItem("searchHistory") || "[]");
+    const updated = [value, ...existing.filter((item: string) => item !== value)].slice(0, 6);
+    localStorage.setItem("searchHistory", JSON.stringify(updated));
+    setHistory(updated);
+  };
 
   // Get products for search
   const { data: products } = useGetNewArrivalsQuery()
@@ -294,12 +326,15 @@ export function Header() {
 
   // Static categories data
   const categoriesData = [
-    { category_id: "1", name: "Electronics", product_count: 150 },
-    { category_id: "2", name: "Fashion", product_count: 200 },
-    { category_id: "3", name: "Home & Garden", product_count: 120 },
-    { category_id: "4", name: "Sports", product_count: 80 },
-    { category_id: "5", name: "Books", product_count: 90 },
-    { category_id: "6", name: "Beauty", product_count: 110 },
+    { category_id: "1", name: "Humidifier", product_count: 150 },
+    { category_id: "2", name: "Eyewear", product_count: 200 },
+    { category_id: "3", name: "Lighter", product_count: 120 },
+    { category_id: "4", name: "Flashlight", product_count: 80 },
+    { category_id: "5", name: "Toys", product_count: 90 },
+    { category_id: "6", name: "Card Holder", product_count: 96 },
+    { category_id: "7", name: "Umbrella", product_count: 69 },
+    { category_id: "8", name: "Office File", product_count: 48 },
+    { category_id: "9", name: "Digital Clock", product_count: 50 },
   ]
 
   // if (!mounted) {
@@ -383,7 +418,8 @@ export function Header() {
 
         {/* Top Header Links - Smaller height */}
         <div className="bg-black backdrop-blur-sm border-b border-slate-700/50">
-          <div className="w-11/12 mx-auto px-4 py-0">
+
+          <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
               {/* <div className="flex items-center gap-4">
                 <Link
@@ -413,8 +449,9 @@ export function Header() {
                     <Download size={10} color="white"></Download>
                   </div>
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
-                    <span className="hidden xl:inline">Download App</span>
-                    <span className="xl:hidden hidden lg:inline">Download</span>
+                    <span className="hidden xl:inline">
+                      Download App</span>
+                    
                   </span>
                 </Link>
 
@@ -442,12 +479,28 @@ export function Header() {
               </div>
             </div>
           </div>
+
+          <div className="text-white md:hidden py-1 w-11/12 mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Image width={100} height={100} className="w-6" alt="logo" src='/logo.png'></Image>
+            
+            <div>
+              <h4 className="text-[10px] text-gray-200">Access App</h4>
+            <p className="text-[10px] text-gray-200">New user get Exclucive $50 coupon</p>
+            </div>
+
+            </div>
+
+            <div>
+              <button className="bg-blue-600 py-1 rounded-3xl text-xs px-3">Open</button>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full z-[9999] ${
+        className={`w-full z-[9999] bg-white ${
           isScrolled ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md" : "relative"
         }`}
       >
@@ -456,12 +509,12 @@ export function Header() {
         <div className="absolute inset-0 bg-black"></div>
 
         {/* Content - Smaller padding */}
-        <div className="relative z-10 py-1">
-          <div className="flex gap-2 justify-between items-center w-11/12 mx-auto px-4">
+        <div className="relative z-10 py-1 bg-white md:bg-black">
+          <div className="flex gap-2 justify-between items-center w-11/12 mx-auto px-2">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
-              <div className="p-2 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 group border border-slate-700/50 hover:border-slate-600/50">
-                <Menu className="text-slate-300 group-hover:text-white transition-colors duration-300" size={18} />
+              <div>
+                <RiMenu2Line className="text-black transition-colors duration-300" size={18} />
               </div>
             </div>
 
@@ -474,13 +527,16 @@ export function Header() {
               {/* Sidebar Header - Smaller */}
               <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-4 border-b border-slate-700/50 z-[899999]">
                 <div className="flex justify-between items-center">
-                  <Image
+                  <div className="flex items-center gap-1 text-sm">
+                    <Image
                     width={100}
                     height={35}
-                    src={companyLogo || "/placeholder.svg"}
+                    src='/user.jpg'
                     alt="ECommerce Logo"
-                    className="w-20 h-auto filter brightness-0 invert"
+                    className="w-16 p-1 h-auto rounded-full"
                   />
+                  <p className="text-gray-300">Sign in</p> or  <p className="text-gray-300">Join Free</p>
+                  </div>
                   <button
                     onClick={toggleSidebar}
                     className="md:hidden p-1.5 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20"
@@ -491,13 +547,15 @@ export function Header() {
               </div>
 
               {/* Sidebar Content - Smaller */}
-              <div className="p-4 bg-white text-black">
-                <h3 className="text-base font-bold mb-4 flex items-center ">
-                  <div className="w-1 h-5 bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full mr-2"></div>
-                  Categories
+              <div className="p-4 bg-white text-black space-y-5 overflow-y-auto">
+
+              <div>
+                  <h3 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                  <NotebookPen className="mr-2" size={20} color="gray"></NotebookPen>
+                All Categories
                 </h3>
 
-                <ul className="space-y-1.5 max-h-[70vh] overflow-y-auto">
+                <ul className="space-y-1.5  overflow-y-auto ml-4">
                   {categoriesData?.map((item, idx) => (
                     <Link
                       key={idx}
@@ -511,7 +569,7 @@ export function Header() {
                         <span className="text-slate-800 group-hover:text-white font-medium transition-colors duration-300 text-sm">
                           {item.name}
                         </span>
-                        <span className="text-xs bg-slate-800 group-hover:bg-blue-600 px-2 py-0.5 rounded-full text-slate-400 group-hover:text-white transition-all duration-300">
+                        <span className="text-xs  text-slate-800 group-hover:text-black transition-all duration-300">
                           {item?.product_count}
                         </span>
                       </div>
@@ -519,18 +577,44 @@ export function Header() {
                   ))}
                 </ul>
               </div>
+
+              <div>
+                <h4 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                  <User className="mr-2"></User>
+                  My Gad-Cheap</h4>
+
+                  <ul className="space-y-1.5  overflow-y-auto ml-4">
+                    <li className="block px-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Orders</li>
+                    <li className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coupons</li>
+                    <li className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coin</li>
+                    <li className="block px-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">Delete My Account</li>
+                  </ul>
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                  <ArrowDownToLine className="mr-2"></ArrowDownToLine>
+                  Download App</h3>
+              </div>
+              <div className="pb-5">
+                <h3 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                  <CalendarClock className="mr-2"></CalendarClock>
+                  Customer Service</h3>
+              </div>
+
+              </div>
             </div>
 
             {/* Overlay for Sidebar */}
             {isSidebarOpen && (
               <div
-                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[140] transition-opacity duration-500"
+                className=" inset-0 bg-black/50 backdrop-blur-sm z-[140] transition-opacity duration-500"
                 onClick={toggleSidebar}
               />
             )}
 
             {/* Logo - Smaller */}
-            <Link href="/" className="flex-shrink-0 group">
+            <Link href="/" className="flex-shrink-0 group hidden md:block">
               <div className="">
                 <Image
                   src={companyLogo || "/placeholder.svg"}
@@ -541,6 +625,21 @@ export function Header() {
                 />
               </div>
             </Link>
+
+            {
+              !isScrolled ? 
+              <Link href="/" className="flex-shrink-0 group block md:hidden">
+              <div className="">
+                <Image
+                  src='/gadcheap-02.png'
+                  alt="ECommerce"
+                  height={100}
+                  width={100}
+                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32"
+                />
+              </div>
+            </Link> : ""
+            }
 
             {/* Desktop Search Bar - Smaller */}
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
@@ -788,16 +887,30 @@ export function Header() {
             {/* Right Side Icons - Smaller */}
             <div className="flex items-center gap-1.5 lg:gap-2">
               {/* Mobile Search Icon */}
-              <div className="lg:hidden block">
+              {/* <div className="lg:hidden block">
                 <button
                   onClick={handleMobileSearch}
-                  className="p-2 rounded-xl bg-slate-800/60 backdrop-blur-sm hover:bg-slate-700/60 transition-all duration-300 group border border-slate-700/50 hover:border-slate-600/50"
+                  
                 >
                   <SearchIcon
-                    className="text-slate-300 group-hover:text-cyan-400 transition-colors duration-300"
-                    size={18}
+                    className="text-slate-900 group-hover:text-gray-400 transition-colors duration-300"
+                    size={20}
                   />
                 </button>
+              </div> */}
+
+              <div className="lg:hidden flex items-center gap-2 mb-2 transition ease-out">
+                {!isScrolled ? <User></User> : <>
+                 <div className="bg-white text-black flex relative w-11/12 mx-auto mt-2 md:hidden">
+        <input
+          onClick={() => setOpen(true)}
+          className="px-4 py-2 rounded-2xl w-full border placeholder:text-gray-800"
+          placeholder="Search for Products"
+        />
+        <IoSearchOutline className="absolute right-5 top-2.5 text-gray-500" />
+      </div>
+                </>}
+                <ShoppingCart></ShoppingCart>
               </div>
 
               {/* Desktop Icons - Smaller */}
@@ -1036,8 +1149,91 @@ export function Header() {
             </div>
           </div>
         </div>
+
+      </div>
+    {/* search for mobile */}
+       <>
+      
+      <div className="bg-white text-black flex relative w-11/12 mx-auto mt-2 md:hidden">
+        <input
+          onClick={() => setOpen(true)}
+          className="px-4 py-2 rounded-2xl w-full border placeholder:text-gray-800"
+          placeholder="Search for Products"
+        />
+        <IoSearchOutline className="absolute right-5 top-2.5 text-gray-500" />
       </div>
 
+      {/* Fullscreen Modal */}
+      {open && (
+        <div className="fixed inset-0 bg-white text-black p-4 overflow-y-auto animate-in slide-in-from-bottom-2 z-[99999]">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-4">
+            <input
+              autoFocus
+              type="text"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSearchChange(keyword)}
+              placeholder="Search products, brands, categories..."
+              className="w-full px-4 py-2 border rounded-full bg-white shadow focus:outline-none"
+            />
+            <button onClick={() => setOpen(false)} className="ml-2 text-sm text-gray-800 font-semibold">
+              Cancel
+            </button>
+          </div>
+
+          {/* Search History */}
+          {history.length > 0 && (
+            <div className="mb-6">
+              <div className="flex justify-between items-center mb-2">
+                <h4 className="text-sm font-semibold">Search History</h4>
+                <button
+                  onClick={() => {
+                    localStorage.removeItem("searchHistory");
+                    setHistory([]);
+                  }}
+                >
+                  <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-500" />
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {history.map((item, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleSearchChange(item)}
+                    className="text-sm px-3 py-1.5 bg-gray-200 rounded-full hover:bg-gray-300"
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Hot Searches */}
+          <div>
+            <div className="flex justify-between items-center mb-2">
+              <h4 className="text-sm font-semibold">Hot Searches</h4>
+              <button>
+                <RefreshCcw className="w-4 h-4 text-gray-400 hover:text-black" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {hotSearches.map((item, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSearchChange(item)}
+                  className="text-sm px-3 py-1.5 bg-gray-100 rounded-full hover:bg-gray-200"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+       </>
+        
       {/* Mobile Search Modal */}
       {searchBar && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center z-[200] items-start px-4 lg:hidden pb-16">
@@ -1079,7 +1275,7 @@ export function Header() {
               )}
             </div>
 
-            {/* Mobile Search Results */}
+            {/* pc Search Results */}
             {showBar && keyword && (
               <div className="max-h-[55vh] overflow-y-auto">
                 {loading ? (
@@ -1191,9 +1387,9 @@ export function Header() {
       )}
 
       {/* Bottom Navbar - Always visible on mobile with smaller height */}
-      <div className={`col-span-full ${!showUserDropdown && !focused && !keyword ? "relative isolate z-[9999]" : "z-[9999]" } `}>
+      {/* <div className={`col-span-full ${!showUserDropdown && !focused && !keyword ? "relative isolate z-[9999]" : "z-[9999]" } `}>
         <BottomNavbar data={categoriesData} user={session?.user} />
-      </div>
+      </div> */}
     </div>
   )
 }

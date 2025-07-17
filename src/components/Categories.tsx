@@ -63,7 +63,7 @@ export default function Categories() {
   ]
 
   return (
-    <div className="w-full bg-white py-2 lg:py-4">
+    <div className="w-full hidden md:block bg-white py-2 lg:py-4">
       <div className="w-full max-w-11/12 mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-2 lg:mb-4">

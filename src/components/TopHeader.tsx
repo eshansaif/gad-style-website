@@ -11,7 +11,7 @@ const TopHeader = () => {
   return (
     <>
       {showPromoBanner && (
-        <div className="relative w-full z-[9999999]">
+        <div className="relative hidden md:block w-full z-[9999999]">
           {/* Full-width image */}
           <Image
             src={topHeader}
