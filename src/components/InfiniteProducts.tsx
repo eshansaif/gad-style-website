@@ -180,32 +180,35 @@ export default function InfiniteProducts() {
           <div
             className={`${
               isSticky
-                ? "mx-auto w-11/12 px-4 pt-20 bg-white pb-5 rounded-lg"
+                ? "mx-auto md:w-full md:px-16 w-11/12 pt-20 bg-white rounded-lg md:pb-8"
                 : "mb-10 sm:mb-8"
             }`}
           >
             <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
               {/* Mobile Scroll Tabs */}
-              <div className="mb-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+              <div style={{
+    scrollbarWidth: 'none', /* Firefox */
+    msOverflowStyle: 'none', /* IE 10+ */
+  }} className="mb-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
   {categories.map((c) => (
     <button
       key={c.name}
       onClick={() => handleCategoryChange(c.name)}
-      className={`flex-shrink-0 min-w-[20%] flex flex-col md:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-4" : "py-2"} ${
+      className={`flex-shrink-0 min-w-[18%] flex flex-col md:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-4" : "py-2"} ${
         activeCategory === c.name
           ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25"
           : "border border-gray-100 bg-white hover:border-gray-300 hover:bg-gray-50"
       }`}
     >
-      <div className="flex gap-5 justify-between flex-col">
+      <div className="flex gap-2 justify-items-center items-center justify-center flex-col">
         
         {
            !isSticky  ? 
 <Image
         src={c.image}
         alt={c.name}
-        width={50}
-        height={50}
+        width={40}
+        height={40}
         className="rounded-full border-2 border-white object-cover"
       /> : ""
         }

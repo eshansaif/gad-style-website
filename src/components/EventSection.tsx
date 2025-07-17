@@ -167,8 +167,8 @@ export default function EventSection() {
 >
   {products.map((product) => (
     <SwiperSlide key={product.id}>
-      <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 md:h-80 h-64">
-        <div className="relative md:h-56 h-40 overflow-hidden">
+      <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 xl:h-80 lg:h-64 h-52">
+        <div className="relative xl:h-56 md:h-40 h-28 overflow-hidden">
           <Image
             fill
             src={product.image}

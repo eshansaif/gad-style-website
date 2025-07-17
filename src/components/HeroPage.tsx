@@ -8,6 +8,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import CouponCard from "./CouponCard";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
+import { CreditCard, Truck, Undo2 } from "lucide-react";
 
 // Interfaces
 interface SliderData {
@@ -95,9 +96,24 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
               </Swiper>
             </div>
 
+            <div className="grid grid-cols-3 justify-between justify-items-end w-full mx-auto items-center md:hidden">
+             <div className="text-[10px] flex items-center gap-1 font-semibold">
+               <Undo2 size={15}></Undo2>
+              After Salse Assurense
+             </div>
+             <div className="text-[10px] flex items-center gap-1 font-semibold">
+               <CreditCard size={15}></CreditCard>
+              Secure Payment
+             </div>
+             <div className="text-[10px] flex items-center gap-1 font-semibold">
+               <Truck size={15}></Truck>
+              Logistic Support
+             </div>
+            </div>
+
             {/* Promo Product Swiper */}
             <div className="bg-white md:border relative rounded-lg md:shadow-md flex flex-col w-full group">
-              <div className="flex items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-sm sm:text-base md:text-lg md:px-3 py-3 rounded-t-lg">
+              <div className="flex items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-sm sm:text-base md:text-lg md:px-3 pb-3 rounded-t-lg">
                 <div className="flex items-start flex-col">
                   <span>New User, UP TO 90% Off</span>
                   <p className="text-xs font-normal block md:hidden">
@@ -144,11 +160,11 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                     <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0">
                       <div className=" rounded-xl border border-blue-300 bg-gradient-to-b from-[#dbf2ff] to-white p-4 text-center shadow-md relative">
   
-  <p className="text-sm font-semibold text-blue-600 mb-1">NEW USERS</p>
-  <p className="text-sm font-semibold text-blue-600 mb-2">BENEFITS</p>
-  <p className="text-3xl font-bold text-blue-600">$10</p>
-  <p className="text-sm text-blue-400 mb-4">Coupon Pack</p>
- <button className="mt-2 px-4 py-1.5 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-full font-semibold text-sm w-full">
+  <p className="md:text-sm text-xs font-semibold text-blue-600 mb-1">NEW USERS</p>
+  <p className="md:text-sm text-xs font-semibold text-blue-600 mb-2">BENEFITS</p>
+  <p className="md:text-3xl text-xl font-bold text-blue-600">$10</p>
+  <p className="md:text-sm text-xs text-blue-400 mb-4">Coupon Pack</p>
+ <button className="mt-2 px-4 py-1.5 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-full font-semibold md:text-sm text-xs w-full">
   Collect
 </button>
 
