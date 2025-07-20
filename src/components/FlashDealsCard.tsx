@@ -4,7 +4,7 @@ import { IoMdFlash } from "react-icons/io";
 
 export default function FlashDealsCard({ product }) {
   return (
-    <div className="flex-shrink-0 w-48 h-64 bg-white rounded-lg border border-gray-200 overflow-hidden">
+    <div className="flex-shrink-0  w-48 h-64 bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="relative flex justify-center items-center">
         <Image
           src={product?.image || noImg}
@@ -19,8 +19,8 @@ export default function FlashDealsCard({ product }) {
         </div>
       </div>
       <div className="p-3">
-        <h3 className="text-sm font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">{product.title}</h3>
-        <div className="flex items-center gap-2">
+        <h3 className="text-sm font-medium text-gray-900 mb-2 line-clamp-2 leading-tight open-sans">{product.title}</h3>
+        <div className="flex items-center gap-2 mt-auto">
           <span className="text-lg font-bold text-gray-900">${product.currentPrice.toFixed(2)}</span>
           <span className="text-sm text-gray-500 line-through">${product.originalPrice.toFixed(2)}</span>
         </div>

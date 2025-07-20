@@ -157,10 +157,10 @@ export default function InfiniteProducts() {
   }
 
   return (
-    <div ref={sectionRef} className="w-full bg-gradient-to-br from-gray-50 to-white py-6 sm:py-8 lg:py-10">
+    <div ref={sectionRef} className="w-full md:bg-gradient-to-br from-gray-50 to-white py-6 sm:py-8 lg:py-10">
       <div className="mx-auto w-11/12">
         <div className="mb-6 text-center">
-          <div className="mb-3 flex items-center gap-2">
+          <div className="mb-3 hidden md:flex items-center gap-2">
             <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
               <Sparkles className="h-3 w-3 text-white sm:h-5 sm:w-5" />
             </div>
@@ -184,7 +184,7 @@ export default function InfiniteProducts() {
                 : "mb-10 sm:mb-8"
             }`}
           >
-            <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
+            <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full open-sans">
               {/* Mobile Scroll Tabs */}
               <div style={{
     scrollbarWidth: 'none', /* Firefox */
@@ -194,26 +194,31 @@ export default function InfiniteProducts() {
     <button
       key={c.name}
       onClick={() => handleCategoryChange(c.name)}
-      className={`flex-shrink-0 min-w-[18%] flex flex-col md:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-4" : "py-2"} ${
+      className={`min-w-[18%] flex flex-col md:flex-row items-center gap-5 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-3" : "py-2"} ${
         activeCategory === c.name
           ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25"
           : "border border-gray-100 bg-white hover:border-gray-300 hover:bg-gray-50"
       }`}
     >
-      <div className="flex gap-2 justify-items-center items-center justify-center flex-col">
+
+      <div className={`flex transition duration-300 ease-in justify-between flex-col items-center ${!isSticky?"gap-5" : "gap-0"}`}>
+        <div>
         
         {
            !isSticky  ? 
 <Image
         src={c.image}
         alt={c.name}
-        width={40}
-        height={40}
+        width={50}
+        height={50}
         className="rounded-full border-2 border-white object-cover"
       /> : ""
         }
+      </div>
         
-      <h5 className="md:text-sm text-xs text-center">{c.name}</h5>
+      <div>
+        <h5 className="md:text-sm font-medium text-xs text-center">{c.name}</h5>
+      </div>
       </div>
     </button>
   ))}
@@ -249,7 +254,7 @@ export default function InfiniteProducts() {
         <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
           {categories.map((c) => (
             <TabsContent key={c.name} value={c.name} className="mt-0">
-              <div className="grid grid-cols-2 gap-3 gap-y-5 sm:grid-cols-3 justify-center items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
+              <div className="grid grid-cols-2 gap-3 gap-y-5 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
                 {displayedProducts.map((p, i) => (
                   <div
                     key={p.id}
@@ -310,10 +315,8 @@ export default function InfiniteProducts() {
                         </span>
                       </>
                     )}
-                    <div className="hidden h-4 w-1 rounded-full bg-gray-300 sm:block" />
-                    <span className="text-gray-600">
-                      <span className="font-semibold text-green-600">{wishlist.size}</span>&nbsp;in wishlist
-                    </span>
+                   
+                    
                   </div>
                 </div>
               )}

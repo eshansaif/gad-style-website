@@ -93,7 +93,7 @@ return (
   <title>Gadget Cheap</title>
 </head>
 
-      <body className={inter.className} suppressHydrationWarning>
+      <body style={{background: "#f3f4f6"}} className={inter.className} suppressHydrationWarning>
         <ClientProviders >
           <Suspense fallback={null}>
             <Header />

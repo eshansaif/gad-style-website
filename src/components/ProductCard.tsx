@@ -198,7 +198,7 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
           alt={product.title}
           width={192}
           height={144}
-          className="h-44 w-44 object-cover rounded-sm"
+          className="h-40 w-44 object-cover rounded-t-sm"
         />
         {/* {discountPercentage > 0 && (
           <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
@@ -209,7 +209,7 @@ export default function ProductCard({ product, isWishlisted, onWishlistToggle })
 
       {/* Product Details */}
       <div className="p-3">
-        <h3 className="text-sm font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
+        <h3 className="text-sm open-sans font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
           {product.title}
         </h3>
         <div className="flex items-center gap-2">

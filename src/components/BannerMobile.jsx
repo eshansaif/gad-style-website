@@ -3,7 +3,7 @@ import React from 'react';
 
 const BannerMobile = ({bannerData}) => {
     return (
-        <div className="w-11/12 mx-auto pb-5 md:hidden block">
+        <div className="w-11/12 mx-auto pt-3 md:hidden block">
             <div className=" grid grid-cols-2 md:grid-cols-2 gap-6 md:gap-8 items-center justify-between">
         {/* First Banner Image */}
         <div className="w-full h-auto">

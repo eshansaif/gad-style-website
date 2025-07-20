@@ -57,11 +57,16 @@ export default async function HomePage() {
       </Suspense>
       {/* Categories Section */}
       <Categories />
-     <BannerMobile bannerData={bannerData}></BannerMobile>
+      <div className="md:hidden block">
+        <EventSection />
+      </div>
       <NewArrival  newArrivals={newArrivals}></NewArrival>
       <BannerSection bannerData={bannerData}></BannerSection>
       <FlashDeals />
-      <EventSection />
+     <BannerMobile bannerData={bannerData}></BannerMobile>
+      <div className="hidden md:block">
+        <EventSection />
+      </div>
       <BigSave></BigSave>
       <InfiniteProducts />
       <Feature></Feature>

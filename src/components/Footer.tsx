@@ -49,23 +49,51 @@ const [isExpanded, setIsExpanded] = useState(false);
 
       <div className="relative z-10">
         {/* Main Content */}
-        <div className="mx-auto w-11/12 pt-14 pb-5">
+        <div className="mx-auto w-11/12 pt-14 md:pb-5">
           {/* Header Section */}
-          <div className="mb-10 md:text-start text-center">
+          <div className="md:mb-10 md:text-start text-center">
       <h3 className="text-xl lg:text-2xl font-semibold mb-6">
         Top-notch Bangladeshi Wholesale Marketplace
       </h3>
 
-      <p
-        className={`text-gray-300 text-base lg:text-sm leading-relaxed transition-all duration-300 ${
+      <div className={`${
           isExpanded ? "" : "line-clamp-2"
-        }`}
+        }`}>
+
+      <p
+        className={`text-gray-300 text-base lg:text-sm leading-relaxed transition-all duration-300`}
       >
         Established in 2015, we're the premier B2B cross-border e-commerce wholesale marketplace in China,
         connecting over 1 million registered buyers from 20+ countries worldwide. Our comprehensive platform
         offers 10+ million products across 26 categories, prioritizing reliability, convenience, and efficiency
         for seamless global trade.
       </p>
+      <div className="group flex flex-col justify-center items-center mt-5 md:hidden">
+              <div>
+                <h3 className="font-semibold text-xl mb-2 flex items-center gap-2">
+                  <Users className="w-6 h-6" />
+                  Stay Connected
+                </h3>
+                <div className="flex space-x-4 justify-center">
+                  {[Facebook, Instagram, Youtube].map((Icon, index) => (
+                    <Link
+                      key={index}
+                      href="#"
+                      className="group w-12 h-12 bg-white rounded-full flex items-center justify-center hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/25"
+                      aria-label="Social"
+                    >
+                      <Icon className="w-6 h-6 text-gray-800 group-hover:text-black transition-colors duration-300" />
+                    </Link>
+                  ))}
+                </div>
+                <div className="border md:flex items-center gap-4 border-white p-3 w-fit pr-10 pl-4 text-sm rounded-4xl mt-5 hidden ">
+                  <Phone size={17} />
+                  <hr className="w-0.5 h-6 bg-white" /> 09678148148
+                </div>
+              </div>
+            </div>
+      </div>
+
 
       <button
         onClick={() => setIsExpanded(!isExpanded)}
@@ -81,7 +109,7 @@ const [isExpanded, setIsExpanded] = useState(false);
     </div>
 
           {/* Feature Links */}
-          <div className="text-white pb-10 text-sm">
+          <div className="text-white hidden md:block pb-10 text-sm">
             <div className="flex flex-wrap gap-x-4 gap-y-3 justify-center md:justify-between">
               {[
                 "Smart Watches",
@@ -107,7 +135,7 @@ const [isExpanded, setIsExpanded] = useState(false);
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16 justify-center items-center justify-items-center md:justify-start">
+          <div className="md:grid hidden grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16 justify-center items-center justify-items-center md:justify-start">
             {/* Mobile App */}
             <div className="group col-span-2 hidden md:block">
               <div className="flex flex-col items-start gap-8">
@@ -141,7 +169,7 @@ const [isExpanded, setIsExpanded] = useState(false);
             </div>
 
             {/* Stay Connected */}
-            <div className="group">
+            <div className="group hidden md:block">
               <div>
                 <h3 className="font-semibold text-xl mb-6 flex items-center gap-2">
                   <Users className="w-6 h-6" />
@@ -211,7 +239,7 @@ const [isExpanded, setIsExpanded] = useState(false);
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-slate-700/50 bg-black">
+        <div className="border-t border-slate-700/50">
           <div className="mx-auto w-11/12 py-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 text-sm text-gray-400 text-center md:text-left">
               <div className="flex items-center gap-2">

@@ -8,7 +8,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import CouponCard from "./CouponCard";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import { CreditCard, Truck, Undo2 } from "lucide-react";
+import { ArrowRight, CreditCard, Truck, Undo2 } from "lucide-react";
 
 // Interfaces
 interface SliderData {
@@ -67,7 +67,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
   const productChunks = chunkArray(remainingProducts, chunkSize);
 
   return (
-    <div className="w-full bg-white py-2 sm:py-4 lg:py-4">
+    <div className="w-full md:bg-white py-2 sm:py-4 lg:py-4">
       <div className="w-11/12 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 xl:gap-6 md:auto-rows-fr">
           {/* Slider + Promo */}
@@ -96,32 +96,20 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
               </Swiper>
             </div>
 
-            <div className="grid grid-cols-3 justify-between justify-items-end w-full mx-auto items-center md:hidden">
-             <div className="text-[10px] flex items-center gap-1 font-semibold">
-               <Undo2 size={15}></Undo2>
-              After Salse Assurense
-             </div>
-             <div className="text-[10px] flex items-center gap-1 font-semibold">
-               <CreditCard size={15}></CreditCard>
-              Secure Payment
-             </div>
-             <div className="text-[10px] flex items-center gap-1 font-semibold">
-               <Truck size={15}></Truck>
-              Logistic Support
-             </div>
-            </div>
+            
 
             {/* Promo Product Swiper */}
-            <div className="bg-white md:border relative rounded-lg md:shadow-md flex flex-col w-full group">
-              <div className="flex items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-sm sm:text-base md:text-lg md:px-3 pb-3 rounded-t-lg">
+            <div className="md:bg-white md:border relative rounded-lg md:shadow-md flex flex-col w-full group">
+              <div className="flex md:items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-base md:text-lg md:px-3 pb-4 rounded-t-lg pt-2">
                 <div className="flex items-start flex-col">
-                  <span>New User, UP TO 90% Off</span>
+                  <span>New User, UP TO <span className="text-blue-500 font-bold">90% Off</span> </span>
                   <p className="text-xs font-normal block md:hidden">
                     Lowest price item, free shipping
                   </p>
                 </div>
-                <div className="bg-white p-1 rounded-full hover:bg-gray-100 cursor-pointer text-blue-600">
-                  <IoIosArrowForward size={18} />
+                <div className="md:bg-white p-1 rounded-full hover:bg-gray-100 cursor-pointer md:text-blue-600">
+                  <IoIosArrowForward className="hidden md:block" size={18} />
+                  <ArrowRight className="md:hidden block" size={18} />
                 </div>
               </div>
 
@@ -141,7 +129,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                 </button>
 
                 <Swiper
-                  modules={[Navigation, Pagination]}
+                  modules={[Navigation]}
                   navigation={{
                     prevEl: prevRef.current,
                     nextEl: nextRef.current,
@@ -152,13 +140,13 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                       swiper.params.navigation.nextEl = nextRef.current;
                     }
                   }}
-                  pagination={{ clickable: true }}
-                  className="bg-white rounded-b-md relative"
+                  // pagination={{ clickable: true }}
+                  className="md:bg-white rounded-b-md relative "
                 >
                   {/* First Slide */}
                   <SwiperSlide>
-                    <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0">
-                      <div className=" rounded-xl border border-blue-300 bg-gradient-to-b from-[#dbf2ff] to-white p-4 text-center shadow-md relative">
+                    <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
+                      <div className="rounded-md border border-blue-300 bg-gradient-to-b from-[#dbf2ff] to-white px-3 pt-5 py-3 text-center shadow-md relative">
   
   <p className="md:text-sm text-xs font-semibold text-blue-600 mb-1">NEW USERS</p>
   <p className="md:text-sm text-xs font-semibold text-blue-600 mb-2">BENEFITS</p>
@@ -174,14 +162,14 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                       {firstSlideProducts.map((item) => (
                         <div
                           key={item.id}
-                          className="p-2 border rounded-md shadow-sm text-center hover:shadow transition"
+                          className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition"
                         >
                           <Image
                             src={item.image_path || "/placeholder.svg"}
                             alt={item.title}
                             width={300}
                             height={300}
-                            className="w-full h-32 object-contain rounded"
+                            className="w-full h-28 object-contain rounded"
                           />
                           <div className="mt-2 text-blue-600 font-bold text-sm">
                             ৳{item.retails_price}
@@ -197,11 +185,11 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   {/* Dynamic Slides */}
                   {productChunks.map((chunk, index) => (
                     <SwiperSlide key={index}>
-                      <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 p-4">
+                      <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4">
                         {chunk.map((item) => (
                           <div
                             key={item.id}
-                            className="p-2 border rounded-md shadow-sm text-center hover:shadow transition"
+                            className="p-2 border rounded-md shadow-sm text-center hover:shadow transition bg-white"
                           >
                             <Image
                               src={item.image_path || "/placeholder.svg"}
