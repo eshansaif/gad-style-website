@@ -222,7 +222,7 @@ export default function InfiniteProducts() {
       onClick={() => handleCategoryChange(c.name)}
       className={`min-w-[16%] flex flex-col md:flex-row items-center gap-5 rounded-full text-sm font-medium transition-all ${!isSticky ? "py-3" : "py-2"} ${
         activeCategory === c.name
-          ? "bg-gradient-to-r from-gray-800/90 to-blue-600 text-white shadow-lg shadow-blue-500/25"
+          ? "bg-gradient-to-r from-gray-800/90 to-blue-600 text-white shadow-lg shadow-blue-500/25 font-semibold"
           : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
       }`}
     >
@@ -243,7 +243,7 @@ export default function InfiniteProducts() {
       </div>
         
       <div className="leading-3.5">
-        <h5 className="md:text-sm tracking-wide font-thin text-[11px] text-center px-1 open-sans">{c.name}</h5>
+        <h5 className="md:text-sm tracking-wide text-[11px] text-center px-1 open-sans">{c.name}</h5>
         {!isSticky && <span className="text-[11px] open-sans">{c.name === "For you" ? 95 : c.discount}%</span>}
       </div>
       </div>
@@ -281,7 +281,7 @@ export default function InfiniteProducts() {
         <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
           {categories.map((c) => (
             <TabsContent key={c.name} value={c.name} className="mt-0">
-              <div className="grid grid-cols-2 gap-3 gap-y-5 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
+              <div className="grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6">
                 {displayedProducts.map((p, i) => (
                   <div
                     key={p.id}

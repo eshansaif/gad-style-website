@@ -337,6 +337,20 @@ export function Header() {
     { category_id: "8", name: "Office File", product_count: 48 },
     { category_id: "9", name: "Digital Clock", product_count: 50 },
   ]
+  
+
+    const keywords = ["iPhone 15 Pro Max", "Samsung S24 Ultra", "AirPods Pro", "MacBook Air M3"];
+  const [placeholder, setPlaceholder] = useState(keywords[0]);
+
+  useEffect(() => {
+    let index = 0;
+    const interval = setInterval(() => {
+      index = (index + 1) % keywords.length;
+      setPlaceholder(keywords[index]);
+    }, 3000); // 2000ms = 2 seconds
+
+    return () => clearInterval(interval); // cleanup on unmount
+  }, []);
 
   // if (!mounted) {
   //   return (
@@ -821,15 +835,15 @@ export function Header() {
                 </button>
               </div> */}
 
-              <div className="lg:hidden flex items-center gap-2 mb-2 transition ease-out">
+              <div className="lg:hidden flex items-center gap-2 mb-2 transition ease-out justify-center justify-items-center">
                 {!isScrolled ? <User></User> : <>
-                 <div className="bg-white text-black flex relative md:w-11/12 w-full mx-auto rounded-2xl mt-2 md:hidden">
+                 <div className="bg-white text-black flex relative md:w-11/12 w-full mx-auto rounded-3xl mt-2 md:hidden">
         <input
           onClick={() => setOpen(true)}
-          className="px-4 py-2 rounded-2xl w-full border placeholder:text-gray-800"
-          placeholder="Search for Products"
+          className="px-4 pr-28 py-2 rounded-3xl w-full border placeholder:text-gray-800 text-sm"
+          placeholder={placeholder}
         />
-        <IoSearchOutline className="absolute right-5 top-2.5 text-gray-500" />
+        <IoSearchOutline size={20} className="absolute right-3 top-2 text-gray-500" />
       </div>
                 </>}
                 <ShoppingCart></ShoppingCart>
@@ -1080,7 +1094,7 @@ export function Header() {
         <input
           onClick={() => setOpen(true)}
           className="px-4 py-2 rounded-3xl w-full border placeholder:text-gray-800 shadow"
-          placeholder="Search for Products"
+          placeholder={placeholder}
         />
         <IoSearchOutline size={20} className="absolute right-5 top-3 text-gray-600" />
       </div>

@@ -196,17 +196,29 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   {/* First Slide */}
                   <SwiperSlide>
                     <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
-                      <div className="rounded-md border border-blue-300 bg-gradient-to-b from-[#dbf2ff] to-white px-3 pt-5 py-3 text-center shadow-md relative">
-  
-  <p className="md:text-sm text-xs font-semibold text-blue-600 mb-1">NEW USERS</p>
-  <p className="md:text-sm text-xs font-semibold text-blue-600 mb-2">BENEFITS</p>
-  <p className="md:text-3xl text-xl font-bold text-blue-600">$10</p>
-  <p className="md:text-sm text-xs text-blue-400 mb-4">Coupon Pack</p>
- <button className="mt-2 px-4 py-1.5 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-full font-semibold md:text-sm text-xs w-full">
-  Collect
-</button>
+                      <div className=" relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden">
+  {/* White container for the coupon text only */}
+  <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto">
+    {/* Optional side notches */}
+    <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
+    <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
 
+    {/* <hr className="absolute mt-0.5 md:top-[3.8rem] top-[3.2rem] border-dashed w-full border-t border-blue-800 opacity-80" /> */}
+
+
+    <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">NEW USERS</p>
+    <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight mb-2">BENEFITS</p>
+
+    <p className="md:text-2xl text-lg font-bold text-blue-800">$10</p>
+    <p className="md:text-sm text-xs text-blue-700/80">Coupon Pack</p>
+  </div>
+
+  {/* Collect button outside white box, directly on gradient */}
+  <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
+    Collect
+  </button>
 </div>
+
 
 
                       {firstSlideProducts.map((item) => (

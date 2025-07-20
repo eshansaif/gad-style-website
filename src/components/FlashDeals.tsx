@@ -286,8 +286,8 @@ export default function FlashDeals() {
               modules={[Navigation, Autoplay]}
               // slidesPerView={1.2}
               // spaceBetween={12}
-              slidesPerView={1.6} // Show more cards on mobile
-              spaceBetween={8} // Reduce space between cards
+              // Show more cards on mobile
+              // Reduce space between cards
               loop={true}
               autoplay={{
                 delay: 3000,
@@ -304,10 +304,10 @@ export default function FlashDeals() {
               //   1280: { slidesPerView: 5, spaceBetween: 16 },
               // }}
               breakpoints={{
-                320: { slidesPerView: 1.8, spaceBetween: 6 }, // Show 2+ cards
-                480: { slidesPerView: 2.5, spaceBetween: 8 }, // Show 2.5 cards
-                640: { slidesPerView: 3.2, spaceBetween: 12 }, // Increased from 2.2
-                768: { slidesPerView: 3.8, spaceBetween: 14 }, // Increased from 2.8
+                320: { slidesPerView: 2, spaceBetween: 10 }, // Show 2+ cards
+                480: { slidesPerView: 2, spaceBetween: 10 }, // Show 2.5 cards
+                640: { slidesPerView: 3, spaceBetween: 12 }, // Increased from 2.2
+                768: { slidesPerView: 3, spaceBetween: 14 }, // Increased from 2.8
                 1024: { slidesPerView: 4, spaceBetween: 16 },
                 1280: { slidesPerView: 5, spaceBetween: 16 },
               }}

@@ -223,11 +223,11 @@ const [isExpanded, setIsExpanded] = useState(false);
           </div>
 
           {/* Payment Banner Section */}
-          <div className="flex flex-col lg:flex-row w-11/12 mx-auto gap-5 items-center mb-5 mt-6 text-center">
-            <div className="flex flex-row items-center gap-2">
+          <div className="flex flex-col lg:flex-row w-full md:w-11/12 mx-auto gap-5 items-center mb-5 mt-6 text-center">
+            <div className="flex md:flex-row flex-col items-center gap-2">
               <Image width={100} height={100} alt="footer_logo" src='/gadcheap [Converted].png' />
-              <span className="font-semibold mt-0.5">Accept:</span>
-            </div>
+              <div className="flex items-center gap-2.5">
+                <span className="font-semibold mt-0.5">Accept:</span>
             <Image
               src={"/SSLCommerz-Pay-With-logo-All-Size-01.png"}
               alt="ssl-banner-mobile"
@@ -235,6 +235,8 @@ const [isExpanded, setIsExpanded] = useState(false);
               width={800}
               className="h-auto w-full max-w-xs sm:max-w-md lg:w-[32rem] rounded-md"
             />
+            </div>
+              </div>
           </div>
         </div>
 

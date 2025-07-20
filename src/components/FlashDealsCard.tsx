@@ -15,9 +15,9 @@ export default function FlashDealsCard({ product }) {
   }, []);
 
   return (
-    <div className="flex-shrink-0 w-48 h-64 bg-white rounded-lg border border-gray-200 overflow-hidden">
+    <div className="flex-shrink-0 md:w-48 md:h-64 w-44 h-64 bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="relative flex justify-center items-center perspective w-full h-40">
-        <div className={`relative w-40 h-40 transition-transform duration-700 transform-style-preserve-3d ${flipped ? "rotate-y-180" : ""}`}>
+        <div className={`relative md:w-40 md:h-40 w-36 h-36 transition-transform duration-700 transform-style-preserve-3d ${flipped ? "rotate-y-180" : ""}`}>
           {/* Front side */}
           <div className="absolute w-full h-full backface-hidden">
             <Image
@@ -25,7 +25,7 @@ export default function FlashDealsCard({ product }) {
               alt={product.title}
               width={192}
               height={144}
-              className="w-40 h-40 object-cover pt-3 rounded"
+              className="md:w-40 md:h-40 w-36 h-36 object-cover pt-3 rounded"
             />
           </div>
 
