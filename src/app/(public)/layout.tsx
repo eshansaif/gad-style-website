@@ -52,6 +52,7 @@ import { Header } from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Suspense } from "react";
 import ScrollToTop from "@/components/ScrollToTop";
+import SignInPopUp from "@/components/SignInPopUp";
 // import { WelcomePopupProvider } from "../components/providers/WelcomePopupProvider";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -100,6 +101,7 @@ return (
           </Suspense>
           <WelcomePopupProvider>{children}</WelcomePopupProvider>
            <ScrollToTop />
+           <SignInPopUp></SignInPopUp>
           <Footer />
         </ClientProviders>
       </body>

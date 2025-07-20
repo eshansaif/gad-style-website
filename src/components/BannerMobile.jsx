@@ -4,15 +4,15 @@ import React from 'react';
 const BannerMobile = ({bannerData}) => {
     return (
         <div className="w-11/12 mx-auto pt-3 md:hidden block">
-            <div className=" grid grid-cols-2 md:grid-cols-2 gap-6 md:gap-8 items-center justify-between">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-6 md:gap-8 items-center justify-between">
         {/* First Banner Image */}
         <div className="w-full h-auto">
           <Image
             src={bannerData?.[0]?.image_path || noImg}
             alt="Banner 1"
-            width={650}
+            width={700}
             height={700}
-            className="w-full h-auto object-cover rounded-lg"
+            className="w-full h-auto object-cover rounded-xl"
             priority
           />
         </div>
@@ -22,9 +22,9 @@ const BannerMobile = ({bannerData}) => {
           <Image
             src={bannerData?.[1]?.image_path || noImg}
             alt="Banner 2"
-            width={650}
+            width={700}
             height={700}
-            className="w-full h-auto object-cover rounded-lg"
+            className="w-full h-auto object-cover rounded-xl"
             priority
           />
         </div>

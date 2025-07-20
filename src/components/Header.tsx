@@ -557,7 +557,7 @@ export function Header() {
                   alt="ECommerce"
                   height={100}
                   width={100}
-                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32"
+                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32 mr-4"
                 />
               </div>
             </Link> : ""

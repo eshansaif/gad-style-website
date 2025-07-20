@@ -29,6 +29,56 @@ const fallbackSlider = [
   "/placeholder.svg?height=400&width=800",
 ];
 
+const FlippingCard = ({ item }) => {
+  const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFlipped((prev) => !prev);
+    }, Math.random() * 3000 + 3000); // Random 3–6 sec
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div
+      className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition"
+    >
+      <div className="relative w-full h-28 perspective">
+        <div
+          className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
+            flipped ? "rotate-y-180" : ""
+          }`}
+        >
+          {/* Front Side */}
+          <div className="absolute w-full h-full backface-hidden">
+            <Image
+              src={item.image_path || "/placeholder.svg"}
+              alt={item.title}
+              width={300}
+              height={300}
+              className="w-full h-28 object-contain rounded"
+            />
+          </div>
+
+          {/* Back Side */}
+          <div className="absolute w-full h-full rotate-y-180 backface-hidden bg-gradient-to-br from-cyan-400 to-blue-700 text-white flex items-center justify-center text-xs font-semibold rounded">
+            {/* You can customize this part */}
+            <p className="px-2">Special Offer! 🎁</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-2 text-blue-600 font-bold text-sm">
+        ৳{item.retails_price}
+        <span className="text-gray-400 text-xs line-through ml-1">
+          ৳{item.retails_price + 100}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+
 const HeroPage = ({ slider, products }: HeroPageProps) => {
   const sliderData =
     slider[0]?.image_path?.length > 0 ? slider[0].image_path : fallbackSlider;
@@ -160,24 +210,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
 
 
                       {firstSlideProducts.map((item) => (
-                        <div
-                          key={item.id}
-                          className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition"
-                        >
-                          <Image
-                            src={item.image_path || "/placeholder.svg"}
-                            alt={item.title}
-                            width={300}
-                            height={300}
-                            className="w-full h-28 object-contain rounded"
-                          />
-                          <div className="mt-2 text-blue-600 font-bold text-sm">
-                            ৳{item.retails_price}
-                            <span className="text-gray-400 text-xs line-through ml-1">
-                              ৳{item.retails_price + 100}
-                            </span>
-                          </div>
-                        </div>
+                       <FlippingCard key={item.id} item={item} />
                       ))}
                     </div>
                   </SwiperSlide>
@@ -187,24 +220,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                     <SwiperSlide key={index}>
                       <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4">
                         {chunk.map((item) => (
-                          <div
-                            key={item.id}
-                            className="p-2 border rounded-md shadow-sm text-center hover:shadow transition bg-white"
-                          >
-                            <Image
-                              src={item.image_path || "/placeholder.svg"}
-                              alt={item.title}
-                              width={300}
-                              height={300}
-                              className="w-full h-32 object-contain rounded"
-                            />
-                            <div className="mt-2 text-blue-600 font-bold text-sm">
-                              ৳{item.retails_price}
-                              <span className="text-gray-400 text-xs line-through ml-1">
-                                ৳{item.retails_price + 100}
-                              </span>
-                            </div>
-                          </div>
+                          <FlippingCard key={item.id} item={item} />
                         ))}
                       </div>
                     </SwiperSlide>

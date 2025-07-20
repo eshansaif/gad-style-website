@@ -23,6 +23,24 @@ body{
  font-family: "Bai Jamjuree", sans-serif;
 }
 
+
+/* flipping card */
+.perspective {
+  perspective: 1000px;
+}
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+
+
+
 /* Target Swiper pagination */
 .swiper-pagination {
   display: flex;

@@ -184,7 +184,7 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
 
             {/* Mobile hint */}
             {showNav && (
-              <div className="flex justify-center mt-2 sm:hidden">
+              <div className="flex justify-center mt-4 sm:hidden">
                 <div className="flex items-center gap-1 text-xs text-gray-500">
                   <span>Swipe to see more</span>
                   <ChevronRight size={12} />
