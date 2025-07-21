@@ -63,8 +63,8 @@ export default function Categories() {
   ]
 
   return (
-    <div className="w-full bg-white py-2 lg:py-4">
-      <div className="w-full max-w-7xl mx-auto px-4">
+    <div className="w-full hidden md:block bg-white py-2 lg:py-4">
+      <div className="w-full max-w-11/12 mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-2 lg:mb-4">
           <h2 className="text-lg  lg:text-xl font-bold text-gray-800 mb-1">Shop by Category</h2>
@@ -72,7 +72,7 @@ export default function Categories() {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden lg:flex justify-center items-center gap-6 xl:gap-8">
+        <div className="hidden lg:grid xl:grid-cols-10 lg:grid-cols-9 md:grid-cols-5 grid-cols-4 justify-center items-center gap-6 xl:gap-6 overflow-x-hidden pt-5">
           {categories.map((category, index) => (
             <div
               key={index}
@@ -95,11 +95,11 @@ export default function Categories() {
 
           {/* All Categories Button - Desktop */}
           <div className="flex flex-col items-center cursor-pointer group transition-all duration-300 hover:-translate-y-2">
-            <div className="w-20 h-20 xl:w-24 xl:h-24 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex justify-center items-center hover:from-blue-500 hover:to-cyan-500 mb-3 shadow-lg hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group-hover:scale-105">
-              <Menu size={28} className="text-white" />
+            <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
+              <Image className="border-2 border-white rounded-full" width={100} height={100} alt="logo" src='/9.png'></Image>
             </div>
             <span className="text-xs font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300">
-              ALL CATEGORIES
+              MORE CATEGORIES
             </span>
           </div>
         </div>
@@ -161,14 +161,14 @@ export default function Categories() {
             ))}
 
             {/* All Categories Button - Mobile */}
-            <div className="flex flex-col items-center cursor-pointer group transition-all duration-300 flex-shrink-0">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex justify-center items-center hover:from-blue-500 hover:to-cyan-500 mb-2 shadow-lg hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 active:scale-95">
-                <Menu size={20} className="text-white" />
-              </div>
-              <span className="text-xs font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300 max-w-14">
-                ALL
-              </span>
+            <div className="flex flex-col items-center cursor-pointer group transition-all duration-300 hover:-translate-y-2">
+            <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
+              <Image className="border-2 border-white rounded-full" width={100} height={100} alt="logo" src='/9.png'></Image>
             </div>
+            <span className="text-xs font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300">
+              MORE CATEGORIES
+            </span>
+          </div>
           </div>
 
           {/* Mobile scroll indicator */}

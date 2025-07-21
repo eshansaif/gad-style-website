@@ -52,6 +52,17 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
     seconds: 0,
   });
 
+  const [flippedIdx, setFlippedIdx] = useState<number | null>(null);
+
+// Auto flip timer for each slide
+useEffect(() => {
+  const interval = setInterval(() => {
+    const randomIdx = Math.floor(Math.random() * products.length);
+    setFlippedIdx((prev) => (prev === randomIdx ? null : randomIdx));
+  }, 3000);
+  return () => clearInterval(interval);
+}, [products]);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -71,11 +82,11 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
   const showNav = products.length > 1;
 
   return (
-    <div className="w-full bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
+    <div className="w-full md:bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
       <div className="w-11/12 mx-auto">
         
-        <div className="flex justify-between">
-          <h4 className="text-xl font-semibold text-gray-800 mb-4 jamjuree uppercase">New Arrivals</h4>
+        <div className="flex justify-between mb-3">
+          <h4 className="md:text-xl font-semibold text-gray-800 md:mb-4 jamjuree uppercase">New Arrivals</h4>
         <div className="items-center flex gap-1.5">
           <Link className="text-xs hover:scale-105 duration-300 transition ease-linear font-semibold" href='/'>View More</Link>
           <div className="bg-gray-200 p-2 rounded-full">
@@ -111,14 +122,13 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
             <Swiper
               modules={[Navigation]}
               loop={showNav}
-              slidesPerView={1.6}
-              spaceBetween={8}
+             
               speed={800}
               breakpoints={{
-                320: { slidesPerView: 1.8, spaceBetween: 6 },
-                480: { slidesPerView: 2.5, spaceBetween: 8 },
-                640: { slidesPerView: 3.2, spaceBetween: 12 },
-                768: { slidesPerView: 3.8, spaceBetween: 14 },
+                320: { slidesPerView: 2, spaceBetween: 10 },
+                480: { slidesPerView: 2, spaceBetween: 12 },
+                640: { slidesPerView: 3, spaceBetween: 12 },
+                768: { slidesPerView: 3, spaceBetween: 14 },
                 1024: { slidesPerView: 4, spaceBetween: 14 },
                 1280: { slidesPerView: 6, spaceBetween: 14 },
               }}
@@ -140,31 +150,47 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
                 <SwiperSlide key={`${p.id}-${idx}`}>
                   <div
                     className="bg-white rounded-lg overflow-hidden shadow-sm group
-                               hover:shadow-lg hover:-translate-y-1.5 transition
+                               hover:shadow-lg hover:-translate-y-1.5 border border-gray-200 transition
                                duration-300 flex flex-col"
                   >
                     {/* Image */}
-                    <div className="relative w-full md:aspect-[4/4] aspect-[5/4] p-4">
-                      <Image
-                        src={p.image}
-                        alt={p.title}
-                        fill
-                        sizes="(max-width: 640px) 50vw,
-                               (max-width: 1024px) 33vw,
-                               16vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        priority={idx < 2}
-                      />
-                      {p.discount !== undefined && (
-                        <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded">
-                          {p.discount}% OFF
-                        </span>
-                      )}
-                    </div>
+                   <div className="relative w-full md:aspect-[4/4] aspect-[4/3]  perspective">
+  <div
+    className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
+      flippedIdx === idx ? "rotate-y-180" : ""
+    }`}
+  >
+    {/* Front */}
+    <div className="absolute inset-0 backface-hidden">
+      <Image
+        src={p.image}
+        alt={p.title}
+        fill
+        sizes="(max-width: 640px) 20vw,
+               (max-width: 1024px) 33vw,
+               16vw"
+        className="object-cover rounded-t"
+        priority={idx < 2}
+      />
+    </div>
+
+    {/* Back */}
+    <div className="absolute inset-0 rotate-y-180 backface-hidden bg-gradient-to-br from-blue-700 to-cyan-400 text-white flex items-center justify-center text-sm font-semibold rounded">
+      🎉 Limited Offer!
+    </div>
+  </div>
+
+  {p.discount !== undefined && (
+    <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded z-10">
+      {p.discount}% OFF
+    </span>
+  )}
+</div>
+
 
                     {/* Body */}
                     <div className="p-3 flex flex-col justify-between grow">
-                      <h3 className="text-sm font-medium line-clamp-2">{p.title}</h3>
+                      <h3 className="text-sm font-medium line-clamp-2 open-sans">{p.title}</h3>
                       <div className="flex items-end gap-2 mt-1">
                         <span className="text-base font-semibold text-gray-900">
                           ${p.currentPrice.toFixed(2)}
@@ -184,7 +210,7 @@ export default function NewArrival({ newArrivals }: NewArrivalProps) {
 
             {/* Mobile hint */}
             {showNav && (
-              <div className="flex justify-center mt-2 sm:hidden">
+              <div className="flex justify-center mt-4 sm:hidden">
                 <div className="flex items-center gap-1 text-xs text-gray-500">
                   <span>Swipe to see more</span>
                   <ChevronRight size={12} />

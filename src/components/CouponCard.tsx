@@ -11,18 +11,18 @@ export default function CouponCard() {
         {/* Top Content */}
         <div className="flex flex-col items-center">
           {/* Logo */}
-          <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-white text-white rounded-full flex items-center justify-center mb-4 shadow-md">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-white text-white rounded-full flex items-center justify-center mb-7 shadow-md">
             <Image alt="logo" width={100} height={100} src='/gadcheap-07.png' className="w-10"></Image>
           </div>
 
           {/* Welcome Text */}
-          <h1 className="text-lg sm:text-xl md:text-2xl xl:text-3xl font-semibold text-black mb-4">
+          <h1 className="text-sm md:text-base xl:text-lg font-semibold text-black mb-10">
             Welcome to Gadget Cheap
           </h1>
 
           {/* Coupon Banner */}
           <div className="w-full max-w-md">
-            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-2xl p-3 px-20 xl:px-4 xl:p-4 relative overflow-hidden w-full">
+            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-2xl p-3 px-20 xl:px-4 xl:p-4 mb-4 relative overflow-hidden w-full">
               {/* Decorative edges */}
             
               <div className="absolute left-0 top-5 -translate-y-1/2 w-2 md:h-5 h-3">
@@ -51,10 +51,10 @@ export default function CouponCard() {
               {/* Content */}
               <div className="flex items-center justify-between">
                 <div className="flex-1 text-left">
-                  <div className="text-white text-xl sm:text-2xl lg:text-3xl font-semibold mb-1">
-                    $15
+                  <div className="text-white text-xl sm:text-xl lg:text-2xl font-semibold mb-1">
+                    ৳500
                   </div>
-                  <div className="text-white text-sm sm:text-base opacity-90">
+                  <div className="text-white text-sm opacity-90">
                     Coupon Pack
                   </div>
                 </div>

@@ -51,6 +51,8 @@ import { WelcomePopupProvider } from "@/components/providers/WelcomePopupProvide
 import { Header } from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Suspense } from "react";
+import ScrollToTop from "@/components/ScrollToTop";
+import SignInPopUp from "@/components/SignInPopUp";
 // import { WelcomePopupProvider } from "../components/providers/WelcomePopupProvider";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -92,12 +94,14 @@ return (
   <title>Gadget Cheap</title>
 </head>
 
-      <body className={inter.className} suppressHydrationWarning>
+      <body style={{background: "#f3f4f6"}} className={inter.className} suppressHydrationWarning>
         <ClientProviders >
           <Suspense fallback={null}>
             <Header />
           </Suspense>
           <WelcomePopupProvider>{children}</WelcomePopupProvider>
+           <ScrollToTop />
+           <SignInPopUp></SignInPopUp>
           <Footer />
         </ClientProviders>
       </body>

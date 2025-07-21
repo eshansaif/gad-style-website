@@ -65,7 +65,7 @@ export default function EventSection() {
       id: 5,
       title: "Trendy Watches",
       subtitle: "Timepieces",
-      image: "/p-9 .jpg",
+      image: "/p-9.jpg",
       originalPrice: "$199.99",
       salePrice: "$89.99",
       discount: "55% OFF",
@@ -92,7 +92,7 @@ export default function EventSection() {
       id: 8,
       title: "Tech Bundles",
       subtitle: "Gadget Kits",
-      image: "/p-11.jpg",
+      image: "/p-15.jpg",
       originalPrice: "$499.99",
       salePrice: "$349.99",
       discount: "30% OFF",
@@ -100,7 +100,7 @@ export default function EventSection() {
   ]
 
   return (
-    <section className="relative group w-full lg:w-11/12 mx-auto min-h-[60vh] overflow-hidden mt-6 lg:mt-10 lg:rounded-t-[100px]">
+    <section className="relative group w-11/12 mx-auto min-h-[60vh] overflow-hidden md:mt-6 lg:mt-10 md:rounded-[100px] rounded-3xl">
       {/* Background */}
       <div
         className="absolute inset-0"
@@ -115,7 +115,7 @@ export default function EventSection() {
       {/* Floating Elements (same as before, omitted here for brevity) */}
 
       {/* Header */}
-      <div className="relative z-10 mx-auto px-4 py-8 text-center">
+      <div className="relative z-10 mx-auto px-4 md:py-8 pt-8 text-center">
         <h1 className="text-5xl font-black">
           <span className="bg-gradient-to-r from-blue-700 via-red-400 to-yellow-400 bg-clip-text text-transparent" style={{ fontFamily: '"Pacifico", cursive' }}>
             Summer
@@ -140,59 +140,60 @@ export default function EventSection() {
       <div className="relative xl:w-6xl mx-auto w-11/12 py-6 z-10">
         {/* Navigation Buttons */}
         <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 left-2 lg:-left-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="swiper-button-prev-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
+          <div className="swiper-button-prev-custom p-2 rounded-full border border-white backdrop-blur-sm shadow-md hover:scale-110 transition">
+            <ChevronLeft className="w-6 h-6 text-gray-100" />
           </div>
         </div>
         <div className="absolute cursor-pointer top-1/2 -translate-y-1/2 right-2 lg:-right-16 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="swiper-button-next-custom p-2 rounded-full bg-white shadow-md hover:scale-110 transition">
-            <ChevronRight className="w-6 h-6 text-gray-700" />
+          <div className="swiper-button-next-custom p-2 rounded-full border-white border backdrop-blur-sm shadow-md hover:scale-110 transition">
+            <ChevronRight className="w-6 h-6 text-gray-100" />
           </div>
         </div>
 
         <Swiper
-          modules={[Navigation, Autoplay]}
-          spaceBetween={25}
-          slidesPerView={4}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 4 },
-          }}
-          navigation={{
-            nextEl: ".swiper-button-next-custom",
-            prevEl: ".swiper-button-prev-custom",
-          }}
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          loop
-        >
-          {products.map((product) => (
-            <SwiperSlide key={product.id}>
-              <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 h-80">
-                <div className="relative h-52 overflow-hidden">
-                  <Image
-                    fill
-                    src={product.image}
-                    alt={product.title}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-                <div className="p-3">
-                  <h3 className="font-semibold text-lg text-gray-900 mb-1">{product.title}</h3>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl font-bold text-gray-900">{product.salePrice}</span>
-                    <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
-                  </div>
-                  <div className="text-xs text-pink-600 font-bold">{product.discount}</div>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+  modules={[Navigation, Autoplay]}
+  spaceBetween={25}
+  breakpoints={{
+    0: { slidesPerView: 2 },
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 4 },
+  }}
+  navigation={{
+    nextEl: ".swiper-button-next-custom",
+    prevEl: ".swiper-button-prev-custom",
+  }}
+  autoplay={{ delay: 4000, disableOnInteraction: false }}
+  loop
+>
+  {products.map((product) => (
+    <SwiperSlide key={product.id}>
+      <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden transition-all duration-300 xl:h-80 lg:h-64 h-52">
+        <div className="relative xl:h-56 md:h-40 h-28 overflow-hidden">
+          <Image
+            fill
+            src={product.image}
+            alt={product.title}
+            className="object-cover w-full h-full"
+          />
+        </div>
+        <div className="p-3 pt-1">
+          <h3 className="font-semibold text-lg text-gray-900 mb-1">{product.title}</h3>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-xl font-bold text-gray-900">{product.salePrice}</span>
+            <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
+          </div>
+          <div className="text-xs text-pink-600 font-bold">{product.discount}</div>
+        </div>
+      </div>
+    </SwiperSlide>
+  ))}
+</Swiper>
+
       </div>
 
       {/* CTA Button */}
       <div className="text-center z-10 relative mt-4 mb-10 flex flex-col justify-center items-center ">
-        <button className="flex justify-center items-center bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-cyan-400 hover:to-blue-500 text-white text-lg px-16 py-3 rounded-full shadow-xl hover:tracking-wider transition-all duration-700">
+        <button className="flex justify-center items-center bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-cyan-400 hover:to-blue-500 text-white text-lg md:px-16 px-24 py-3 rounded-full shadow-xl hover:tracking-wider transition-all duration-700">
           UP TO 70% OFF <ArrowRight className="w-5 h-5 ml-2 text-cyan-200" />
         </button>
       </div>

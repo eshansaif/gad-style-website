@@ -18,6 +18,7 @@
 // import Feature from "@/src/components/layout/Feature"
 
 import BannerSection from "@/components/BannerSection"
+import BannerMobile from "@/components/BannerMobile"
 import BigSave from "@/components/BigSave"
 import Categories from "@/components/Categories"
 import EventSection from "@/components/EventSection"
@@ -56,11 +57,17 @@ export default async function HomePage() {
       </Suspense>
       {/* Categories Section */}
       <Categories />
+      <div className="md:hidden block">
+        <EventSection />
+      </div>
       <NewArrival  newArrivals={newArrivals}></NewArrival>
       <BannerSection bannerData={bannerData}></BannerSection>
-      <BigSave></BigSave>
-      <EventSection />
       <FlashDeals />
+     <BannerMobile bannerData={bannerData}></BannerMobile>
+      <div className="hidden md:block">
+        <EventSection />
+      </div>
+      <BigSave></BigSave>
       <InfiniteProducts />
       <Feature></Feature>
       {/* Featured Products with Suspense */}
