@@ -3,11 +3,13 @@ import { productsApi } from "./services/productsApi";
 import { slidersApi } from "./services/slidersApi"; // ✅ import the sliders API
 import cartReducer from "./slices/cartSlice";
 import authReducer from "./slices/authSlice";
+import wishlistReducer from "./slices/wishlistSlice";
 
 export const store = configureStore({
   reducer: {
     cart: cartReducer,
     auth: authReducer,
+    wishlist: wishlistReducer, // ✅ add the wishlist reducer
     [productsApi.reducerPath]: productsApi.reducer,
     [slidersApi.reducerPath]: slidersApi.reducer, // ✅ add the reducer
   },
