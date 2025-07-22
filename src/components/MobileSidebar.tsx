@@ -42,12 +42,12 @@ const MobileSidebar = ({isSidebarOpen, toggleSidebar, categoriesData}) => {
                   <House className="mr-2" size={20} color="gray"></House>
                 Home
                 </h3>
-                  <h3 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                  <h3 className="text-base font-bold flex items-center space-x-2 text-gray-800 mt-4">
                   <NotebookPen className="mr-2" size={20} color="gray"></NotebookPen>
                 All Categories
                 </h3>
 
-                <ul className="space-y-1.5  overflow-y-auto ml-4">
+                <ul className="overflow-y-auto ml-5">
                   {categoriesData?.map((item, idx) => (
                     <Link
                       key={idx}
@@ -55,10 +55,10 @@ const MobileSidebar = ({isSidebarOpen, toggleSidebar, categoriesData}) => {
                       href={`/category/${encodeURIComponent(item?.category_id)}?category=${encodeURIComponent(
                         item?.name,
                       )}&total=${encodeURIComponent(item?.product_count)}`}
-                      className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50"
+                      className="block p-2 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-800 group-hover:text-white font-medium transition-colors duration-300 text-sm">
+                        <span className="text-slate-900 group-hover:text-white font-medium transition-colors duration-300 text-sm">
                           {item.name}
                         </span>
                         <span className="text-xs  text-slate-800 group-hover:text-black transition-all duration-300">
@@ -71,14 +71,14 @@ const MobileSidebar = ({isSidebarOpen, toggleSidebar, categoriesData}) => {
               </div>
 
               <div>
-                <h4 className="text-base font-semibold mb-4 flex items-center space-x-2 text-gray-800">
+                <h4 className="text-base font-bold mb-3 flex items-center space-x-2 text-gray-800">
                   <User className="mr-2"></User>
-                  My Gad-Cheap</h4>
+                  My Panel</h4>
 
-                  <ul className="space-y-1.5  overflow-y-auto ml-4">
+                  <ul className="overflow-y-auto ml-5 space-y-1">
                     <li className="block px-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Orders</li>
-                    <li className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coupons</li>
-                    <li className="block p-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coin</li>
+                    <li className="block px-3 py-2 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coupons</li>
+                    <li className="block px-3 pb-2 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">My Coin</li>
                     <li className="block px-3 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group border border-transparent hover:border-slate-700/50">Delete My Account</li>
                   </ul>
               </div>

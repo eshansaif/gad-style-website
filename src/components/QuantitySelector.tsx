@@ -65,18 +65,18 @@ export function QuantitySelector({
 
   const sizeClasses = {
     sm: "h-8",
-    md: "h-10",
-    lg: "h-12",
+    md: "h-8",
+    lg: "h-8",
   }
 
   const buttonSizeClasses = {
     sm: "h-8 w-8",
-    md: "h-10 w-10",
-    lg: "h-12 w-12",
+    md: "h-8 w-8",
+    lg: "h-8 w-8",
   }
 
   return (
-    <div className="flex items-center border rounded-md">
+    <div className="flex items-center border rounded-sm">
       <Button
         variant="ghost"
         size="icon"
@@ -84,7 +84,7 @@ export function QuantitySelector({
         onClick={handleDecrement}
         disabled={disabled || value <= min}
       >
-        <Minus className="h-4 w-4" />
+        <Minus className="h-3 w-3" />
       </Button>
 
       <Input
@@ -92,7 +92,7 @@ export function QuantitySelector({
         value={inputValue}
         onChange={handleInputChange}
         onBlur={handleInputBlur}
-        className={`${sizeClasses[size]} w-16 text-center border-0 border-l border-r rounded-none focus-visible:ring-0`}
+        className={`${sizeClasses[size]} w-14 text-center border-0 border-l border-r rounded-none focus-visible:ring-0`}
         disabled={disabled}
       />
 

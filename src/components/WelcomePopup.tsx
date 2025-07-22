@@ -45,9 +45,9 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
         }`}
       >
         {/* Main Popup */}
-        <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl">
+        <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl md:w-full w-10/12 mx-auto">
           {/* Header Section */}
-          <div className="relative bg-gradient-to-r from-gray-800 via-gray-900 to-black px-8 py-8 text-center overflow-hidden">
+          <div className="relative bg-gradient-to-r from-gray-800 via-gray-900 to-black md:px-8 px-5 py-8 text-center overflow-hidden">
             {/* Sparkle Effects */}
             <div className="absolute top-4 left-6">
               <Sparkles className="w-4 h-4 text-blue-600 animate-pulse" />
@@ -120,7 +120,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
         </div>
 
         {/* Floating Gift Icon */}
-        <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+        <div className="absolute hidden md:flex -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-full  items-center justify-center shadow-lg animate-bounce">
           <Gift className="w-6 h-6 text-white" />
         </div>
       </div>

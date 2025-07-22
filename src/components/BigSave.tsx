@@ -333,13 +333,6 @@ export default function BigSave() {
               ))}
             </Swiper>
 
-            {/* Mobile scroll indicator */}
-            <div className="flex justify-center mt-4 sm:hidden">
-              <div className="flex items-center gap-1 text-xs text-gray-500">
-                <span>Swipe to see more</span>
-                <ChevronRight size={12} />
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -171,7 +171,7 @@ export default function FlashDeals() {
   }, []);
 
   return (
-    <div className="w-full md:bg-gray-50 text-[#fc3450] py-4 sm:py-6 mt-4 sm:mt-5">
+    <div className="w-full md:bg-gray-50 text-[#fc3450] py-4 sm:py-6 md:mt-5">
       <div className="w-11/12 mx-auto">
         <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
           {/* Flash Deals Sidebar */}
@@ -336,13 +336,6 @@ export default function FlashDeals() {
               ))}
             </Swiper>
 
-            {/* Mobile scroll indicator */}
-            <div className="flex justify-center mt-4 sm:hidden">
-              <div className="flex items-center gap-1 text-xs text-gray-500">
-                <span>Swipe to see more</span>
-                <ChevronRight size={12} />
-              </div>
-            </div>
           </div>
         </div>
       </div>
