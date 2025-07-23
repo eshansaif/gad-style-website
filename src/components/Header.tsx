@@ -1061,7 +1061,7 @@ export function Header() {
                 </Link>
 
                 {/* Cart */}
-                <Link href="/cart" className="relative group">
+                <Link href="#" className="relative group">
                   <div className="flex items-center gap-1.5 p-2.5 rounded-xl transition-all duration-300 hover:border-slate-600/50">
                     <div className="relative">
                       <ShoppingBag

@@ -53,7 +53,7 @@ export default function ProductCard({
 
         {/* Product Details */}
         <div className="p-3">
-          <h3 className="text-sm open-sans font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
+          <h3 className="text-sm truncate open-sans font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
             {product.title}
           </h3>
           <div className="flex items-center gap-2">

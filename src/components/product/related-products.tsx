@@ -1,0 +1,84 @@
+"use client"
+import { memo } from "react"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { formatPrice } from "@/lib/utils"
+import type { RelatedProduct } from "@/types/product-type"
+import Image from "next/image"
+import ProductCard from "../ProductCard"
+
+interface RelatedProductsProps {
+  products: RelatedProduct[]
+  title: string
+  onWishlistToggle: (productId: string) => void
+  wishlist: Set<string>
+}
+
+export const RelatedProducts = memo(function RelatedProducts({
+  products,
+  title,
+  onWishlistToggle,
+  wishlist,
+}: RelatedProductsProps) {
+  return (
+    <div className="mb-8">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
+        <div className="flex gap-2">
+          <Button variant="outline" size="icon" className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="icon" className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50">
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 gap-x-10">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={{
+              id: product.id,
+              title: product.name,
+              image: product.image,
+              price: product.price,
+              originalPrice: product.originalPrice,
+            }}
+            isWishlisted={wishlist.has(product.id)}
+            onWishlistToggle={onWishlistToggle}
+          />
+        ))}
+      </div>
+    </div>
+  )
+})
+
+
+export const YouMayLike = memo(function YouMayLike({
+  products,
+  onWishlistToggle,
+  wishlist,
+}: Omit<RelatedProductsProps, "title">) {
+  return (
+    <div className="mb-8">
+      <h2 className="text-xl font-bold mb-4 text-gray-900">You May Also Like</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        {products.slice(0, 50).map((product) => (
+          <ProductCard
+            key={`like-${product.id}`}
+            product={{
+              id: product.id,
+              title: product.name,
+              image: product.image,
+              price: product.price,
+              originalPrice: product.originalPrice,
+            }}
+            isWishlisted={wishlist.has(product.id)}
+            onWishlistToggle={onWishlistToggle}
+          />
+        ))}
+      </div>
+    </div>
+  )
+})
