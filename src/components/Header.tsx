@@ -1323,9 +1323,9 @@ export function Header() {
       )}
 
       {/* Bottom Navbar - Always visible on mobile with smaller height */}
-      {/* <div className={`col-span-full ${!showUserDropdown && !focused && !keyword ? "relative isolate z-[9999]" : "z-[9999]" } `}>
+      <div className={`col-span-full hidden md:block transition relative bottom-2 ${!showUserDropdown && !focused && !keyword ? " isolate z-[9999]" : "z-[9999]bottom-2 relative" } `}>
         <BottomNavbar data={categoriesData} user={session?.user} />
-      </div> */}
+      </div>
     </div>
   )
 }

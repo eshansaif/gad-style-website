@@ -60,15 +60,43 @@ export const YouMayLike = memo(function YouMayLike({
   onWishlistToggle,
   wishlist,
 }: Omit<RelatedProductsProps, "title">) {
+  // Function to create infinite loop of products and show only 50
+  const getInfiniteProducts = () => {
+    if (products.length === 0) return []
+
+    // If products length is greater than 20, show in loop
+    if (products.length > 20) {
+      const infiniteProducts = []
+      for (let i = 0; i < 50; i++) {
+        const productIndex = i % products.length
+        const product = products[productIndex]
+        infiniteProducts.push({
+          ...product,
+          // Create unique key for React while keeping original id for wishlist
+          uniqueKey: `${product.id}-${i}`,
+        })
+      }
+      return infiniteProducts
+    } else {
+      // If products length is 20 or less, show default products (no loop)
+      return products.slice(0, 50).map((product, index) => ({
+        ...product,
+        uniqueKey: `${product.id}-${index}`,
+      }))
+    }
+  }
+
+  const displayProducts = getInfiniteProducts()
+
   return (
     <div className="mb-8">
       <h2 className="text-xl font-bold mb-4 text-gray-900">You May Also Like</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-        {products.slice(0, 50).map((product) => (
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 gap-x-10">
+        {displayProducts.map((product) => (
           <ProductCard
-            key={`like-${product.id}`}
+            key={product.uniqueKey}
             product={{
-              id: product.id,
+              id: product.id, // Keep original id for wishlist functionality
               title: product.name,
               image: product.image,
               price: product.price,

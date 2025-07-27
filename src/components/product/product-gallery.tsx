@@ -125,14 +125,7 @@ export const ProductGallery = memo(function ProductGallery({
   )}
 
   <div className="absolute top-4 right-4 flex gap-2">
-    <button
-      onClick={onWishlistToggle}
-      className={`h-10 w-10 cursor-pointer transition-all ${
-        isInWishlist ? "text-red-500 border-red-200" : "hover:text-red-500"
-      }`}
-    >
-      <Heart className={`h-5 w-5 ${isInWishlist ? "fill-current" : ""}`} />
-    </button>
+    
     <button onClick={onShare} className="h-10 w-10 cursor-pointer">
       <Share2 className="h-5 w-5" />
     </button>
@@ -157,15 +150,15 @@ export const ProductGallery = memo(function ProductGallery({
               -{discountPercentage}% OFF
             </Badge>
           )}
-          <div className="absolute top-4 right-4 flex gap-2">
-            <button
+          <div className="absolute top-4 right-2 flex gap-2">
+            {/* <button
               onClick={onWishlistToggle}
               className={`h-10 w-10 transition-all ${
                 isInWishlist ? "text-red-500 border-red-200" : "hover:text-red-500"
               }`}
             >
               <Heart className={`h-5 w-5 ${isInWishlist ? "fill-current" : ""}`} />
-            </button>
+            </button> */}
             <button onClick={onShare} className="h-10 w-10">
               <Share2 className="h-5 w-5" />
             </button>

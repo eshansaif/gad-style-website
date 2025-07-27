@@ -54,6 +54,7 @@ import { Suspense } from "react";
 import ScrollToTop from "@/components/ScrollToTop";
 import SignInPopUp from "@/components/SignInPopUp";
 // import { WelcomePopupProvider } from "../components/providers/WelcomePopupProvider";
+import "yet-another-react-lightbox/styles.css";
 
 const inter = Inter({ subsets: ["latin"] });
 

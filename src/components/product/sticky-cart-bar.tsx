@@ -28,8 +28,8 @@ export const StickyCartBar = memo(function StickyCartBar({
   if (!show) return null
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-lg backdrop-blur-sm">
-      <div className="mx-auto px-4 py-3">
+    <div className="fixed md:top-20 top-12 left-0 right-0 z-[9999] bg-white border-b shadow-lg backdrop-blur-sm">
+      <div className="mx-auto px-4 py-2 pt-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
@@ -40,24 +40,24 @@ export const StickyCartBar = memo(function StickyCartBar({
               className="rounded-lg object-cover border"
             />
             <div>
-              <h3 className="font-medium text-sm text-gray-900">{product.name}</h3>
-              <p className="text-sm text-gray-600">Total: {formatPrice(totalPrice)}</p>
+              <h3 className="font-medium md:text-base text-xs text-gray-900 truncate">{product.name}</h3>
+              <p className="md:text-base text-xs text-gray-600">{formatPrice(totalPrice)}</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <Button
+          <div className="flex md:flex-row flex-col items-center md:gap-3 gap-2">
+            <button
               onClick={onBuyNow}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium px-6 shadow-lg"
+              className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white font-medium px-6 md:rounded-sm rounded-xs py-0.5 text-xs md:text-base shadow-lg open-sans md:py-1.5 md:px-8"
             >
               Buy Now
-            </Button>
-            <Button
+            </button>
+            <button
               onClick={onAddToCart}
-              variant="outline"
-              className="border-blue-200 text-blue-600 hover:bg-blue-50 bg-transparent"
+              
+              className="border-blue-800 text-blue-800 rounded-xs text-xs py-0.5 border px-4 md:px-6 md:py-1.5 md:rounded-sm open-sans bg-transparent md:text-base"
             >
               Add to Cart
-            </Button>
+            </button>
           </div>
         </div>
       </div>

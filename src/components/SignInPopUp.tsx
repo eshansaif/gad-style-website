@@ -23,7 +23,7 @@ const SignInPopUp = () => {
     <div className="fixed bottom-5 w-11/12 rounded-md mx-auto left-0 right-0 z-50 bg-white shadow-md flex items-center justify-between p-4 border-t md:hidden">
       <p className="text-sm font-medium">Sign in for the best experience</p>
       <div className="flex items-center gap-2">
-        <button className="bg-black text-blue-100 text-xs px-4 py-1 rounded-full font-semibold">
+        <button className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-blue-100 text-xs px-4 py-1 rounded-full font-semibold">
           Sign In
         </button>
         <button onClick={handleClose}>

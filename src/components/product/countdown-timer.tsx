@@ -34,7 +34,7 @@ export const CountdownTimer = memo(function CountdownTimer({ className }: Countd
 
   return (
     <div
-      className={`bg-[linear-gradient(327deg,rgba(31,75,255,1)_0%,rgba(84,150,255,1)_75%,#00CEFC_100%)] text-white px-4 py-2 flex justify-between items-center text-sm font-medium mb-4 ${className}`}
+      className={`bg-[linear-gradient(327deg,rgba(31,75,255,1)_0%,rgba(84,150,255,1)_75%,#00CEFC_100%)] text-white pl-3 pr-4 py-2 flex justify-between items-center text-sm font-medium mb-4 ${className}`}
     >
       <span className="font-bold italic tracking-wider flex items-center gap-1"><MdElectricBolt className="animate-pulse" size={18}></MdElectricBolt> SuperDeals</span>
       <div className="text-xs flex justify-center items-center gap-2">

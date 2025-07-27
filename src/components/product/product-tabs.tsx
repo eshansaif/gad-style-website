@@ -7,8 +7,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { CheckCircle, Star, Truck, Package, RotateCcw, AlertCircle, Zap } from "lucide-react"
+import { CheckCircle, Star, Truck, Package, RotateCcw, AlertCircle, Zap, LucidePenLine, Cpu } from "lucide-react"
 import { ProductData, ReviewData } from "@/types/product-type"
+import ProductGallery from "./ProductGallery"
 
 interface ProductTabsProps {
   product: ProductData
@@ -18,32 +19,35 @@ interface ProductTabsProps {
 export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: ProductTabsProps) {
   return (
     <Tabs defaultValue="description" className="my-8">
-      <TabsList className="grid w-full grid-cols-4 bg-transparent">
-        <TabsTrigger
-          value="description"
-          className="data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer py-2"
-        >
-          Description
-        </TabsTrigger>
-        <TabsTrigger
-          value="specifications"
-          className="data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full py-2 font-medium transition-all duration-400 cursor-pointer"
-        >
-          Specifications
-        </TabsTrigger>
-        <TabsTrigger
-          value="reviews"
-          className="data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full py-2 font-medium transition-all duration-400 cursor-pointer"
-        >
-          Reviews
-        </TabsTrigger>
-        <TabsTrigger
-          value="shipping"
-          className="data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full py-2 font-medium transition-all duration-400 cursor-pointer"
-        >
-          Shipping
-        </TabsTrigger>
-      </TabsList>
+      <TabsList
+  className="w-full flex overflow-x-auto gap-2 bg-transparent no-scrollbar px-1"
+>
+  <TabsTrigger
+    value="description"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+  >
+    Description
+  </TabsTrigger>
+  <TabsTrigger
+    value="specifications"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+  >
+    Specifications
+  </TabsTrigger>
+  <TabsTrigger
+    value="reviews"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+  >
+    Reviews
+  </TabsTrigger>
+  <TabsTrigger
+    value="shipping"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+  >
+    Shipping
+  </TabsTrigger>
+</TabsList>
+
 
       <TabsContent value="description" className="mt-6">
         <Card className="bg-white border border-gray-200 shadow-sm">
@@ -51,13 +55,31 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
             <CardTitle className="text-xl text-gray-900">Product Description</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            {/* <p className="text-gray-700 leading-relaxed">{product.description}</p> */}
-            <div
+            <p className="text-gray-700 leading-relaxed">{product.description.desc}</p>
+
+            {/* <div className="grid grid-cols-3" >
+          {product.description.images.map((image, index) => (
+                        
+                            <Image
+                            key={index}
+                            src={image || "/placeholder.svg"}
+                            alt={`desc-img`}
+                            width={100}
+                            height={100}
+                            className="object-cover"
+                          />
+                          
+                        ))}
+                        </div> */}
+                        <ProductGallery images={product.description.images} />
+
+            {/* <Image alt="desc-img" fill src={product.description.img1}></Image> */}
+            {/* <div
                   className="text-gray-600 mb-4"
                   dangerouslySetInnerHTML={{
                     __html: (product.description),
                   }}
-                />
+                /> */}
             <div>
               <h4 className="font-semibold mb-4 text-gray-900">Key Features & Benefits</h4>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -73,32 +95,39 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
         </Card>
       </TabsContent>
 
-      <TabsContent value="specifications" className="mt-6">
-        <Card className="bg-white border border-gray-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-gray-900">Technical Specifications</CardTitle>
+       <TabsContent value="specifications" className="mt-6">
+        <Card className="bg-white border border-gray-100">
+          <CardHeader className="pb-6">
+            <CardTitle className="text-xl font-medium text-gray-900">Technical Specifications</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {product.specifications.map((category, categoryIndex) => (
-                <div key={categoryIndex}>
-                  <h4 className="font-semibold text-lg mb-4 text-gray-900 border-b border-gray-200 pb-2">
-                    {category.category}
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {category.items.map((spec, specIndex) => (
-                      <div
-                        key={specIndex}
-                        className="flex justify-between items-center py-3 px-4 bg-gray-50 rounded-lg border border-gray-100"
-                      >
-                        <span className="font-medium text-sm text-gray-900">{spec.name}</span>
-                        <span className="text-sm text-gray-600 font-medium">{spec.value}</span>
-                      </div>
-                    ))}
-                  </div>
+
+          <CardContent className="space-y-8">
+            {product.specifications.map((category, categoryIndex) => (
+              <div key={categoryIndex}>
+                <div className="flex items-center gap-2 mb-4">
+                  {/* <div className="text-blue-600">{category.icon}</div> */}
+                  <h4 className="font-semibold text-lg text-gray-900">{category.category}</h4>
                 </div>
-              ))}
-            </div>
+
+                <div className="space-y-3">
+                  {category.items.map((spec, specIndex) => (
+                    <div
+                      key={specIndex}
+                      className="flex items-center justify-between rounded-lg py-2 transition-colors duration-200"
+                    >
+                      <span className="text-sm font-medium text-gray-700">{spec.name}</span>
+                      <Badge variant="outline" className="bg-white border-cyan-200 text-cyan-700 font-normal">
+                        {spec.value}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+
+                {categoryIndex < product.specifications.length - 1 && (
+                  <div className="border-b border-gray-100 mt-6"></div>
+                )}
+              </div>
+            ))}
           </CardContent>
         </Card>
       </TabsContent>
@@ -106,7 +135,13 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
       <TabsContent value="reviews" className="mt-6">
         <Card className="bg-white border border-gray-200 shadow-sm">
           <CardHeader>
-            <CardTitle className="text-center text-2xl font-bold text-gray-900">Customer Reviews</CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-start text-2xl font-bold text-gray-900">Customer Reviews</CardTitle>
+            <button className=" text-blue-800 flex items-center gap-2 text-sm font-semibold cursor-pointer">
+              <LucidePenLine size={20}></LucidePenLine>
+                    Write a Review
+                  </button>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col lg:flex-row gap-8 mb-8">
@@ -148,12 +183,7 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
                 </div>
               </div>
               <div className="lg:w-2/3">
-                <div className="flex justify-between items-center mb-4">
-                  <p className="text-gray-600">Showing 1 - 2 of {reviewsData.totalReviews} reviews</p>
-                  <Button className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg">
-                    Write a Review
-                  </Button>
-                </div>
+                
                 <div className="space-y-6">
                   {reviewsData.reviews.map((review) => (
                     <div key={review.id} className="border-b border-gray-200 pb-6">
@@ -207,6 +237,10 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
                       </div>
                     </div>
                   ))}
+                </div>
+                <div className="flex text-xs font-semibold items-center mb-4 justify-end mt-2">
+                  <p className="text-gray-600">Showing 1 - 2 of {reviewsData.totalReviews} reviews</p>
+                  
                 </div>
               </div>
             </div>

@@ -152,7 +152,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             <div className="md:bg-white md:border relative rounded-lg md:shadow-md flex flex-col w-full group">
               <div className="flex md:items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-base md:text-lg md:px-3 pb-4 rounded-t-lg pt-2">
                 <div className="flex items-start flex-col">
-                  <span>New User, UP TO <span className="text-blue-500 font-bold">90% Off</span> </span>
+                  <span className="font-medium">New User, Up To <span className="text-blue-500 font-bold md:text-white">90%</span> Off</span>
                   <p className="text-xs font-normal block md:hidden">
                     Lowest price item, free shipping
                   </p>
