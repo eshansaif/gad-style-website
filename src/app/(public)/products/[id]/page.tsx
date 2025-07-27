@@ -19,7 +19,6 @@ import {
   YouMayLike,
 } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
-import { ScrollToTop } from "@/components/product/scroll-to-top";
 import ProductDes from "@/components/product/product-desc";
 
 export default function ProductDetailsPage() {
@@ -206,6 +205,7 @@ export default function ProductDetailsPage() {
               ? handleBuyNowWithBundles
               : () => handleBuyNow(productData, quantity)
           }
+          inCart={inCart}
           onAddToCart={
             selectedBundles.length > 0
               ? handleAddToCartWithBundles
@@ -289,7 +289,6 @@ export default function ProductDetailsPage() {
           {/* <BrandInfo brand={productData.brand} /> */}
         </div>
 
-        <ScrollToTop />
       </div>
     </>
   );

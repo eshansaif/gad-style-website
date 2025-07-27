@@ -34,7 +34,7 @@ export const RelatedProducts = memo(function RelatedProducts({
           </Button>
         </div>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 gap-x-10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 gap-x-6 md:gap-x-10">
         {products.map((product) => (
           <ProductCard
             key={product.id}
@@ -89,7 +89,7 @@ export const YouMayLike = memo(function YouMayLike({
   const displayProducts = getInfiniteProducts()
 
   return (
-    <div className="mb-8">
+    <div className="mb-8 mt-16 md:mt-0">
       <h2 className="text-xl font-bold mb-4 text-gray-900">You May Also Like</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 gap-x-10">
         {displayProducts.map((product) => (

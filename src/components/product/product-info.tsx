@@ -221,7 +221,7 @@ export const ProductInfo = memo(function ProductInfo({
           {inCart ? `Added (${cartItemQuantity})` : "Add to Cart"}
         </Button>
         <Button
-          onClick={onBuyNow}
+          // onClick={onBuyNow}
           disabled={product.inventory.status === "out_of_stock"}
           variant="outline"
           className="flex-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white cursor-pointer shadow-lg hover:shadow-xl transition-all duration-200 rounded-sm hover:text-white"

@@ -49,7 +49,7 @@ const [isExpanded, setIsExpanded] = useState(false);
 
       <div className="relative z-10">
         {/* Main Content */}
-        <div className="mx-auto w-11/12 pt-14 md:pb-5">
+        <div className="mx-auto w-10/12 pt-14 md:pb-5">
           {/* Header Section */}
           <div className="md:mb-10 md:text-start text-center">
       <h3 className="text-xl lg:text-2xl font-semibold mb-6">

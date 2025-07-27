@@ -208,24 +208,33 @@ export const BundleProducts = memo(function BundleProducts({
         <div className="w-full xl:w-72 2xl:w-80 bg-gray-50 rounded-lg p-3 sm:p-4 lg:p-6 relative">
           <div className="space-y-3 sm:space-y-4">
             <div className="space-y-3 sm:space-y-4">
-              <h4 className="font-semibold text-gray-900 mb-2 sm:mb-3 text-sm sm:text-base">Selected Items:</h4>
+  <h4 className="font-semibold text-gray-900 mb-2 sm:mb-3 text-sm sm:text-base">
+    Selected Items:
+  </h4>
 
-              {/* Main Product */}
-              <div className="flex justify-between items-center text-xs sm:text-sm gap-2">
-                <span className="line-clamp-1 text-ellipsis flex-1 pr-2">{product.name}</span>
-                <span className="font-semibold whitespace-nowrap">{formatPrice(product.pricing.current)}</span>
-              </div>
+  {/* Scrollable product list */}
+  <div className="max-h-40 overflow-y-auto space-y-2.5 pr-1">
+    {/* Main Product */}
+    <div className="flex justify-between items-center text-xs sm:text-sm gap-2">
+      <span className="line-clamp-1 text-ellipsis flex-1 pr-2">{product.name}</span>
+      <span className="font-semibold whitespace-nowrap">{formatPrice(product.pricing.current)}</span>
+    </div>
 
-              {/* Bundle Products */}
-              {bundles
-                .filter((bundle) => selectedBundles.includes(bundle.id))
-                .map((bundle) => (
-                  <div key={bundle.id} className="flex justify-between items-center text-xs sm:text-sm gap-2">
-                    <span className="flex-1 pr-2 line-clamp-1 text-ellipsis">{bundle.name}</span>
-                    <span className="font-semibold whitespace-nowrap">{formatPrice(bundle.price)}</span>
-                  </div>
-                ))}
-            </div>
+    {/* Bundle Products */}
+    {bundles
+      .filter((bundle) => selectedBundles.includes(bundle.id))
+      .map((bundle) => (
+        <div
+          key={bundle.id}
+          className="flex justify-between items-center text-xs sm:text-sm gap-2"
+        >
+          <span className="flex-1 pr-2 line-clamp-1 text-ellipsis">{bundle.name}</span>
+          <span className="font-semibold whitespace-nowrap">{formatPrice(bundle.price)}</span>
+        </div>
+      ))}
+  </div>
+</div>
+
 
             {/* Savings Display */}
             {/* {totalSavings > 0 && (
@@ -239,13 +248,13 @@ export const BundleProducts = memo(function BundleProducts({
 
             {/* Total */}
             <div className="border-t  md:absolute bottom-3 flex justify-between flex-col md:w-10/12 pt-3 md:pt-0">
-              <div className="flex justify-between items-center mb-3 sm:mb-4t">
+              <div className="flex justify-between items-center mb-2">
                 <span className="font-semibold text-sm sm:text-base">Total:</span>
                 <span className="text-lg sm:text-xl font-bold text-gray-900">{formatPrice(totalPrice)}</span>
               </div>
 
               <button
-                className="w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white font-semibold py-2.5 sm:py-3 text-xs sm:text-sm rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
+                className="w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white font-semibold py-2 text-xs sm:text-sm rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
                 disabled={selectedCount === 0}
               >
                 Add selected to cart ({selectedCount})

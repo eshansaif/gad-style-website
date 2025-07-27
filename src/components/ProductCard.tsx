@@ -16,7 +16,7 @@ export default function ProductCard({
 
   return (
     <Link href={`/products/${product.id}`}>
-      <div className="flex-shrink-0 xl:w-52 lg:w-48 md:w-44 w-44 bg-white rounded-lg shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
+      <div className="flex-shrink-0 xl:w-52 lg:w-48 md:w-44 w-40 bg-white rounded-md shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
         {/* Wishlist Icon */}
         <div className="absolute top-2 right-2 z-10">
           <Button
@@ -57,11 +57,11 @@ export default function ProductCard({
             {product.title}
           </h3>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-gray-900">
+            <span className="md:text-lg text-sm font-bold text-gray-900">
               ${product.price.toFixed(2)}
             </span>
             {product.originalPrice > product.price && (
-              <span className="text-sm text-gray-500 line-through">
+              <span className="md:text-sm text-xs text-gray-500 line-through">
                 ${product.originalPrice.toFixed(2)}
               </span>
             )}

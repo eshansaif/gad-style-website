@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   title: "Gadget Cheap",
   description: "A modern e-commerce application built with Next.js 15",
   icons: {
-    icon: "/favicon.ico", // or "/favicon.png" or ".svg"
+    icon: "/logo.png",
   },
 };
 
@@ -87,10 +87,10 @@ return (
 
       
       <head>
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
+  <link rel="icon" type="image/png" href="/logo.png" sizes="32x32" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
+  <link rel="icon" sizes="32x32" href="/logo.png" />
   <meta name="theme-color" content="#ffffff" />
   <title>Gadget Cheap</title>
 </head>

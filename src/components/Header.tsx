@@ -1164,16 +1164,16 @@ export function Header() {
                     <div className="relative">
                       <ShoppingBag
                         size={28}
-                        className="text-slate-200 group-hover:text-emerald-400 transition-colors duration-300"
+                        className="text-slate-200 group-hover:text-cyan-400 transition-colors duration-300"
                       />
                       {cartItemCount > 0 && (
-                        <span className="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold shadow-lg animate-pulse border border-blue-400/30">
+                        <span className="absolute -top-1.5 -right-1.5 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] rounded-full h-4 w-4 flex items-center justify-center font-semibold shadow-lg border border-blue-400/30">
                           {cartItemCount > 99 ? "99+" : cartItemCount}
                         </span>
                       )}
                     </div>
 
-                    <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400 transition-colors duration-300">
+                    <span className="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors duration-300">
                       <span className="hidden xl:inline">Cart</span>
                       <span className="xl:hidden">
                         {cartItemCount > 99 ? "99+" : cartItemCount}

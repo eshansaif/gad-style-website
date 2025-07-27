@@ -12,11 +12,11 @@ const ProductDes = () => {
         <div className='md:space-y-5 space-y-4 poppins'>
             <div className="grid grid-cols-3 items-center pt-3">
 
-       <button className="text-xs md:text-sm text-slate-900/90   hover:text-black transition cursor-pointer flex items-center gap-1"><CircleCheckBig size={15}></CircleCheckBig>Warrenty Privacy</button>
-       <button className="text-xs md:text-sm text-slate-900/90   hover:text-black transition cursor-pointer flex items-center gap-1"><Undo2 size={18}></Undo2> Delivery Return</button>
+       <button className="text-xs md:text-sm text-slate-900/90 font-medium hover:text-black transition cursor-pointer flex items-center gap-1"><CircleCheckBig size={15}></CircleCheckBig>Warrenty Privacy</button>
+       <button className="text-xs md:text-sm text-slate-900/90 font-medium hover:text-black transition cursor-pointer flex items-center gap-1"><Undo2 size={18}></Undo2> Delivery Return</button>
        <button
         onClick={() => setOpen(true)}
-        className="text-xs md:text-sm text-slate-900/90   hover:text-black transition cursor-pointer flex items-center gap-1"
+        className="text-xs md:text-sm text-slate-900/90 font-medium hover:text-black transition cursor-pointer flex items-center gap-1"
       >
         <ShieldQuestionMark size={18} />
         Ask a Question
@@ -46,7 +46,7 @@ const ProductDes = () => {
       
         <div className='text-sm flex items-center gap-1.5 text-gray-800'>
         <h1 className='font-medium flex items-center gap-1'>
-         <TbTruckDelivery size={20}></TbTruckDelivery> Estimated delivery:</h1> <span>31 July - 01 Aug</span>
+         <TbTruckDelivery size={20}></TbTruckDelivery> Estimated delivery:</h1> <span className='font-normal'>31 July - 01 Aug</span>
       </div>
 
 
@@ -54,11 +54,11 @@ const ProductDes = () => {
      
        <div className='text-sm flex items-center gap-1.5 text-gray-800'>
         <h1 className='font-medium flex items-center gap-1'>
-         <BiCategoryAlt size={20}></BiCategoryAlt> Categoeies:</h1> <span>Earbuds</span>
+         <BiCategoryAlt size={20}></BiCategoryAlt> Categoeies:</h1> <span className='font-normal'>Earbuds</span>
       </div>
        <div className='text-sm flex items-center gap-1.5 text-gray-800'>
         <h1 className='font-medium flex items-center gap-1'>
-         <Tags size={20}></Tags>Tags:</h1> <span>Gadgets, Earbuds</span>
+         <Tags size={20}></Tags>Tags:</h1> <span className='font-normal'>Gadgets, Earbuds</span>
       </div>
     
 
