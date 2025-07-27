@@ -1,4 +1,4 @@
-import type { ProductData, RelatedProduct, ReviewData } from "@/types/product"
+import type { ProductData, RelatedProduct, ReviewData } from "@/types/product";
 
 export const productData: ProductData = {
   id: 70498,
@@ -20,12 +20,15 @@ export const productData: ProductData = {
     original: 5999,
     discount_percentage: 22,
   },
+  price: 4650,
+  original_price: 5999,
   inventory: {
     stock: 99,
     status: "in_stock",
   },
   media: {
-    featured_image: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg",
+    featured_image:
+      "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg",
     images: [
       "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg",
       "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256396.jpg",
@@ -59,15 +62,27 @@ export const productData: ProductData = {
       items: [
         { name: "Driver Size", value: "12.4mm Dynamic Driver", icon: "volume" },
         { name: "Frequency Response", value: "20Hz - 20kHz", icon: "wave" },
-        { name: "Active Noise Cancellation", value: "Up to 50dB", icon: "shield" },
+        {
+          name: "Active Noise Cancellation",
+          value: "Up to 50dB",
+          icon: "shield",
+        },
         { name: "Audio Codecs", value: "SBC, AAC, LDAC", icon: "music" },
       ],
     },
     {
       category: "Battery & Charging",
       items: [
-        { name: "Battery Life", value: "Up to 30 hours with case", icon: "battery" },
-        { name: "Fast Charging", value: "10 min = 3 hours playback", icon: "zap" },
+        {
+          name: "Battery Life",
+          value: "Up to 30 hours with case",
+          icon: "battery",
+        },
+        {
+          name: "Fast Charging",
+          value: "10 min = 3 hours playback",
+          icon: "zap",
+        },
         { name: "Charging Port", value: "USB-C", icon: "plug" },
         { name: "Wireless Charging", value: "Qi Compatible", icon: "wireless" },
       ],
@@ -77,7 +92,11 @@ export const productData: ProductData = {
       items: [
         { name: "Bluetooth Version", value: "5.3", icon: "bluetooth" },
         { name: "Connection Range", value: "Up to 10 meters", icon: "wifi" },
-        { name: "Multi-device Pairing", value: "Yes (2 devices)", icon: "smartphone" },
+        {
+          name: "Multi-device Pairing",
+          value: "Yes (2 devices)",
+          icon: "smartphone",
+        },
       ],
     },
     {
@@ -101,16 +120,14 @@ export const productData: ProductData = {
     "Transparency mode for ambient awareness",
     "Gaming mode with ultra-low latency",
   ],
-  description:
-    {
-      desc: "Dive yourself into music while listening to excellence in sound from the realme Buds Air 7 earbuds. A TWS ready to deliver awesome sound from its high-fidelity driver inside. crafted with cutting-edge technology for an unparalleled audio adventure. Has a dual device connectivity feature to keep you connected with your devices. There’s also a triple mic built-in, which lets you have quality communications. While keeping your communication precise, you also get durability against dust and water for letting yourself go into any adventure. Besides that, get revolutionary 3D spatial sound effects to create a 360° listening experience. Power through your day with longer hours of battery life, keeping your music alive for always.",
-      images: [
+  description: {
+    desc: "Dive yourself into music while listening to excellence in sound from the realme Buds Air 7 earbuds. A TWS ready to deliver awesome sound from its high-fidelity driver inside. crafted with cutting-edge technology for an unparalleled audio adventure. Has a dual device connectivity feature to keep you connected with your devices. There’s also a triple mic built-in, which lets you have quality communications. While keeping your communication precise, you also get durability against dust and water for letting yourself go into any adventure. Besides that, get revolutionary 3D spatial sound effects to create a 360° listening experience. Power through your day with longer hours of battery life, keeping your music alive for always.",
+    images: [
       "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg",
       "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256396.jpg",
       "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256432.jpg",
-      
     ],
-    },
+  },
   rating: {
     average: 4.5,
     count: 1247,
@@ -122,35 +139,47 @@ export const productData: ProductData = {
       description: "Premium wireless charging case with Qi compatibility",
       price: 1200,
       original_price: 1500,
-      image: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256946.jpg",
+      image:
+        "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256946.jpg",
       stock: 50,
     },
     {
       id: "bundle-2",
       name: "Premium Ear Tips Set",
-      description: "Memory foam ear tips for enhanced comfort and noise isolation",
+      description:
+        "Memory foam ear tips for enhanced comfort and noise isolation",
       price: 800,
       original_price: 1000,
-      image: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256922.jpg",
+      image:
+        "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256922.jpg",
       stock: 75,
     },
     {
       id: "bundle-3",
       name: "Protective Carrying Pouch",
-      description: "Durable carrying pouch with premium materials and cable management",
+      description:
+        "Durable carrying pouch with premium materials and cable management",
       price: 600,
       original_price: 800,
-      image: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256897.jpg",
+      image:
+        "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256897.jpg",
       stock: 100,
     },
   ],
   seo: {
-    meta_title: "Realme Buds Air 7 TWS Wireless Earbuds - Premium Audio Experience",
+    meta_title:
+      "Realme Buds Air 7 TWS Wireless Earbuds - Premium Audio Experience",
     meta_description:
       "Shop Realme Buds Air 7 TWS Earbuds with 50dB ANC, 30-hour battery, and premium sound quality. Free shipping and 2-year warranty.",
-    keywords: ["wireless earbuds", "noise cancellation", "bluetooth headphones", "realme audio", "tws earbuds"],
+    keywords: [
+      "wireless earbuds",
+      "noise cancellation",
+      "bluetooth headphones",
+      "realme audio",
+      "tws earbuds",
+    ],
   },
-}
+};
 
 export const relatedProducts: RelatedProduct[] = [
   {
@@ -219,7 +248,7 @@ export const relatedProducts: RelatedProduct[] = [
     stock: 20,
     discount: 22,
   },
-]
+];
 
 export const reviewsData: ReviewData = {
   averageRating: 4.75,
@@ -258,7 +287,10 @@ export const reviewsData: ReviewData = {
       helpful: 18,
       notHelpful: 1,
       verified: true,
-      images: ["/placeholder.svg?height=100&width=100", "/placeholder.svg?height=100&width=100"],
+      images: [
+        "/placeholder.svg?height=100&width=100",
+        "/placeholder.svg?height=100&width=100",
+      ],
     },
   ],
-}
+};

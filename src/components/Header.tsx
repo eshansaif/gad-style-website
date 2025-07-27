@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import Image from "next/image"
-import Link from "next/link"
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { RiMenu2Line } from "react-icons/ri";
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation";
 import {
   CircleUser,
   Heart,
@@ -33,21 +33,21 @@ import {
   Search,
   ShoppingCart,
   Trash2,
-} from "lucide-react"
-import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5"
-import { CiLocationOn, CiPhone } from "react-icons/ci"
+} from "lucide-react";
+import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5";
+import { CiLocationOn, CiPhone } from "react-icons/ci";
 // import { useSession, signOut } from "next-auth/react"
 // import { useAppSelector } from "@/src/store/hooks"
 // import { useGetProductsQuery } from "@/src/store/services/productsApi"
-import axios from "axios"
-import BottomNavbar from "./BottomNavbar"
-import { useGetNewArrivalsQuery } from "@/store/services/productsApi"
-import { useAppSelector } from "@/store/hooks"
-import TopHeader from "./TopHeader"
+import axios from "axios";
+import BottomNavbar from "./BottomNavbar";
+import { useGetNewArrivalsQuery } from "@/store/services/productsApi";
+import { useAppSelector } from "@/store/hooks";
+import TopHeader from "./TopHeader";
 import MobileSidebar from "./MobileSidebar";
 
 // Static company logo - you can replace with your actual logo
-const companyLogo = "/gadcheap [Converted].png"
+const companyLogo = "/gadcheap [Converted].png";
 const hotSearches = [
   "sunglasses",
   "sunglasses for women",
@@ -61,48 +61,48 @@ export function Header() {
   const session = {
     user: {
       name: "Mazharul Islam",
-      email: "mazhar@gmail.com"
-    }
-  }
-  const cartItemCount = useAppSelector((state) => state.cart.itemCount)
-  const [mounted, setMounted] = useState(false)
+      email: "mazhar@gmail.com",
+    },
+  };
+  const cartItemCount = useAppSelector((state) => state.cart.itemCount);
+  const [mounted, setMounted] = useState(false);
 
   // Search states - matching original functionality
-  const [keyword, setKeyword] = useState("")
-  const [searchText, setSearchText] = useState("") // Added for compatibility
-  const [searchedItem, setSearchedItem] = useState([])
-  const [showUserInfo, setShowUserInfo] = useState(false)
-  const [searchBar, setSearchBar] = useState(false)
-  const [showBar, setShowBar] = useState(false)
-  const [focused, setfocused] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
-  const [inputFocused, setInputFocused] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [showCategory, setShowCategory] = useState(false)
-  const [allProducts, setAllProducts] = useState([])
-  const [showUserDropdown, setShowUserDropdown] = useState(false)
+  const [keyword, setKeyword] = useState("");
+  const [searchText, setSearchText] = useState(""); // Added for compatibility
+  const [searchedItem, setSearchedItem] = useState([]);
+  const [showUserInfo, setShowUserInfo] = useState(false);
+  const [searchBar, setSearchBar] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+  const [focused, setfocused] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [showCategory, setShowCategory] = useState(false);
+  const [allProducts, setAllProducts] = useState([]);
+  const [showUserDropdown, setShowUserDropdown] = useState(false);
 
   // User ID constant - replace with your actual user ID
-  const userId = process.env.NEXT_PUBLIC_USER_ID || 215
+  const userId = process.env.NEXT_PUBLIC_USER_ID || 215;
 
   // Enhanced scroll states
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [showTopHeader, setShowTopHeader] = useState(true)
-  const [showBottomNavbar, setShowBottomNavbar] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
-  const [scrollDirection, setScrollDirection] = useState("up")
-  const [showPromoBanner, setShowPromoBanner] = useState(true)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [showTopHeader, setShowTopHeader] = useState(true);
+  const [showBottomNavbar, setShowBottomNavbar] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [scrollDirection, setScrollDirection] = useState("up");
+  const [showPromoBanner, setShowPromoBanner] = useState(true);
 
-  const pathname = useSearchParams()
-  const searchBarRef = useRef(null)
-  const debounceRef = useRef(null)
-  const searchInputRef = useRef(null)
-  const searchResultsRef = useRef(null)
-  const categoryRef = useRef(null)
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const pathname = useSearchParams();
+  const searchBarRef = useRef(null);
+  const debounceRef = useRef(null);
+  const searchInputRef = useRef(null);
+  const searchResultsRef = useRef(null);
+  const categoryRef = useRef(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const [open, setOpen] = useState(false);
- 
+
   const [history, setHistory] = useState<string[]>([]);
 
   useEffect(() => {
@@ -114,88 +114,101 @@ export function Header() {
 
   const saveSearch = (value: string) => {
     const existing = JSON.parse(localStorage.getItem("searchHistory") || "[]");
-    const updated = [value, ...existing.filter((item: string) => item !== value)].slice(0, 6);
+    const updated = [
+      value,
+      ...existing.filter((item: string) => item !== value),
+    ].slice(0, 6);
     localStorage.setItem("searchHistory", JSON.stringify(updated));
     setHistory(updated);
   };
 
   // Get products for search
-  const { data: products } = useGetNewArrivalsQuery()
+  const { data: products } = useGetNewArrivalsQuery();
 
   useEffect(() => {
-    setMounted(true)
+    setMounted(true);
     if (products) {
-      setAllProducts(products)
+      setAllProducts(products);
     }
-  }, [products])
+  }, [products]);
 
   // Fetch all products for search functionality
   useEffect(() => {
     axios
-      .get(`${process.env.NEXT_PUBLIC_API}/public/all-products?user_id=${userId}`)
+      .get(
+        `${process.env.NEXT_PUBLIC_API}/public/all-products?user_id=${userId}`
+      )
       .then((res) => {
-        setAllProducts(res.data.data)
+        setAllProducts(res.data.data);
       })
-      .catch((err) => console.log(err))
-  }, [])
+      .catch((err) => console.log(err));
+  }, []);
 
   // Enhanced scroll detection
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      const scrollThreshold = 60
-      const scrollDelta = 8
-      const direction = currentScrollY > lastScrollY ? "down" : "up"
+      const currentScrollY = window.scrollY;
+      const scrollThreshold = 60;
+      const scrollDelta = 8;
+      const direction = currentScrollY > lastScrollY ? "down" : "up";
 
-      setScrollDirection(direction)
-      setIsScrolled(currentScrollY > scrollThreshold)
+      setScrollDirection(direction);
+      setIsScrolled(currentScrollY > scrollThreshold);
 
       if (currentScrollY > scrollThreshold) {
-        if (direction === "down" && Math.abs(currentScrollY - lastScrollY) > scrollDelta) {
-          setShowTopHeader(false)
-          setShowBottomNavbar(false)
-        } else if (direction === "up" && Math.abs(lastScrollY - currentScrollY) > scrollDelta) {
-          setShowTopHeader(true)
-          setShowBottomNavbar(true)
+        if (
+          direction === "down" &&
+          Math.abs(currentScrollY - lastScrollY) > scrollDelta
+        ) {
+          setShowTopHeader(false);
+          setShowBottomNavbar(false);
+        } else if (
+          direction === "up" &&
+          Math.abs(lastScrollY - currentScrollY) > scrollDelta
+        ) {
+          setShowTopHeader(true);
+          setShowBottomNavbar(true);
         }
       } else {
-        setShowTopHeader(true)
-        setShowBottomNavbar(true)
+        setShowTopHeader(true);
+        setShowBottomNavbar(true);
       }
 
-      setLastScrollY(currentScrollY)
-    }
+      setLastScrollY(currentScrollY);
+    };
 
-    let ticking = false
+    let ticking = false;
     const throttledHandleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          handleScroll()
-          ticking = false
-        })
-        ticking = true
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
       }
-    }
+    };
 
-    window.addEventListener("scroll", throttledHandleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", throttledHandleScroll)
-  }, [lastScrollY])
+    window.addEventListener("scroll", throttledHandleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", throttledHandleScroll);
+  }, [lastScrollY]);
 
   // Sanitize slug function from original Search component
   const sanitizeSlug = (str) => {
     return str
       ?.toLowerCase()
       .replace(/\s+/g, "-") // Replace spaces with dashes
-      .replace(/[^a-z0-9-]/g, "") // Remove special characters
-  }
+      .replace(/[^a-z0-9-]/g, ""); // Remove special characters
+  };
 
   // Update recent views function from original Search component
   const updateRecentViews = (product) => {
-    if (!product?.id) return
+    if (!product?.id) return;
 
-    let recentViews = JSON.parse(localStorage.getItem("recentlyViewed") || "[]")
+    let recentViews = JSON.parse(
+      localStorage.getItem("recentlyViewed") || "[]"
+    );
     // Remove existing entry if present
-    recentViews = recentViews.filter((p) => p.id !== product.id)
+    recentViews = recentViews.filter((p) => p.id !== product.id);
     // Add new entry to beginning
     recentViews.unshift({
       id: product.id,
@@ -203,17 +216,17 @@ export function Header() {
       image: product.image_path || product.images?.[0] || "/placeholder.svg",
       price: product.retails_price,
       discount: product.discount || 0,
-    })
+    });
     // Keep only last 6 items
-    if (recentViews.length > 6) recentViews.pop()
-    localStorage.setItem("recentlyViewed", JSON.stringify(recentViews))
-  }
+    if (recentViews.length > 6) recentViews.pop();
+    localStorage.setItem("recentlyViewed", JSON.stringify(recentViews));
+  };
 
   // Enhanced search function that uses both API and local filtering
   const searchedItems = (value) => {
     if (value) {
-      setShowBar(true)
-      setLoading(true)
+      setShowBar(true);
+      setLoading(true);
 
       // First, try local filtering for faster results
       // const localFiltered = allProducts?.filter(
@@ -236,94 +249,97 @@ export function Header() {
           limit: 1000,
         })
         .then((res) => {
-          setSearchedItem(res.data.data.data)
-          setLoading(false)
+          setSearchedItem(res.data.data.data);
+          setLoading(false);
         })
         .catch((err) => {
-          console.log(err)
-          setLoading(false)
-        })
+          console.log(err);
+          setLoading(false);
+        });
     } else {
-      setShowBar(false)
-      setSearchedItem([])
+      setShowBar(false);
+      setSearchedItem([]);
     }
-  }
+  };
 
   // Get unique categories from search results
   const getUniqueCategories = () => {
-    const categories = searchedItem?.map((item) => item?.category).filter(Boolean)
+    const categories = searchedItem
+      ?.map((item) => item?.category)
+      .filter(Boolean);
     const uniqueCategories = categories?.reduce((acc, category) => {
       if (!acc.find((cat) => cat?.id === category?.id)) {
-        acc.push(category)
+        acc.push(category);
       }
-      return acc
-    }, [])
-    return uniqueCategories
-  }
+      return acc;
+    }, []);
+    return uniqueCategories;
+  };
 
   // Handle search input change with debounce
   const handleSearchChange = (e) => {
-    const value = e.target.value
-    setKeyword(value)
-    setSearchText(value) // Keep both states in sync
+    const value = e.target.value;
+    setKeyword(value);
+    setSearchText(value); // Keep both states in sync
 
     if (debounceRef.current) {
-      clearTimeout(debounceRef.current)
+      clearTimeout(debounceRef.current);
     }
 
     if (value.trim() === "") {
-      setShowBar(false)
-      setSearchedItem([])
-      return
+      setShowBar(false);
+      setSearchedItem([]);
+      return;
     }
 
     debounceRef.current = setTimeout(() => {
-      searchedItems(value)
-    }, 500)
-  }
+      searchedItems(value);
+    }, 500);
+  };
 
   // Handle product click with recent views update
   const handleProductClick = (item) => {
-    updateRecentViews(item)
-    setKeyword("")
-    setSearchText("")
-    setSearchedItem([])
-    setShowBar(false)
-    setSearchBar(false)
-  }
+    updateRecentViews(item);
+    setKeyword("");
+    setSearchText("");
+    setSearchedItem([]);
+    setShowBar(false);
+    setSearchBar(false);
+  };
 
   const handleClose = useCallback(
     (e) => {
       if (
         searchInputRef.current &&
         searchResultsRef.current &&
-        (searchInputRef.current.contains(e.target) || searchResultsRef.current.contains(e.target))
+        (searchInputRef.current.contains(e.target) ||
+          searchResultsRef.current.contains(e.target))
       ) {
-        return
+        return;
       }
-      setShowBar(false)
+      setShowBar(false);
     },
-    [searchInputRef, searchResultsRef],
-  )
+    [searchInputRef, searchResultsRef]
+  );
 
   useEffect(() => {
-    document.addEventListener("click", handleClose)
-    return () => document.removeEventListener("click", handleClose)
-  }, [handleClose])
+    document.addEventListener("click", handleClose);
+    return () => document.removeEventListener("click", handleClose);
+  }, [handleClose]);
 
   const handleLogout = () => {
-    setShowUserInfo(false)
-    setShowUserDropdown(false)
-    signOut()
-  }
+    setShowUserInfo(false);
+    setShowUserDropdown(false);
+    signOut();
+  };
 
   const toggleSidebar = () => {
-    setIsSidebarOpen((prev) => !prev)
-  }
+    setIsSidebarOpen((prev) => !prev);
+  };
 
   const handleMobileSearch = () => {
-    setSearchBar(true)
-  }
+    setSearchBar(true);
+  };
 
   // Static categories data
   const categoriesData = [
@@ -336,10 +352,14 @@ export function Header() {
     { category_id: "7", name: "Umbrella", product_count: 69 },
     { category_id: "8", name: "Office File", product_count: 48 },
     { category_id: "9", name: "Digital Clock", product_count: 50 },
-  ]
-  
+  ];
 
-    const keywords = ["iPhone 15 Pro Max", "Samsung S24 Ultra", "AirPods Pro", "MacBook Air M3"];
+  const keywords = [
+    "iPhone 15 Pro Max",
+    "Samsung S24 Ultra",
+    "AirPods Pro",
+    "MacBook Air M3",
+  ];
   const [placeholder, setPlaceholder] = useState(keywords[0]);
 
   useEffect(() => {
@@ -372,7 +392,9 @@ export function Header() {
       {/* Top Header with smooth hide/show animation */}
       <div
         className={` ${
-          showTopHeader ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+          showTopHeader
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0"
         }`}
       >
         {/* Promo Banner - Smaller height */}
@@ -433,7 +455,6 @@ export function Header() {
 
         {/* Top Header Links - Smaller height */}
         <div className="bg-black backdrop-blur-sm border-b border-slate-700/50">
-
           <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
               {/* <div className="flex items-center gap-4">
@@ -455,7 +476,6 @@ export function Header() {
               <div></div>
 
               <div className="flex items-center gap-1 lg:gap-2">
-               
                 <Link
                   href="/download-app"
                   className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
@@ -464,9 +484,7 @@ export function Header() {
                     <Download size={10} color="white"></Download>
                   </div>
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
-                    <span className="hidden xl:inline">
-                      Download App</span>
-                    
+                    <span className="hidden xl:inline">Download App</span>
                   </span>
                 </Link>
 
@@ -497,17 +515,28 @@ export function Header() {
 
           <div className="text-white md:hidden py-2 w-11/12 mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Image width={100} height={100} className="w-7" alt="logo" src='/logo.png'></Image>
-            
-            <div>
-              <h4 className="text-[11px] text-gray-200 font-semibold">Download App</h4>
-            <p className="text-[11px] text-gray-200 font-semibold">New user get Exclucive $50 coupon</p>
+              <Image
+                width={100}
+                height={100}
+                className="w-7"
+                alt="logo"
+                src="/logo.png"
+              ></Image>
+
+              <div>
+                <h4 className="text-[11px] text-gray-200 font-semibold">
+                  Download App
+                </h4>
+                <p className="text-[11px] text-gray-200 font-semibold">
+                  New user get Exclucive $50 coupon
+                </p>
+              </div>
             </div>
 
-            </div>
-
             <div>
-              <button className="bg-blue-600 py-1 rounded-3xl text-xs px-3">Open</button>
+              <button className="bg-blue-600 py-1 rounded-3xl text-xs px-3">
+                Open
+              </button>
             </div>
           </div>
         </div>
@@ -516,7 +545,9 @@ export function Header() {
       {/* Main Navbar - Smaller height */}
       <div
         className={`w-full z-[9999] ${
-          isScrolled ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md" : "relative bottom-1.5"
+          isScrolled
+            ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md"
+            : "relative bottom-1.5"
         }`}
       >
         {/* Sophisticated dark background */}
@@ -524,22 +555,28 @@ export function Header() {
         <div className="absolute inset-0 bg-black"></div>
 
         {/* Content - Smaller padding */}
-        <div className={`relative z-10 md:py-1 bg-gray-100 md:bg-black ${!isScrolled? " rounded-t-3xl" : "rounded-none"}`}>
+        <div
+          className={`relative z-10 md:py-1 bg-gray-100 md:bg-black ${
+            !isScrolled ? " rounded-t-3xl" : "rounded-none"
+          }`}
+        >
           <div className="flex gap-2 justify-between items-center w-11/12 mx-auto md:px-2">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
               <div>
-                <RiMenu2Line className="text-black transition-colors duration-300" size={18} />
+                <RiMenu2Line
+                  className="text-black transition-colors duration-300"
+                  size={18}
+                />
               </div>
             </div>
 
             {/* Mobile Sidebar */}
             <MobileSidebar
-            categoriesData={categoriesData}
-            toggleSidebar={toggleSidebar}
-            isSidebarOpen={isSidebarOpen}
+              categoriesData={categoriesData}
+              toggleSidebar={toggleSidebar}
+              isSidebarOpen={isSidebarOpen}
             ></MobileSidebar>
-           
 
             {/* Overlay for Sidebar */}
             {isSidebarOpen && (
@@ -562,99 +599,101 @@ export function Header() {
               </div>
             </Link>
 
-            {
-              !isScrolled ? 
+            {!isScrolled ? (
               <Link href="/" className="flex-shrink-0 group block md:hidden">
-              <div className="">
-                <Image
-                  src='/gadcheap-02.png'
-                  alt="ECommerce"
-                  height={100}
-                  width={100}
-                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32 mr-4"
-                />
-              </div>
-            </Link> : ""
-            }
+                <div className="">
+                  <Image
+                    src="/gadcheap-02.png"
+                    alt="ECommerce"
+                    height={100}
+                    width={100}
+                    className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32 mr-4"
+                  />
+                </div>
+              </Link>
+            ) : (
+              ""
+            )}
 
             {/* Desktop Search Bar - Smaller */}
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-  <div className="fixed h-screen inset-0 top-32 z-10 bg-black/60 transition ease-in-out duration-300"></div>
-)}
+                  <div className="fixed h-screen inset-0 top-32 z-10 bg-black/60 transition ease-in-out duration-300"></div>
+                )}
 
-<div className="relative z-20"> {/* z-20 to stay above overlay */}
-  <div className="relative group">
-    <input
-      ref={searchInputRef}
-      onFocus={() => {
-        setfocused(true)
-        if (keyword.trim() !== "") {
-          setShowBar(true)
-        }
-      }}
-      onChange={handleSearchChange}
-      value={keyword}
-      onBlur={() => setfocused(false)}
-      type="text"
-      placeholder="Search for products, brands, categories..."
-      className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-gray-500 bg-white backdrop-blur-xl text-sm rounded-full border border-slate-700/50 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 group-hover:border-slate-600/50"
-    />
-    <button className="absolute right-1.5 top-1/2 transform -translate-y-1/2 bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:from-cyan-400 hover:to-blue-500 text-white p-2 px-4 rounded-3xl transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
-      <IoSearchSharp size={22} />
-    </button>
-  </div>
-</div>
-
+                <div className="relative z-20">
+                  {" "}
+                  {/* z-20 to stay above overlay */}
+                  <div className="relative group">
+                    <input
+                      ref={searchInputRef}
+                      onFocus={() => {
+                        setfocused(true);
+                        if (keyword.trim() !== "") {
+                          setShowBar(true);
+                        }
+                      }}
+                      onChange={handleSearchChange}
+                      value={keyword}
+                      onBlur={() => setfocused(false)}
+                      type="text"
+                      placeholder="Search for products, brands, categories..."
+                      className="w-full p-3 px-5 pr-14 placeholder:text-slate-400 font-medium outline-none text-gray-500 bg-white backdrop-blur-xl text-sm rounded-full border border-slate-700/50 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 group-hover:border-slate-600/50"
+                    />
+                    <button className="absolute right-1.5 top-1/2 transform -translate-y-1/2 bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:from-cyan-400 hover:to-blue-500 text-white p-2 px-4 rounded-3xl transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
+                      <IoSearchSharp size={22} />
+                    </button>
+                  </div>
+                </div>
 
                 {/* Desktop Search Results */}
 
-                {
-  focused && !(showBar && keyword) ? (
-    // 🔥 Hot Searches Section
-    <div>
-      <div
-        ref={searchResultsRef}
-        className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
-      >
-        <div className="flex justify-between items-center mb-2">
-          <h2 className="text-base font-semibold text-black">Hot Searches</h2>
-          <button className="text-gray-500 cursor-pointer hover:text-black transition">
-            <RefreshCcw></RefreshCcw>
-          </button>
-        </div>
+                {focused && !(showBar && keyword) ? (
+                  // 🔥 Hot Searches Section
+                  <div>
+                    <div
+                      ref={searchResultsRef}
+                      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
+                    >
+                      <div className="flex justify-between items-center mb-2">
+                        <h2 className="text-base font-semibold text-black">
+                          Hot Searches
+                        </h2>
+                        <button className="text-gray-500 cursor-pointer hover:text-black transition">
+                          <RefreshCcw></RefreshCcw>
+                        </button>
+                      </div>
 
-        <div className="flex flex-wrap gap-2">
-          {[
-            "wallet",
-            "sunglasses for women",
-            "shoes",
-            "labubu",
-            "bags",
-            "purse",
-            "heels",
-            "sunglasses",
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-1 bg-gray-100 px-3 py-1.5 rounded-full text-sm text-black hover:bg-gray-200 cursor-pointer transition"
-            >
-              <span className="text-red-500">🔥</span>
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  ) : showBar && keyword ? (
-    
-    <div
-      ref={searchResultsRef}
-      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300"
-    >
-      {/* Your whole search result section here (categories, product list, etc.) */}
-      
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          "wallet",
+                          "sunglasses for women",
+                          "shoes",
+                          "labubu",
+                          "bags",
+                          "purse",
+                          "heels",
+                          "sunglasses",
+                        ].map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-1 bg-gray-100 px-3 py-1.5 rounded-full text-sm text-black hover:bg-gray-200 cursor-pointer transition"
+                          >
+                            <span className="text-red-500">🔥</span>
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : showBar && keyword ? (
+                  <div
+                    ref={searchResultsRef}
+                    className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300"
+                  >
+                    {/* Your whole search result section here (categories, product list, etc.) */}
+
                     <div className="flex">
                       {/* Categories Sidebar */}
                       {getUniqueCategories()?.length > 0 && (
@@ -668,16 +707,21 @@ export function Header() {
                               {getUniqueCategories()?.map((category, idx) => (
                                 <Link
                                   key={idx}
-                                  href={`/category/${encodeURIComponent(category?.id)}?category=${encodeURIComponent(
-                                    category?.name,
+                                  href={`/category/${encodeURIComponent(
+                                    category?.id
+                                  )}?category=${encodeURIComponent(
+                                    category?.name
                                   )}&total=${encodeURIComponent(
-                                    searchedItem?.filter((item) => item.category?.id === category.id).length,
+                                    searchedItem?.filter(
+                                      (item) =>
+                                        item.category?.id === category.id
+                                    ).length
                                   )}`}
                                   onClick={() => {
-                                    setKeyword("")
-                                    setSearchText("")
-                                    setSearchedItem([])
-                                    setShowBar(false)
+                                    setKeyword("");
+                                    setSearchText("");
+                                    setSearchedItem([]);
+                                    setShowBar(false);
                                   }}
                                   className="block p-3 rounded-lg hover:bg-slate-200/50 transition-all duration-300 group border border-transparent  backdrop-blur-xl"
                                 >
@@ -685,7 +729,13 @@ export function Header() {
                                     {category.name}
                                   </p>
                                   <p className="text-xs text-slate-900 mt-0.5 transition-colors duration-300">
-                                    {searchedItem?.filter((item) => item.category?.id === category.id).length} products
+                                    {
+                                      searchedItem?.filter(
+                                        (item) =>
+                                          item.category?.id === category.id
+                                      ).length
+                                    }{" "}
+                                    products
                                   </p>
                                 </Link>
                               ))}
@@ -695,7 +745,11 @@ export function Header() {
                       )}
 
                       {/* Products */}
-                      <div className={`${getUniqueCategories()?.length > 0 ? "w-2/3" : "w-full"} p-4`}>
+                      <div
+                        className={`${
+                          getUniqueCategories()?.length > 0 ? "w-2/3" : "w-full"
+                        } p-4`}
+                      >
                         {loading ? (
                           <div className="flex justify-center items-center py-12">
                             <div className="flex flex-col items-center">
@@ -703,7 +757,9 @@ export function Header() {
                                 <div className="w-10 h-10 border-4 border-slate-700 rounded-full animate-spin"></div>
                                 <div className="absolute top-0 left-0 w-10 h-10 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
                               </div>
-                              <p className="text-sm text-slate-400 mt-3 font-medium">Searching products...</p>
+                              <p className="text-sm text-slate-400 mt-3 font-medium">
+                                Searching products...
+                              </p>
                             </div>
                           </div>
                         ) : searchedItem?.length > 0 ? (
@@ -725,7 +781,9 @@ export function Header() {
                               {searchedItem?.slice(0, 12)?.map((item, idx) => (
                                 <Link
                                   key={idx}
-                                  href={`/products/${sanitizeSlug(item?.name)}/${item?.id}`}
+                                  href={`/products/${sanitizeSlug(
+                                    item?.name
+                                  )}/${item?.id}`}
                                   onClick={() => handleProductClick(item)}
                                   className="flex flex-col border border-slate-400/30 rounded-lg p-3 hover:shadow-xl transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 group"
                                 >
@@ -750,8 +808,10 @@ export function Header() {
                                     </h4>
 
                                     <p className="text-xs text-slate-500 mb-2">
-                                      {item.brands?.name || item.brand_name || "Brand"} •{" "}
-                                      {item.category?.name || "Category"}
+                                      {item.brands?.name ||
+                                        item.brand_name ||
+                                        "Brand"}{" "}
+                                      • {item.category?.name || "Category"}
                                     </p>
 
                                     {item.retails_price && (
@@ -767,11 +827,19 @@ export function Header() {
                             {searchedItem.length > 12 && (
                               <div className="mt-4 pt-3 border-t border-slate-700/50">
                                 <Link
-                                  href={`/all-search-result?q=${encodeURIComponent(keyword)}`}
+                                  href={`/all-search-result?q=${encodeURIComponent(
+                                    keyword
+                                  )}`}
                                   onClick={() => {
-                                    setShowBar(false)
-                                    localStorage.setItem("searchResults", JSON.stringify(searchedItem))
-                                    localStorage.setItem("searchKeyword", keyword)
+                                    setShowBar(false);
+                                    localStorage.setItem(
+                                      "searchResults",
+                                      JSON.stringify(searchedItem)
+                                    );
+                                    localStorage.setItem(
+                                      "searchKeyword",
+                                      keyword
+                                    );
                                   }}
                                   className="flex items-center justify-center w-full p-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg transition-all duration-300 font-semibold shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-0.5"
                                 >
@@ -803,20 +871,15 @@ export function Header() {
                               No products found matching "{keyword}"
                             </p>
                             <p className="text-xs text-slate-500 text-center">
-                              Try using different keywords or browse our categories
+                              Try using different keywords or browse our
+                              categories
                             </p>
                           </div>
                         )}
                       </div>
                     </div>
                   </div>
-    
-  ) : null
-}
-
-                
-              
-
+                ) : null}
               </div>
             </div>
 
@@ -836,16 +899,23 @@ export function Header() {
               </div> */}
 
               <div className="lg:hidden flex items-center gap-2 mb-2 transition ease-out justify-center justify-items-center">
-                {!isScrolled ? <User></User> : <>
-                 <div className="bg-white text-black flex relative md:w-11/12 w-full mx-auto rounded-3xl mt-2 md:hidden">
-        <input
-          onClick={() => setOpen(true)}
-          className="px-4 pr-28 py-2 rounded-3xl w-full border placeholder:text-gray-800 text-sm"
-          placeholder={placeholder}
-        />
-        <IoSearchOutline size={20} className="absolute right-3 top-2 text-gray-500" />
-      </div>
-                </>}
+                {!isScrolled ? (
+                  <User></User>
+                ) : (
+                  <>
+                    <div className="bg-white text-black flex relative md:w-11/12 w-full mx-auto rounded-3xl mt-2 md:hidden">
+                      <input
+                        onClick={() => setOpen(true)}
+                        className="px-4 pr-28 py-2 rounded-3xl w-full border placeholder:text-gray-800 text-sm"
+                        placeholder={placeholder}
+                      />
+                      <IoSearchOutline
+                        size={20}
+                        className="absolute right-3 top-2 text-gray-500"
+                      />
+                    </div>
+                  </>
+                )}
                 <ShoppingCart></ShoppingCart>
               </div>
 
@@ -865,7 +935,9 @@ export function Header() {
                         </div>
                         <div className="text-sm text-slate-300">
                           <p className="font-semibold text-sm">Welcome</p>
-                          <span className="text-sm text-slate-400">{session.user?.name}</span>
+                          <span className="text-sm text-slate-400">
+                            {session.user?.name}
+                          </span>
                         </div>
                         <ChevronDown
                           size={12}
@@ -884,7 +956,9 @@ export function Header() {
                           <p className="font-semibold group-hover:text-cyan-400 transition-colors duration-300 text-xs">
                             Join / Sign in
                           </p>
-                          <span className="text-xs text-slate-500">My Account</span>
+                          <span className="text-xs text-slate-500">
+                            My Account
+                          </span>
                         </div>
                         <ChevronDown
                           size={12}
@@ -896,7 +970,6 @@ export function Header() {
 
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
-                   
                     <div className="z-[999999] absolute top-full right-0 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
                       {!session ? (
                         <div>
@@ -904,7 +977,9 @@ export function Header() {
                           <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
                             <div className="flex items-center justify-center gap-2 mb-2">
                               <Gift className="w-5 h-5" />
-                              <span className="font-bold text-lg">$15 off for New users</span>
+                              <span className="font-bold text-lg">
+                                $15 off for New users
+                              </span>
                             </div>
                           </div>
 
@@ -933,8 +1008,12 @@ export function Header() {
                               <CircleUser size={24} className="text-white" />
                             </div>
                             <div>
-                              <p className="font-semibold text-gray-800">{session.user?.name}</p>
-                              <p className="text-sm text-gray-600">{session.user?.email}</p>
+                              <p className="font-semibold text-gray-800">
+                                {session.user?.name}
+                              </p>
+                              <p className="text-sm text-gray-600">
+                                {session.user?.email}
+                              </p>
                             </div>
                           </div>
                         </div>
@@ -949,7 +1028,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <User className="w-4 h-4" />
-                            <span className="text-sm font-medium">My GadCheap</span>
+                            <span className="text-sm font-medium">
+                              My GadCheap
+                            </span>
                           </Link>
                           <Link
                             href="/my-orders"
@@ -957,7 +1038,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Package className="w-4 h-4" />
-                            <span className="text-sm font-medium">My Orders</span>
+                            <span className="text-sm font-medium">
+                              My Orders
+                            </span>
                           </Link>
                           <Link
                             href="/my-reviews"
@@ -965,7 +1048,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Star className="w-4 h-4" />
-                            <span className="text-sm font-medium">My Reviews</span>
+                            <span className="text-sm font-medium">
+                              My Reviews
+                            </span>
                           </Link>
                           <Link
                             href="/my-coupons"
@@ -973,7 +1058,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Gift className="w-4 h-4" />
-                            <span className="text-sm font-medium">My Coupons</span>
+                            <span className="text-sm font-medium">
+                              My Coupons
+                            </span>
                           </Link>
                           <Link
                             href="/my-favorites"
@@ -981,7 +1068,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Heart className="w-4 h-4" />
-                            <span className="text-sm font-medium">My Favorites</span>
+                            <span className="text-sm font-medium">
+                              My Favorites
+                            </span>
                           </Link>
                           <Link
                             href="/buying-request"
@@ -989,7 +1078,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <FileText className="w-4 h-4" />
-                            <span className="text-base font-medium">My Buying Request</span>
+                            <span className="text-base font-medium">
+                              My Buying Request
+                            </span>
                           </Link>
                         </div>
 
@@ -1000,7 +1091,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <MessageCircle className="w-4 h-4" />
-                            <span className="text-base font-medium">Customer Service</span>
+                            <span className="text-base font-medium">
+                              Customer Service
+                            </span>
                           </Link>
                           <Link
                             href="/ip-protection"
@@ -1008,7 +1101,9 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <Shield className="w-4 h-4" />
-                            <span className="text-base font-medium">IP Protection Portal</span>
+                            <span className="text-base font-medium">
+                              IP Protection Portal
+                            </span>
                           </Link>
                         </div>
 
@@ -1019,9 +1114,13 @@ export function Header() {
                             onClick={() => setShowUserDropdown(false)}
                           >
                             <HelpCircle className="w-4 h-4" />
-                            <span className="text-sm font-medium">Submit a Buying Request</span>
+                            <span className="text-sm font-medium">
+                              Submit a Buying Request
+                            </span>
                           </Link>
-                          <p className="text-xs text-gray-500 px-3 mt-1">Can't find what you need?</p>
+                          <p className="text-xs text-gray-500 px-3 mt-1">
+                            Can't find what you need?
+                          </p>
                         </div>
 
                         {session && (
@@ -1036,7 +1135,6 @@ export function Header() {
                         )}
                       </div>
                     </div>
-
                   )}
                 </div>
 
@@ -1061,7 +1159,7 @@ export function Header() {
                 </Link>
 
                 {/* Cart */}
-                <Link href="#" className="relative group">
+                <Link href="/cart" className="relative group">
                   <div className="flex items-center gap-1.5 p-2.5 rounded-xl transition-all duration-300 hover:border-slate-600/50">
                     <div className="relative">
                       <ShoppingBag
@@ -1077,7 +1175,9 @@ export function Header() {
 
                     <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400 transition-colors duration-300">
                       <span className="hidden xl:inline">Cart</span>
-                      <span className="xl:hidden">{cartItemCount > 99 ? "99+" : cartItemCount}</span>
+                      <span className="xl:hidden">
+                        {cartItemCount > 99 ? "99+" : cartItemCount}
+                      </span>
                     </span>
                   </div>
                 </Link>
@@ -1085,97 +1185,105 @@ export function Header() {
             </div>
           </div>
         </div>
-
       </div>
-    {/* search for mobile */}
-       <>
-      
-      <div className="bg-white rounded-3xl text-black flex relative w-11/12 mx-auto mt-2 md:hidden">
-        <input
-          onClick={() => setOpen(true)}
-          className="px-4 py-2 rounded-3xl w-full border placeholder:text-gray-800 shadow"
-          placeholder={placeholder}
-        />
-        <IoSearchOutline size={20} className="absolute right-5 top-3 text-gray-600" />
-      </div>
+      {/* search for mobile */}
+      <>
+        <div className="bg-white rounded-3xl text-black flex relative w-11/12 mx-auto mt-2 md:hidden">
+          <input
+            onClick={() => setOpen(true)}
+            className="px-4 py-2 rounded-3xl w-full border placeholder:text-gray-800 shadow"
+            placeholder={placeholder}
+          />
+          <IoSearchOutline
+            size={20}
+            className="absolute right-5 top-3 text-gray-600"
+          />
+        </div>
 
-      {/* Fullscreen Modal */}
-      {open && (
-        <div className="fixed inset-0 bg-white text-black p-4 overflow-y-auto animate-in slide-in-from-bottom-2 z-[99999]">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-4">
-            <input
-              autoFocus
-              type="text"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSearchChange(keyword)}
-              placeholder="Search products, brands, categories..."
-              className="w-full px-4 py-2 border rounded-full bg-white shadow focus:outline-none"
-            />
-            <button onClick={() => setOpen(false)} className="ml-2 text-sm text-gray-800 font-semibold">
-              Cancel
-            </button>
-          </div>
+        {/* Fullscreen Modal */}
+        {open && (
+          <div className="fixed inset-0 bg-white text-black p-4 overflow-y-auto animate-in slide-in-from-bottom-2 z-[99999]">
+            {/* Header */}
+            <div className="flex items-center justify-between mb-4">
+              <input
+                autoFocus
+                type="text"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                onKeyDown={(e) =>
+                  e.key === "Enter" && handleSearchChange(keyword)
+                }
+                placeholder="Search products, brands, categories..."
+                className="w-full px-4 py-2 border rounded-full bg-white shadow focus:outline-none"
+              />
+              <button
+                onClick={() => setOpen(false)}
+                className="ml-2 text-sm text-gray-800 font-semibold"
+              >
+                Cancel
+              </button>
+            </div>
 
-          {/* Search History */}
-          {history.length > 0 && (
-            <div className="mb-6">
+            {/* Search History */}
+            {history.length > 0 && (
+              <div className="mb-6">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="text-sm font-semibold">Search History</h4>
+                  <button
+                    onClick={() => {
+                      localStorage.removeItem("searchHistory");
+                      setHistory([]);
+                    }}
+                  >
+                    <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-500" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {history.map((item, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSearchChange(item)}
+                      className="text-sm px-3 py-1.5 bg-gray-200 rounded-full hover:bg-gray-300"
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Hot Searches */}
+            <div>
               <div className="flex justify-between items-center mb-2">
-                <h4 className="text-sm font-semibold">Search History</h4>
-                <button
-                  onClick={() => {
-                    localStorage.removeItem("searchHistory");
-                    setHistory([]);
-                  }}
-                >
-                  <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-500" />
+                <h4 className="text-sm font-semibold">Hot Searches</h4>
+                <button>
+                  <RefreshCcw className="w-4 h-4 text-gray-400 hover:text-black" />
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {history.map((item, idx) => (
+                {hotSearches.map((item, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSearchChange(item)}
-                    className="text-sm px-3 py-1.5 bg-gray-200 rounded-full hover:bg-gray-300"
+                    className="text-sm px-3 py-1.5 bg-gray-100 rounded-full hover:bg-gray-200"
                   >
                     {item}
                   </button>
                 ))}
               </div>
             </div>
-          )}
-
-          {/* Hot Searches */}
-          <div>
-            <div className="flex justify-between items-center mb-2">
-              <h4 className="text-sm font-semibold">Hot Searches</h4>
-              <button>
-                <RefreshCcw className="w-4 h-4 text-gray-400 hover:text-black" />
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {hotSearches.map((item, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleSearchChange(item)}
-                  className="text-sm px-3 py-1.5 bg-gray-100 rounded-full hover:bg-gray-200"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
           </div>
-        </div>
-      )}
-       </>
-        
+        )}
+      </>
+
       {/* Mobile Search Modal */}
       {searchBar && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center z-[200] items-start px-4 lg:hidden pb-16">
           <div className="mt-16 p-5 rounded-xl flex flex-col justify-center bg-slate-800/98 backdrop-blur-md text-white w-[95%] md:w-[500px] max-h-[80vh] overflow-hidden shadow-2xl animate-in slide-in-from-top-4 duration-500 border border-slate-700/50">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-lg font-bold text-slate-100">Search Products</h3>
+              <h3 className="text-lg font-bold text-slate-100">
+                Search Products
+              </h3>
               <button
                 onClick={() => setSearchBar(false)}
                 className="text-slate-400 hover:text-slate-200 p-1.5 rounded-full hover:bg-slate-700/50 transition-all duration-300"
@@ -1200,9 +1308,9 @@ export function Header() {
               {keyword && (
                 <button
                   onClick={() => {
-                    setKeyword("")
-                    setSearchText("")
-                    setSearchedItem([])
+                    setKeyword("");
+                    setSearchText("");
+                    setSearchedItem([]);
                   }}
                   className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1 rounded-full hover:bg-slate-700/50 transition-all duration-300"
                 >
@@ -1221,7 +1329,9 @@ export function Header() {
                         <div className="w-10 h-10 border-4 border-slate-700 rounded-full animate-spin"></div>
                         <div className="absolute top-0 left-0 w-10 h-10 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
                       </div>
-                      <p className="text-sm text-slate-400 mt-3 font-medium">Searching products...</p>
+                      <p className="text-sm text-slate-400 mt-3 font-medium">
+                        Searching products...
+                      </p>
                     </div>
                   </div>
                 ) : searchedItem?.length > 0 ? (
@@ -1240,7 +1350,9 @@ export function Header() {
                       {searchedItem.slice(0, 8).map((item, idx) => (
                         <Link
                           key={idx}
-                          href={`/products/${sanitizeSlug(item?.name)}/${item?.id}`}
+                          href={`/products/${sanitizeSlug(item?.name)}/${
+                            item?.id
+                          }`}
                           onClick={() => handleProductClick(item)}
                           className="flex items-center gap-3 p-3 hover:bg-slate-700/50 rounded-lg transition-all duration-300 border border-slate-700/30 hover:border-cyan-500/30 group"
                         >
@@ -1264,7 +1376,8 @@ export function Header() {
                               {item.name}
                             </h4>
                             <p className="text-xs text-slate-500 mt-0.5">
-                              {item.brands?.name || item.brand_name || "Brand"} • {item.category?.name || "Category"}
+                              {item.brands?.name || item.brand_name || "Brand"}{" "}
+                              • {item.category?.name || "Category"}
                             </p>
                             {item.retails_price && (
                               <p className="text-sm font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mt-0.5">
@@ -1279,12 +1392,17 @@ export function Header() {
                     {searchedItem.length > 8 && (
                       <div className="border-t border-slate-700 pt-3">
                         <Link
-                          href={`/all-search-result?q=${encodeURIComponent(keyword)}`}
+                          href={`/all-search-result?q=${encodeURIComponent(
+                            keyword
+                          )}`}
                           onClick={() => {
-                            setShowBar(false)
-                            setSearchBar(false)
-                            localStorage.setItem("searchResults", JSON.stringify(searchedItem))
-                            localStorage.setItem("searchKeyword", keyword)
+                            setShowBar(false);
+                            setSearchBar(false);
+                            localStorage.setItem(
+                              "searchResults",
+                              JSON.stringify(searchedItem)
+                            );
+                            localStorage.setItem("searchKeyword", keyword);
                           }}
                           className="flex items-center justify-center w-full p-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg transition-all duration-300 font-semibold shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-0.5"
                         >
@@ -1312,8 +1430,12 @@ export function Header() {
                     <div className="w-16 h-16 bg-slate-800/50 rounded-full flex items-center justify-center mb-4">
                       <IoSearchOutline className="w-8 h-8 text-slate-500" />
                     </div>
-                    <p className="text-sm text-slate-400 text-center font-semibold mb-1">No products found</p>
-                    <p className="text-xs text-slate-500 text-center">Try different keywords or browse categories</p>
+                    <p className="text-sm text-slate-400 text-center font-semibold mb-1">
+                      No products found
+                    </p>
+                    <p className="text-xs text-slate-500 text-center">
+                      Try different keywords or browse categories
+                    </p>
                   </div>
                 )}
               </div>
@@ -1323,9 +1445,15 @@ export function Header() {
       )}
 
       {/* Bottom Navbar - Always visible on mobile with smaller height */}
-      <div className={`col-span-full hidden md:block transition relative bottom-2 ${!showUserDropdown && !focused && !keyword ? " isolate z-[9999]" : "z-[9999]bottom-2 relative" } `}>
+      <div
+        className={`col-span-full hidden md:block transition relative bottom-2 ${
+          !showUserDropdown && !focused && !keyword
+            ? " isolate z-[9999]"
+            : "z-[9999]bottom-2 relative"
+        } `}
+      >
         <BottomNavbar data={categoriesData} user={session?.user} />
       </div>
     </div>
-  )
+  );
 }
