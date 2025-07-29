@@ -14,6 +14,7 @@ import { loadCartFromStorage } from "@/store/slices/cartSlice"
 import { formatPrice } from "@/lib/utils"
 import { X, Plus, Minus, ShoppingCart, ArrowRight, Star, Clock, Apple, Tag } from "lucide-react"
 import ProductCard from "@/components/ProductCard"
+import Step from "@/components/Step"
 
 // Mock recommended products
 const recommendedProducts = [
@@ -156,7 +157,7 @@ const [wishlist, setWishlist] = useState(new Set())
 
   if (!mounted) {
     return (
-      <div className="py-8">
+      <div className="py-8 w-10/12 mx-auto">
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded w-1/4 mb-8"></div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -173,44 +174,11 @@ const [wishlist, setWishlist] = useState(new Set())
   }
 
   return (
-    <div className="w-10/12 mx-auto py-8  poppins">
+    <div className="md:w-10/12 w-11/12 mx-auto py-8  poppins">
       {/* Progress Steps */}
       <div className="flex items-center justify-around w-full mb-8">
         <div className="overflow-x-auto no-scrollbar">
-  <div className="flex items-center md:space-x-28 space-x-10">
-    {/* Step 1 */}
-    <div className="flex items-center flex-shrink-0">
-      <div className="w-10 h-10 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white rounded-full flex items-center justify-center font-semibold text-xs md:text-xl">
-        01
-      </div>
-      <div className="ml-3">
-        <div className="font-semibold text-xs md:text-base text-black">Shopping Cart</div>
-        <div className="text-[10px] md:text-sm text-gray-500">Manage Your Items List</div>
-      </div>
-    </div>
-
-    {/* Step 2 */}
-    <div className="flex items-center flex-shrink-0">
-      <div className="w-10 h-10 bg-gray-300 text-gray-500 rounded-full flex items-center justify-center font-semibold text-xs md:text-xl">
-        02
-      </div>
-      <div className="ml-3">
-        <div className="font-semibold text-xs md:text-base text-gray-400">Checkout Details</div>
-        <div className="text-[10px] md:text-sm text-gray-400">Checkout Your Items List</div>
-      </div>
-    </div>
-
-    {/* Step 3 */}
-    <div className="flex items-center flex-shrink-0">
-      <div className="w-10 h-10 bg-gray-300 text-gray-500 rounded-full flex items-center justify-center font-semibold text-xs md:text-xl">
-        03
-      </div>
-      <div className="ml-3">
-        <div className="font-bold text-xs md:text-base text-gray-400">Order Complete</div>
-        <div className="text-[10px] md:text-sm text-gray-400">Review And Submit Your Order</div>
-      </div>
-    </div>
-  </div>
+        <Step></Step>
 </div>
 
       </div>
@@ -250,11 +218,12 @@ const [wishlist, setWishlist] = useState(new Set())
             <div className="lg:col-span-2">
              <div className="bg-white rounded-sm shadow-xs border border-gray-200">
       {/* Desktop Cart Header - Hidden on mobile */}
-      <div className="hidden md:grid grid-cols-12 gap-4 p-4 border-b bg-gray-50 font-semibold text-sm">
-        <div className="col-span-6">PRODUCT</div>
-        <div className="col-span-2 text-center">PRICE</div>
-        <div className="col-span-2 text-center">QUANTITY</div>
-        <div className="col-span-2 text-center">SUBTOTAL</div>
+      <div className="hidden md:grid grid-cols-12 gap-4 pt-4 px-4 border-b bg-gray-100 font-semibold text-sm">
+        <div className="col-span-5">Product</div>
+        <div className="col-span-2 text-center">Price</div>
+        <div className="col-span-2 text-center">Quantity</div>
+        <div className="col-span-2 text-center">Subtotal</div>
+        <div className="col-span-2 text-center"></div>
       </div>
 
       {/* Mobile Header */}
@@ -268,25 +237,15 @@ const [wishlist, setWishlist] = useState(new Set())
         {cartItems.map((item) => (
           <div key={item.id}>
             {/* Desktop Layout */}
-            <div className="hidden md:grid grid-cols-12 gap-4 p-4 items-center">
-              {/* Remove Button */}
-              <div className="col-span-1">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 text-gray-400 cursor-pointer hover:rotate-90 hover:text-red-500"
-                  onClick={() => handleRemoveFromCart(item.productId)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
+            <div className="hidden md:grid grid-cols-13 gap-4 p-4 items-center">
+              
               {/* Product Info */}
-              <div className="col-span-5 flex items-center gap-3">
-                <div className="relative w-16 h-16 bg-gray-100 rounded-lg overflow-hidden">
+              <div className="col-span-6 flex items-center gap-3">
+                <div className="relative w-14 h-14 bg-gray-100 rounded-sm overflow-hidden">
                   <Image src={item.image || "/placeholder.svg"} alt={item.name} fill className="object-cover" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 line-clamp-2">{item.name}</h3>
+                  <h3 className="font-medium text-gray-900 line-clamp-1">{item.name}</h3>
                   <p className="text-sm text-gray-500">Color: Yellow</p>
                 </div>
               </div>
@@ -320,6 +279,18 @@ const [wishlist, setWishlist] = useState(new Set())
               {/* Subtotal */}
               <div className="col-span-2 text-center">
                 <span className="font-bold text-gray-800">{formatPrice(item.price * item.quantity)}</span>
+              </div>
+
+              {/* Remove Button */}
+              <div className="col-span-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 text-gray-400 cursor-pointer hover:rotate-90 hover:text-red-500"
+                  onClick={() => handleRemoveFromCart(item.productId)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
               </div>
             </div>
 
@@ -537,8 +508,8 @@ const [wishlist, setWishlist] = useState(new Set())
                     <span className="text-gray-800">{formatPrice(finalTotal)}</span>
                   </div>
 
-                  <Link href="#">
-                    <Button className="rounded-full w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 cursor-pointer">Proceed to checkout</Button>
+                  <Link href="/checkout">
+                    <Button className="rounded-full w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 cursor-pointer hover:scale-105">Proceed to checkout</Button>
                   </Link>
 
                   {/* Payment Icons */}

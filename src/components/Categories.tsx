@@ -7,6 +7,7 @@
 import Image from "next/image"
 import { Menu, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export default function Categories() {
   const categories = [
@@ -74,11 +75,12 @@ export default function Categories() {
         {/* Desktop Layout */}
         <div className="hidden lg:grid xl:grid-cols-10 lg:grid-cols-9 md:grid-cols-5 grid-cols-4 justify-center items-center gap-6 xl:gap-6 overflow-x-hidden pt-5">
           {categories.map((category, index) => (
-            <div
+            <Link
+            href='/product-category'
               key={index}
               className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
             >
-              <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
+              <Link href='/product-category' className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
                 <Image
                   src={category.image || "/placeholder.svg"}
                   alt={category.alt}
@@ -86,11 +88,11 @@ export default function Categories() {
                   height={90}
                   className="object-contain group-hover:scale-105 transition-transform rounded-full duration-300 border-2 border-white"
                 />
-              </div>
+              </Link>
               <span className="text-xs uppercase font-medium text-gray-700 text-center leading-tight group-hover:text-cyan-600 transition-colors duration-300">
                 {category.name}
               </span>
-            </div>
+            </Link>
           ))}
 
           {/* All Categories Button - Desktop */}
@@ -107,7 +109,8 @@ export default function Categories() {
         {/* Tablet Layout */}
         <div className="hidden md:grid lg:hidden grid-cols-6 gap-6 justify-items-center">
           {categories.slice(0, 10).map((category, index) => (
-            <div
+            <Link
+            href='/product-category'
               key={index}
               className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
             >
@@ -123,7 +126,7 @@ export default function Categories() {
               <span className="text-xs font-medium text-gray-700 text-center leading-tight group-hover:text-blue-600 transition-colors duration-300 max-w-16">
                 {category.name}
               </span>
-            </div>
+            </Link>
           ))}
 
           {/* Show More Button - Tablet */}

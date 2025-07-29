@@ -1,21 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { loadCartFromStorage, clearCart } from "@/store/slices/cartSlice";
 import { formatPrice } from "@/lib/utils";
-import { ArrowLeft, CreditCard, Truck, MapPin, Apple } from "lucide-react";
+import { ArrowLeft, CreditCard, Truck, MapPin, Apple, NotebookPen, Tag, Trash2, Box, ArrowRight, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import Step from "@/components/Step";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -33,7 +36,7 @@ export default function CheckoutPage() {
 
   // Form data
   const [formData, setFormData] = useState({
-    firstName: "",
+    fullName: "",
     lastName: "",
     country: "Bangladesh",
     address: "",
@@ -54,32 +57,33 @@ export default function CheckoutPage() {
   ];
 
   // Payment options
-  const paymentOptions = [
-    {
-      id: "check",
-      name: "Check payments",
-      description:
-        "Please send a check to Store Name, Store Street, Store Town, Store State / County, Store Postcode.",
-    },
-    {
-      id: "bank-transfer",
-      name: "Direct bank transfer",
-      description:
-        "Make your payment directly into our bank account. Please use your Order ID as the payment reference.",
-    },
-    {
-      id: "cod",
-      name: "Cash on delivery",
-      description: "Pay with cash upon delivery.",
-    },
-    {
-      id: "paypal",
-      name: "PayPal",
-      description:
-        "Pay via PayPal; you can pay with your credit card if you don't have a PayPal account.",
-      logo: "/placeholder.svg?height=20&width=60",
-    },
-  ];
+ const paymentOptions = [
+  {
+    id: "cod",
+    name: "Cash on Delivery",
+    description: "Pay with cash upon delivery.",
+     logo: "/cod.png",
+  },
+  {
+    id: "bkash",
+    name: "bKash",
+    description: "Pay securely using your bKash account.",
+    logo: "/bksh.png", // optional logo path
+  },
+  {
+    id: "nagad",
+    name: "Nagad",
+    description: "Pay easily through Nagad mobile banking.",
+    logo: "/nagad.png", // optional logo path
+  },
+  {
+    id: "sslcommerz",
+    name: "SSLCommerz",
+    description: "Pay using cards, mobile banking, or internet banking through SSLCommerz.",
+    logo: "/ssl.png", // optional logo path
+  },
+];
+
 
   // Mock coupon data
   const availableCoupons = [
@@ -121,7 +125,7 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     if (mounted && cartItems.length === 0) {
-      router.push("/cart");
+      router.push("/order-success");
     }
   }, [mounted, cartItems.length, router]);
 
@@ -144,7 +148,7 @@ export default function CheckoutPage() {
 
   const handleContinueToShipping = () => {
     // Validate required fields
-    if (!formData.firstName || !formData.address || !formData.phone) {
+    if (!formData.fullName || !formData.address || !formData.phone) {
       toast.error("Please fill in all required fields");
       return;
     }
@@ -161,20 +165,66 @@ export default function CheckoutPage() {
       toast.success("Order placed successfully!");
 
       // Clear cart
+      // router.push("/order-success");
       dispatch(clearCart());
 
       // Redirect to success page
       setTimeout(() => {
         router.push("/order-success");
-      }, 1500);
+      }, 500);
+
     } catch (error) {
       toast.error("Failed to place order. Please try again.");
     }
   };
 
+  // const [formData, setFormData] = useState({ phone: "" });
+  const [otp, setOtp] = useState(Array(6).fill(""));
+  const [showModal, setShowModal] = useState(false);
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  const handleOTPInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const isValidBDPhoneNumber = (number: string) => {
+    return /^01[3-9]\d{8}$/.test(number);
+  };
+
+  // Auto open OTP modal after valid phone input
+  useEffect(() => {
+    if (isValidBDPhoneNumber(formData.phone)) {
+      setShowModal(true);
+    }
+  }, [formData.phone]);
+
+  // OTP input change handler
+  const handleOTPChange = (index: number, value: string) => {
+    if (!/^\d?$/.test(value)) return; // allow only single digit
+    const newOtp = [...otp];
+    newOtp[index] = value;
+    setOtp(newOtp);
+
+    if (value && index < 5) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOTPSubmit = () => {
+    const otpCode = otp.join("");
+    console.log("OTP Submitted:", otpCode);
+    setShowModal(false);
+  };
+
   if (!mounted) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="w-11/12 mx-auto px-4 py-8">
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded w-1/4 mb-8"></div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -191,53 +241,15 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="md:w-10/12 w-11/12 mx-auto py-8 poppins">
       {/* Progress Steps */}
-      <div className="flex items-center justify-center mb-8">
-        <div className="flex items-center space-x-8">
-          <div className="flex items-center">
-            <div className="w-8 h-8 bg-gray-300 text-gray-500 rounded-full flex items-center justify-center font-bold text-sm">
-              01
-            </div>
-            <div className="ml-3">
-              <div className="font-bold text-gray-400">SHOPPING CART</div>
-              <div className="text-sm text-gray-400">
-                Manage Your Items List
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center">
-            <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">
-              02
-            </div>
-            <div className="ml-3">
-              <div className="font-bold text-black">CHECKOUT DETAILS</div>
-              <div className="text-sm text-gray-500">
-                Checkout Your Items List
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center">
-            <div className="w-8 h-8 bg-gray-300 text-gray-500 rounded-full flex items-center justify-center font-bold text-sm">
-              03
-            </div>
-            <div className="ml-3">
-              <div className="font-bold text-gray-400">ORDER COMPLETE</div>
-              <div className="text-sm text-gray-400">
-                Review And Submit Your Order
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Step></Step>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Checkout Form */}
         <div className="lg:col-span-2 space-y-8">
           {currentStep === "information" && (
-            <Card>
+            <Card className="bg-white rounded-lg shadow-xs border border-gray-200">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="h-5 w-5" />
@@ -246,19 +258,82 @@ export default function CheckoutPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="firstName">First name *</Label>
+                  <div className="space-y-1">
+                    <Label htmlFor="fullName">Name<span className="text-red-500">*</span></Label>
                     <Input
-                      id="firstName"
-                      placeholder="Name"
-                      value={formData.firstName}
+                    className="rounded-sm py-5"
+                      id="fullName"
+                      placeholder="Enter your full name"
+                      value={formData.fullName}
                       onChange={(e) =>
-                        handleInputChange("firstName", e.target.value)
+                        handleInputChange("fullName", e.target.value)
                       }
                       required
                     />
                   </div>
-                  <div>
+
+                   <div className="space-y-1">
+      <Label htmlFor="phone">
+        Phone <span className="text-red-500">*</span>
+      </Label>
+
+      <div className="relative">
+        <Input
+          className="rounded-sm py-5 pr-28"
+          id="phone"
+          placeholder="Enter your phone number"
+          value={formData.phone}
+          onChange={(e) => handleOTPInputChange("phone", e.target.value)}
+          required
+        />
+        <button
+          type="button"
+          onClick={() => {
+            if (isValidBDPhoneNumber(formData.phone)) setShowModal(true);
+            else alert("Invalid phone number");
+          }}
+
+          // className="absolute right-0 top-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-xs px-3 py-3  font-medium hover:bg-blue-700 cursor-pointer transition rounded-r-sm"
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-xs px-3 py-1  font-medium hover:bg-blue-700 cursor-pointer rounded-xs transition"
+        >
+          Verify
+        </button>
+      </div>
+
+      {/* OTP Modal */}
+      <Dialog open={showModal} onOpenChange={setShowModal}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Verify Your Phone</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm mb-4">Enter the 6-digit OTP sent to {formData.phone}</p>
+
+          <div className="flex justify-center gap-2 mb-4">
+            {otp.map((digit, index) => (
+              <Input
+                key={index}
+                type="text"
+                maxLength={1}
+                value={digit}
+                onChange={(e) => handleOTPChange(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(e, index)}
+                ref={(el) => (inputRefs.current[index] = el)}
+                className="w-10 h-12 text-center text-lg font-semibold border border-gray-400 rounded"
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={handleOTPSubmit}
+            className="w-full py-2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white rounded transition"
+          >
+            Verify OTP!
+          </button>
+        </DialogContent>
+      </Dialog>
+    </div>
+
+                  {/* <div>
                     <Label htmlFor="lastName">Last name</Label>
                     <Input
                       id="lastName"
@@ -268,10 +343,10 @@ export default function CheckoutPage() {
                         handleInputChange("lastName", e.target.value)
                       }
                     />
-                  </div>
+                  </div> */}
                 </div>
 
-                <div>
+                {/* <div>
                   <Label htmlFor="country">Country / Region *</Label>
                   <select
                     id="country"
@@ -286,11 +361,12 @@ export default function CheckoutPage() {
                     <option value="Pakistan">Pakistan</option>
                     <option value="USA">United States</option>
                   </select>
-                </div>
+                </div> */}
 
-                <div>
-                  <Label htmlFor="address">Address *</Label>
+                <div className="space-y-1">
+                  <Label htmlFor="address">Address<span className="text-red-500">*</span></Label>
                   <Input
+                   className="rounded-sm py-5"
                     id="address"
                     placeholder="Address"
                     value={formData.address}
@@ -301,20 +377,11 @@ export default function CheckoutPage() {
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="phone">Phone *</Label>
-                  <Input
-                    id="phone"
-                    placeholder="01700000000"
-                    value={formData.phone}
-                    onChange={(e) => handleInputChange("phone", e.target.value)}
-                    required
-                  />
-                </div>
 
-                <div>
+                <div className="space-y-1">
                   <Label htmlFor="email">Email address (optional)</Label>
                   <Input
+                   className="rounded-sm py-5"
                     id="email"
                     type="email"
                     placeholder="your@email.com"
@@ -326,126 +393,86 @@ export default function CheckoutPage() {
             </Card>
           )}
 
-          {currentStep === "shipping" && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Truck className="h-5 w-5" />
-                  Shipping Methods
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <RadioGroup
-                  value={shippingMethod}
-                  onValueChange={setShippingMethod}
-                >
-                  {shippingOptions.map((option) => (
-                    <div
-                      key={option.id}
-                      className="flex items-center space-x-2 p-3 border rounded-lg"
-                    >
-                      <RadioGroupItem value={option.id} id={option.id} />
-                      <Label
-                        htmlFor={option.id}
-                        className="flex-1 cursor-pointer"
-                      >
-                        <div className="flex justify-between items-center">
-                          <span>{option.name}</span>
-                          <span className="font-semibold">
-                            {option.description}
-                          </span>
-                        </div>
-                      </Label>
-                    </div>
-                  ))}
-                </RadioGroup>
+         
 
-                {/* Guaranteed Safe Checkout */}
-                <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-                  <div className="text-center mb-3">
-                    <h4 className="font-semibold">Guaranteed Safe Checkout</h4>
-                  </div>
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="w-8 h-6 bg-blue-600 rounded flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">VISA</span>
-                    </div>
-                    <div className="w-8 h-6 bg-blue-500 rounded flex items-center justify-center">
-                      <span className="text-white text-xs">P</span>
-                    </div>
-                    <div className="w-8 h-6 bg-red-500 rounded"></div>
-                    <div className="w-8 h-6 bg-orange-500 rounded flex items-center justify-center">
-                      <span className="text-white text-xs">a</span>
-                    </div>
-                    <Apple className="w-6 h-6" />
-                    <div className="w-8 h-6 bg-blue-700 rounded flex items-center justify-center">
-                      <span className="text-white text-xs">bp</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {currentStep === "payment" && (
-            <Card>
+          {currentStep === "information" && (
+            <Card className="rounded-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CreditCard className="h-5 w-5" />
                   Payment Methods
                 </CardTitle>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-500">
                   All transactions are secure and encrypted.
                 </p>
               </CardHeader>
-              <CardContent>
-                <RadioGroup
-                  value={paymentMethod}
-                  onValueChange={setPaymentMethod}
-                >
-                  {paymentOptions.map((option) => (
-                    <div key={option.id} className="border rounded-lg">
-                      <div className="flex items-center space-x-2 p-4">
-                        <RadioGroupItem value={option.id} id={option.id} />
-                        <Label
-                          htmlFor={option.id}
-                          className="flex-1 cursor-pointer flex items-center justify-between"
-                        >
-                          <span>{option.name}</span>
-                          {option.logo && (
-                            <Image
-                              src={option.logo || "/placeholder.svg"}
-                              alt={option.name}
-                              width={60}
-                              height={20}
-                            />
-                          )}
-                        </Label>
-                      </div>
-                      {paymentMethod === option.id && (
-                        <div className="px-4 pb-4 text-sm text-gray-600 border-t bg-gray-50">
-                          <p className="pt-3">{option.description}</p>
-                          {option.id === "paypal" && (
-                            <p className="mt-2">
-                              Pay via PayPal; you can pay with your credit card
-                              if you don't have a PayPal account.
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </RadioGroup>
-              </CardContent>
+             <CardContent>
+  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
+    {paymentOptions.map((option) => (
+      <div key={option.id} className="border rounded-sm overflow-hidden transition-all duration-300">
+        <div className="flex items-center space-x-2 p-3.5">
+          <RadioGroupItem
+            className="cursor-pointer"
+            value={option.id}
+            id={option.id}
+          />
+          <Label
+            htmlFor={option.id}
+            className="flex-1 cursor-pointer flex items-center justify-between"
+          >
+            <span>{option.name}</span>
+            {option.logo && (
+              <Image
+                src={option.logo || "/placeholder.svg"}
+                alt={option.name}
+                width={20}
+                height={20}
+              />
+            )}
+          </Label>
+        </div>
+
+        {/* Animated expanding section */}
+        <div
+          className={`transition-all duration-300 ease-in-out overflow-hidden bg-gray-50 px-4 text-sm text-gray-600 ${
+            paymentMethod === option.id ? "max-h-40 pb-4 pt-3" : "max-h-0"
+          }`}
+        >
+          <p>{option.description}</p>
+        </div>
+      </div>
+    ))}
+
+    {/* Guaranteed Safe Checkout */}
+    <div className="flex flex-col items-center gap-2 relative mt-6">
+      <h1 className="font-medium text-center text-base text-black relative top-5 z-50 bg-gray-50 px-4">
+        Guaranteed Safe Checkout
+      </h1>
+
+      <div className="border md:rounded-lg rounded-md p-4 md:px-28 px-10 flex justify-center">
+        <Image
+          alt="Payment Methods"
+          width={550}
+          height={550}
+          src="/SSLCommerz-Pay-With-logo-All-Size-01.png"
+        />
+      </div>
+    </div>
+  </RadioGroup>
+</CardContent>
+
             </Card>
           )}
 
           {/* Order Notes */}
-          <Card>
-            <CardHeader>
+          <Card className="bg-white rounded-lg shadow-xs border border-gray-200">
+            <div className="flex items-center gap-1 pl-6">
+              <NotebookPen size={20}></NotebookPen>
               <CardTitle>Order notes (optional)</CardTitle>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <CardContent >
               <Textarea
+              className="rounded-xs shadow-none"
                 placeholder="Notes about your order, e.g. special notes for delivery."
                 value={formData.orderNotes}
                 onChange={(e) =>
@@ -457,93 +484,52 @@ export default function CheckoutPage() {
           </Card>
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between">
-            {currentStep === "information" ? (
-              <Link href="/cart">
-                <Button
-                  variant="outline"
-                  className="flex items-center gap-2 bg-transparent"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  RETURN TO CART
-                </Button>
-              </Link>
-            ) : (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  if (currentStep === "shipping") setCurrentStep("information");
-                  else if (currentStep === "payment")
-                    setCurrentStep("shipping");
-                }}
-                className="flex items-center gap-2"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                BACK
-              </Button>
-            )}
+          <div className="flex justify-between w-full">
+            
 
-            {currentStep === "information" && (
-              <Button
-                onClick={handleContinueToShipping}
-                className="bg-red-500 hover:bg-red-600"
-              >
-                CONTINUE TO SHIPPING
-              </Button>
-            )}
 
-            {currentStep === "shipping" && (
-              <Button
-                onClick={handleContinueToPayment}
-                className="bg-red-500 hover:bg-red-600"
-              >
-                CONTINUE TO PAYMENT
-              </Button>
-            )}
-
-            {currentStep === "payment" && (
-              <Button
+       {currentStep === "information" && (
+              <button
                 onClick={handlePlaceOrder}
-                className="bg-red-500 hover:bg-red-600"
+                className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-2 rounded-full text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
               >
-                PLACE ORDER
-              </Button>
+                <Box size={18}></Box>
+                Place order
+              </button>
             )}
           </div>
         </div>
 
         {/* Order Summary */}
-        <div className="space-y-6">
+        <div className="space-y-6 sticky top-20">
           {/* Cart Items */}
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs font-bold">
-                    {cartItemCount}
-                  </div>
-                  <span className="font-semibold">Elessi Knit</span>
+                  <div className="relative inline-block">
+      {/* Your image */}
+      <Image
+        src="/10.jpg" // replace with your actual image path
+        alt="Product"
+        width={60}
+        height={60}
+        className="rounded-md object-cover"
+      />
+
+      {/* Badge */}
+      <div className="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 bg-blue-700 text-white text-[10px] font-semibold w-5 h-5 flex items-center justify-center rounded-full">
+        1
+      </div>
+    </div>
+                  <span className="font-semibold text-gray-800">Digital Lamp</span>
                 </div>
-                <span className="font-bold">{formatPrice(cartTotal)}</span>
+                <span className="font-semibold text-sm">{formatPrice(cartTotal)}</span>
+
+                <Trash2 size={18} color="red"></Trash2>
               </div>
-              <div className="text-sm text-gray-500">Yellow / M</div>
-              <div className="flex items-center gap-2 mt-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-6 w-6 bg-transparent"
-                >
-                  <span className="text-xs">-</span>
-                </Button>
-                <span className="text-sm">1</span>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-6 w-6 bg-transparent"
-                >
-                  <span className="text-xs">+</span>
-                </Button>
-              </div>
+              
+              
             </CardHeader>
           </Card>
 
@@ -551,24 +537,24 @@ export default function CheckoutPage() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-sm">🏷️ Have a coupon code?</span>
-                <button className="text-sm text-blue-600 hover:underline">
+                <span className="text-sm flex items-center gap-1 font-medium"><Tag size={15}></Tag> Have a coupon code?</span>
+                <button className="text-sm text-red-500 hover:underline">
                   Close
                 </button>
               </div>
-              <div className="flex gap-2 mb-4">
+              <div className="flex gap-1.5 mb-4">
                 <Input
                   placeholder="Coupon code"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  className="flex-1"
+                  className="flex-1 border border-blue-800/70 rounded-l-full"
                 />
-                <Button
+                <button
                   onClick={handleApplyCoupon}
-                  className="bg-red-500 hover:bg-red-600"
+                  className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white pl-4 pr-5 py-0.5 rounded-r-full text-sm font-medium cursor-pointer hover:scale-105 transition"
                 >
-                  APPLY
-                </Button>
+                  Apply
+                </button>
               </div>
 
               {/* Available Coupons */}
@@ -578,10 +564,11 @@ export default function CheckoutPage() {
                   {availableCoupons.map((coupon) => (
                     <div
                       key={coupon.code}
-                      className="border rounded-lg p-2 flex-1"
+                      className="border rounded-sm border-gray-200 p-3 flex-1"
                     >
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex items-center gap-2 mb-1 ">
                         <input
+                        className="cursor-pointer"
                           type="radio"
                           name="coupon"
                           checked={appliedCoupon?.code === coupon.code}
@@ -622,16 +609,16 @@ export default function CheckoutPage() {
               </div>
 
               {appliedCoupon && (
-                <div className="flex justify-between text-green-600">
+                <div className="flex justify-between text-sm font-medium">
                   <span>Discount ({appliedCoupon.code})</span>
-                  <span>-{formatPrice(discount)}</span>
+                  <span className="text-red-500 ">-{formatPrice(discount)}</span>
                 </div>
               )}
 
               <Separator />
 
-              <div className="flex justify-between text-lg font-bold">
-                <span>TOTAL</span>
+              <div className="flex justify-between text-xl font-bold">
+                <span>Total</span>
                 <span>{formatPrice(finalTotal)}</span>
               </div>
             </CardContent>
@@ -655,17 +642,17 @@ export default function CheckoutPage() {
                 />
                 <div className="flex-1">
                   <h4 className="font-medium text-sm">Short Sleeved Sway</h4>
-                  <div className="flex items-center gap-2 text-sm">
-                    <span>$28.00</span>
+                  <div className="flex items-center gap-2 text-sm ">
+                    <span className="font-semibold">$28.00</span>
                     <span className="text-gray-500 line-through">$66.00</span>
                   </div>
                 </div>
-                <Button
-                  size="sm"
-                  className="bg-red-500 hover:bg-red-600 text-xs"
+                <button
+                title="Add to cart"
+                className="cursor-pointer"
                 >
-                  SELECT OPTIONS
-                </Button>
+                  <ShoppingBag size={20} color="blue"></ShoppingBag>
+                </button>
               </div>
             </CardContent>
           </Card>

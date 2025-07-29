@@ -916,7 +916,9 @@ export function Header() {
                     </div>
                   </>
                 )}
+               <Link href='/cart'>
                 <ShoppingCart></ShoppingCart>
+               </Link>
               </div>
 
               {/* Desktop Icons - Smaller */}

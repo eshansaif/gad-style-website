@@ -20,29 +20,29 @@ export const ProductTabs = memo(function ProductTabs({ product, reviewsData }: P
   return (
     <Tabs defaultValue="description" className="my-8">
       <TabsList
-  className="w-full flex overflow-x-auto gap-2 bg-transparent no-scrollbar px-1"
+  className="w-full flex overflow-x-auto gap-2 bg-transparent no-scrollbar px-1 h-12"
 >
   <TabsTrigger
     value="description"
-    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-xs font-medium transition-all duration-400 cursor-pointer md:py-4 py-2 md:px-4 md:text-sm text-xs"
   >
     Description
   </TabsTrigger>
   <TabsTrigger
     value="specifications"
-    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-xs font-medium transition-all duration-400 cursor-pointer md:py-4 py-2 md:px-4 md:text-sm text-xs"
   >
     Specifications
   </TabsTrigger>
   <TabsTrigger
     value="reviews"
-    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-xs font-medium transition-all duration-400 cursor-pointer md:py-4 py-2 md:px-4 md:text-sm text-xs"
   >
     Reviews
   </TabsTrigger>
   <TabsTrigger
     value="shipping"
-    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-full font-medium transition-all duration-400 cursor-pointer md:py-2 py-1 md:px-4 md:text-sm text-xs"
+    className="flex-shrink-0 text-nowrap text-center data-[state=active]:bg-[linear-gradient(330deg,rgba(17,0,255,1)_41%,rgba(38,217,253,1)_100%)] data-[state=active]:text-white data-[state=active]:shadow-md rounded-xs font-medium transition-all duration-400 cursor-pointer md:py-4 py-2 md:px-4 md:text-sm text-xs"
   >
     Shipping
   </TabsTrigger>
