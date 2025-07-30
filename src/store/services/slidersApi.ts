@@ -1,4 +1,4 @@
-import { Product } from "@/src/types";
+import { Product } from "@/types";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 // Use environment variables
@@ -25,14 +25,10 @@ export const slidersApi = createApi({
     //   query: (id) => `products-detail/${id}`,
     //   providesTags: (result, error, id) => [{ type: "Slider", id  }],
     // }),
-
-  
-
-    
   }),
 });
 
 export const {
   useGetSlidersQuery,
-//   useGetProductDetailsQuery
+  //   useGetProductDetailsQuery
 } = slidersApi;
