@@ -45,6 +45,8 @@ import { useGetNewArrivalsQuery } from "@/store/services/productsApi";
 import { useAppSelector } from "@/store/hooks";
 import TopHeader from "./TopHeader";
 import MobileSidebar from "./MobileSidebar";
+import { signOut, useSession } from "next-auth/react";
+import { Button } from "./ui/button";
 
 // Static company logo - you can replace with your actual logo
 const companyLogo = "/gadcheap [Converted].png";
@@ -57,13 +59,13 @@ const hotSearches = [
   "mens wallet",
 ];
 export function Header() {
-  // const { data: session, status } = useSession()
-  const session = {
-    user: {
-      name: "Mazharul Islam",
-      email: "mazhar@gmail.com",
-    },
-  };
+  const { data: session, status } = useSession();
+  // const session = {
+  //   user: {
+  //     name: "Mazharul Islam",
+  //     email: "mazhar@gmail.com",
+  //   },
+  // };
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
   const [mounted, setMounted] = useState(false);
 
@@ -327,10 +329,24 @@ export function Header() {
     return () => document.removeEventListener("click", handleClose);
   }, [handleClose]);
 
-  const handleLogout = () => {
+  // const handleLogout = () => {
+  //   setShowUserInfo(false);
+  //   setShowUserDropdown(false);
+  //   signOut();
+  // };
+
+  // Updated logout function to use NextAuth signOut
+  const handleLogout = async () => {
     setShowUserInfo(false);
     setShowUserDropdown(false);
-    signOut();
+    await signOut({ callbackUrl: "/" });
+  };
+
+  // Function to open sign in modal
+  const handleSignInClick = () => {
+    // Dispatch custom event to open the modal
+    window.dispatchEvent(new CustomEvent("openSignInModal"));
+    setShowUserDropdown(false);
   };
 
   const toggleSidebar = () => {
@@ -889,7 +905,7 @@ export function Header() {
               {/* <div className="lg:hidden block">
                 <button
                   onClick={handleMobileSearch}
-                  
+
                 >
                   <SearchIcon
                     className="text-slate-900 group-hover:text-gray-400 transition-colors duration-300"
@@ -916,9 +932,9 @@ export function Header() {
                     </div>
                   </>
                 )}
-               <Link href='/cart'>
-                <ShoppingCart></ShoppingCart>
-               </Link>
+                <Link href="/cart">
+                  <ShoppingCart></ShoppingCart>
+                </Link>
               </div>
 
               {/* Desktop Icons - Smaller */}
@@ -930,7 +946,7 @@ export function Header() {
                   onMouseLeave={() => setShowUserDropdown(false)}
                 >
                   <div className="flex items-center gap-2 p-2.5 rounded-xl transition-all duration-300 hover:border-slate-600/50 cursor-pointer">
-                    {session ? (
+                    {session && status === "authenticated" ? (
                       <>
                         <div className="p-1 rounded-full bg-gradient-to-r from-cyan-500 to-blue-800">
                           <CircleUser size={25} className="text-white" />
@@ -987,20 +1003,22 @@ export function Header() {
 
                           {/* Auth Buttons */}
                           <div className="p-4 space-y-3">
-                            <Link
-                              href="/auth/signup"
+                            <Button
+                              // href="/auth/signup"
                               className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-3 px-4 rounded-lg transition duration-500 text-center block"
-                              onClick={() => setShowUserDropdown(false)}
+                              onClick={handleSignInClick}
+                              // onClick={() => setShowUserDropdown(false)}
                             >
                               Join free
-                            </Link>
-                            <Link
-                              href="/auth/signin"
+                            </Button>
+                            <Button
+                              // href="/auth/signin"
                               className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center block"
-                              onClick={() => setShowUserDropdown(false)}
+                              onClick={handleSignInClick}
+                              // onClick={() => setShowUserDropdown(false)}
                             >
                               Sign in
-                            </Link>
+                            </Button>
                           </div>
                         </div>
                       ) : (
