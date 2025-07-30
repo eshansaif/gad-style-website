@@ -117,23 +117,31 @@ export const ProductInfo = memo(function ProductInfo({
               <div className="flex gap-3">
                 {product.variants.colors.map((color) => (
                   <button
-                    key={color.id}
-                    onClick={() => onColorChange(color.id)}
-                    disabled={!color.available}
-                    className={`w-10 h-10 rounded-full border-2 transition-all duration-200 ${
-                      selectedColor === color.id
-                        ? "border-gray-100 ring-1 ring-blue-300 shadow-md"
-                        : "border-gray-300 hover:border-blue-300"
-                    } ${!color.available ? "opacity-50 cursor-not-allowed" : ""}`}
-                    style={{ backgroundColor: color.hex }}
-                    title={color.name}
-                  >
-                    {!color.available && (
-                      <div className="w-full h-full rounded-full bg-gray-400/50 flex items-center justify-center">
-                        <div className="w-6 h-0.5 bg-gray-600 rotate-45"></div>
-                      </div>
-                    )}
-                  </button>
+  key={color.id}
+  onClick={() => onColorChange(color.id)}
+  disabled={!color.available}
+  className={`w-12 h-12 cursor-pointer rounded-full border-2 transition-all duration-200 flex items-center justify-center overflow-hidden ${
+    selectedColor === color.id
+      ? "border-gray-100 ring-1 ring-blue-300 shadow-md"
+      : "border-gray-300 hover:border-blue-300"
+  } ${!color.available ? "opacity-50 cursor-not-allowed" : ""}`}
+  title={color.name}
+>
+  <Image
+    width={35}
+    height={35}
+    src={color.img}
+    alt="color_img"
+    className="rounded-full object-cover"
+  />
+
+  {!color.available && (
+    <div className="absolute w-10 h-10 rounded-full bg-gray-400/50 flex items-center justify-center">
+      <div className="w-6 h-0.5 bg-gray-600 rotate-45"></div>
+    </div>
+  )}
+</button>
+
                 ))}
               </div>
             </div>

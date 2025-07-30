@@ -187,16 +187,36 @@ export default function CheckoutPage() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const isValidBDPhoneNumber = (number: string) => {
-    return /^01[3-9]\d{8}$/.test(number);
-  };
+const sanitizeBDPhoneNumber = (input: string): string | null => {
+  // Allow only digits, spaces, dashes, parentheses, and an optional starting "+"
+  const allowedChars = /^[\d\s\-\+()]+$/;
+  if (!allowedChars.test(input)) {
+    return null; // Contains letters or invalid characters
+  }
+
+  const digitsOnly = input.replace(/\D/g, "");
+
+  let normalized = digitsOnly;
+
+  if (normalized.startsWith("8801")) {
+    normalized = "0" + normalized.slice(3);
+  } else if (normalized.startsWith("88") && normalized[2] === "0") {
+    normalized = normalized.slice(2);
+  }
+
+  return /^01[3-9]\d{8}$/.test(normalized) ? normalized : null;
+};
+
+
 
   // Auto open OTP modal after valid phone input
-  useEffect(() => {
-    if (isValidBDPhoneNumber(formData.phone)) {
-      setShowModal(true);
-    }
-  }, [formData.phone]);
+useEffect(() => {
+  const cleanedNumber = sanitizeBDPhoneNumber(formData.phone);
+
+  if (cleanedNumber) {
+    setShowModal(true);
+  }
+}, [formData.phone]);
 
   // OTP input change handler
   const handleOTPChange = (index: number, value: string) => {
@@ -279,25 +299,36 @@ export default function CheckoutPage() {
 
       <div className="relative">
         <Input
-          className="rounded-sm py-5 pr-28"
-          id="phone"
-          placeholder="Enter your phone number"
-          value={formData.phone}
-          onChange={(e) => handleOTPInputChange("phone", e.target.value)}
-          required
-        />
-        <button
-          type="button"
-          onClick={() => {
-            if (isValidBDPhoneNumber(formData.phone)) setShowModal(true);
-            else alert("Invalid phone number");
-          }}
+  id="phone"
+  placeholder="Enter your phone number"
+  value={formData.phone}
+  onChange={(e) =>
+    setFormData((prev) => ({ ...prev, phone: e.target.value }))
+  }
+/>
 
-          // className="absolute right-0 top-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-xs px-3 py-3  font-medium hover:bg-blue-700 cursor-pointer transition rounded-r-sm"
-          className="absolute right-2 top-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-xs px-3 py-1  font-medium hover:bg-blue-700 cursor-pointer rounded-xs transition"
-        >
-          Verify
-        </button>
+        <button
+  type="button"
+  onClick={() => {
+    const cleaned = sanitizeBDPhoneNumber(formData.phone);
+
+    if (cleaned) {
+      setShowModal(true);
+    } else {
+      toast.error("Invalid phone number format!");
+      // Keep user input as-is
+    }
+  }}
+  className={`absolute right-2 top-1/2 -translate-y-1/2 
+    ${sanitizeBDPhoneNumber(formData.phone)
+      ? "bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] hover:bg-blue-700 cursor-pointer"
+      : "bg-gray-300 cursor-not-allowed"} 
+    text-white text-xs px-3 py-1 font-medium rounded-xs transition`}
+>
+  Verify
+</button>
+
+
       </div>
 
       {/* OTP Modal */}
