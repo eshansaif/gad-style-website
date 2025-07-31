@@ -225,7 +225,7 @@ export default function SignInPopUp() {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[999999999] p-4">
       <div className="bg-white rounded-lg p-8 w-full max-w-md mx-4 relative shadow-2xl">
         <button
           onClick={handleClose}
@@ -238,9 +238,9 @@ export default function SignInPopUp() {
         <div className="flex mb-8">
           <button
             onClick={() => setActiveTab("register")}
-            className={`flex-1 pb-2 text-center transition-colors ${
+            className={`flex-1 pb-2 text-center cursor-pointer transition-colors ${
               activeTab === "register"
-                ? "text-gray-900 border-b-2 border-gray-900"
+                ? "text-blue-500 border-b-2 border-blue-500"
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
@@ -248,9 +248,9 @@ export default function SignInPopUp() {
           </button>
           <button
             onClick={() => setActiveTab("signin")}
-            className={`flex-1 pb-2 text-center transition-colors ${
+            className={`flex-1 pb-2 text-center transition-colors cursor-pointer ${
               activeTab === "signin"
-                ? "text-yellow-500 border-b-2 border-yellow-500"
+                ? "text-blue-500 border-b-2 border-blue-500"
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
@@ -269,7 +269,7 @@ export default function SignInPopUp() {
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+                className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -281,7 +281,7 @@ export default function SignInPopUp() {
                 value={formData.password}
                 onChange={handleInputChange}
                 required
-                className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+                className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <button
                 type="button"
@@ -301,7 +301,7 @@ export default function SignInPopUp() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-md font-medium transition-colors"
+              className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-md font-medium transition-colors"
             >
               {isLoading ? "Signing in..." : "Sign in"}
             </Button>
@@ -319,7 +319,7 @@ export default function SignInPopUp() {
                 value={formData.firstName}
                 onChange={handleInputChange}
                 required
-                className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+                className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <Input
                 type="text"
@@ -328,7 +328,7 @@ export default function SignInPopUp() {
                 value={formData.lastName}
                 onChange={handleInputChange}
                 required
-                className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+                className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -339,7 +339,7 @@ export default function SignInPopUp() {
               value={formData.phone}
               onChange={handleInputChange}
               required
-              className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+              className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
 
             <Input
@@ -349,7 +349,7 @@ export default function SignInPopUp() {
               value={formData.email}
               onChange={handleInputChange}
               required
-              className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+              className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
 
             <div className="relative">
@@ -360,7 +360,7 @@ export default function SignInPopUp() {
                 value={formData.password}
                 onChange={handleInputChange}
                 required
-                className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"
+                className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <button
                 type="button"
@@ -374,7 +374,7 @@ export default function SignInPopUp() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-md font-medium transition-colors"
+              className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-md font-medium transition-colors"
             >
               {isLoading ? "Creating Account..." : "Register"}
             </Button>
@@ -382,7 +382,7 @@ export default function SignInPopUp() {
         )}
 
         {/* Google Login Only */}
-        <div className="mt-6">
+        {/* <div className="mt-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t border-gray-300" />
@@ -423,7 +423,7 @@ export default function SignInPopUp() {
               </span>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

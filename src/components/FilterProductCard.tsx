@@ -179,7 +179,7 @@ export default function FilterProductCard({
       <div className="relative flex justify-center items-center">
         <Image
           //   src={product.image || "/placeholder.svg"}
-          src={tireImage}
+          src='/tire.jpg'
           alt={product.title}
           width={192}
           height={144}
