@@ -765,14 +765,17 @@ export default function BeautyFilterPage() {
 
   return (
     <div className="md:min-h-screen bg-white md:w-10/12 w-full pb-10 mt-4 mx-auto px-8 md:px-0 py-2">
+    <div className="md:min-h-screen bg-white md:w-10/12 w-full pb-10 mt-4 mx-auto px-8 md:px-0 py-2">
       {/* Breadcrumb */}
       <div className="border-b">
         <div className="mx-auto py-3">
           <nav className="flex items-center space-x-2 text-sm text-gray-600">
             <Link href="#" className="hover:text-gray-900">
+            <Link href="#" className="hover:text-gray-900">
               Home
             </Link>
             <span>›</span>
+            <Link href="#" className="hover:text-gray-900">
             <Link href="#" className="hover:text-gray-900">
               Gadget
             </Link>
@@ -852,10 +855,13 @@ export default function BeautyFilterPage() {
                   of {filteredProducts.length}
                 </span>
                 {/* <Label className="flex items-center gap-2">
+                {/* <Label className="flex items-center gap-2">
                   <Checkbox checked={showOnSale} onCheckedChange={setShowOnSale} />
                   <span className="text-sm">Show only products on sale</span>
                 </Label> */}
+                </Label> */}
               </div>
+              <div className="grid grid-cols-2 items-center md:justify-center justify-between justify-items-end md:justify-items-end md:grid-cols-3 gap-4">
               <div className="grid grid-cols-2 items-center md:justify-center justify-between justify-items-end md:justify-items-end md:grid-cols-3 gap-4">
                 {/* Mobile Filter Button */}
                 <div className="w-full md:hidden block">
@@ -885,6 +891,7 @@ export default function BeautyFilterPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm hidden md:block">Show:</span>
+                  <span className="text-sm hidden md:block">Show:</span>
                   <Select value={showCount} onValueChange={setShowCount}>
                     <SelectTrigger className="w-20">
                       <SelectValue />
@@ -897,6 +904,7 @@ export default function BeautyFilterPage() {
                   </Select>
                 </div>
                 <div className="flex items-center gap-2">
+                  <span className="text-sm hidden md:block">Sort:</span>
                   <span className="text-sm hidden md:block">Sort:</span>
                   <Select value={sortBy} onValueChange={setSortBy}>
                     <SelectTrigger className="w-40">
@@ -915,9 +923,11 @@ export default function BeautyFilterPage() {
                   </Select>
                 </div>
                 <div className="flex border rounded w-fit">
+                <div className="flex border rounded w-fit">
                   <Button
                     variant={viewMode === "grid" ? "default" : "ghost"}
                     size="sm"
+                    className="cursor-pointer"
                     className="cursor-pointer"
                     onClick={() => setViewMode("grid")}
                   >
@@ -925,12 +935,14 @@ export default function BeautyFilterPage() {
                   </Button>
                   <Button
                     className="cursor-pointer"
+                    className="cursor-pointer"
                     variant={viewMode === "list" ? "default" : "ghost"}
                     size="sm"
                     onClick={() => setViewMode("list")}
                   >
                     <List className="w-4 h-4" />
                   </Button>
+                </div>
                 </div>
               </div>
             </div>

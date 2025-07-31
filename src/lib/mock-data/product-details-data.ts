@@ -44,10 +44,10 @@ export const productData: ProductData = {
   },
   variants: {
     colors: [
-      { id: "yellow", name: "Cosmic Yellow", hex: "#FCD34D", available: true },
-      { id: "white", name: "Pearl White", hex: "#FFFFFF", available: true },
-      { id: "black", name: "Midnight Black", hex: "#1F2937", available: true },
-      { id: "blue", name: "Ocean Blue", hex: "#3B82F6", available: false },
+      { id: "white", name: "White", hex: "#FCD34D", img: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg", available: true },
+      { id: "black", name: "Black", hex: "#FFFFFF", img: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256396.jpg", available: true },
+      { id: "teal", name: "Teal", hex: "#1F2937", img: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256432.jpg", available: true },
+      { id: "blue", name: "Ocean Blue", hex: "#3B82F6", img: "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1753256251.jpg", available: false },
     ],
     sizes: [
       { id: "s", name: "S", available: true },
