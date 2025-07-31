@@ -1043,7 +1043,7 @@ export function Header() {
                       <div className="px-4 pb-4 overflow-y-auto h-80">
                         <div className="space-y-1 ">
                           <Link
-                            href="/my-account"
+                            href="/ckk"
                             className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
                             onClick={() => setShowUserDropdown(false)}
                           >

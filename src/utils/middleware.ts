@@ -21,6 +21,7 @@ export default withAuth(
           "/buying-request",
           "/profile",
           "/settings",
+          "/ckk",
         ];
 
         const { pathname } = req.nextUrl;
@@ -54,5 +55,6 @@ export const config = {
     "/buying-request/:path*",
     "/profile/:path*",
     "/settings/:path*",
+    "/ckk/:path",
   ],
 };
