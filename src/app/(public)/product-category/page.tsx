@@ -2,7 +2,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Grid3X3, List, Star, StarHalf, Filter } from "lucide-react";
+import { Search, Grid3X3, List, Star, StarHalf, Filter, ArrowBigDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -28,6 +28,7 @@ import "swiper/css/pagination";
 import { Navigation, Pagination } from "swiper/modules";
 import FilterProductCard from "@/components/FilterProductCard";
 import { productsData } from "../../../../data/products";
+import { IoIosArrowBack, IoIosArrowForward, IoIosArrowRoundForward } from "react-icons/io";
 
 const categories = [
   { name: "Smartwatches", icon: "/download__5_-removebg-preview.png" },
@@ -356,10 +357,10 @@ export default function BeautyFilterPage() {
   return (
     <div className="md:min-h-screen bg-white md:w-10/12 w-full pb-10 mt-4 mx-auto px-8 md:px-0 py-2">
       {/* Breadcrumb */}
-      <div className="border-b">
+      <div className="flex justify-center items-center">
         <div className="mx-auto py-3">
           <nav className="flex items-center space-x-2 text-sm text-gray-600">
-            <Link href="#" className="hover:text-gray-900">
+            <Link href="/" className="hover:text-gray-900">
               Home
             </Link>
             <span>›</span>
@@ -367,60 +368,72 @@ export default function BeautyFilterPage() {
               Gadget
             </Link>
             <span>›</span>
-            <span className="text-gray-900">Wearable Devices</span>
+            <span className="text-gray-900 font-semibold">Wearable Devices</span>
           </nav>
         </div>
       </div>
       {/* Header */}
-      <div className="py-8">
+      <div className="pb-8 pt-5">
         <h1 className="text-3xl font-bold text-center mb-8">
           Wearable Devices
         </h1>
+
         {/* Category Icons */}
-        <div className="w-full mb-10">
-          <Swiper
-            // slidesPerView={8}
-            breakpoints={{
-              0: {
-                slidesPerView: 3, // Mobile (0px and up)
-              },
-              640: {
-                slidesPerView: 4,
-              },
-              768: {
-                slidesPerView: 6,
-              },
-              1024: {
-                slidesPerView: 8,
-              },
-            }}
-            spaceBetween={20}
-            navigation={false}
-            pagination={false}
-            modules={[Navigation, Pagination]}
-            className="mySwiper"
-          >
-            {categories.map((category) => (
-              <SwiperSlide
-                key={category.name}
-                className="flex flex-col items-center"
-              >
-                <div className="w-28 h-28 bg-gray-200 rounded-full flex items-center justify-center mb-2 hover:bg-gray-100 cursor-pointer transition-colors hover:border border-gray-300">
-                  <Image
-                    src={category.icon || "/placeholder.svg"}
-                    alt={category.name}
-                    width={80}
-                    height={80}
-                    className="object-contain rounded-full"
-                  />
-                </div>
-                <span className="text-sm font-medium text-center">
-                  {category.name}
-                </span>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+        <div className="w-full mb-10 relative group">
+  {/* Custom Navigation Buttons */}
+  <button
+    className="absolute left-0 top-14 cursor-pointer -translate-y-1/2 z-10 bg-white shadow py-3.5 px-1 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity"
+    id="custom-prev"
+  >
+    <IoIosArrowBack></IoIosArrowBack>
+  </button>
+  <button
+    className="absolute right-7 top-14 -translate-y-1/2 z-10 bg-white shadow py-3.5 border cursor-pointer px-1 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity"
+    id="custom-next"
+  >
+    <IoIosArrowForward></IoIosArrowForward>
+  </button>
+
+  <Swiper
+    breakpoints={{
+      0: { slidesPerView: 3 },
+      640: { slidesPerView: 4 },
+      768: { slidesPerView: 6 },
+      1024: { slidesPerView: 8 },
+    }}
+    spaceBetween={20}
+    navigation={{
+      prevEl: "#custom-prev",
+      nextEl: "#custom-next",
+    }}
+    pagination={false}
+    modules={[Navigation, Pagination]}
+    className="mySwiper"
+  >
+    {categories.map((category) => (
+      <SwiperSlide key={category.name} className="flex flex-col items-center">
+        <div className="w-28 h-28 relative group/category bg-gray-200 rounded-full flex items-center justify-center mb-2 hover:bg-gray-100 cursor-pointer transition ease-in-out duration-300 hover:border border-gray-300 overflow-hidden">
+          {/* Image */}
+          <Image
+            src={category.icon || "/placeholder.svg"}
+            alt={category.name}
+            width={80}
+            height={80}
+            className="object-contain rounded-full z-10"
+          />
+
+          {/* Black Overlay */}
+          <div className="absolute inset-0 bg-black/40 bg-opacity-40 rounded-full opacity-0 group-hover/category:opacity-100 transition-opacity z-20" />
+
+          {/* Center Arrow Icon */}
+          <IoIosArrowRoundForward className="absolute text-slate-100 text-3xl opacity-0 group-hover/category:opacity-100 transition-opacity z-30" />
         </div>
+        <span className="text-sm font-medium text-center">{category.name}</span>
+      </SwiperSlide>
+    ))}
+  </Swiper>
+</div>
+
       </div>
       <div>
         <div className="flex flex-col lg:flex-row gap-8">

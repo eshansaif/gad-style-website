@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Sparkles, TrendingUp } from "lucide-react"
 import ProductCard from "./ProductCard"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 
 const PRODUCTS_PER_PAGE = 20
 const AUTO_LOAD_LIMIT = 100
@@ -181,10 +182,15 @@ export default function InfiniteProducts() {
       return next
     })
   }
+  const pathname = usePathname();
+
+  const isHomePage = pathname === '/';
 
   return (
     <div ref={sectionRef} className="w-full md:bg-gradient-to-br from-gray-50 to-white pb-6 sm:py-8 lg:py-10">
       <div className="mx-auto md:w-11/12">
+        <>
+      {isHomePage && (
         <div className="mb-6 text-center">
           <div className="mb-3 hidden md:flex items-center gap-2">
             <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
@@ -195,6 +201,8 @@ export default function InfiniteProducts() {
             </h2>
           </div>
         </div>
+      )}
+    </>
 
         {/* ✅ Fixed Tab UI */}
         <div

@@ -251,7 +251,8 @@ const BottomNavbar = ({ cartItems : items  }) => {
           <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
             <div className="relative">
-              <button
+              <Link
+              href='/all-categories'
                 // onClick={toggleCategories}
                 className="flex items-center gap-2 text-white rounded-lg transition-all duration-300 shadow-lg cursor-pointer group min-w-[200px]"
               >
@@ -261,7 +262,7 @@ const BottomNavbar = ({ cartItems : items  }) => {
                   size={16}
                   className={`ml-2 transition-transform duration-300 ${showCategory ? "rotate-180" : ""}`}
                 /> */}
-              </button>
+              </Link>
 
               {/* Megamenu Dropdown */}
               {showCategory && (

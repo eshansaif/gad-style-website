@@ -1,0 +1,159 @@
+{
+  "categories": [
+    {
+      "id": "apparel",
+      "name": "Apparel",
+      "subcategories": [
+        {
+          "id": "apparel-turkey",
+          "name": "Apparel from Turkey",
+          "children": [
+            "Turkish Cotton Clothing",
+            "Traditional Turkish Wear",
+            "Modern Turkish Fashion",
+            "Turkish Textile Products"
+          ]
+        },
+        {
+          "id": "diy-clothing",
+          "name": "DIY Clothing",
+          "children": ["Fabric Kits", "Sewing Patterns", "Embroidery Supplies", "Crafting Materials"]
+        },
+        {
+          "id": "mens-clothing",
+          "name": "Men's Clothing",
+          "children": ["Shirts & Tops", "Pants & Jeans", "Suits & Blazers", "Casual Wear", "Formal Wear"]
+        },
+        {
+          "id": "plus-size",
+          "name": "Plus Size",
+          "children": ["Plus Size Dresses", "Plus Size Tops", "Plus Size Bottoms", "Plus Size Activewear"]
+        },
+        {
+          "id": "sports-outdoor",
+          "name": "Sports & Outdoor clothing",
+          "children": ["Athletic Wear", "Outdoor Jackets", "Sports Shoes", "Fitness Gear"]
+        },
+        {
+          "id": "womens-clothing",
+          "name": "Women's Clothing",
+          "children": ["Dresses", "Tops & Blouses", "Skirts & Pants", "Lingerie", "Evening Wear"]
+        },
+        {
+          "id": "clothing-fabric",
+          "name": "Clothing Fabric",
+          "children": ["Cotton Fabrics", "Silk Materials", "Synthetic Blends", "Specialty Textiles"]
+        },
+        {
+          "id": "ethnic-clothing",
+          "name": "Ethnic Clothing",
+          "children": ["Traditional Dresses", "Cultural Wear", "Festival Clothing", "Regional Costumes"]
+        }
+      ]
+    },
+    {
+      "id": "automobiles",
+      "name": "Automobiles & Motorcycles",
+      "subcategories": [
+        {
+          "id": "athletic-shoes",
+          "name": "Athletic Shoes",
+          "children": ["Running Shoes", "Basketball Shoes", "Training Shoes", "Casual Sneakers"]
+        },
+        {
+          "id": "auto-parts",
+          "name": "Auto Parts",
+          "children": ["Engine Parts", "Brake Systems", "Suspension", "Electrical Components"]
+        },
+        {
+          "id": "car-lights",
+          "name": "Car Lights & Lighting",
+          "children": ["LED Headlights", "Tail Lights", "Interior Lighting", "Emergency Lights"]
+        },
+        {
+          "id": "electric-vehicle",
+          "name": "Electric Vehicle Charging Equipment",
+          "children": ["Home Chargers", "Portable Chargers", "Commercial Stations", "Charging Cables"]
+        },
+        {
+          "id": "motorcycle-parts",
+          "name": "Motorcycle Parts",
+          "children": ["Engine Components", "Exhaust Systems", "Brake Parts", "Body Parts"]
+        }
+      ]
+    },
+    {
+      "id": "baby-kids",
+      "name": "Baby, Kids & Maternity",
+      "subcategories": [
+        {
+          "id": "accessories",
+          "name": "Accessories",
+          "children": ["Hair Accessories", "Jewelry for Kids", "Bags & Backpacks", "Hats & Caps"]
+        },
+        {
+          "id": "baby-feeding",
+          "name": "Baby Feeding",
+          "children": ["Bottles & Nipples", "High Chairs", "Bibs & Burp Cloths", "Food Storage"]
+        },
+        {
+          "id": "baby-clothing",
+          "name": "Baby & Kids Clothing",
+          "children": ["Newborn Clothes", "Toddler Wear", "School Uniforms", "Party Dresses"]
+        },
+        {
+          "id": "baby-safety",
+          "name": "Baby Safety & Gear",
+          "children": ["Car Seats", "Baby Gates", "Monitors", "Safety Locks"]
+        },
+        {
+          "id": "baby-toys",
+          "name": "Baby Toys",
+          "children": ["Educational Toys", "Soft Toys", "Musical Toys", "Building Blocks"]
+        }
+      ]
+    },
+    {
+      "id": "bags-luggage",
+      "name": "Bags, Luggage & Accessories",
+      "subcategories": [
+        {
+          "id": "backpacks",
+          "name": "Backpacks",
+          "children": ["School Backpacks", "Travel Backpacks", "Laptop Bags", "Hiking Packs"]
+        },
+        {
+          "id": "handbags",
+          "name": "Handbags",
+          "children": ["Shoulder Bags", "Tote Bags", "Clutches", "Evening Bags"]
+        },
+        {
+          "id": "luggage",
+          "name": "Luggage",
+          "children": ["Suitcases", "Carry-on Bags", "Duffel Bags", "Garment Bags"]
+        }
+      ]
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "subcategories": [
+        {
+          "id": "smartphones",
+          "name": "Smartphones",
+          "children": ["Android Phones", "iPhones", "Budget Phones", "Gaming Phones"]
+        },
+        {
+          "id": "computers",
+          "name": "Computers",
+          "children": ["Laptops", "Desktop PCs", "Tablets", "Accessories"]
+        },
+        {
+          "id": "audio",
+          "name": "Audio & Video",
+          "children": ["Headphones", "Speakers", "Cameras", "TV & Monitors"]
+        }
+      ]
+    }
+  ]
+}

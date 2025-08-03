@@ -606,11 +606,11 @@ export function Header() {
             <Link href="/" className="flex-shrink-0 group hidden md:block">
               <div className="">
                 <Image
-                  src={companyLogo || "/placeholder.svg"}
+                  src='/gadcheap [Converted].png'
                   alt="ECommerce"
                   height={100}
                   width={100}
-                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32"
+                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28"
                 />
               </div>
             </Link>
@@ -964,23 +964,23 @@ export function Header() {
                       </>
                     ) : (
                       <>
-                        <div className="p-0.5 rounded-full bg-slate-700 group-hover:bg-blue-600/20 transition-colors duration-300">
+                        <div className="p-1.5 rounded-full bg-slate-600 group-hover:bg-blue-600/20 transition-colors duration-300">
                           <User
-                            size={20}
-                            className="text-slate-400 group-hover:text-cyan-400 transition-colors duration-300"
+                            size={27}
+                            className="text-slate-100 group-hover:text-cyan-400 transition-colors duration-300"
                           />
                         </div>
-                        <div className="text-xs text-slate-300">
-                          <p className="font-semibold group-hover:text-cyan-400 transition-colors duration-300 text-xs">
+                        <div className="text-xs text-slate-100">
+                          <p className="font-semibold group-hover:text-cyan-400 transition-colors duration-300 text-sm">
                             Join / Sign in
                           </p>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-slate-400">
                             My Account
                           </span>
                         </div>
                         <ChevronDown
-                          size={12}
-                          className="text-slate-400 group-hover:text-slate-300 transition-colors"
+                          size={15}
+                          className="text-slate-200 group-hover:text-slate-300 transition-colors"
                         />
                       </>
                     )}
@@ -988,7 +988,7 @@ export function Header() {
 
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
-                    <div className="z-[999999] absolute top-full right-0 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
+                    <div className="z-[999999] absolute -right-5 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
                       {!session ? (
                         <div>
                           {/* Promotion Section */}
@@ -1005,7 +1005,7 @@ export function Header() {
                           <div className="p-4 space-y-3">
                             <Button
                               // href="/auth/signup"
-                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-3 px-4 rounded-lg transition duration-500 text-center block"
+                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block"
                               onClick={handleSignInClick}
                               // onClick={() => setShowUserDropdown(false)}
                             >
@@ -1013,7 +1013,7 @@ export function Header() {
                             </Button>
                             <Button
                               // href="/auth/signin"
-                              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center block"
+                              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold border px-4 rounded-lg transition-all duration-300 text-center block"
                               onClick={handleSignInClick}
                               // onClick={() => setShowUserDropdown(false)}
                             >

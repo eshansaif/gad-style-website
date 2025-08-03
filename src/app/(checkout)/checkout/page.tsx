@@ -631,7 +631,7 @@ const [deliveryCharge, setDeliveryCharge] = useState(0);
           )}
 
           {/* Order Notes */}
-          <Card className="bg-white rounded-lg shadow-xs border border-gray-200">
+          <Card className="bg-white rounded-lg shadow-xs border border-gray-200 mb-4">
             <div className="flex items-center gap-1 pl-6">
               <NotebookPen size={20}></NotebookPen>
               <CardTitle>Order notes (optional)</CardTitle>
@@ -650,15 +650,96 @@ const [deliveryCharge, setDeliveryCharge] = useState(0);
           </Card>
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between w-full">
+          <div className="flex justify-between w-full flex-col">
             {currentStep === "information" && (
+
+              <div>
+                 {/* Additional info with subtle animation */}
+      <motion.div
+        className="text-xs text-center text-gray-500"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
+        {paymentType === "initial" ? "Pay a portion now, rest later" : "Complete payment in one go"}
+      </motion.div>
+      
+ <div className="flex flex-col gap-4 w-full mt-5 mb-2">
+      <div className="relative">
+        {/* Sliding background */}
+        <motion.div
+          className="absolute top-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]"
+          animate={{
+            x: paymentType === "initial" ? 4 : "calc(100% + 4px)",
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 300,
+            damping: 30,
+          }}
+        />
+
+        <div className="relative flex gap-5">
+          <motion.button
+            onClick={() => handleSelect("initial")}
+            className={`relative z-10 w-1/2 py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+              paymentType === "initial" ? "text-white" : "text-gray-800 hover:text-gray-800"
+            }`}
+            whileTap={{ scale: 0.98 }}
+          >
+            <motion.div
+              animate={{
+                scale: paymentType === "initial" ? 1.1 : 1,
+                rotate: paymentType === "initial" ? [0, -5, 5, 0] : 0,
+              }}
+              transition={{
+                duration: 0.3,
+                rotate: { duration: 0.5 },
+              }}
+            >
+              <FileText size={18} />
+            </motion.div>
+            <span>Initial Deposit</span>
+          </motion.button>
+
+          <motion.button
+            onClick={() => handleSelect("full")}
+            className={`relative z-10 w-1/2 py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+              paymentType === "full" ? "text-white" : "text-gray-800 hover:text-gray-800"
+            }`}
+            whileTap={{ scale: 0.98 }}
+          >
+            <motion.div
+              animate={{
+                scale: paymentType === "full" ? 1.1 : 1,
+                rotate: paymentType === "full" ? [0, -5, 5, 0] : 0,
+              }}
+              transition={{
+                duration: 0.3,
+                rotate: { duration: 0.5 },
+              }}
+            >
+              <CreditCard size={18} />
+            </motion.div>
+            <span>Full Payment</span>
+          </motion.button>
+        </div>
+      </div>
+
+      
+
+     
+    </div>
+
               <button
                 onClick={handlePlaceOrder}
-                className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-2 rounded-full text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
+                className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-1.5 rounded-full text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
               >
                 <Box size={18}></Box>
                 Place order
               </button>
+
+              </div>
             )}
           </div>
         </div>
@@ -813,80 +894,7 @@ const [deliveryCharge, setDeliveryCharge] = useState(0);
              }
               </div>
 
-            <div className="flex flex-col gap-4 w-full mt-5">
-      <div className="relative">
-        {/* Sliding background */}
-        <motion.div
-          className="absolute top-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]"
-          animate={{
-            x: paymentType === "initial" ? 4 : "calc(100% + 4px)",
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 30,
-          }}
-        />
-
-        <div className="relative flex gap-5">
-          <motion.button
-            onClick={() => handleSelect("initial")}
-            className={`relative z-10 w-1/2 py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-              paymentType === "initial" ? "text-white" : "text-gray-800 hover:text-gray-800"
-            }`}
-            whileTap={{ scale: 0.98 }}
-          >
-            <motion.div
-              animate={{
-                scale: paymentType === "initial" ? 1.1 : 1,
-                rotate: paymentType === "initial" ? [0, -5, 5, 0] : 0,
-              }}
-              transition={{
-                duration: 0.3,
-                rotate: { duration: 0.5 },
-              }}
-            >
-              <FileText size={18} />
-            </motion.div>
-            <span>Initial Deposit</span>
-          </motion.button>
-
-          <motion.button
-            onClick={() => handleSelect("full")}
-            className={`relative z-10 w-1/2 py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-              paymentType === "full" ? "text-white" : "text-gray-800 hover:text-gray-800"
-            }`}
-            whileTap={{ scale: 0.98 }}
-          >
-            <motion.div
-              animate={{
-                scale: paymentType === "full" ? 1.1 : 1,
-                rotate: paymentType === "full" ? [0, -5, 5, 0] : 0,
-              }}
-              transition={{
-                duration: 0.3,
-                rotate: { duration: 0.5 },
-              }}
-            >
-              <CreditCard size={18} />
-            </motion.div>
-            <span>Full Payment</span>
-          </motion.button>
-        </div>
-      </div>
-
-      
-
-      {/* Additional info with subtle animation */}
-      <motion.div
-        className="text-xs text-center text-gray-500"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        {paymentType === "initial" ? "Pay a portion now, rest later" : "Complete payment in one go"}
-      </motion.div>
-    </div>
+           
             </CardContent>
           </Card>
 
