@@ -13,22 +13,22 @@ const Step = () => {
   return (
     <div>
       <div className="flex items-center justify-center mb-6">
-        <div className="flex items-center md:space-x-28 space-x-10">
+        <div className="flex items-center md:space-x-28 space-x-5 overflow-x-auto no-scrollbar">
 
           {/* Step 1: Shopping Cart */}
           <div className="flex items-center flex-shrink-0">
             <div className={clsx(
-              "w-10 h-10 rounded-full flex items-center justify-center font-semibold text-xs md:text-xl",
+              "md:w-10 md:h-10 w-7 h-7 rounded-full flex items-center justify-center font-semibold text-xl md:text-3xl",
               pathname === '/cart' || isCartCompleted
-                ? "bg-blue-600 text-white"
-                : "bg-gray-300 text-gray-500"
+                ? " text-black font-semibold"
+                : "text-gray-400"
             )}>
               01
             </div>
-            <div className="ml-3">
+            <div className="md:ml-2 ml-1">
               <div className={clsx(
-                "font-semibold text-xs md:text-base",
-                pathname === '/cart' || isCartCompleted ? "text-black" : "text-gray-400"
+                "font-medium text-xs md:text-xl",
+                pathname === '/cart' || isCartCompleted ? "text-black font-semibold" : "  text-gray-400"
               )}>
                 Shopping Cart
               </div>
@@ -44,17 +44,17 @@ const Step = () => {
           {/* Step 2: Checkout */}
           <div className="flex items-center flex-shrink-0">
             <div className={clsx(
-              "w-10 h-10 rounded-full flex items-center justify-center font-semibold text-xs md:text-xl",
+              "md:w-10 md:h-10 w-7 h-7 rounded-full flex items-center justify-center text-xl md:text-3xl font-medium",
               pathname === '/checkout' || isCheckoutCompleted
-                ? "bg-blue-600 text-white"
-                : "bg-gray-300 text-gray-500"
+                ? " text-black font-semibold"
+                : "text-gray-400"
             )}>
               02
             </div>
-            <div className="ml-3">
+            <div className="md:ml-2 ml-1">
               <div className={clsx(
-                "font-semibold text-xs md:text-base",
-                pathname === '/checkout' || isCheckoutCompleted ? "text-black" : "text-gray-400"
+                "font-medium text-xs md:text-xl",
+                pathname === '/checkout' || isCheckoutCompleted ? "  text-black font-semibold" : "text-gray-400"
               )}>
                 Checkout Details
               </div>
@@ -70,17 +70,17 @@ const Step = () => {
           {/* Step 3: Order Complete */}
           <div className="flex items-center flex-shrink-0">
             <div className={clsx(
-              "w-10 h-10 rounded-full flex items-center justify-center font-semibold text-xs md:text-xl",
+              "md:w-10 md:h-10 w-7 h-7 rounded-full flex items-center justify-center font-medium text-xl md:text-3xl",
               pathname === '/order-success'
-                ? "bg-blue-600 text-white"
-                : "bg-gray-300 text-gray-500"
+                ? "text-black font-semibold"
+                : "text-gray-500"
             )}>
               03
             </div>
-            <div className="ml-3">
+            <div className="md:ml-2 ml-1">
               <div className={clsx(
-                "font-bold text-xs md:text-base",
-                pathname === '/order-success' ? "text-black" : "text-gray-400"
+                "text-xs font-medium md:text-xl",
+                pathname === '/order-success' ? "text-black font-semibold" : "text-gray-400"
               )}>
                 Order Complete
               </div>

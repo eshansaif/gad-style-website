@@ -72,7 +72,7 @@
         },
         {
           "id": "electric-vehicle",
-          "name": "Electric Vehicle Charging Equipment",
+          "name": "Electric Vehicle Charging",
           "children": ["Home Chargers", "Portable Chargers", "Commercial Stations", "Charging Cables"]
         },
         {

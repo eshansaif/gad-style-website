@@ -49,7 +49,7 @@ import { signOut, useSession } from "next-auth/react";
 import { Button } from "./ui/button";
 
 // Static company logo - you can replace with your actual logo
-const companyLogo = "/gadcheap [Converted].png";
+const companyLogo = "/gadcheap-white-logo.png";
 const hotSearches = [
   "sunglasses",
   "sunglasses for women",
@@ -606,7 +606,7 @@ export function Header() {
             <Link href="/" className="flex-shrink-0 group hidden md:block">
               <div className="">
                 <Image
-                  src='/gadcheap [Converted].png'
+                  src='/gadcheap-white-logo.png'
                   alt="ECommerce"
                   height={100}
                   width={100}
@@ -617,13 +617,13 @@ export function Header() {
 
             {!isScrolled ? (
               <Link href="/" className="flex-shrink-0 group block md:hidden">
-                <div className="">
+                <div>
                   <Image
-                    src="/gadcheap-02.png"
-                    alt="ECommerce"
+                    src="/logoformobile.png"
+                    alt="gadcheap"
                     height={100}
                     width={100}
-                    className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-32 mr-4"
+                    className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28 mr-4 mt-2"
                   />
                 </div>
               </Link>
@@ -932,8 +932,24 @@ export function Header() {
                     </div>
                   </>
                 )}
-                <Link href="/cart">
-                  <ShoppingCart></ShoppingCart>
+                
+
+                 <Link href="/cart" className="relative group top-0.5">
+                  <div className="flex items-center rounded-xl transition-all duration-300 hover:border-slate-600/50">
+                    <div className="relative">
+                      <ShoppingCart
+                        size={24}
+                        className=" group-hover:text-cyan-400 transition-colors duration-300"
+                      />
+                      {cartItemCount > 0 && (
+                        <span className="absolute -top-0.5 -right-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] rounded-full h-3 w-3 flex items-center justify-center font-medium shadow-lg border border-blue-400/30">
+                          {cartItemCount > 99 ? "99+" : cartItemCount}
+                        </span>
+                      )}
+                    </div>
+
+                   
+                  </div>
                 </Link>
               </div>
 

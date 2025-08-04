@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState, useEffect } from "react"
 import categoriesData from "../../../../data/categories.json"
+import Image from "next/image"
 
 interface Subcategory {
   id: string
@@ -80,11 +81,11 @@ export default function CategoriesPage() {
   return (
     <div className="min-h-screen bg-gray-50">
      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="md:max-w-10/12 max-w-11/12 mx-auto py-6">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar */}
           <div className="lg:w-72 flex-shrink-0">
-            <div className="bg-white rounded-lg shadow-sm border p-4 sticky top-6">
+            <div className="bg-white rounded-lg shadow-xs border p-5 sticky top-6">
               <h2 className="text-lg font-bold text-gray-800 mb-4 uppercase tracking-wide border-b pb-2">
                 ALL CATEGORIES
               </h2>
@@ -93,12 +94,13 @@ export default function CategoriesPage() {
                   <button
                     key={index}
                     onClick={() => setSelectedSidebarCategory(category)}
-                    className={`w-full text-left px-3 py-2 text-sm rounded transition-colors ${
+                    className={`w-full text-left px-3 py-2 text-sm rounded transition-colors cursor-pointer flex gap-1 truncate ${
                       selectedSidebarCategory === category
                         ? "bg-blue-50 text-blue-700 font-medium"
                         : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
                     }`}
                   >
+                    <Image width={100} height={100} className="w-6 rounded-full" alt="categories" src='/download (6).jpg'></Image>
                     {category}
                   </button>
                 ))}
@@ -108,11 +110,11 @@ export default function CategoriesPage() {
 
           {/* Main Content */}
           <div className="flex-1 relative">
-            <div className="mb-6">
+            {/* <div className="mb-6">
               <h1 className="text-2xl font-bold text-gray-800 mb-2">All Categories</h1>
-            </div>
+            </div> */}
 
-            <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
+            <div className="bg-white rounded-lg shadow-xs border overflow-hidden">
               {data.categories.map((category, categoryIndex) => (
                 <div key={category.id} className="border-b border-gray-100 last:border-b-0">
                   {/* Category Header */}
@@ -126,15 +128,17 @@ export default function CategoriesPage() {
                       setHoveredSubcategory(null)
                     }}
                   >
-                    <h2 className="text-lg font-semibold text-blue-600 mb-3">{category.name}</h2>
+                    <h2 className="text-lg font-semibold text-blue-600 mb-3 flex items-center gap-1">
+                      <Image width={100} height={100} className="w-6 rounded-full" alt="categories" src='/download (6).jpg'></Image>
+                      {category.name}</h2>
 
                     {/* Subcategories Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8">
                       {category.subcategories.map((subcategory) => (
                         <div key={subcategory.id} className="relative">
                           <a
                             href="#"
-                            className="text-blue-600 hover:text-blue-800 text-sm transition-colors block py-1 hover:underline"
+                            className="text-gray-600 hover:text-blue-800 text-sm transition-colors block py-1 hover:underline"
                             onMouseEnter={(e) => handleSubcategoryHover(subcategory.id, e)}
                             onMouseLeave={(e) => {
                               // Add a small delay to allow moving to tooltip
@@ -156,11 +160,11 @@ export default function CategoriesPage() {
             </div>
 
             {/* Load More */}
-            <div className="text-center mt-8">
+            {/* <div className="text-center mt-8">
               <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                 Load More Categories
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

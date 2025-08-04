@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react";
-import { FaBolt, FaRegClock } from "react-icons/fa";
+import { FaRegClock } from "react-icons/fa";
 import { MdElectricBolt } from "react-icons/md";
 
 const Timer = () => {
@@ -29,25 +29,22 @@ const Timer = () => {
   }, []);
 
   const TimeBox = ({ value, label }: { value: number; label: string }) => (
-    <div className="bg-white text-black rounded-md px-2 py-1 font-bold text-sm text-center">
+    <div className="bg-white text-black rounded-sm px-2 py-1 font-bold text-xs sm:text-sm text-center md:min-w-[40px] flex md:flex-col flex-row items-center">
       {value.toString().padStart(2, "0")}
-      <span className="text-[10px] ml-1">{label}</span>
+      <span className="block text-[10px] sm:text-[11px] font-normal">{label}</span>
     </div>
   );
 
   return (
-    <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] flex items-center justify-center text-white py-5 rounded-xs shadow-md px-4">
-     
-      <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-1">
-        Fla<MdElectricBolt size={25} className="text-blue-300" />h
-       
-        Deals
+    <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] text-white py-4 px-4 sm:px-6 rounded-md shadow-md flex flex-col sm:flex-row items-center justify-between md:justify-center gap-3 sm:gap-6 w-full md:max-w-full max-w-3xl mx-auto my-4 md:my-0">
+      <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-1">
+        Fla<MdElectricBolt size={24} className="text-blue-300" />h {` `} Deals
       </h2>
 
-      <div className="flex items-center gap-2 ml-4">
+      <div className="flex items-center gap-2 flex-wrap justify-center">
         <FaRegClock className="text-white" />
-        <span className="text-sm sm:text-base">Ends In</span>
-        <div className="flex items-center gap-1 sm:gap-2 ml-2">
+        <span className="text-sm sm:text-base">Ends In:</span>
+        <div className="flex items-center gap-1 sm:gap-2 ml-1">
           <TimeBox value={timeLeft.days} label="D" />
           <span>:</span>
           <TimeBox value={timeLeft.hours} label="H" />
@@ -57,8 +54,6 @@ const Timer = () => {
           <TimeBox value={timeLeft.seconds} label="S" />
         </div>
       </div>
-
-    
     </div>
   );
 };

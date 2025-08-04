@@ -10,6 +10,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import FlashDealsCard from "./FlashDealsCard";
+import Link from "next/link";
 
 // Sample product data
 const sampleProducts = [
@@ -205,13 +206,14 @@ export default function BigSave() {
                     <div className="text-xs text-[#fc3450] opacity-75">S</div>
                   </div>
                 </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
+                <Link
+                href='/big-save'
+                  
+                 
                   className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 ml-3 text-xs px-3 py-1"
                 >
                   View All
-                </Button>
+                </Link>
               </div>
             </div>
 
@@ -248,12 +250,13 @@ export default function BigSave() {
                   </div>
                 </div>
               </div>
-              <Button
-                variant="secondary"
-                className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105"
+              <Link
+              href='/big-save'
+               
+                className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 px-2 py-1.5 flex justify-center items-center"
               >
                 View All →
-              </Button>
+              </Link>
             </div>
           </div>
 
