@@ -197,10 +197,10 @@ const [isExpanded, setIsExpanded] = useState(false);
             {/* Other Links */}
             {[
               { title: "Refund & Return", icon: Shield, items: ["Service Pledge", "Return Process", "Resolution Center"] },
-              { title: "Customer Service", icon: Phone, items: ["Customer Service", "US Local Services", "Live Chat Support"] },
-              { title: "Policy", icon: Globe, items: ["Terms of Use", "Privacy Policy", "Cookie Policy", "Compliance"] },
+              { title: "Service", icon: Phone, items: ["Customer Service", "US Local Services", "Live Chat Support"] },
+              { title: "Policy", icon: Globe, items: ["Terms of Use", "Privacy Policy", "Cookie Policy"] },
             ].map((section, idx) => (
-              <div className="group hidden md:block" key={idx}>
+              <div className="group hidden md:block mb-6" key={idx}>
                 <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
                   <section.icon className="w-5 h-5" />
                   {section.title}
@@ -251,9 +251,9 @@ const [isExpanded, setIsExpanded] = useState(false);
               <div className="flex flex-wrap justify-center items-center gap-2">
                 <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">Privacy Policy</Link>
                 <span className="hidden sm:inline-block w-px h-3 bg-gray-500"></span>
-                <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">Terms of Service</Link>
+                <Link href="contact-us" className="hover:text-cyan-400 transition-colors duration-300">Contact Us</Link>
                 <span className="hidden sm:inline-block w-px h-3 bg-gray-500"></span>
-                <Link href="#" className="hover:text-cyan-400 transition-colors duration-300">Sitemap</Link>
+                <Link href="about-us" className="hover:text-cyan-400 transition-colors duration-300">About Us</Link>
               </div>
             </div>
           </div>

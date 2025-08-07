@@ -264,6 +264,8 @@ export default function CheckoutPage() {
       inputRefs.current[index - 1]?.focus()
     }
   }
+const [isOpen, setIsOpen] = useState(false)
+const [isOpen2, setIsOpen2] = useState(false)
 
   const handleOTPSubmit = () => {
     const otpCode = otp.join("")
@@ -293,6 +295,13 @@ export default function CheckoutPage() {
     setIsTimerActive(true)
   }
 
+    useEffect(() => {
+    if (paymentType === "initial") {
+      toast.success("Pay a portion now, rest later")
+      
+    } 
+  }, [paymentType]);
+
   if (!mounted) {
     return (
       <div className="w-11/12 mx-auto px-4 py-8">
@@ -319,7 +328,7 @@ export default function CheckoutPage() {
         <Link href="/" className="mb-5">
         <Image alt="logo" width={150} height={150} src="/gadcheap-02.png"></Image>
       </Link>
-      <div className="flex items-center gap-4 my-5 font-medium text-sm">
+      <div className="flex items-center md:justify-center gap-4 mb-5 md:mt-0 mt-5 font-medium text-sm">
         <Link href="/">
           <h4>Home</h4>
         </Link>
@@ -329,6 +338,8 @@ export default function CheckoutPage() {
         </Link>
         <IoIosArrowForward></IoIosArrowForward>
         <h4 className="font-bold">Checkout</h4>
+        <IoIosArrowForward></IoIosArrowForward>
+        <h4>Success</h4>
       </div>
       </div>
 
@@ -529,11 +540,11 @@ export default function CheckoutPage() {
       </AnimatePresence>
     </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-x-16">
         {/* Checkout Form */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="space-y-8">
           {currentStep === "information" && (
-            <Card className="bg-white rounded-lg shadow-xs border border-gray-200">
+            <Card className="bg-white rounded-lg shadow-xs border border-gray-200 mb-2">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="h-5 w-5" />
@@ -541,7 +552,7 @@ export default function CheckoutPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <div className="space-y-1">
                     <Label htmlFor="fullName">
                       Name<span className="text-red-500">*</span>
@@ -653,7 +664,7 @@ export default function CheckoutPage() {
                     required
                   />
                 </div>
-                <div className="space-y-1">
+                {/* <div className="space-y-1">
                   <Label htmlFor="email">Email address (optional)</Label>
                   <Input
                     className="rounded-sm py-5"
@@ -663,11 +674,80 @@ export default function CheckoutPage() {
                     value={formData.email}
                     onChange={(e) => handleInputChange("email", e.target.value)}
                   />
-                </div>
+                </div> */}
               </CardContent>
             </Card>
-          )}
 
+            
+          )}
+{/* <motion.div
+                  className="text-xs text-center text-gray-500 mb-2"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  {paymentType === "initial" ? "Pay a portion now, rest later" : "Complete payment in one go"}
+                </motion.div> */}
+                <div className="flex flex-col gap-4 w-full mb-2">
+                  <div className="relative">
+                    {/* Sliding background */}
+                    <motion.div
+                      className="absolute top-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]"
+                      animate={{
+                        x: paymentType === "initial" ? 4 : "calc(100% + 4px)",
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 30,
+                      }}
+                    />
+                    <div className="relative flex gap-5">
+                      <motion.button
+                        onClick={() => handleSelect("initial")}
+                        className={`relative z-10 w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                          paymentType === "initial" ? "text-white" : "text-gray-800 hover:text-gray-800"
+                        }`}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <motion.div
+                          animate={{
+                            scale: paymentType === "initial" ? 1.1 : 1,
+                            rotate: paymentType === "initial" ? [0, -5, 5, 0] : 0,
+                          }}
+                          transition={{
+                            duration: 0.3,
+                            rotate: { duration: 0.5 },
+                          }}
+                        >
+                          <FileText size={18} />
+                        </motion.div>
+                        <span>Initial Deposit</span>
+                      </motion.button>
+                      <motion.button
+                        onClick={() => handleSelect("full")}
+                        className={`relative z-10 w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                          paymentType === "full" ? "text-white" : "text-gray-800 hover:text-gray-800"
+                        }`}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <motion.div
+                          animate={{
+                            scale: paymentType === "full" ? 1.1 : 1,
+                            rotate: paymentType === "full" ? [0, -5, 5, 0] : 0,
+                          }}
+                          transition={{
+                            duration: 0.3,
+                            rotate: { duration: 0.5 },
+                          }}
+                        >
+                          <CreditCard size={18} />
+                        </motion.div>
+                        <span>Full Payment</span>
+                      </motion.button>
+                    </div>
+                  </div>
+                </div>
           {currentStep === "information" && (
             <Card className="rounded-lg gap-y-1">
               <CardHeader>
@@ -679,7 +759,7 @@ export default function CheckoutPage() {
               </CardHeader>
               {/* Guaranteed Safe Checkout */}
               <div className="flex flex-col items-center gap-2 relative">
-                <h1 className="font-medium text-center text-base text-black relative top-5 z-50 bg-gray-50 px-4">
+                <h1 className="font-medium text-center text-base text-black relative top-5 z-50 bg-white px-2">
                   Guaranteed Safe Checkout
                 </h1>
                 <div className="border md:rounded-lg rounded-md p-4 mb-3 flex justify-center w-[94%] mx-auto">
@@ -749,106 +829,9 @@ export default function CheckoutPage() {
                 </div>
               </Card>
 
-          {/* Order Notes */}
-          <Card className="bg-white rounded-lg shadow-xs border border-gray-200 mb-4">
-            <div className="flex items-center gap-1 pl-6">
-              <NotebookPen size={20}></NotebookPen>
-              <CardTitle>Order notes (optional)</CardTitle>
-            </div>
-            <CardContent>
-              <Textarea
-                className="rounded-xs shadow-none"
-                placeholder="Notes about your order, e.g. special notes for delivery."
-                value={formData.orderNotes}
-                onChange={(e) => handleInputChange("orderNotes", e.target.value)}
-                rows={4}
-              />
-            </CardContent>
-          </Card>
+          
 
-          {/* Navigation Buttons */}
-          <div className="flex justify-between w-full flex-col">
-            {currentStep === "information" && (
-              <div>
-                {/* Additional info with subtle animation */}
-                <motion.div
-                  className="text-xs text-center text-gray-500"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  {paymentType === "initial" ? "Pay a portion now, rest later" : "Complete payment in one go"}
-                </motion.div>
-                <div className="flex flex-col gap-4 w-full mt-5 mb-2">
-                  <div className="relative">
-                    {/* Sliding background */}
-                    <motion.div
-                      className="absolute top-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]"
-                      animate={{
-                        x: paymentType === "initial" ? 4 : "calc(100% + 4px)",
-                      }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 30,
-                      }}
-                    />
-                    <div className="relative flex gap-5">
-                      <motion.button
-                        onClick={() => handleSelect("initial")}
-                        className={`relative z-10 w-1/2 py-2 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                          paymentType === "initial" ? "text-white" : "text-gray-800 hover:text-gray-800"
-                        }`}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <motion.div
-                          animate={{
-                            scale: paymentType === "initial" ? 1.1 : 1,
-                            rotate: paymentType === "initial" ? [0, -5, 5, 0] : 0,
-                          }}
-                          transition={{
-                            duration: 0.3,
-                            rotate: { duration: 0.5 },
-                          }}
-                        >
-                          <FileText size={18} />
-                        </motion.div>
-                        <span>Initial Deposit</span>
-                      </motion.button>
-                      <motion.button
-                        onClick={() => handleSelect("full")}
-                        className={`relative z-10 w-1/2 py-2 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                          paymentType === "full" ? "text-white" : "text-gray-800 hover:text-gray-800"
-                        }`}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <motion.div
-                          animate={{
-                            scale: paymentType === "full" ? 1.1 : 1,
-                            rotate: paymentType === "full" ? [0, -5, 5, 0] : 0,
-                          }}
-                          transition={{
-                            duration: 0.3,
-                            rotate: { duration: 0.5 },
-                          }}
-                        >
-                          <CreditCard size={18} />
-                        </motion.div>
-                        <span>Full Payment</span>
-                      </motion.button>
-                    </div>
-                  </div>
-                </div>
-                <button
-                  onClick={handlePlaceOrder}
-                  className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-1 md:py-1.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
-                >
-                  <Box size={18}></Box>
-                  Place order
-                </button>
-              </div>
-            )}
-          </div>
+          
         </div>
 
         {/* Order Summary - Desktop Only */}
@@ -885,15 +868,43 @@ export default function CheckoutPage() {
           </Card>
 
           {/* Coupon Section */}
-          <Card className="pt-0">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-sm flex items-center gap-1 font-medium">
-                  <Tag size={15}></Tag> Have a coupon code?
-                </span>
-                <button className="text-sm text-red-500 hover:underline">Close</button>
-              </div>
-              <div className="flex gap-1.5 mb-4">
+          <Card onClick={() => setIsOpen(!isOpen)} className="cursor-pointer pt-0">
+      <CardContent className="pt-6">
+        <div className="flex items-center justify-between">
+          <div className="flex justify-between items-center gap-2 text-sm font-medium">
+            <Tag size={15} />
+            <span>Have a coupon code?</span>
+
+          </div>
+            {/* Arrow Icon with rotation */}
+            {/* <motion.div
+              animate={{ rotate: isOpen ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ChevronDown size={18} />
+            </motion.div> */}
+            <div>
+              <ChevronDown
+  size={18}
+  className={`transform transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
+/>
+
+            </div>
+
+        </div>
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="coupon-content"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex gap-1.5 mb-4 mt-4">
                 <Input
                   placeholder="Coupon code"
                   value={couponCode}
@@ -907,13 +918,17 @@ export default function CheckoutPage() {
                   Apply
                 </button>
               </div>
+
               {/* Available Coupons */}
               <div className="space-y-2">
                 <div className="text-sm font-medium">Available Coupon</div>
-                <div className="flex gap-2">
-                  {availableCoupons.map((coupon) => (
-                    <div key={coupon.code} className="border rounded-sm border-gray-200 p-3 flex-1">
-                      <div className="flex items-center gap-2 mb-1 ">
+                <div className="flex gap-2 flex-wrap">
+                  {availableCoupons.map((coupon: any) => (
+                    <div
+                      key={coupon.code}
+                      className="border rounded-sm border-gray-200 p-3 flex-1 min-w-[150px]"
+                    >
+                      <div className="flex items-center gap-2 mb-1">
                         <input
                           className="cursor-pointer"
                           type="radio"
@@ -929,8 +944,48 @@ export default function CheckoutPage() {
                   ))}
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </CardContent>
+    </Card>
+
+    {/* order note */}
+    <Card className="bg-white border border-gray-200 pb-0">
+      {/* Header (clickable) */}
+      <div
+        className="flex items-center justify-between cursor-pointer px-6"
+        onClick={() => setIsOpen2(!isOpen2)}
+      >
+        <div className="flex items-center gap-2">
+          <NotebookPen size={18} />
+          <span className="font-medium text-sm">Order Note (optional)</span>
+        </div>
+        <ChevronDown
+          size={18}
+          className={`transform transition-transform duration-300 ${
+            isOpen2 ? "rotate-180" : "rotate-0"
+          }`}
+        />
+      </div>
+
+      {/* Collapsible content */}
+      <div
+        className={`transition-all duration-300 overflow-hidden ${
+          isOpen2 ? "max-h-[300px] px-6" : "max-h-0 px-6"
+        }`}
+      >
+        <CardContent className="pt-0 px-0 mb-4">
+          <Textarea
+            className="rounded-sm shadow-none"
+            placeholder="Notes about your order, e.g. special notes for delivery."
+            value={formData.orderNotes}
+            onChange={(e) => handleInputChange("orderNotes", e.target.value)}
+            rows={4}
+          />
+        </CardContent>
+      </div>
+    </Card>
 
           {/* Order Total */}
           <Card className="pt-0">
@@ -970,7 +1025,22 @@ export default function CheckoutPage() {
               </div>
             </CardContent>
           </Card>
-
+{/* Navigation Buttons */}
+          <div className="flex justify-between w-full flex-col">
+           
+              <div>
+                {/* Additional info with subtle animation */}
+                
+                <button
+                  onClick={handlePlaceOrder}
+                  className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-1 md:py-1.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
+                >
+                  <Box size={18}></Box>
+                  Place order
+                </button>
+              </div>
+           
+          </div>
           {/* Other Customers Also Bought */}
           <Card>
             <CardHeader>

@@ -404,7 +404,7 @@ export function Header() {
   // }
 
   return (
-    <div className="relative pb-0">
+    <div className="relative -mb-2">
       {/* Top Header with smooth hide/show animation */}
       <div
         className={` ${
@@ -491,10 +491,10 @@ export function Header() {
               </div> */}
               <div></div>
 
-              <div className="flex items-center gap-1 lg:gap-2">
+              <div className="flex items-center gap-1 lg:gap-2 z-30">
                 <Link
                   href="/download-app"
-                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
+                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg transition-all duration-300"
                 >
                   <div className="w-4 h-4 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center">
                     <Download size={10} color="white"></Download>
@@ -506,7 +506,7 @@ export function Header() {
 
                 <Link
                   href="/support"
-                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
+                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg transition-all duration-300"
                 >
                   <Headphones className="w-4 h-4 text-green-400 group-hover:text-green-300 transition-colors" />
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
@@ -517,7 +517,7 @@ export function Header() {
 
                 <Link
                   href="/order-tracking"
-                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg hover:bg-slate-700/50 transition-all duration-300"
+                  className="group flex items-center gap-1 px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-lg transition-all duration-300"
                 >
                   <Truck className="w-4 h-4 text-purple-400 group-hover:text-purple-300 transition-colors" />
                   <span className="text-slate-300 group-hover:text-white text-sm font-medium transition-colors">
@@ -617,15 +617,15 @@ export function Header() {
 
             {!isScrolled ? (
               <Link href="/" className="flex-shrink-0 group block md:hidden">
-                <div>
+               
                   <Image
-                    src="/logoformobile.png"
+                    src="/gadcheap-02.png"
                     alt="gadcheap"
                     height={100}
                     width={100}
                     className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28 mr-4 mt-2"
                   />
-                </div>
+               
               </Link>
             ) : (
               ""
@@ -1059,7 +1059,7 @@ export function Header() {
                       <div className="px-4 pb-4 overflow-y-auto h-80">
                         <div className="space-y-1 ">
                           <Link
-                            href="/ckk"
+                            href="/dashboard"
                             className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
                             onClick={() => setShowUserDropdown(false)}
                           >
