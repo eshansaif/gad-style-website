@@ -22,7 +22,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 const sidebarItems = [
   {
-    title: "My GCgate",
+    title: "My Gadcheap",
     icon: Home,
     isActive: true,
   },
@@ -131,7 +131,7 @@ export function CustomerDashboard() {
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-6">
             <div className="text-2xl font-bold text-orange-400">
-              GCgate.com
+              Gadcheap.com
             </div>
             <div className="flex items-center gap-4 text-sm">
               <div className="flex items-center gap-1">

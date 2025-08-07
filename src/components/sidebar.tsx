@@ -5,8 +5,8 @@ import { Home, Package, Truck, History, Star, FileText, Coins, Tag, CreditCard, 
 
 const sidebarItems = [
   {
-    id: "my-dhgate",
-    title: "My DHgate",
+    id: "my-gadcheap",
+    title: "My Gadcheap",
     icon: Home,
     isActive: true,
   },
@@ -61,7 +61,7 @@ const sidebarItems = [
   },
 ]
 
-export default function GCgateSidebar() {
+export default function GadcheapSidebar() {
   const [expandedItems, setExpandedItems] = useState<string[]>(["my-orders"])
 
   const toggleExpanded = (itemId: string) => {

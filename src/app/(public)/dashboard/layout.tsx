@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       items: [
         { title: 'Coupons', href: '/dashboard/coupons', isActive: pathname === '/dashboard/coupons' },
         { title: 'Coins', href: '/dashboard/coins', isActive: pathname === '/dashboard/coins' },
-        { title: 'DHpay Account', href: '/dashboard/dhpay', isActive: pathname === '/dashboard/dhpay' }
+        { title: 'GCpay Account', href: '/dashboard/gcpay', isActive: pathname === '/dashboard/gcpay' }
       ]
     },
     {

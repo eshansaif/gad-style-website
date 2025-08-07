@@ -17,7 +17,7 @@ const Sidebar = () => {
 
       <div className="p-4">
         <h2 className={`text-xl font-bold mb-6 transition-opacity ${collapsed ? 'opacity-0' : 'opacity-100'}`}>
-          My DHgate
+          My Gadcheap
         </h2>
 
         <nav className="flex flex-col gap-3">
