@@ -6,7 +6,7 @@ import { X } from "lucide-react"
 
 const promoMessages = [
   "LIMITED TIME OFFER: FASHION SALE YOU CAN'T RESIST",
-  "FREE SHIPPING AND RETURNS",
+  "FREE SHIPPING AND RETURNS!!",
   "NEW SEASON, NEW STYLES: FASHION SALE YOU CAN'T MISS",
 ]
 
@@ -16,13 +16,13 @@ const TopHeader = () => {
   return (
     <>
       {showPromoBanner && (
-        <div className="relative w-full bg-black text-white z-[9999999] hidden md:block playfair">
+        <div className="relative w-full bg-slate-900 text-white z-[9999999] hidden md:block mozilla">
           {/* Marquee text */}
           <Marquee
             gradient={false}
             speed={50}
             pauseOnHover
-            className="text-sm font-medium tracking-wide py-1 pt-1.5 flex items-center"
+            className="text-xs font-medium tracking-wide py-1.5 pt-1.5 flex items-center"
           >
             {promoMessages.map((msg, index) => (
               <span key={index} className="flex items-center mx-5 whitespace-nowrap">

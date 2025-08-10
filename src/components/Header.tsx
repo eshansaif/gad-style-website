@@ -1021,7 +1021,7 @@ export function Header() {
                           <div className="p-4 space-y-3">
                             <Button
                               // href="/auth/signup"
-                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block"
+                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block cursor-pointer"
                               onClick={handleSignInClick}
                               // onClick={() => setShowUserDropdown(false)}
                             >
@@ -1029,7 +1029,7 @@ export function Header() {
                             </Button>
                             <Button
                               // href="/auth/signin"
-                              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold border px-4 rounded-lg transition-all duration-300 text-center block"
+                              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold border px-4 rounded-lg transition-all duration-300 text-center block cursor-pointer"
                               onClick={handleSignInClick}
                               // onClick={() => setShowUserDropdown(false)}
                             >

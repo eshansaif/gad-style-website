@@ -27,6 +27,7 @@ import Image from "next/image"
 import loginLogo from "../../public/user.jpg"
 import { MdHistory } from "react-icons/md";
 import { TbClearAll } from "react-icons/tb";
+import AllCategoriesMegaMenu from "./AllCategoriesMenu"
 // Static megamenu data
 const megaMenuData = [
   {
@@ -251,18 +252,8 @@ const BottomNavbar = ({ cartItems : items  }) => {
           <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
             <div className="relative">
-              <Link
-              href='/all-categories'
-                // onClick={toggleCategories}
-                className="flex items-center gap-2 text-white rounded-lg transition-all duration-300 shadow-lg cursor-pointer group min-w-[200px]"
-              >
-                <Grid3X3 size={20} className="group-hover:rotate-12 transition-transform duration-300" />
-                <span className="font-medium text-xs">ALL CATEGORIES</span>
-                {/* <ChevronDown
-                  size={16}
-                  className={`ml-2 transition-transform duration-300 ${showCategory ? "rotate-180" : ""}`}
-                /> */}
-              </Link>
+                             <AllCategoriesMegaMenu></AllCategoriesMegaMenu>
+
 
               {/* Megamenu Dropdown */}
               {showCategory && (

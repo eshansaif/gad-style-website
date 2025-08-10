@@ -249,9 +249,9 @@
 
 'use client'
 
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Box, FileDown, House, MapPinHouse, Mic, RefreshCcw, Search, Truck, X } from 'lucide-react'
 import Image from 'next/image'
-import { useState } from 'react'
+import { BsCartCheck } from "react-icons/bs";
 
 export default function OrderTracking() {
   const orderSteps = [
@@ -300,14 +300,19 @@ export default function OrderTracking() {
                 <ArrowLeft size={15}></ArrowLeft> Order Details
               </button>
             </div>
-            <button className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-2 rounded-sm ">
-              Download Invoice 📄
-            </button>
+              <div className="flex items-center border border-gray-300 rounded-sm px-3 py-2.5 w-full max-w-xs">
+      <input
+        type="text"
+        placeholder="Search a invoice"
+        className="flex-1 outline-none bg-transparent text-sm"
+      />
+      <Search className="w-5 h-5 text-gray-500" />
+    </div>
           </div>
 
           {/* Order Info */}
           <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
-            <div className="grid grid-cols-3 gap-8 mb-8">
+            <div className="grid grid-cols-4 gap-8 mb-8 items-center justify-around justify-items-center">
               <div>
                 <p className="text-gray-600 text-sm">Order Number</p>
                 <p className="font-semibold">54879861231</p>
@@ -320,24 +325,25 @@ export default function OrderTracking() {
                 <p className="text-gray-600 text-sm">Status</p>
                 <p className="font-semibold text-green-600">Delivered</p>
               </div>
+
+              <div className='p-2 rounded-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] w-12 h-12 flex items-center justify-center'>
+                <FileDown color='white'></FileDown>
+              </div>
             </div>
 
             {/* Order Tracking */}
             <div className="mb-8">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold">Order Tracking</h3>
-                <p className="text-gray-600 text-sm">Tracking ID #1</p>
-              </div>
+              
 
               {/* Progress Steps */}
-              <div className="relative mb-12 px-8">
+              <div className="relative my-12 px-8">
                 <div className="flex justify-between items-start relative">
                   {/* Progress Line Background */}
                   <div className="absolute top-6 left-0 right-0 h-0.5 bg-gray-300 rounded-full"></div>
                   
                   {/* Animated Progress Line */}
                   <div 
-                    className="absolute top-6 left-0 h-0.5 bg-blue-500 rounded-full transition-all duration-1000 ease-in-out"
+                    className="absolute top-6 left-0 h-0.5 bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]  rounded-full transition-all duration-1000 ease-in-out"
                     style={{ width: `${progressWidth}%` }}
                   ></div>
 
@@ -347,44 +353,34 @@ export default function OrderTracking() {
                       <div 
                         className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 transition-all duration-500 ease-in-out ${
                           step.completed 
-                            ? 'bg-blue-500' 
+                            ? 'bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)]' 
                             : 'bg-gray-300'
                         }`}
                         style={{ transitionDelay: `${index * 200}ms` }}
                       >
                         {/* Shopping Cart Icon */}
                         {index === 0 && (
-                          <svg className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
-                          </svg>
+                          <BsCartCheck className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} ></BsCartCheck>
                         )}
                         
                         {/* Package Icon */}
                         {index === 1 && (
-                          <svg className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12,2L2,7L12,12L22,7L12,2M2,17L12,22L22,17L12,12L2,17Z"/>
-                          </svg>
+                          <Box className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} ></Box>
                         )}
                         
                         {/* Truck Icon */}
                         {index === 2 && (
-                          <svg className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L21.46,12H17V9.5M6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5M20,8H17V4H3C1.89,4 1,4.89 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8Z"/>
-                          </svg>
+                          <RefreshCcw className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`}></RefreshCcw>
                         )}
                         
                         {/* Delivery Truck Icon */}
                         {index === 3 && (
-                          <svg className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M3,4A2,2 0 0,0 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8H17V4M3,6H15V15H14.78C14.37,14.39 13.74,14 13,14C12.26,14 11.63,14.39 11.22,15H9.78C9.37,14.39 8.74,14 8,14C7.26,14 6.63,14.39 6.22,15H3M17,10H19.5L21.47,12H17M6,16A1,1 0 0,1 7,17A1,1 0 0,1 6,18A1,1 0 0,1 5,17A1,1 0 0,1 6,16M18,16A1,1 0 0,1 19,17A1,1 0 0,1 18,18A1,1 0 0,1 17,17A1,1 0 0,1 18,16Z"/>
-                          </svg>
+                          <Truck className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`}></Truck>
                         )}
                         
                         {/* House Icon */}
                         {index === 4 && (
-                          <svg className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`} fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
-                          </svg>
+                          <MapPinHouse className={`w-6 h-6 ${step.completed ? 'text-white' : 'text-gray-500'}`}></MapPinHouse>
                         )}
                       </div>
                       
@@ -405,7 +401,10 @@ export default function OrderTracking() {
 
             {/* Items from order */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Items from the order</h3>
+              <div className='flex justify-between items-center'>
+                <h3 className="text-lg font-semibold mb-4">Items from the order</h3>
+              <p className="text-gray-600 text-sm"><span className='font-semibold text-gray-800'>Tracking ID:</span> #1</p>
+              </div>
               <div className="border rounded-lg p-4">
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-gray-600">Product</span>

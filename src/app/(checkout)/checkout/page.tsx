@@ -1,6 +1,8 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
+import { LuInbox } from "react-icons/lu";
 import type React from "react"
+import { RxCross2 } from "react-icons/rx";
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -31,6 +33,9 @@ import {
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { IoIosArrowForward } from "react-icons/io"
+import { Button } from "@/components/ui/button"
+import { useCartActions } from "@/hooks/useCartActions"
+import { Checkbox } from "@/components/ui/checkbox";
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -64,6 +69,7 @@ export default function CheckoutPage() {
     lastName: "",
     country: "Bangladesh",
     address: "",
+    area: "",
     phone: "",
     email: "",
     orderNotes: "",
@@ -127,6 +133,8 @@ export default function CheckoutPage() {
       isPercentage: true,
     },
   ]
+
+  const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions()
 
   const selectedShipping = shippingOptions.find((option) => option.id === shippingMethod)
   const shippingCost = selectedShipping?.price || 0
@@ -343,9 +351,163 @@ const [isOpen2, setIsOpen2] = useState(false)
       </div>
       </div>
 
-  <div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-x-16">
+        {/* Checkout Form */}
+        <div className="space-y-8">
+          {currentStep === "information" && (
+            <Card className="bg-white rounded-lg shadow-xs border border-gray-200 mb-2">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="h-5 w-5" />
+                  Shipping address
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="space-y-1">
+                    <Label htmlFor="fullName">
+                      Name<span className="text-red-500">*</span>
+                    </Label>
+                    <Input
+                      className="rounded-sm py-5"
+                      id="fullName"
+                      placeholder="Enter your full name"
+                      value={formData.fullName}
+                      onChange={(e) => handleInputChange("fullName", e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="phone">
+                      Phone <span className="text-red-500">*</span>
+                    </Label>
+                    <div className="relative">
+                      <Input
+                        className="rounded-sm py-5"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            phone: e.target.value,
+                          }))
+                        }
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cleaned = sanitizeBDPhoneNumber(formData.phone)
+                          if (cleaned) {
+                            setShowModal(true)
+                          } else {
+                            toast.error("Invalid phone number format!")
+                            // Keep user input as-is
+                          }
+                        }}
+                        className={`absolute right-2 top-1/2 -translate-y-1/2     ${
+                          sanitizeBDPhoneNumber(formData.phone)
+                            ? "bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] hover:bg-blue-700 cursor-pointer"
+                            : "bg-gray-300 cursor-not-allowed"
+                        }     text-white text-xs px-3 py-1.5 font-medium rounded-sm transition`}
+                      >
+                        Verify
+                      </button>
+                    </div>
+                    {/* OTP Modal */}
+                    <Dialog open={showModal} onOpenChange={setShowModal}>
+                      <DialogContent className="sm:max-w-sm text-center">
+                        <DialogHeader>
+                          <DialogTitle className="text-center text-2xl font-bold">Verify Your Phone</DialogTitle>
+                        </DialogHeader>
+                        <p className="text-sm mb-4">
+                          Enter the 4-digit OTP sent to phone number ending is +8801***{formData.phone.slice(8, 11)}
+                        </p>
+                        <div className="flex justify-center gap-2 my-8 mb-14">
+                          {otp.map((digit, index) => (
+                            <Input
+                              key={index}
+                              type="text"
+                              maxLength={1}
+                              value={digit}
+                              onChange={(e) => handleOTPChange(index, e.target.value)}
+                              onKeyDown={(e) => handleKeyDown(e, index)}
+                              ref={(el) => (inputRefs.current[index] = el)}
+                              className="w-10 h-12 text-center text-lg font-semibold border border-gray-400 rounded"
+                            />
+                          ))}
+                        </div>
+                        <button
+                          onClick={handleOTPSubmit}
+                          className="w-full py-2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white rounded transition"
+                        >
+                          Verify OTP!
+                        </button>
+                        <div className="text-center text-sm poppins">
+                          {isTimerActive ? (
+                            <p className="text-gray-800 font-medium">
+                              Resend code in:{" "}
+                              <span className="font-semibold">00:{seconds < 10 ? `0${seconds}` : seconds}s</span>
+                            </p>
+                          ) : (
+                            <button onClick={handleResend} className="text-gray-800 font-medium">
+                              Didn't get a code?{" "}
+                              <Link className="font-semibold hover:underline" href="#">
+                                Resend it
+                              </Link>
+                            </button>
+                          )}
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="address">
+                    Full Address<span className="text-red-500">*</span>
+                  </Label>
+                  <Input
+                    className="rounded-sm py-5"
+                    id="address"
+                    placeholder="Address"
+                    value={formData.address}
+                    onChange={(e) => handleInputChange("address", e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="address">
+                    Delivery area<span className="text-red-500">*</span>
+                  </Label>
+                  <Input
+                    className="rounded-sm py-5"
+                    id="area"
+                    placeholder="Search area"
+                    value={formData.area}
+                    onChange={(e) => handleInputChange("area", e.target.value)}
+                    required
+                  />
+                </div>
+                {/* <div className="space-y-1">
+                  <Label htmlFor="email">Email address (optional)</Label>
+                  <Input
+                    className="rounded-sm py-5"
+                    id="email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={formData.email}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                  />
+                </div> */}
+              </CardContent>
+            </Card>
+
+            
+          )}
+
+         
       {/* Mobile Cart Summary Toggle */}
-      <div className="lg:hidden mb-4">
+      <div className="lg:hidden my-4">
         <div
           onClick={() => setIsMobileDrawerOpen(true)}
           className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50"
@@ -388,7 +550,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                 stiffness: 200,
                 duration: 0.4,
               }}
-              className="fixed bottom-0 left-0 right-0 bg-white z-[9999] lg:hidden max-h-[90vh] rounded-t-xl shadow-2xl"
+              className="fixed -bottom-8 left-0 right-0 bg-white z-[9999] lg:hidden max-h-[90vh] rounded-t-xl shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-white rounded-t-xl">
@@ -504,7 +666,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
-                  className="space-y-3 pt-4 border-t border-gray-200"
+                  className="space-y-3 pt-4 border-t border-gray-200 md:hidden block"
                 >
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Subtotal</span>
@@ -538,148 +700,7 @@ const [isOpen2, setIsOpen2] = useState(false)
           </>
         )}
       </AnimatePresence>
-    </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-x-16">
-        {/* Checkout Form */}
-        <div className="space-y-8">
-          {currentStep === "information" && (
-            <Card className="bg-white rounded-lg shadow-xs border border-gray-200 mb-2">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <MapPin className="h-5 w-5" />
-                  Shipping address
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 gap-4">
-                  <div className="space-y-1">
-                    <Label htmlFor="fullName">
-                      Name<span className="text-red-500">*</span>
-                    </Label>
-                    <Input
-                      className="rounded-sm py-5"
-                      id="fullName"
-                      placeholder="Enter your full name"
-                      value={formData.fullName}
-                      onChange={(e) => handleInputChange("fullName", e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label htmlFor="phone">
-                      Phone <span className="text-red-500">*</span>
-                    </Label>
-                    <div className="relative">
-                      <Input
-                        className="rounded-sm py-5"
-                        id="phone"
-                        placeholder="Enter your phone number"
-                        value={formData.phone}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            phone: e.target.value,
-                          }))
-                        }
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const cleaned = sanitizeBDPhoneNumber(formData.phone)
-                          if (cleaned) {
-                            setShowModal(true)
-                          } else {
-                            toast.error("Invalid phone number format!")
-                            // Keep user input as-is
-                          }
-                        }}
-                        className={`absolute right-2 top-1/2 -translate-y-1/2     ${
-                          sanitizeBDPhoneNumber(formData.phone)
-                            ? "bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] hover:bg-blue-700 cursor-pointer"
-                            : "bg-gray-300 cursor-not-allowed"
-                        }     text-white text-xs px-3 py-1.5 font-medium rounded-sm transition`}
-                      >
-                        Verify
-                      </button>
-                    </div>
-                    {/* OTP Modal */}
-                    <Dialog open={showModal} onOpenChange={setShowModal}>
-                      <DialogContent className="sm:max-w-sm text-center">
-                        <DialogHeader>
-                          <DialogTitle className="text-center text-2xl font-bold">Verify Your Phone</DialogTitle>
-                        </DialogHeader>
-                        <p className="text-sm mb-4">
-                          Enter the 4-digit OTP sent to phone number ending is +8801***{formData.phone.slice(8, 11)}
-                        </p>
-                        <div className="flex justify-center gap-2 my-8 mb-14">
-                          {otp.map((digit, index) => (
-                            <Input
-                              key={index}
-                              type="text"
-                              maxLength={1}
-                              value={digit}
-                              onChange={(e) => handleOTPChange(index, e.target.value)}
-                              onKeyDown={(e) => handleKeyDown(e, index)}
-                              ref={(el) => (inputRefs.current[index] = el)}
-                              className="w-10 h-12 text-center text-lg font-semibold border border-gray-400 rounded"
-                            />
-                          ))}
-                        </div>
-                        <button
-                          onClick={handleOTPSubmit}
-                          className="w-full py-2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white rounded transition"
-                        >
-                          Verify OTP!
-                        </button>
-                        <div className="text-center text-sm poppins">
-                          {isTimerActive ? (
-                            <p className="text-gray-800 font-medium">
-                              Resend code in:{" "}
-                              <span className="font-semibold">00:{seconds < 10 ? `0${seconds}` : seconds}s</span>
-                            </p>
-                          ) : (
-                            <button onClick={handleResend} className="text-gray-800 font-medium">
-                              Didn't get a code?{" "}
-                              <Link className="font-semibold hover:underline" href="#">
-                                Resend it
-                              </Link>
-                            </button>
-                          )}
-                        </div>
-                      </DialogContent>
-                    </Dialog>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="address">
-                    Address<span className="text-red-500">*</span>
-                  </Label>
-                  <Input
-                    className="rounded-sm py-5"
-                    id="address"
-                    placeholder="Address"
-                    value={formData.address}
-                    onChange={(e) => handleInputChange("address", e.target.value)}
-                    required
-                  />
-                </div>
-                {/* <div className="space-y-1">
-                  <Label htmlFor="email">Email address (optional)</Label>
-                  <Input
-                    className="rounded-sm py-5"
-                    id="email"
-                    type="email"
-                    placeholder="your@email.com"
-                    value={formData.email}
-                    onChange={(e) => handleInputChange("email", e.target.value)}
-                  />
-                </div> */}
-              </CardContent>
-            </Card>
-
-            
-          )}
+    
 {/* <motion.div
                   className="text-xs text-center text-gray-500 mb-2"
                   initial={{ opacity: 0, y: 10 }}
@@ -688,7 +709,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                 >
                   {paymentType === "initial" ? "Pay a portion now, rest later" : "Complete payment in one go"}
                 </motion.div> */}
-                <div className="flex flex-col gap-4 w-full mb-2">
+                <div className="flex flex-col gap-4 w-full mb-4">
                   <div className="relative">
                     {/* Sliding background */}
                     <motion.div
@@ -722,7 +743,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                         >
                           <FileText size={18} />
                         </motion.div>
-                        <span>Initial Deposit</span>
+                        <span>Pay 300৳ Advance</span>
                       </motion.button>
                       <motion.button
                         onClick={() => handleSelect("full")}
@@ -748,6 +769,36 @@ const [isOpen2, setIsOpen2] = useState(false)
                     </div>
                   </div>
                 </div>
+
+                {/* Order Summary */}
+              <Card className="bg-white px-6 rounded-md mb-5 py-6 md:hidden shadow-xs">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Subtotal</span>
+                  <span className="font-semibold text-gray-900">{formatPrice(cartTotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Shipping</span>
+                  <span className="font-semibold text-gray-900">Flat rate: {formatPrice(shippingCost)}</span>
+                </div>
+                {paymentAmount > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Advance Payment</span>
+                    <span className="font-semibold text-red-500">- {formatPrice(paymentAmount)}</span>
+                  </div>
+                )}
+                {appliedCoupon && (
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Discount ({appliedCoupon.code})</span>
+                    <span className="font-semibold text-red-500">-{formatPrice(discount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-lg font-bold pt-2 border-t border-gray-200">
+                  <span className="text-gray-900">TOTAL</span>
+                  <span className="text-gray-900">
+                    {paymentAmount ? formatPrice(finalTotal - paymentAmount) : formatPrice(finalTotal)}
+                  </span>
+                </div>
+              </Card>
           {currentStep === "information" && (
             <Card className="rounded-lg gap-y-1">
               <CardHeader>
@@ -755,18 +806,18 @@ const [isOpen2, setIsOpen2] = useState(false)
                   <CreditCard className="h-5 w-5" />
                   Payment Methods
                 </CardTitle>
-                <p className="text-sm text-gray-500">All transactions are secure and encrypted.</p>
+                
               </CardHeader>
               {/* Guaranteed Safe Checkout */}
-              <div className="flex flex-col items-center gap-2 relative">
-                <h1 className="font-medium text-center text-base text-black relative top-5 z-50 bg-white px-2">
+              <div className="flex flex-col items-center gap-2  relative">
+                <h1 className="font-medium text-center text-sm text-gray-700 relative top-5 z-50 bg-white px-2">
                   Guaranteed Safe Checkout
                 </h1>
-                <div className="border md:rounded-lg rounded-md p-4 mb-3 flex justify-center w-[94%] mx-auto">
+                <div className="border md:rounded-lg rounded-md p-3 pt-4 mb-3 flex justify-center w-[94%] mx-auto">
                   <Image
                     alt="Payment Methods"
-                    width={450}
-                    height={450}
+                    width={420}
+                    height={420}
                     src="/SSLCommerz-Pay-With-logo-All-Size-01.png"
                   />
                 </div>
@@ -799,35 +850,7 @@ const [isOpen2, setIsOpen2] = useState(false)
             </Card>
           )}
 
-          {/* Order Summary */}
-              <Card className="pt-6 bg-white px-6 rounded-md py-6">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Subtotal</span>
-                  <span className="font-semibold text-gray-900">{formatPrice(cartTotal)}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="font-semibold text-gray-900">Flat rate: {formatPrice(shippingCost)}</span>
-                </div>
-                {paymentAmount > 0 && (
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Advance Payment</span>
-                    <span className="font-semibold text-red-500">- {formatPrice(paymentAmount)}</span>
-                  </div>
-                )}
-                {appliedCoupon && (
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Discount ({appliedCoupon.code})</span>
-                    <span className="font-semibold text-red-500">-{formatPrice(discount)}</span>
-                  </div>
-                )}
-                <div className="flex justify-between text-lg font-bold pt-2 border-t border-gray-200">
-                  <span className="text-gray-900">TOTAL</span>
-                  <span className="text-gray-900">
-                    {paymentAmount ? formatPrice(finalTotal - paymentAmount) : formatPrice(finalTotal)}
-                  </span>
-                </div>
-              </Card>
+          
 
           
 
@@ -837,12 +860,22 @@ const [isOpen2, setIsOpen2] = useState(false)
         {/* Order Summary - Desktop Only */}
         <div className="space-y-6 sticky top-20 hidden lg:block">
           {/* Cart Items */}
-          <Card className="py-5">
+          <Card className="pb-5 pt-3.5">
             <CardHeader className="px-5">
+              <div className="flex items-center gap-1.5">
+                <Box size={15}></Box>
+                    <h4 className="font-semibold">Products</h4>
+
+              </div>
               <div className="flex items-center justify-between">
+
                 {cartItems.map((cart, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
+                  <div key={idx}>
+                    <div className="flex items-center gap-3 mt-2">
+                     
+
                     <div className="relative inline-block">
+
                       {/* Your image */}
                       <Image
                         src="/10.jpg" // replace with your actual image path or use `cart.image`
@@ -852,17 +885,51 @@ const [isOpen2, setIsOpen2] = useState(false)
                         className="rounded-md object-cover"
                       />
                       {/* Badge */}
-                      <div className="absolute top-0 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
+                      <div className="absolute top-1 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
                         {cart.quantity}
                       </div>
                     </div>
-                    <span className="font-medium text-black text-sm text-ellipsis line-clamp-2">{cart.name}</span>
+                   <div>
+                     <span className="font-medium text-black text-sm text-ellipsis line-clamp-2">{cart.name}</span>
+                     <span className="font-bold text-base">{formatPrice(cartTotal)}</span>
+
+                   </div>
+                  </div>
                   </div>
                 ))}
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-sm">{formatPrice(cartTotal)}</span>
-                  <Trash2 size={18} color="red"></Trash2>
+
+                {
+                  cartItems.map((cart, idx)=>(
+<div key={idx} className="flex items-center gap-1.5">
+                 {/* Quantity Controls */}
+                    <div className="flex items-center border rounded-full bg-slate-100 px-3 py-1.5">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
+                        onClick={() => handleDecrementQuantity(cart.productId)}
+                        disabled={cart.quantity <= 1}
+                      >
+                        <Minus size={5} />
+                      </Button>
+                      <span className="w-8 text-center text-xs font-medium">{cart.quantity}</span>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
+                        onClick={() => handleIncrementQuantity(cart.productId)}
+                      >
+                        <Plus size={5} />
+                      </Button>
+                    </div>
+
+                  <div className="flex justify-center hover:rotate-90 cursor-pointer transition duration-300 items-center w-7 h-7 hover:scale-110 p-1 rounded-full border border-red-500">
+                    <RxCross2 size={20} color="red"></RxCross2>
+                  </div>
                 </div>
+                  ))
+                }
+                
               </div>
             </CardHeader>
           </Card>
@@ -1030,12 +1097,21 @@ const [isOpen2, setIsOpen2] = useState(false)
            
               <div>
                 {/* Additional info with subtle animation */}
-                
+
+                <div className="flex items-start gap-3 mb-4 px-2">
+        <Checkbox id="terms-2" defaultChecked />
+        <div className="grid gap-2">
+          <Label htmlFor="terms-2">By clicking this checkbox, you agree to the <Link href='#' className="text-blue-600 hover:underline">terms and conditions.</Link></Label>
+          {/* <p className="text-muted-foreground text-sm">
+            By clicking this checkbox, you agree to the terms and conditions.
+          </p> */}
+        </div>
+      </div>
                 <button
                   onClick={handlePlaceOrder}
                   className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-1 md:py-1.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
                 >
-                  <Box size={18}></Box>
+                  <LuInbox size={18}></LuInbox>
                   Place order
                 </button>
               </div>
@@ -1063,7 +1139,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                   </div>
                 </div>
                 <button title="Add to cart" className="cursor-pointer">
-                  <ShoppingBag size={20} color="blue"></ShoppingBag>
+                  <ShoppingBag size={20} color="#0c23f4"></ShoppingBag>
                 </button>
               </div>
             </CardContent>
