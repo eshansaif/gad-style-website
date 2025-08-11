@@ -764,7 +764,7 @@ function SignInPopUp() {
       {/* Divider */}
       <div className="flex items-center w-full">
         <div className="flex-1 h-px bg-gray-300"></div>
-        <span className="px-3 text-gray-500 text-sm">Or Login with</span>
+        <span className="px-3 text-gray-500 text-sm">Or SignUp with</span>
         <div className="flex-1 h-px bg-gray-300"></div>
       </div>
 

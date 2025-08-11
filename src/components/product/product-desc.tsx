@@ -1,4 +1,4 @@
-import { ChartBarIcon, CircleCheckBig, ShieldQuestionMark, Tags, Undo2, X } from 'lucide-react';
+import { ChartBarIcon, CircleCheckBig, Percent, ShieldQuestionMark, Tags, Undo2, X } from 'lucide-react';
 import Image from 'next/image';
 import React, { useState } from 'react';
 import QuestionModal from '../QuestionModal';
@@ -32,26 +32,7 @@ const ProductDes = () => {
           <div className='flex items-center justify-between text-sm pt-3'>
            
             <>
-      {/* Trigger */}
-      <div className="flex items-center gap-3 py-4">
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            id="emi"
-            defaultChecked
-            className="w-4 h-4 text-blue-600 rounded"
-          />
-          <label htmlFor="emi" className="cursor-pointer text-gray-700 font-medium">
-            Available EMI (From: 500 Tk/month)
-          </label>
-        </div>
-        <button
-          onClick={() => setIsOpen(true)}
-          className="cursor-pointer underline font-medium transition-colors duration-200 hover:no-underline"
-        >
-          View plan
-        </button>
-      </div>
+      
 
       {/* Modal Backdrop */}
      
@@ -69,10 +50,13 @@ const ProductDes = () => {
     }`}
     onClick={(e) => e.stopPropagation()}
   >
-    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[80vh] overflow-hidden transform transition-all duration-300 flex flex-col">
+    <div className="bg-white rounded-md shadow-xl w-full max-w-4xl max-h-[80vh] overflow-hidden transform transition-all duration-300 flex flex-col">
+      
       {/* Header */}
-      <div className="bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] px-6 py-5 text-white relative flex-shrink-0">
-        <h2 className="text-lg font-medium poppins">EMI Options</h2>
+      <div className="bg-[linear-gradient(62deg,rgba(18,60,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] px-6 py-5 text-white relative flex-shrink-0">
+        <h2 className="text-lg font-medium poppins flex items-center gap-1">
+          <Percent size={20}></Percent>
+          EMI Options</h2>
         {/* Close Button */}
         <button
           onClick={() => setIsOpen(false)}
@@ -206,7 +190,25 @@ const ProductDes = () => {
   </div>
 </div>
 
-
+{/* Trigger */}
+      <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            id="emi"
+            className="w-3.5 h-3.5 text-blue-800 rounded-full cursor-pointer"
+          />
+          <label htmlFor="emi" className="cursor-pointer text-gray-700 font-medium">
+            Available EMI (From: 500 Tk/month)
+          </label>
+        </div>
+        <button
+          onClick={() => setIsOpen(true)}
+          className="cursor-pointer hover:underline font-semibold transition-colors duration-200"
+        >
+          View plan
+        </button>
+      </div>
       
         <div className='text-sm flex items-center gap-1.5 text-gray-800'>
         <h1 className='font-medium flex items-center gap-1'>
