@@ -694,6 +694,7 @@ const [isOpen2, setIsOpen2] = useState(false)
                       {paymentAmount ? formatPrice(finalTotal - paymentAmount) : formatPrice(finalTotal)}
                     </span>
                   </div>
+
                 </motion.div>
               </div>
             </motion.div>
@@ -798,6 +799,31 @@ const [isOpen2, setIsOpen2] = useState(false)
                     {paymentAmount ? formatPrice(finalTotal - paymentAmount) : formatPrice(finalTotal)}
                   </span>
                 </div>
+
+                <div className="flex justify-between w-full flex-col">
+           
+              <div>
+                {/* Additional info with subtle animation */}
+
+                <div className="flex items-start  gap-3 mb-4 px-2">
+        <Checkbox id="terms-2" defaultChecked />
+        <div className="grid gap-2 text-xs">
+          <Label htmlFor="terms-2">Accept <Link href='#' className="hover:underline">terms and conditions.</Link></Label>
+          {/* <p className="text-muted-foreground text-sm">
+            By clicking this checkbox, you agree to the terms and conditions.
+          </p> */}
+        </div>
+      </div>
+                <button
+                  onClick={handlePlaceOrder}
+                  className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-6 py-1 md:py-1.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:scale-105 transition flex items-center gap-2 w-full justify-center"
+                >
+                  <LuInbox size={18}></LuInbox>
+                  Place order
+                </button>
+              </div>
+           
+          </div>
               </Card>
           {currentStep === "information" && (
             <Card className="rounded-lg gap-y-1">
@@ -1092,7 +1118,7 @@ const [isOpen2, setIsOpen2] = useState(false)
               </div>
             </CardContent>
           </Card>
-{/* Navigation Buttons */}
+
           <div className="flex justify-between w-full flex-col">
            
               <div>

@@ -6,7 +6,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 const Ban = () => {
     return (
         <div className='h-screen bg-white flex flex-col justify-center items-center justify-items-center space-y-1'>
-            <Image width={500} height={500} className='w-80' alt='offfline-logo' src='/banned.png'></Image>
+            <Image width={500} height={500} alt='offfline-logo' src='/ban.png'></Image>
             <h2 className='text-3xl font-semibold tracking-widest poppins uppercase'>Access Limited</h2>
             <p className='text-center text-gray-700 font-medium text-sm w-xl'>Access from your IP address has been blocked for security reasons. Plase inform us via WhatsApp, if you think it by mistakes. We will fix it for you.</p>
 

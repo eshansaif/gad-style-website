@@ -213,7 +213,6 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
     <p className="md:text-sm text-xs text-blue-700/80">Coupon Pack</p>
   </div>
 
-  {/* Collect button outside white box, directly on gradient */}
   <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
     Collect
   </button>

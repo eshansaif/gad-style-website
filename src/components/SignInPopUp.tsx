@@ -402,7 +402,7 @@ import { FcGoogle } from "react-icons/fc";
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
+    <main>
       <SignInPopUp />
     </main>
   )
@@ -735,7 +735,7 @@ function SignInPopUp() {
                       />
                     </div>
                   </div>
-                  <div>
+                  {/* <div>
                     <label htmlFor="reg-email" className="block text-sm font-medium text-gray-700 mb-2">
                       Email
                     </label>
@@ -748,10 +748,10 @@ function SignInPopUp() {
                       onChange={(e) => setRegEmail(e.target.value)}
                       className="w-full px-3 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
-                  </div>
+                  </div> */}
 
-                  {regError && <p className="text-sm text-red-600">{regError}</p>}
-                  {regSuccess && <p className="text-sm text-green-600">{regSuccess}</p>}
+                  {/* {regError && <p className="text-sm text-red-600">{regError}</p>}
+                  {regSuccess && <p className="text-sm text-green-600">{regSuccess}</p>} */}
 
                   <button
                     type="submit"
@@ -759,6 +759,30 @@ function SignInPopUp() {
                   >
                     Create Account
                   </button>
+
+                  <div className="w-full flex flex-col items-center gap-4">
+      {/* Divider */}
+      <div className="flex items-center w-full">
+        <div className="flex-1 h-px bg-gray-300"></div>
+        <span className="px-3 text-gray-500 text-sm">Or Login with</span>
+        <div className="flex-1 h-px bg-gray-300"></div>
+      </div>
+
+      {/* Social Buttons */}
+      <div className="flex gap-4">
+        <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
+          <FcGoogle size={24} />
+        </button>
+
+        <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
+          <FaFacebook size={22} className="text-blue-800" />
+        </button>
+
+        <button className="w-12 cursor-pointer h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 border border-gray-200">
+          <FaApple size={24} className="text-black" />
+        </button>
+      </div>
+    </div>
 
                   <p className="mt-5 text-center font-medium text-xs text-gray-600">
                     Already have an account?{" "}

@@ -606,7 +606,7 @@ export function Header() {
             <Link href="/" className="flex-shrink-0 group hidden md:block">
               <div className="">
                 <Image
-                  src='/gadcheap-white-logo.png'
+                  src="/gadcheap-white-logo.png"
                   alt="ECommerce"
                   height={100}
                   width={100}
@@ -617,15 +617,13 @@ export function Header() {
 
             {!isScrolled ? (
               <Link href="/" className="flex-shrink-0 group block md:hidden">
-               
-                  <Image
-                    src="/gadcheap-02.png"
-                    alt="gadcheap"
-                    height={100}
-                    width={100}
-                    className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28 mr-4 mt-2"
-                  />
-               
+                <Image
+                  src="/gadcheap-02.png"
+                  alt="gadcheap"
+                  height={100}
+                  width={100}
+                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28 mr-4 mt-2"
+                />
               </Link>
             ) : (
               ""
@@ -932,9 +930,8 @@ export function Header() {
                     </div>
                   </>
                 )}
-                
 
-                 <Link href="/cart" className="relative group top-0.5">
+                <Link href="/cart" className="relative group top-0.5">
                   <div className="flex items-center rounded-xl transition-all duration-300 hover:border-slate-600/50">
                     <div className="relative">
                       <ShoppingCart
@@ -947,8 +944,6 @@ export function Header() {
                         </span>
                       )}
                     </div>
-
-                   
                   </div>
                 </Link>
               </div>
@@ -1004,171 +999,173 @@ export function Header() {
 
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
-                    <div className="z-[999999] absolute -right-5 mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
-                      {!session ? (
-                        <div>
-                          {/* Promotion Section */}
-                          <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
-                            <div className="flex items-center justify-center gap-2 mb-2">
-                              <Gift className="w-5 h-5" />
-                              <span className="font-bold text-lg">
-                                $15 off for New users
-                              </span>
+                    <div className="absolute -right-10">
+                      <div className="z-[999999]  mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
+                        {!session ? (
+                          <div>
+                            {/* Promotion Section */}
+                            <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
+                              <div className="flex items-center justify-center gap-2 mb-2">
+                                <Gift className="w-5 h-5" />
+                                <span className="font-bold text-lg">
+                                  $15 off for New users
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Auth Buttons */}
+                            <div className="p-4 space-y-3">
+                              <Button
+                                // href="/auth/signup"
+                                className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block cursor-pointer"
+                                onClick={handleSignInClick}
+                                // onClick={() => setShowUserDropdown(false)}
+                              >
+                                Join free
+                              </Button>
+                              <Button
+                                // href="/auth/signin"
+                                className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold border px-4 rounded-lg transition-all duration-300 text-center block cursor-pointer"
+                                onClick={handleSignInClick}
+                                // onClick={() => setShowUserDropdown(false)}
+                              >
+                                Sign in
+                              </Button>
                             </div>
                           </div>
-
-                          {/* Auth Buttons */}
-                          <div className="p-4 space-y-3">
-                            <Button
-                              // href="/auth/signup"
-                              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block cursor-pointer"
-                              onClick={handleSignInClick}
-                              // onClick={() => setShowUserDropdown(false)}
-                            >
-                              Join free
-                            </Button>
-                            <Button
-                              // href="/auth/signin"
-                              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold border px-4 rounded-lg transition-all duration-300 text-center block cursor-pointer"
-                              onClick={handleSignInClick}
-                              // onClick={() => setShowUserDropdown(false)}
-                            >
-                              Sign in
-                            </Button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="p-4">
-                          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-200">
-                            <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
-                              <CircleUser size={24} className="text-white" />
+                        ) : (
+                          <div className="p-4">
+                            <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-200">
+                              <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
+                                <CircleUser size={24} className="text-white" />
+                              </div>
+                              <div>
+                                <p className="font-semibold text-gray-800">
+                                  {session.user?.name}
+                                </p>
+                                <p className="text-sm text-gray-600">
+                                  {session.user?.email}
+                                </p>
+                              </div>
                             </div>
-                            <div>
-                              <p className="font-semibold text-gray-800">
-                                {session.user?.name}
-                              </p>
-                              <p className="text-sm text-gray-600">
-                                {session.user?.email}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Menu Items */}
-                      <div className="px-4 pb-4 overflow-y-auto h-80">
-                        <div className="space-y-1 ">
-                          <Link
-                            href="/dashboard"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <User className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              My GadCheap
-                            </span>
-                          </Link>
-                          <Link
-                            href="/my-orders"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <Package className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              My Orders
-                            </span>
-                          </Link>
-                          <Link
-                            href="/my-reviews"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <Star className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              My Reviews
-                            </span>
-                          </Link>
-                          <Link
-                            href="/my-coupons"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <Gift className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              My Coupons
-                            </span>
-                          </Link>
-                          <Link
-                            href="/my-favorites"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <Heart className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              My Favorites
-                            </span>
-                          </Link>
-                          <Link
-                            href="/buying-request"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <FileText className="w-4 h-4" />
-                            <span className="text-base font-medium">
-                              My Buying Request
-                            </span>
-                          </Link>
-                        </div>
-
-                        <div className="border-t border-gray-200 mt-3 pt-3 space-y-1">
-                          <Link
-                            href="/customer-service"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                            <span className="text-base font-medium">
-                              Customer Service
-                            </span>
-                          </Link>
-                          <Link
-                            href="/ip-protection"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <Shield className="w-4 h-4" />
-                            <span className="text-base font-medium">
-                              IP Protection Portal
-                            </span>
-                          </Link>
-                        </div>
-
-                        <div className="border-t border-gray-200 mt-3 pt-3">
-                          <Link
-                            href="/submit-buying-request"
-                            className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                            onClick={() => setShowUserDropdown(false)}
-                          >
-                            <HelpCircle className="w-4 h-4" />
-                            <span className="text-sm font-medium">
-                              Submit a Buying Request
-                            </span>
-                          </Link>
-                          <p className="text-xs text-gray-500 px-3 mt-1">
-                            Can't find what you need?
-                          </p>
-                        </div>
-
-                        {session && (
-                          <div className="border-t border-gray-200 mt-3 pt-3">
-                            <button
-                              onClick={handleLogout}
-                              className="w-full text-left px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-200 text-sm font-medium"
-                            >
-                              Sign Out
-                            </button>
                           </div>
                         )}
+
+                        {/* Menu Items */}
+                        <div className="px-4 pb-4 overflow-y-auto h-80">
+                          <div className="space-y-1 ">
+                            <Link
+                              href="/dashboard"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <User className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                My GadCheap
+                              </span>
+                            </Link>
+                            <Link
+                              href="/my-orders"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <Package className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                My Orders
+                              </span>
+                            </Link>
+                            <Link
+                              href="/my-reviews"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <Star className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                My Reviews
+                              </span>
+                            </Link>
+                            <Link
+                              href="/my-coupons"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <Gift className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                My Coupons
+                              </span>
+                            </Link>
+                            <Link
+                              href="/my-favorites"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <Heart className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                My Favorites
+                              </span>
+                            </Link>
+                            <Link
+                              href="/buying-request"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <FileText className="w-4 h-4" />
+                              <span className="text-base font-medium">
+                                My Buying Request
+                              </span>
+                            </Link>
+                          </div>
+
+                          <div className="border-t border-gray-200 mt-3 pt-3 space-y-1">
+                            <Link
+                              href="/customer-service"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <MessageCircle className="w-4 h-4" />
+                              <span className="text-base font-medium">
+                                Customer Service
+                              </span>
+                            </Link>
+                            <Link
+                              href="/ip-protection"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <Shield className="w-4 h-4" />
+                              <span className="text-base font-medium">
+                                IP Protection Portal
+                              </span>
+                            </Link>
+                          </div>
+
+                          <div className="border-t border-gray-200 mt-3 pt-3">
+                            <Link
+                              href="/submit-buying-request"
+                              className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                              onClick={() => setShowUserDropdown(false)}
+                            >
+                              <HelpCircle className="w-4 h-4" />
+                              <span className="text-sm font-medium">
+                                Submit a Buying Request
+                              </span>
+                            </Link>
+                            <p className="text-xs text-gray-500 px-3 mt-1">
+                              Can&apos;t find what you need?
+                            </p>
+                          </div>
+
+                          {session && (
+                            <div className="border-t border-gray-200 mt-3 pt-3">
+                              <button
+                                onClick={handleLogout}
+                                className="w-full text-left px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-200 text-sm font-medium"
+                              >
+                                Sign Out
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
                   )}
