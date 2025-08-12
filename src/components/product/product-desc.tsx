@@ -175,7 +175,7 @@ const ProductDes = () => {
       </div>
 
       <div className="flex flex-col items-center gap-2 relative">
-  <h1 className="font-medium text-center text-base text-gray-900 relative top-5 z-50 bg-gray-50">
+  <h1 className="font-medium text-center text-base text-gray-900 relative top-5 z-20 bg-gray-50">
     Guaranteed Safe Checkout
   </h1>
 

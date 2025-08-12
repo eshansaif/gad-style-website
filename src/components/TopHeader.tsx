@@ -16,13 +16,13 @@ const TopHeader = () => {
   return (
     <>
       {showPromoBanner && (
-        <div className="relative w-full bg-slate-900 text-white z-[9999999] hidden md:block mozilla">
+        <div className="relative w-full bg-[linear-gradient(62deg,rgba(31,75,255,1)_0%,rgba(84,150,255,1)_75%,#00CEFC_100%)] text-white z-[9999999] hidden md:block albert-sans">
           {/* Marquee text */}
           <Marquee
             gradient={false}
             speed={50}
             pauseOnHover
-            className="text-xs font-medium tracking-wide py-1.5 pt-1.5 flex items-center"
+            className="text-xs font-semibold tracking-widest py-1.5 pt-1.5 flex items-center"
           >
             {promoMessages.map((msg, index) => (
               <span key={index} className="flex items-center mx-5 whitespace-nowrap">

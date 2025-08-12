@@ -195,31 +195,57 @@ const [isExpanded, setIsExpanded] = useState(false);
             </div>
 
             {/* Other Links */}
-            {[
-              { title: "Refund & Return", icon: Shield, items: ["Service Pledge", "Return Process", "Resolution Center"] },
-              { title: "Service", icon: Phone, items: ["Customer Service", "US Local Services", "Live Chat Support"] },
-              { title: "Policy", icon: Globe, items: ["Terms of Use", "Privacy Policy", "Cookie Policy"] },
-            ].map((section, idx) => (
-              <div className="group hidden md:block mb-6" key={idx}>
-                <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
-                  <section.icon className="w-5 h-5" />
-                  {section.title}
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  {section.items.map((item, index) => (
-                    <li key={index}>
-                      <Link
-                        href="#"
-                        className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
-                      >
-                        <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
-                        {item}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+           {[
+  {
+    title: "Refund & Return",
+    icon: Shield,
+    items: [
+      { label: "Service Pledge", link: "/service-pledge" },
+      { label: "Return Process", link: "/return-process" },
+      { label: "Resolution Center", link: "/resolution-center" },
+    ],
+  },
+  {
+    title: "Service",
+    icon: Phone,
+    items: [
+      { label: "Customer Service", link: "/customer-service" },
+      { label: "US Local Services", link: "/us-local-services" },
+      { label: "Live Chat Support", link: "/live-chat" },
+    ],
+  },
+  {
+    title: "Policy",
+    icon: Globe,
+    items: [
+      { label: "Terms & Condition", link: "/terms&condition" },
+      { label: "Privacy Policy", link: "/privacy-policy" },
+      { label: "Return & Refund Policy", link: "/return&refund-policy" },
+      { label: "Warranty Policy", link: "/warranty-policy" },
+    ],
+  },
+].map((section, idx) => (
+  <div className="group hidden md:block mb-6" key={idx}>
+    <h3 className="font-semibold text-lg mb-6 flex items-center gap-2">
+      <section.icon className="w-5 h-5" />
+      {section.title}
+    </h3>
+    <ul className="space-y-3 text-sm">
+      {section.items.map((item, index) => (
+        <li key={index}>
+          <Link
+            href={item.link}
+            className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group/link"
+          >
+            <ArrowRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300" />
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+
           </div>
 
           {/* Payment Banner Section */}

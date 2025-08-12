@@ -1,6 +1,6 @@
 "use client"
 
-import { memo } from "react"
+import { memo, useState } from "react"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -9,6 +9,11 @@ import { QuantitySelector } from "@/components/QuantitySelector"
 import { formatPrice } from "@/lib/utils"
 import Link from "next/link"
 import { ProductData } from "@/types/product-type"
+import { CartModal } from "./cart-modal"
+import { useAppSelector } from "@/store/hooks"
+import { useCartActions } from "@/hooks/useCartActions"
+import { motion, AnimatePresence } from "framer-motion";
+import ColorSelector from "./ColorSelector"
 
 interface ProductInfoProps {
   product: ProductData
@@ -51,6 +56,31 @@ export const ProductInfo = memo(function ProductInfo({
 // console.log(product);
   const stockStatus = getStockStatus()
 
+   const [modalOpen, setModalOpen] = useState(false);
+
+   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState(null); // 'cart' or 'buy'
+
+  const cartItems = useAppSelector((state) => state.cart.items);
+  const cartTotal = useAppSelector((state) => state.cart.total);
+
+  const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions();
+
+  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const shippingThreshold = 4900; // $49.00 in cents
+  const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900;
+  const total = subtotal + shippingCost / 100;
+  const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
+
+  
+  const openDrawer = (mode) => {
+    if (window.innerWidth < 768) { // Only mobile
+      setDrawerMode(mode);
+      setDrawerOpen(true);
+    }
+  };
+
+ 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-1 md:mb-2 mb-3">
@@ -210,7 +240,6 @@ export const ProductInfo = memo(function ProductInfo({
         </div>
 
 
-      <div className="flex gap-3 items-center pt-3">
         <button
       onClick={onWishlistToggle}
       className={`h-9 w-9 p-1.5 cursor-pointer transition-all border rounded-full border-gray-500 flex justify-center items-center ${
@@ -219,25 +248,135 @@ export const ProductInfo = memo(function ProductInfo({
     >
       <Heart className={`h-5 w-5  ${isInWishlist ? "fill-current" : ""}`} />
     </button>
+
+      <>
+      {/* Action buttons */}
+      <div className="fixed -bottom-1 left-0 w-full bg-white p-3 border-t border-gray-200 flex gap-3 items-center md:static z-50">
         <Button
-          onClick={onAddToCart}
+          onClick={() => {
+            onAddToCart();
+            setModalOpen?.(true);
+            openDrawer("cart");
+          }}
           disabled={product.inventory.status === "out_of_stock" || inCart}
-          className="flex-1 text-blue-700 font-semibold rounded-sm transition duration-300 border-2 border-blue-700 hover:border-amber-50 ease-in-out hover:bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] hover:text-white cursor-pointer bg-white"
-          size="lg"
+          className="flex-1 flex items-center justify-center gap-2 text-blue-700 font-semibold rounded-sm border-2 border-blue-700 bg-white hover:bg-blue-700 hover:text-white transition"
         >
-          <ShoppingCart className="mr-1 h-6 w-6" />
-          {inCart ? `Added (${cartItemQuantity})` : "Add to Cart"}
+          <ShoppingCart className="h-5 w-5" />
+          Add to Cart
         </Button>
+
+        <CartModal
+      isOpen={modalOpen}
+      onClose={() => setModalOpen(false)}
+      cartItemQuantity={cartItemQuantity}
+    />
+
         <Button
-          // onClick={onBuyNow}
+          onClick={() => {
+            onBuyNow?.();
+            openDrawer("buy");
+          }}
           disabled={product.inventory.status === "out_of_stock"}
-          variant="outline"
-          className="flex-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white cursor-pointer shadow-lg hover:shadow-xl transition-all duration-200 rounded-sm hover:text-white"
-          size="lg"
+          className="flex-1 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-sm shadow-lg hover:shadow-xl transition"
         >
           Buy Now
         </Button>
       </div>
+
+      {/* Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm bg-opacity-50 h-screen z-[999999999]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDrawerOpen(false)}
+            />
+
+            {/* Drawer content */}
+            <motion.div
+              className="fixed bottom-0 left-0 w-full bg-white rounded-t-2xl shadow-lg z-[99998888999] p-5"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            >
+              <h2 className="text-lg font-bold mb-4">Your Cart</h2>
+
+              {cartItems.length > 0 ? (
+                <div className="space-y-3 max-h-64 overflow-y-auto">
+                  {cartItems.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between border-b pb-5">
+                      <div className="flex items-center gap-2">
+
+                        <div className="w-16 h-16 rounded-md">
+                          <Image
+                          className="rounded-md"
+                          width={200}
+                          height={200} alt="product" src='/realme03.jpg'></Image>
+                        </div>
+                        <div>
+                          <p className="font-medium text-lg truncate">{item.name}</p>
+                        <p className=" text-gray-800 font-bold text-2xl">${item.price}</p>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  ))}
+                 <div className="flex items-center justify-between">
+                   <ColorSelector
+  colors={[
+    { label: "Gray", image: "/realme01.jpg" },
+    { label: "Green", image: "/realme02.jpg" },
+   
+    { label: "Black", image: "/realme03.jpg" },
+  ]}
+/>
+<div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleDecrementQuantity(cartItems[0].productId)}
+                          className="px-2 py-1 border rounded"
+                        >
+                          -
+                        </button>
+                        <span>{cartItems[0].quantity}</span>
+                        <button
+                          onClick={() => handleIncrementQuantity(cartItems[0].productId)}
+                          className="px-2 py-1 border rounded"
+                        >
+                          +
+                        </button>
+                      </div>
+                 </div>
+
+                </div>
+              ) : (
+                <p className="text-gray-500">Your cart is empty.</p>
+              )}
+
+              
+
+              {/* Conditional button */}
+              {drawerMode === "cart" && (
+                <Button className="mt-4 w-full flex-1 flex items-center justify-center gap-2 text-blue-700 font-semibold rounded-sm border-2 border-blue-700 bg-white hover:bg-blue-700 hover:text-white transition">
+                  Add to Cart
+                </Button>
+              )}
+              {drawerMode === "buy" && (
+                <Button className="mt-4 w-full bg-gradient-to-r from-blue-700 to-cyan-400 text-white py-3 rounded-lg">
+                  Buy Now
+                </Button>
+              )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+
+
 
       
 

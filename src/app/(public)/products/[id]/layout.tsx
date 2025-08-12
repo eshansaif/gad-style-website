@@ -141,5 +141,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default function ProductLayout({ children }: Props) {
-  return <>{children}</>
+  return <div>
+    
+    {children}
+    </div>
 }
