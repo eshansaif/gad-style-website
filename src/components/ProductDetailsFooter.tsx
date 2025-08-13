@@ -17,7 +17,7 @@ const { scrollY } = useScroll()
       {/* Footer */}
       <footer className="bg-black rounded-t-[4rem] text-white relative overflow-hidden">
         {/* Top section with contact info */}
-        <div className="px-6 py-12 border-b border-gray-800">
+        <div className="py-12 border-b border-gray-800">
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
             {/* Logo */}
             <div className="flex items-center gap-2">
@@ -28,7 +28,7 @@ const { scrollY } = useScroll()
             <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
               {/* Hotline */}
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 border border-gray-600 rounded-full flex items-center justify-center hover:bg-blue-500 transition ease-in-out duration-200 cursor-pointer">
+                <div className="w-12 h-12 border border-gray-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition ease-in-out duration-200 cursor-pointer">
                <Phone></Phone>
                 </div>
                 <div>
@@ -39,7 +39,7 @@ const { scrollY } = useScroll()
 
               {/* Email */}
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 border hover:bg-blue-500 transition ease-in-out duration-200 cursor-pointer border-gray-600 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 border hover:bg-blue-700 transition ease-in-out duration-200 cursor-pointer border-gray-600 rounded-full flex items-center justify-center">
                   <Mail></Mail>
                 </div>
                 <div>
@@ -50,7 +50,7 @@ const { scrollY } = useScroll()
 
               {/* Social Media */}
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 border border-gray-600 rounded-full flex items-center justify-center hover:bg-blue-500 transition ease-in-out duration-200 cursor-pointer">
+                <div className="w-12 h-12 border border-gray-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition ease-in-out duration-200 cursor-pointer">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
                     <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
