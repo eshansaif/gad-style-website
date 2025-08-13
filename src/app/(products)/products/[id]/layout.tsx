@@ -1,5 +1,9 @@
-import type React from "react"
-import type { Metadata } from "next"
+import type React from "react";
+import type { Metadata } from "next";
+import { ClientProviders } from "@/components/providers/ClientProviders";
+import authSession from "@/utils/authSession";
+import { Header } from "@/components/Header";
+import ProductDetailsFooter from "@/components/ProductDetailsFooter";
 
 // Mock function to fetch product data - replace with your actual API call
 async function getProduct(id: string) {
@@ -10,7 +14,8 @@ async function getProduct(id: string) {
     name: "Realme Buds Air 7 TWS Earbuds",
     category_name: "EarBuds",
     retails_price: 4650,
-    image_path: "https://www.outletexpense.xyz/uploads/188-MD.-Alamin/1750967250.jpg",
+    image_path:
+      "https://www.outletexpense.xyz/uploads/188-MD.-Alamin/1750967250.jpg",
     current_stock: 99,
     status: "In stock",
     brands: {
@@ -35,31 +40,41 @@ async function getProduct(id: string) {
     reviewCount: 1247,
     originalPrice: 5999,
     discount: 22,
-  }
+  };
 }
 
 type Props = {
-  params: { id: string }
-  children: React.ReactNode
-}
+  params: { id: string };
+  children: React.ReactNode;
+};
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const product = await getProduct(params.id)
+export async function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Promise<Metadata> {
+  const product = await getProduct(params.id);
 
   if (!product) {
     return {
       title: "Product Not Found",
       description: "The requested product could not be found.",
-    }
+    };
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://yourstore.com"
-  const productUrl = `${baseUrl}/products/${params.id}`
-  const priceFormatted = `$${(product.retails_price / 100).toFixed(2)}`
-  const originalPriceFormatted = product.originalPrice ? `$${(product.originalPrice / 100).toFixed(2)}` : null
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://yourstore.com";
+  const productUrl = `${baseUrl}/products/${params.id}`;
+  const priceFormatted = `$${(product.retails_price / 100).toFixed(2)}`;
+  const originalPriceFormatted = product.originalPrice
+    ? `$${(product.originalPrice / 100).toFixed(2)}`
+    : null;
 
   // Generate rich description with key features
-  const richDescription = `${product.description} Key features: ${product.features.slice(0, 3).join(", ")}. ${product.current_stock > 0 ? "In stock" : "Out of stock"}. ${product.rating}/5 stars from ${product.reviewCount} reviews.`
+  const richDescription = `${
+    product.description
+  } Key features: ${product.features.slice(0, 3).join(", ")}. ${
+    product.current_stock > 0 ? "In stock" : "Out of stock"
+  }. ${product.rating}/5 stars from ${product.reviewCount} reviews.`;
 
   return {
     title: `${product.name} - ${product.brands.name} | Best Price ${priceFormatted}`,
@@ -129,7 +144,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     other: {
       "product:price:amount": (product.retails_price / 100).toString(),
       "product:price:currency": "USD",
-      "product:availability": product.current_stock > 0 ? "in stock" : "out of stock",
+      "product:availability":
+        product.current_stock > 0 ? "in stock" : "out of stock",
       "product:condition": "new",
       "product:retailer_item_id": product.id.toString(),
       "product:brand": product.brands.name,
@@ -137,12 +153,16 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
       "product:rating": product.rating.toString(),
       "product:rating_count": product.reviewCount.toString(),
     },
-  }
+  };
 }
 
-export default function ProductLayout({ children }: Props) {
-  return <div>
-    
-    {children}
-    </div>
+export default async function ProductLayout({ children }: Props) {
+  const session = await authSession();
+  return (
+    <ClientProviders session={session}>
+      <Header />
+      <div>{children}</div>
+      <ProductDetailsFooter />
+    </ClientProviders>
+  );
 }
