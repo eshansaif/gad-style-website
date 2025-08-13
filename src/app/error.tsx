@@ -1,162 +1,176 @@
-'use client'
+"use client"
 
-import { useState, useEffect, useRef } from 'react'
+import { motion } from "framer-motion"
+import { useState, useEffect } from "react"
 
-// Helper function to calculate time remaining
-const calculateTimeLeft = (targetDate: Date) => {
-  const difference = +targetDate - +new Date()
-  let timeLeft = {}
-
-  if (difference > 0) {
-    timeLeft = {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((difference / 1000 / 60) % 60),
-      seconds: Math.floor((difference / 1000) % 60),
-    }
-  } else {
-    timeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 }
-  }
-  return timeLeft
-}
-
-// Component for a single flip digit
-interface FlipDigitProps {
-  value: number
-  label: string
-  isSeconds?: boolean
-}
-
-const FlipDigit: React.FC<FlipDigitProps> = ({ value, label, isSeconds = false }) => {
-  const [currentValue, setCurrentValue] = useState(value)
-  const [previousValue, setPreviousValue] = useState(value)
-  const [isFlipping, setIsFlipping] = useState(false)
-
-  useEffect(() => {
-    if (value !== currentValue) {
-      setPreviousValue(currentValue)
-      setIsFlipping(true)
-      const timer = setTimeout(() => {
-        setCurrentValue(value)
-        setIsFlipping(false)
-      }, 500) // Duration of the flip animation
-      return () => clearTimeout(timer)
-    }
-  }, [value, currentValue])
-
-  const displayValue = String(currentValue).padStart(2, '0')
-  const displayPreviousValue = String(previousValue).padStart(2, '0')
-
-  const baseClasses = `relative flex flex-col items-center justify-center rounded-lg overflow-hidden
-                       ${isSeconds ? 'bg-white/10 text-gray-600' : 'bg-white/20 text-gray-800'}
-                       backdrop-blur-sm border border-white/30 shadow-lg
-                       min-w-[80px] sm:min-w-[100px] h-[100px] sm:h-[120px]`
-
-  const digitClasses = `absolute inset-0 flex items-center justify-center text-5xl sm:text-6xl font-bold tabular-nums`
-
-  return (
-    <div className={baseClasses}>
-      <span className={`absolute top-2 text-xs uppercase font-semibold ${isSeconds ? 'text-gray-500' : 'text-gray-700'}`}>
-        {label}
-      </span>
-      <div className="relative w-full h-full flex items-center justify-center perspective-1000">
-        {/* Previous value (flips out) */}
-        <div className={`${digitClasses} z-20 transition-all duration-500 ease-in-out
-                         ${isFlipping ? 'rotate-x-90 opacity-0' : 'rotate-x-0 opacity-100'}`}>
-          {displayPreviousValue}
-        </div>
-        {/* Current value (flips in) */}
-        <div className={`${digitClasses} z-10 transition-all duration-500 ease-in-out
-                         ${isFlipping ? 'rotate-x-0 opacity-100' : '-rotate-x-90 opacity-0'}`}>
-          {displayValue}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export default function UnderConstructionPage() {
-  // Set a target date in the future (e.g., 30 days from now)
-  const targetDate = new Date()
-  targetDate.setDate(targetDate.getDate() + 30) // Example: 30 days from now
-
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(targetDate))
+export default function MaintenancePage() {
+  const [timeLeft, setTimeLeft] = useState({
+    days: 9,
+    hours: 23,
+    minutes: 59,
+    seconds: 43,
+  })
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(targetDate))
+      setTimeLeft((prev) => {
+        if (prev.seconds > 0) {
+          return { ...prev, seconds: prev.seconds - 1 }
+        } else if (prev.minutes > 0) {
+          return { ...prev, minutes: prev.minutes - 1, seconds: 59 }
+        } else if (prev.hours > 0) {
+          return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 }
+        } else if (prev.days > 0) {
+          return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 }
+        }
+        return prev
+      })
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [targetDate])
+  }, [])
 
-  const timeUnits = [
-    { label: 'DAYS', value: timeLeft.days },
-    { label: 'HOURS', value: timeLeft.hours },
-    { label: 'MINUTES', value: timeLeft.minutes },
-    { label: 'SECONDS', value: timeLeft.seconds, isSeconds: true },
-  ]
+  const codeText = `<h1>Title</h1>
+Lorem ipsum dolor
+sit amet, consectetur
+adipiscing elit, sed do
+eiusmod tempor
+incididunt ut labore`
+
+  const [displayedText, setDisplayedText] = useState("")
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    if (currentIndex < codeText.length) {
+      const timeout = setTimeout(() => {
+        setDisplayedText((prev) => prev + codeText[currentIndex])
+        setCurrentIndex((prev) => prev + 1)
+      }, 50)
+      return () => clearTimeout(timeout)
+    }
+  }, [currentIndex, codeText])
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-blue-100 to-purple-200 p-4">
-      {/* Background text */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-        <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-widest text-gray-600 opacity-70 mb-2">
-          UNDER
-        </h2>
-        <h1 className="text-6xl sm:text-8xl md:text-9xl font-extrabold uppercase text-blue-400 opacity-30 leading-none">
+    <div className="min-h-screen bg-gradient-to-br from-blue-200 via-blue-100 to-blue-100 flex flex-col items-center justify-center px-4 relative">
+      {/* Header Text */}
+      <motion.div
+        className="text-center mb-8 absolute top-10"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        <motion.h1
+          className="text-2xl md:text-3xl font-light text-blue-600 tracking-[0.3em] mb-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          U N D E R
+        </motion.h1>
+        <motion.h2
+          className="text-6xl md:text-8xl lg:text-9xl font-black text-blue-300/40 tracking-tighter ostad"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.8 }}
+        >
           CONSTRUCTION
-        </h1>
-      </div>
+        </motion.h2>
+      </motion.div>
 
-      {/* Laptop Illustration */}
-      <div className="relative z-10 mb-16 mt-20 w-full max-w-2xl">
-        {/* Laptop body */}
-        <div className="relative mx-auto w-[90%] h-[300px] sm:h-[400px] bg-gray-200 rounded-t-xl shadow-2xl border-b-8 border-gray-300">
-          {/* Screen */}
-          <div className="absolute inset-x-4 inset-y-4 bg-gray-800 rounded-lg flex items-center justify-center p-4">
-            {/* Screen content */}
-            <div className="flex w-full h-full bg-white rounded-md overflow-hidden shadow-inner">
-              {/* Traffic lights */}
-              <div className="absolute top-2 left-3 flex space-x-1">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              </div>
-              <div className="flex flex-col md:flex-row w-full p-6 gap-6">
-                {/* Left gradient box */}
-                <div className="flex-shrink-0 w-full md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-orange-500 to-red-600 rounded-lg shadow-md"></div>
-                {/* Right text content */}
-                <div className="flex-grow flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-800 mb-2">{'<h1>{Title}</h1>'}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {'<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. nulla pariatur.</p>'}
-                    </p>
-                  </div>
-                  <button className="mt-4 self-start px-6 py-2 bg-blue-500 text-white rounded-md shadow-md hover:bg-blue-600 transition-colors">
-                    Button
-                  </button>
-                </div>
+      {/* Laptop Mockup */}
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 1.2 }}
+        className="mb-12"
+      >
+        <div className="relative">
+          
+
+          {/* Laptop Screen */}
+          <div className="w-96 h-64 bg-gray-800 rounded-t-2xl shadow-2xl relative -mb-6 mx-auto">
+            {/* Browser Header */}
+            <div className="h-8 bg-gray-700 rounded-t-2xl flex items-center px-4 gap-2">
+              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+              <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+            </div>
+
+            {/* Browser Content */}
+            <div className="h-56 bg-white flex">
+              {/* Orange Rectangle */}
+              <motion.div
+                className="w-32 h-32 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] m-4 rounded-lg shadow-lg"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.6, delay: 2 }}
+                whileHover={{ scale: 1.05 }}
+              />
+
+              {/* Code Text Area */}
+              <div className="flex-1 p-4 font-mono text-xs text-gray-700 leading-relaxed">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}>
+                  <pre className="whitespace-pre-wrap">
+                    {displayedText}
+                    <motion.span
+                      className="inline-block w-2 h-4 bg-gray-700 ml-1"
+                      animate={{ opacity: [1, 0] }}
+                      transition={{ duration: 0.8, repeat: Number.POSITIVE_INFINITY }}
+                    />
+                  </pre>
+                </motion.div>
+
+                {/* Button */}
+                <motion.button
+                  className="mt-4 px-10 py-1.5 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-xs rounded-xl shadow transition-colors"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 4 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                 Go Home
+                </motion.button>
               </div>
             </div>
           </div>
         </div>
-        {/* Laptop base */}
-        <div className="mx-auto w-[95%] h-6 bg-gray-300 rounded-b-xl shadow-inner"></div>
-      </div>
+      </motion.div>
 
       {/* Countdown Timer */}
-      <div className="z-10 flex flex-wrap justify-center gap-4">
-        {timeUnits.map((unit) => (
-          <FlipDigit
-            key={unit.label}
-            value={unit.value as number}
-            label={unit.label}
-            isSeconds={unit.isSeconds}
-          />
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 1.6 }}
+        className="flex gap-4"
+      >
+        {[
+          { label: "Days", value: timeLeft.days.toString().padStart(2, "0") },
+          { label: "Hours", value: timeLeft.hours.toString().padStart(2, "0") },
+          { label: "Minutes", value: timeLeft.minutes.toString().padStart(2, "0") },
+          { label: "Seconds", value: timeLeft.seconds.toString().padStart(2, "0") },
+        ].map((item, index) => (
+          <motion.div
+            key={item.label}
+            className="bg-white/10 backdrop-blur-sm rounded-xl p-4 min-w-[80px] text-center border border-white"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.8 + index * 0.1 }}
+            whileHover={{ scale: 1.05 }}
+          >
+            <motion.div
+              className="text-3xl font-bold text-blue-800 mb-1"
+              key={item.value}
+              initial={{ scale: 1.2, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              {item.value}
+            </motion.div>
+            <div className="text-xs text-blue-600 uppercase tracking-wide">{item.label}</div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   )
 }

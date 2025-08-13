@@ -24,6 +24,7 @@ export default function ColorSelector({ colors }) {
             }`}
           >
             <Image
+            unoptimized
               src={color.image}
               alt={color.label}
               width={40}

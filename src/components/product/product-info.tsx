@@ -160,6 +160,7 @@ export const ProductInfo = memo(function ProductInfo({
   <Image
     width={35}
     height={35}
+    unoptimized
     src={color.img}
     alt="color_img"
     className="rounded-full object-cover"
@@ -242,7 +243,7 @@ export const ProductInfo = memo(function ProductInfo({
 
         <button
       onClick={onWishlistToggle}
-      className={`h-9 w-9 p-1.5 cursor-pointer transition-all border rounded-full border-gray-500 flex justify-center items-center ${
+      className={`h-9 md:hidden w-9 p-1.5 cursor-pointer transition-all border rounded-full border-gray-500 flex justify-center items-center ${
         isInWishlist ? "text-blue-700 border-blue-700" : "hover:text-blue-700"
       }`}
     >
@@ -251,7 +252,15 @@ export const ProductInfo = memo(function ProductInfo({
 
       <>
       {/* Action buttons */}
-      <div className="fixed -bottom-1 left-0 w-full bg-white p-3 border-t border-gray-200 flex gap-3 items-center md:static z-50">
+      <div className="fixed -bottom-1 left-0 w-full bg-white md:bg-transparent p-3 md:border-none border-t border-gray-200 flex gap-3 items-center md:static z-50">
+         <button
+      onClick={onWishlistToggle}
+      className={`h-9 hidden md:flex w-9 p-1.5 cursor-pointer transition-all border rounded-full border-gray-500 justify-center items-center ${
+        isInWishlist ? "text-blue-700 border-blue-700" : "hover:text-blue-700"
+      }`}
+    >
+      <Heart className={`h-5 w-5  ${isInWishlist ? "fill-current" : ""}`} />
+    </button>
         <Button
           onClick={() => {
             onAddToCart();
@@ -314,6 +323,7 @@ export const ProductInfo = memo(function ProductInfo({
 
                         <div className="w-16 h-16 rounded-md">
                           <Image
+                          unoptimized
                           className="rounded-md"
                           width={200}
                           height={200} alt="product" src='/realme03.jpg'></Image>

@@ -64,6 +64,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                         src='/10.jpg'
                         alt={cartItems[0].name}
                         fill
+                        unoptimized
                         className="object-contain rounded-xl"
                       />
                     </div>

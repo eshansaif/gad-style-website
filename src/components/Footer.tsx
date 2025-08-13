@@ -218,10 +218,10 @@ const [isExpanded, setIsExpanded] = useState(false);
     title: "Policy",
     icon: Globe,
     items: [
-      { label: "Terms & Condition", link: "/terms&condition" },
-      { label: "Privacy Policy", link: "/privacy-policy" },
-      { label: "Return & Refund Policy", link: "/return&refund-policy" },
-      { label: "Warranty Policy", link: "/warranty-policy" },
+      { label: "Terms & Condition", link: "/policy#terms-conditions" },
+      { label: "Privacy Policy", link: "/policy#privacy-policy" },
+      { label: "Return & Refund Policy", link: "/policy#return-refund" },
+      { label: "Warranty Policy", link: "/policy#warranty-policy" },
     ],
   },
 ].map((section, idx) => (
