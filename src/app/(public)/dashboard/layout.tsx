@@ -3,7 +3,7 @@
 import { ReactNode, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronLeft, ChevronRight, Home, Package, User, Heart, ShoppingCart, CreditCard, Coins, MessageSquare, Star, Gift, Settings, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Home, Package, User, Heart, ShoppingCart, CreditCard, Coins, MessageSquare, Star, Gift, Settings, ChevronDown, ChevronUp, CoinsIcon, CircleDollarSign } from 'lucide-react';
 import Image from "next/image";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
@@ -43,15 +43,20 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       ]
     },
     {
-      id: 'assets',
-      title: 'My Assets',
-      icon: CreditCard,
-      expandable: true,
-      items: [
-        { title: 'Coupons', href: '/dashboard/coupons', isActive: pathname === '/dashboard/coupons' },
-        { title: 'Coins', href: '/dashboard/coins', isActive: pathname === '/dashboard/coins' },
-        { title: 'GCpay Account', href: '/dashboard/gcpay', isActive: pathname === '/dashboard/gcpay' }
-      ]
+      id: 'coin',
+      title: 'My Coin',
+      icon: CoinsIcon,
+     href: '/dashboard/coin',
+      isActive: pathname === '/dashboard/coin',
+      color: 'text-blue-600'
+    },
+    {
+      id: 'share-earn',
+      title: 'Share & Earn',
+      icon: CircleDollarSign,
+     href: '/dashboard/share-earn',
+      isActive: pathname === '/dashboard/share-earn',
+      color: 'text-blue-600'
     },
     {
       id: 'favorite',
@@ -220,30 +225,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto no-scrollbar">
-        {/* Top Header */}
-        {/* <header className="bg-white border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <nav className="flex items-center gap-2 text-sm text-gray-600 mb-2">
-                <Link href="/" className="hover:text-blue-600">Home</Link>
-                <span>›</span>
-                <span className="text-gray-900">My GadCheap</span>
-              </nav>
-              <h1 className="text-xl font-semibold text-gray-900">
-                {navSections.find(section => section.isActive)?.title || 
-                 navSections.find(section => section.items?.some(item => item.isActive))?.title ||
-                 'Dashboard'}
-              </h1>
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="text-sm text-gray-600 hover:text-blue-600 flex items-center gap-1">
-                <User size={16} />
-                Check Your Affiliate Account
-              </button>
-            </div>
-          </div>
-        </header> */}
+      <main className="flex-1 overflow-y-auto  no-scrollbar">
+     
 
         {/* Page content */}
         <div className="p-6">

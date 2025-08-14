@@ -30,10 +30,7 @@ export default function DashboardPage() {
                     <span className="font-semibold text-gray-900 ml-1">27</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span>Store Membership:</span>
-                  <Info className="w-4 h-4 text-gray-500" />
-                </div>
+                
               </div>
             </div>
           </div>

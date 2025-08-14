@@ -1,6 +1,6 @@
 "use client"
 
-import { House } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useState, useEffect } from "react"
 
@@ -281,12 +281,14 @@ export default function PolicyPage() {
       <div className="flex">
         {/* Sidebar */}
         <div className="w-80 bg-white shadow-lg fixed h-full overflow-y-auto">
-
           <div className="p-6">
-          <Link className="flex  items-center font-semibold gap-1.5 py-4 text-blue-700" href='/'>
-          <House size={18}></House>
-          Home</Link>
-           
+            <Link
+              className="flex items-center font-semibold gap-1.5 p-1 justify-center mb-2 bg-blue-50 w-10 h-10 rounded-full text-blue-700"
+              href="/"
+            >
+              <ArrowLeft size={18}></ArrowLeft>
+            </Link>
+
             <nav className="space-y-2">
               {Object.entries(policyData).map(([key, section]) => (
                 <button
@@ -309,10 +311,6 @@ export default function PolicyPage() {
         {/* Main Content */}
         <div className="ml-80 flex-1">
           {/* Header */}
-          <div className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white p-8 mx-8 rounded-xl">
-            <h1 className="text-4xl font-bold mb-2">Terms & conditions</h1>
-            <p className="text-pink-100">Last modified: Dec 12 2020</p>
-          </div>
 
           {/* Content Sections */}
           <div className="p-8">
@@ -320,8 +318,13 @@ export default function PolicyPage() {
               <section key={key} id={key} className="mb-16 scroll-mt-4">
                 <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-200">
                   <div className="flex items-center gap-3 mb-6">
-                    <span className="text-2xl">{section.icon}</span>
-                    <h2 className="text-2xl font-bold text-gray-800">{section.title}</h2>
+                    <div className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white p-8 w-full rounded-xl">
+                      <h1 className="text-4xl font-bold mb-2">
+                        {" "}
+                        <span className="text-2xl">{section.icon}</span> {section.title}
+                      </h1>
+                      <p className="text-pink-100">Last modified: Dec 12 2020</p>
+                    </div>
                   </div>
                   <div
                     className="prose prose-gray max-w-none"
