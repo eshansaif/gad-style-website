@@ -236,6 +236,7 @@ const [hoveredTier, setHoveredTier] = useState(null);
                 `}
               >
                 <Image
+                unoptimized
                 width={100}
                 height={100}
                   src={tier.img}

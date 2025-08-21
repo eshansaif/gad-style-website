@@ -44,7 +44,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     },
     {
       id: 'coin',
-      title: 'My Coin',
+      title: 'GC Club',
       icon: CoinsIcon,
      href: '/dashboard/coin',
       isActive: pathname === '/dashboard/coin',

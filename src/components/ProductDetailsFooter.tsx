@@ -21,7 +21,7 @@ const { scrollY } = useScroll()
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
             {/* Logo */}
             <div className="flex items-center gap-2">
-              <Image alt="footer_logo" width={400} height={400} className="w-52" src='/gadcheap-white-logo.png'></Image>
+              <Image unoptimized alt="footer_logo" width={400} height={400} className="w-52" src='/gadcheap-white-logo.png'></Image>
             </div>
 
             {/* Contact sections */}
@@ -83,7 +83,7 @@ const { scrollY } = useScroll()
                   Shop on the go with exclusive mobile dealse for app users only
                 </p>
                 <div className="flex relative">
-                  <Image src='/google-play-and-apple-app-store-logos-22.png' alt="app_icon" width={300} height={300}></Image>
+                  <Image unoptimized src='/google-play-and-apple-app-store-logos-22.png' alt="app_icon" width={300} height={300}></Image>
                 </div>
               </div>
 

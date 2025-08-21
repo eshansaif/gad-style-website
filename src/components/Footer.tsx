@@ -145,7 +145,7 @@ const [isExpanded, setIsExpanded] = useState(false);
                 </div>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                  
-                 <Image src='/google-play-and-apple-app-store-logos-22.png' alt="app_icon" width={500} height={500}></Image>
+                 <Image unoptimized src='/google-play-and-apple-app-store-logos-22.png' alt="app_icon" width={500} height={500}></Image>
                 </div>
               </div>
             </div>
