@@ -2,6 +2,7 @@
 const nextConfig = {
   images: {
     domains: ["www.outletexpense.xyz", "picsum.photos", "i.ibb.co.com"],
+   
   },
   typescript: {
     ignoreBuildErrors: true,
