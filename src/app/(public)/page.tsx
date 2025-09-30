@@ -21,6 +21,7 @@ async function HeroSection() {
     const sliderData = await getSlidersFromServer();
     const productsData = await getNewArrivalsFromServer();
     // console.log(productsData);
+    console.log(sliderData)
     return <HeroPage slider={sliderData} products={productsData} />;
   } catch (error) {
     console.error("Failed to fetch slider data:", error);
@@ -31,7 +32,7 @@ async function HeroSection() {
 
 export default async function HomePage() {
   const newArrivals = await getNewArrivalsFromServer();
-  const bannerData = await getBannerFromServer();
+  // const bannerData = await getBannerFromServer();
 
   return (
     <div className="space-y-2">
@@ -45,9 +46,9 @@ export default async function HomePage() {
         <EventSection />
       </div>
       <NewArrival newArrivals={newArrivals}></NewArrival>
-      <BannerSection bannerData={bannerData}></BannerSection>
+      {/* <BannerSection bannerData={bannerData}></BannerSection> */}
       <FlashDeals />
-      <BannerMobile bannerData={bannerData}></BannerMobile>
+      {/* <BannerMobile bannerData={bannerData}></BannerMobile> */}
       <div className="hidden md:block">
         <EventSection />
       </div>

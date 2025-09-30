@@ -1,51 +1,71 @@
 "use client"
-
-import { useState } from "react"
+import Link from "next/link";
+import { use } from "react"
 import Marquee from "react-fast-marquee"
-import { X } from "lucide-react"
 
-const promoMessages = [
-  "LIMITED TIME OFFER: FASHION SALE YOU CAN'T RESIST",
-  "FREE SHIPPING AND RETURNS!!",
-  "NEW SEASON, NEW STYLES: FASHION SALE YOU CAN'T MISS",
-]
+interface Topbar {
+  id: number;
+  title: string;
+  user_id: number;
+  description: string | null;
+  link: string | null;
+  status: boolean;
+  priority: number;
+  created_at: string;
+  updated_at : string;
+}
 
-const TopHeader = () => {
-  const [showPromoBanner, setShowPromoBanner] = useState(true)
+interface Settings {
+  bg_color: string;
+}
 
+interface ApiResponse {
+  status: number;
+  success: boolean;
+  message: string;
+  topbars: Topbar[];
+  settings: Settings;
+}
+
+interface Props {
+  data: Promise<ApiResponse>;
+}
+
+const TopHeader =  ({data} : Props) => {
+  const promoMessages = use(data);
   return (
     <>
-      {showPromoBanner && (
-        <div className="relative w-full bg-[linear-gradient(62deg,rgba(31,75,255,1)_0%,rgba(84,150,255,1)_75%,#00CEFC_100%)] text-white z-[9999999] hidden md:block albert-sans">
-          {/* Marquee text */}
-          <Marquee
-            gradient={false}
-            speed={50}
-            pauseOnHover
-            className="text-xs font-semibold tracking-widest py-1.5 pt-1.5 flex items-center"
-          >
-            {promoMessages.map((msg, index) => (
-              <span key={index} className="flex items-center mx-5 whitespace-nowrap">
-                <span>{msg}</span>
-                {/* Add dash separator except for last item */}
-                {index !== promoMessages.length - 1 && (
-                  <span className="mx-5 text-white select-none">—</span>
-                )}
-              </span>
+      <div
+        style={{ backgroundColor: promoMessages?.settings?.bg_color}}
+        className="relative w-full text-white z-[9999999] hidden md:block albert-sans"
+      >
+        {/* Marquee text */}
+        <Marquee
+          gradient={false}
+          speed={50}
+          pauseOnHover
+          className="text-xs font-semibold tracking-widest py-1.5 pt-1.5 flex items-center"
+        >
+          {promoMessages &&
+            promoMessages?.topbars &&
+            promoMessages?.topbars?.length &&
+            promoMessages.topbars.map((msg, index) => (
+              <Link href={msg.link ?? "#"} key={msg.id}>
+                <span
+                  key={index}
+                  className="flex items-center mx-5 whitespace-nowrap"
+                >
+                  <span>{msg?.title}</span>
+                  {index !== promoMessages.topbars.length - 1 && (
+                    <span className="mx-5 text-white select-none">—</span>
+                  )}
+                </span>
+              </Link>
             ))}
-          </Marquee>
-
-          {/* Close button */}
-          <button
-            onClick={() => setShowPromoBanner(false)}
-            className="absolute top-1 right-3 text-white bg-black/60 hover:bg-black/70 p-1 rounded-full transition-all duration-300 cursor-pointer z-50"
-          >
-            <X size={12} />
-          </button>
-        </div>
-      )}
+        </Marquee>
+      </div>
     </>
-  )
+  );
 }
 
 export default TopHeader

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RiMenu2Line } from "react-icons/ri";
@@ -8,17 +8,14 @@ import { useSearchParams } from "next/navigation";
 import {
   CircleUser,
   Heart,
-  SearchIcon,
   User,
   X,
   ShoppingBag,
-  Menu,
   Clock,
   ChevronDown,
   Shield,
   Headphones,
   Gift,
-  Zap,
   Star,
   Package,
   MessageCircle,
@@ -27,18 +24,10 @@ import {
   Truck,
   Download,
   RefreshCcw,
-  NotebookPen,
-  ArrowDownToLine,
-  CalendarClock,
-  Search,
   ShoppingCart,
   Trash2,
 } from "lucide-react";
-import { IoCloseSharp, IoSearchSharp, IoSearchOutline } from "react-icons/io5";
-import { CiLocationOn, CiPhone } from "react-icons/ci";
-// import { useSession, signOut } from "next-auth/react"
-// import { useAppSelector } from "@/src/store/hooks"
-// import { useGetProductsQuery } from "@/src/store/services/productsApi"
+import { IoSearchSharp, IoSearchOutline } from "react-icons/io5";
 import axios from "axios";
 import BottomNavbar from "./BottomNavbar";
 import { useGetNewArrivalsQuery } from "@/store/services/productsApi";
@@ -48,8 +37,6 @@ import MobileSidebar from "./MobileSidebar";
 import { signOut, useSession } from "next-auth/react";
 import { Button } from "./ui/button";
 
-// Static company logo - you can replace with your actual logo
-const companyLogo = "/gadcheap-white-logo.png";
 const hotSearches = [
   "sunglasses",
   "sunglasses for women",
@@ -58,14 +45,8 @@ const hotSearches = [
   "watch",
   "mens wallet",
 ];
-export function Header() {
+export function Header({ topbarData, menuData }) {
   const { data: session, status } = useSession();
-  // const session = {
-  //   user: {
-  //     name: "Mazharul Islam",
-  //     email: "mazhar@gmail.com",
-  //   },
-  // };
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
   const [mounted, setMounted] = useState(false);
 
@@ -81,7 +62,6 @@ export function Header() {
   const [inputFocused, setInputFocused] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showCategory, setShowCategory] = useState(false);
-  const [allProducts, setAllProducts] = useState([]);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
 
   // User ID constant - replace with your actual user ID
@@ -124,27 +104,9 @@ export function Header() {
     setHistory(updated);
   };
 
-  // Get products for search
-  const { data: products } = useGetNewArrivalsQuery();
 
-  useEffect(() => {
-    setMounted(true);
-    if (products) {
-      setAllProducts(products);
-    }
-  }, [products]);
 
-  // Fetch all products for search functionality
-  useEffect(() => {
-    axios
-      .get(
-        `${process.env.NEXT_PUBLIC_API}/public/all-products?user_id=${userId}`
-      )
-      .then((res) => {
-        setAllProducts(res.data.data);
-      })
-      .catch((err) => console.log(err));
-  }, []);
+
 
   // Enhanced scroll detection
   useEffect(() => {
@@ -419,7 +381,17 @@ export function Header() {
             <div className="absolute inset-0 opacity-5">
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent transform -skew-x-12 animate-pulse"></div>
             </div>
-            <TopHeader></TopHeader>
+            <div className="relative">
+              <Suspense>
+                <TopHeader data={topbarData}></TopHeader>
+              </Suspense>
+              <button
+                onClick={() => setShowPromoBanner(false)}
+                className="absolute top-1 right-3 text-white bg-black/60 hover:bg-black/70 p-1 rounded-full transition-all duration-300 cursor-pointer z-[99999999]"
+              >
+                <X size={12} />
+              </button>
+            </div>
 
             {/* <div className="relative z-10 py-1 lg:py-1.5">
               <div className="w-11/12 mx-auto px-4 flex items-center justify-between">
@@ -1485,7 +1457,7 @@ export function Header() {
             : "z-[9999]bottom-2 relative"
         } `}
       >
-        <BottomNavbar data={categoriesData} user={session?.user} />
+        <BottomNavbar data={menuData} />
       </div>
     </div>
   );

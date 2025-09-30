@@ -156,11 +156,28 @@ export async function generateMetadata({
   };
 }
 
+
+const getTopbarData = async () => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/topbars/${process.env.NEXT_PUBLIC_USER_ID}`,
+    { next: { revalidate: 300 } }
+  );
+  const data = res.json();
+  return data;
+};
+
 export default async function ProductLayout({ children }: Props) {
+   let topbarData = null;
+   try {
+     topbarData = getTopbarData();
+   } catch (error) {
+     console.error("Session error:", error);
+     // Continue without session - will be handled on client side
+   }
   const session = await authSession();
   return (
     <ClientProviders session={session}>
-      <Header />
+      <Header topbarData={topbarData}/>
       <div>{children}</div>
       <ProductDetailsFooter />
     </ClientProviders>

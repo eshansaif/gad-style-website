@@ -92,27 +92,50 @@ export const metadata: Metadata = {
   },
 };
 
+const getTopbarData = async () => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/topbars/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {next : {revalidate : 300}}
+  );
+  const data = res.json();
+  return data;
+}
+
+const getMenuData = async () => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/headers/${process.env.NEXT_PUBLIC_USER_ID}`,
+    { next: { revalidate: 300 } }
+  );
+  const data = res.json();
+  return data;
+}
+
 export default async function Layout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // let session = null;
 
-  // try {
-  //   session = await getServerSession(authOptions);
-  // } catch (error) {
-  //   console.error("Session error:", error);
-  //   // Continue without session - will be handled on client side
-  // }
+
+
+  let topbarData = null;
+  let menuData = null;
+
+  try {
+    topbarData =  getTopbarData();
+    menuData = getMenuData();
+  } catch (error) {
+    console.error("Session error:", error);
+  }
+
+  
 
   const session = await authSession();
-
   return (
     <div>
       <ClientProviders session={session}>
         <Suspense fallback={null}>
-          <Header />
+          <Header topbarData={topbarData} menuData={menuData}/>
         </Suspense>
         <WelcomePopupProvider>{children}</WelcomePopupProvider>
         <ScrollToTop />

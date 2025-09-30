@@ -8,7 +8,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import CouponCard from "./CouponCard";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import { ArrowRight, CreditCard, Truck, Undo2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 // Interfaces
 interface SliderData {
@@ -80,6 +80,7 @@ const FlippingCard = ({ item }) => {
 
 
 const HeroPage = ({ slider, products }: HeroPageProps) => {
+  console.log(slider)
   const sliderData =
     slider[0]?.image_path?.length > 0 ? slider[0].image_path : fallbackSlider;
 
