@@ -10,6 +10,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import FlashDealsCard from "./FlashDealsCard";
+import Link from "next/link";
 
 // Sample product data
 const sampleProducts = [
@@ -205,13 +206,15 @@ export default function FlashDeals() {
                     <div className="text-xs text-[#fc3450] opacity-75">S</div>
                   </div>
                 </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 ml-3 text-xs px-3 py-1"
+                <Link href='/flash-deals'>
+                <button
+                  
+                
+                  className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 ml-3 text-xs px-3 py-1 cursor-pointer"
                 >
                   View All
-                </Button>
+                </button>
+                </Link>
               </div>
             </div>
 
@@ -248,12 +251,14 @@ export default function FlashDeals() {
                   </div>
                 </div>
               </div>
-              <Button
-                variant="secondary"
-                className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105"
+             
+              <Link
+                href='/flash-deals'
+                className="bg-white text-[#fc3450] hover:bg-gray-100 font-semibold rounded-full transition-all duration-300 hover:scale-105 cursor-pointer px-3 py-1.5 flex justify-center items-center"
               >
                 View All →
-              </Button>
+              </Link>
+              
             </div>
           </div>
 

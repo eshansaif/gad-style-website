@@ -84,7 +84,7 @@ export function ClientProviders({
     >
       <Provider store={store}>
         <CartInitializer />
-        <Toaster richColors position="top-right" />
+        <Toaster richColors position="bottom-right" />
         {children}
       </Provider>
     </SessionProvider>

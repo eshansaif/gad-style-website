@@ -69,11 +69,14 @@
 
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 
 import "@/app/globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const poppins = Poppins({
+   subsets: ["latin"],
+   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900']
+  });
 
 export const metadata: Metadata = {
   title: "Gadget Cheap",
@@ -99,7 +102,7 @@ export default async function RootLayout({
         <title>Gadget Cheap</title>
       </head>
       <body
-        className={`bg-gray-100 md:bg-white ${inter.className}`}
+        className={`bg-gray-100 md:bg-white ${poppins.className}`}
         suppressHydrationWarning
       >
         {children}

@@ -33,7 +33,7 @@ export const useCartActions = () => {
           quantity,
         }),
       )
-      toast.success(`${product.name} added to cart!`)
+      // toast.success(`${product.name} added to cart!`)
     } catch (error) {
       toast.error("Failed to add item to cart")
     }
@@ -53,9 +53,9 @@ export const useCartActions = () => {
           quantity,
         }),
       )
-      // Redirect to checkout
-      router.push("/checkout")
-      toast.success("Redirecting to checkout...")
+      
+      // router.push("/checkout")
+      // toast.success("Redirecting to checkout...")
     } catch (error) {
       toast.error("Failed to proceed to checkout")
     }

@@ -105,6 +105,26 @@ export default function CartPage() {
   const cartTotal = useAppSelector((state) => state.cart.total)
   const cartItemCount = useAppSelector((state) => state.cart.itemCount)
 
+   const [showAll, setShowAll] = useState(false);
+  const [maxVisible, setMaxVisible] = useState(3); 
+
+  useEffect(() => {
+    const updateMaxVisible = () => {
+      if (window.innerWidth < 768) {
+        setMaxVisible(1); 
+      } else {
+        setMaxVisible(3); 
+      }
+    };
+
+    updateMaxVisible();
+    window.addEventListener("resize", updateMaxVisible);
+    return () => window.removeEventListener("resize", updateMaxVisible);
+  }, []);
+
+  const visibleReviews = showAll ? customerReviews : customerReviews.slice(0, maxVisible);
+
+
   const { handleUpdateQuantity, handleRemoveFromCart, handleIncrementQuantity, handleDecrementQuantity } =
     useCartActions()
 
@@ -174,35 +194,36 @@ const [wishlist, setWishlist] = useState(new Set())
   }
 
   return (
-    <div className="md:w-10/12 w-11/12 mx-auto py-8  poppins">
+    <div className="pb-8  poppins">
       {/* Progress Steps */}
-      <div className="flex items-center justify-around w-full mb-8">
-        <div className="overflow-x-auto no-scrollbar">
+      <div className="mt-5 md:mt-0 flex items-center md:justify-baseline justify-around bg-white md:bg-gray-100 w-full mb-5 border-b">
+        <div className="overflow-x-auto no-scrollbar overflow-hidden">
         <Step></Step>
 </div>
 
       </div>
 
-      {cartItems.length === 0 ? (
+      <div className="md:w-10/12 w-11/12 mx-auto">
+        {cartItems.length === 0 ? (
         <div className="text-center py-16">
-          <ShoppingCart className="h-24 w-24 mx-auto text-gray-300 mb-4" />
+          <ShoppingCart className="h-20 w-20 mx-auto text-gray-500 mb-4" />
           <h2 className="text-2xl font-bold text-gray-600 mb-2">Your cart is empty</h2>
           <p className="text-gray-500 mb-6">Add some products to get started</p>
-          <Link href="/">
-            <Button className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] font-medium cursor-pointer rounded-full px-8" size="lg">
+         
+            <Link  href="/" className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] font-medium cursor-pointer rounded-full px-10 flex justify-center items-center text-white py-2 text-sm gap-2 text-center w-3/12 mx-auto" >
               Continue Shopping
               <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+            </Link>
+         
         </div>
       ) : (
         <>
           {/* Urgency Banner */}
           {remainingForFreeShipping > 0 && (
-            <div className="mb-6 flex items-center gap-3 justify-center">
+            <div className="mb-6 flex flex-col md:flex-row items-center gap-3 justify-center">
               <div className="flex items-center gap-2">
                 
-                <span className="text-gray-800 font-medium">
+                <span className="text-gray-800 font-medium text-center md:text-start text-sm md:text-base">
                   🔥Hurry up! these product are limited, checkout within
                 </span>
               </div>
@@ -373,61 +394,80 @@ const [wishlist, setWishlist] = useState(new Set())
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div
-              className="bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] h-2 rounded-full transition-all duration-300"
+              className="bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] h-2 rounded-full transition-all relative duration-300"
               style={{ width: `${Math.min(100, (cartTotal / shippingThreshold) * 100)}%` }}
-            ></div>
+            >
+
+              <div className="absolute rounded-full text-[9px] font-semibold bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white w-6.5 h-6.5 p-1.5 right-0 -top-2">
+                {Math.round((cartTotal / shippingThreshold) * 100)}%
+              </div>
+            </div>
           </div>
-          <div className="text-xs text-gray-500 mt-1">
-            {Math.round((cartTotal / shippingThreshold) * 100)}% complete
-          </div>
+          
         </div>
       )}
     </div>
 
-              {/* Customer Reviews */}
+              <div className="hidden md:block">
+                {/* Customer Reviews */}
               <Card className="mt-8 rounded-sm shadow-xs border border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-xl">Reviews From Customers</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {customerReviews.map((review) => (
-                      <div key={review.id} className="flex flex-col justify-between min-h-36 p-4 rounded-md">
-  {/* Comment */}
-  <p className="text-sm text-gray-600 mb-4">{review.comment}</p>
+      <CardHeader>
+        <CardTitle className="text-xl">Reviews From Customers</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {visibleReviews.map((review) => (
+            <div
+              key={review.id}
+              className="flex flex-col justify-between min-h-36 p-4 rounded-md border border-gray-100"
+            >
+              {/* Comment */}
+              <p className="text-sm text-gray-600 mb-4">{review.comment}</p>
 
-  {/* Fixed Bottom Section */}
-  <div className="mt-auto space-y-2">
-    {/* Star Rating */}
-    <div className="flex items-center gap-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={`h-4 w-4 ${
-            i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
-          }`}
-        />
-      ))}
-    </div>
+              {/* Bottom Section */}
+              <div className="mt-auto space-y-2">
+                {/* Star Rating */}
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-4 w-4 ${
+                        i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
+                      }`}
+                    />
+                  ))}
+                </div>
 
-    {/* Avatar + Name */}
-    <div className="flex items-center gap-2">
-      <Image
-        src={review.avatar || "/placeholder.svg"}
-        alt={review.name}
-        width={30}
-        height={30}
-        className="rounded-full"
-      />
-      <span className="text-sm font-medium">{review.name}</span>
-    </div>
-  </div>
-</div>
+                {/* Avatar + Name */}
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={review.avatar || "/placeholder.svg"}
+                    alt={review.name}
+                    width={30}
+                    height={30}
+                    className="rounded-full"
+                  />
+                  <span className="text-sm font-medium">{review.name}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
 
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+        {/* Toggle Button */}
+        {customerReviews.length > maxVisible && (
+          <div className="text-center mt-2">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className="text-blue-600 hover:underline text-sm font-medium"
+            >
+              {showAll ? "See Less" : "See More"}
+            </button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+              </div>
             </div>
 
             {/* Cart Summary */}
@@ -436,7 +476,7 @@ const [wishlist, setWishlist] = useState(new Set())
                 <CardHeader>
                   <CardTitle className="text-xl">Cart Totals</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-4 md:space-y-2.5">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
                     <span className="font-semibold">{formatPrice(cartTotal)}</span>
@@ -509,7 +549,9 @@ const [wishlist, setWishlist] = useState(new Set())
                   </div>
 
                   <Link href="/checkout">
-                    <Button className="rounded-full w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 cursor-pointer hover:scale-105">Proceed to checkout</Button>
+                    <Button className="rounded-full w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 cursor-pointer hover:scale-105">Proceed to checkout
+                      <ArrowRight></ArrowRight>
+                    </Button>
                   </Link>
 
                   {/* Payment Icons */}
@@ -529,11 +571,72 @@ const [wishlist, setWishlist] = useState(new Set())
                 </CardContent>
               </Card>
             </div>
+
+             <div className="md:hidden block">
+                {/* Customer Reviews */}
+              <Card className="rounded-sm shadow-xs border border-gray-200">
+      <CardHeader>
+        <CardTitle className="text-xl">Reviews From Customers</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {visibleReviews.map((review) => (
+            <div
+              key={review.id}
+              className="flex flex-col justify-between min-h-36 p-4 rounded-md border border-gray-100"
+            >
+              {/* Comment */}
+              <p className="text-sm text-gray-600 mb-4">{review.comment}</p>
+
+              {/* Bottom Section */}
+              <div className="mt-auto space-y-2">
+                {/* Star Rating */}
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-4 w-4 ${
+                        i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Avatar + Name */}
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={review.avatar || "/placeholder.svg"}
+                    alt={review.name}
+                    width={30}
+                    height={30}
+                    className="rounded-full"
+                  />
+                  <span className="text-sm font-medium">{review.name}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Toggle Button */}
+        {customerReviews.length > maxVisible && (
+          <div className="text-center mt-2">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className="text-blue-600 hover:underline text-sm font-medium"
+            >
+              {showAll ? "See Less" : "See More"}
+            </button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+              </div>
           </div>
 
           {/* You may be interested in */}
-          <div className="mt-12">
-            <h2 className="text-2xl font-bold text-center mb-8">You may be interested in...</h2>
+          <div className="mt-12 md:block hidden">
+            <h2 className="md:text-2xl text-xl font-bold text-center md:mb-8 mb-5">You may be interested in...</h2>
            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
       {recommendedProducts.map((product) => (
         <ProductCard
@@ -550,6 +653,9 @@ const [wishlist, setWishlist] = useState(new Set())
           </div>
         </>
       )}
+      </div>
+
+      
     </div>
   )
 }

@@ -1,7 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&display=swap');
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -19,17 +29,54 @@ body{
   font-family: "Open Sans", sans-serif;
 }
 
-.monstserrat{
-  font-family: "Montserrat", sans-serif;
+.michroma{
+  font-family: "Michroma", sans-serif;
+}
+
+.ostad{
+font-family: "Oswald", sans-serif;
 }
 
 .poppins{
    font-family: "Poppins", sans-serif;
 }
 
+.albert-sans{
+  font-family: "Albert Sans", sans-serif;
+}
+
+.alkatra{
+  font-family: "Alkatra", system-ui;
+}
+
+.bangla{
+  font-family: "Anek Bangla", sans-serif;
+}
+
+.bangla2{
+  font-family: "Noto Serif Bengali", serif;
+}
+
+.bangla3{
+  font-family: "Tiro Bangla", serif;
+}
+
+.playfair{
+  font-family: "Playfair Display", serif;
+}
+
+.monstserrat{
+  font-family: "Montserrat", sans-serif;
+}
+
+.mozilla{
+  font-family: "Mozilla Headline", sans-serif;
+}
+
 .flash{
   background-image: url("https://js.dhresource.com/buyerassets/image/home/newBuyerFlashDealbg.png");
 }
+
 .flashBg{
   background: linear-gradient(90deg,#ff9634,#ff3450 47%,#ff3489);
 }
@@ -46,7 +93,6 @@ body{
   scrollbar-width: none;
 }
 
-
 /* flipping card */
 .perspective {
   perspective: 1000px;
@@ -60,9 +106,6 @@ body{
 .backface-hidden {
   backface-visibility: hidden;
 }
-
-
-
 
 /* Target Swiper pagination */
 .swiper-pagination {
@@ -100,6 +143,57 @@ body{
 
 
 
+
+.price-section {
+  margin: 20px 0;
+}
+
+.old-price {
+  font-size: 22px;
+  font-weight: bold;
+  display: inline-block;
+  position: relative;
+  margin-right: 20px;
+}
+
+/* Red X cross */
+.old-price::before,
+.old-price::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: darkred;
+}
+
+.old-price::before {
+  transform: rotate(20deg);
+}
+
+.old-price::after {
+  transform: rotate(-20deg);
+}
+
+.offer-price {
+  font-weight: bold;
+  display: inline-block;
+  position: relative;
+}
+
+/* Green underline */
+.offer-price::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 3px;
+  background: rgb(0, 218, 0);
+  border-radius: 5px;
+}
+
 .custom-swiper .swiper-pagination-bullet {
   @apply w-3 h-3 bg-black opacity-70 rounded-full;
 }
@@ -107,7 +201,6 @@ body{
 .custom-swiper .swiper-pagination-bullet-active-main {
   @apply w-4 h-2 opacity-100 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full;
 }
-
 
 @theme inline {
   --color-background: var(--background);

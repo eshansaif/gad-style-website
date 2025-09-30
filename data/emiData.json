@@ -1,0 +1,90 @@
+[
+  {
+    "bank": "Dutch Bangla Bank",
+    "short": "DB",
+    "color": "bg-green-500",
+    "plans": [
+      { "months": 3, "charge": 2.5 },
+      { "months": 6, "charge": 5.0 },
+      { "months": 9, "charge": 7.5 },
+      { "months": 12, "charge": 10.0 }
+    ]
+  },
+  {
+    "bank": "BRAC Bank",
+    "short": "BR",
+    "color": "bg-blue-500",
+    "plans": [
+      { "months": 3, "charge": 3.0 },
+      { "months": 6, "charge": 5.5 },
+      { "months": 9, "charge": 8.0 },
+      { "months": 12, "charge": 10.5 }
+    ]
+  },
+  {
+    "bank": "City Bank",
+    "short": "CB",
+    "color": "bg-purple-500",
+    "plans": [
+      { "months": 3, "charge": 2.8 },
+      { "months": 6, "charge": 5.2 },
+      { "months": 9, "charge": 7.8 },
+      { "months": 12, "charge": 10.2 }
+    ]
+  },
+  {
+    "bank": "Eastern Bank",
+    "short": "EB",
+    "color": "bg-orange-500",
+    "plans": [
+      { "months": 3, "charge": 3.2 },
+      { "months": 6, "charge": 5.8 },
+      { "months": 9, "charge": 8.2 },
+      { "months": 12, "charge": 11.0 }
+    ]
+  },
+  {
+    "bank": "Standard Chartered Bank",
+    "short": "SCB",
+    "color": "bg-red-500",
+    "plans": [
+      { "months": 3, "charge": 2.6 },
+      { "months": 6, "charge": 5.1 },
+      { "months": 9, "charge": 7.6 },
+      { "months": 12, "charge": 10.1 }
+    ]
+  },
+  {
+    "bank": "Prime Bank",
+    "short": "PB",
+    "color": "bg-pink-500",
+    "plans": [
+      { "months": 3, "charge": 2.9 },
+      { "months": 6, "charge": 5.3 },
+      { "months": 9, "charge": 7.9 },
+      { "months": 12, "charge": 10.3 }
+    ]
+  },
+  {
+    "bank": "Islami Bank Bangladesh",
+    "short": "IBB",
+    "color": "bg-teal-500",
+    "plans": [
+      { "months": 3, "charge": 2.4 },
+      { "months": 6, "charge": 4.9 },
+      { "months": 9, "charge": 7.4 },
+      { "months": 12, "charge": 9.9 }
+    ]
+  },
+  {
+    "bank": "United Commercial Bank",
+    "short": "UCB",
+    "color": "bg-yellow-500",
+    "plans": [
+      { "months": 3, "charge": 3.1 },
+      { "months": 6, "charge": 5.6 },
+      { "months": 9, "charge": 8.1 },
+      { "months": 12, "charge": 10.6 }
+    ]
+  }
+]

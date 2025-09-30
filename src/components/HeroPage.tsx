@@ -43,7 +43,7 @@ const FlippingCard = ({ item }) => {
     <div
       className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition"
     >
-      <div className="relative w-full h-28 perspective">
+      <div className="relative w-full h-32 perspective">
         <div
           className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
             flipped ? "rotate-y-180" : ""
@@ -164,7 +164,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
               </div>
 
               {/* Custom Nav Buttons (only show on large screen and hover) */}
-              <div className="w-full relative md:px-2 pb-4">
+              <div className="w-full relative md:px-2">
                 <button
                   ref={prevRef}
                   className="hidden cursor-pointer lg:flex items-center justify-center absolute top-1/2 left-1 -translate-y-1/2 z-10 p-1 py-4 border rounded-lg bg-white text-gray-500 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity"
@@ -197,9 +197,9 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   <SwiperSlide>
                     <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
                       <div className=" relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden">
-  {/* White container for the coupon text only */}
+
   <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto">
-    {/* Optional side notches */}
+    
     <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
     <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
 
@@ -213,7 +213,6 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
     <p className="md:text-sm text-xs text-blue-700/80">Coupon Pack</p>
   </div>
 
-  {/* Collect button outside white box, directly on gradient */}
   <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
     Collect
   </button>
@@ -230,7 +229,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   {/* Dynamic Slides */}
                   {productChunks.map((chunk, index) => (
                     <SwiperSlide key={index}>
-                      <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4">
+                      <div className="grid grid-cols-3 gap-2 md:gap-3 md:grid-cols-2 xl:grid-cols-2 md:p-4">
                         {chunk.map((item) => (
                           <FlippingCard key={item.id} item={item} />
                         ))}

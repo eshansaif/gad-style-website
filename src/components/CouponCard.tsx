@@ -22,31 +22,44 @@ export default function CouponCard() {
 
           {/* Coupon Banner */}
           <div className="w-full max-w-md">
-            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-2xl p-3 px-20 xl:px-4 xl:p-4 mb-4 relative overflow-hidden w-full">
+            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-xs p-3 px-20 xl:px-4 xl:p-5 mb-4 relative overflow-hidden w-full">
               {/* Decorative edges */}
             
-              <div className="absolute left-0 top-5 -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-r-full"></div>
+              <div className="absolute -left-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-              <div className="absolute left-0 top-12 -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-r-full"></div>
+              <div className="absolute -left-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-              <div className="absolute left-0 top-[4.7rem] -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-r-full"></div>
+              <div className="absolute -left-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-
-              {/* right side */}
-              <div className="absolute right-0 top-5 -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-l-full"></div>
+              <div className="absolute -left-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-
-              <div className="absolute right-0 top-12 -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-l-full"></div>
+              <div className="absolute -left-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
               
-              <div className="absolute right-0 top-[4.5rem] -translate-y-1/2 w-2 md:h-5 h-3">
-                <div className="w-full h-full bg-blue-50 rounded-l-full"></div>
+
+              {/* right side */}
+              <div className="absolute -right-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
               </div>
+              <div className="absolute -right-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+
+              
 
               {/* Content */}
               <div className="flex items-center justify-between">

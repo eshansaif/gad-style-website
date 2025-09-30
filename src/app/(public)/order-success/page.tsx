@@ -1,22 +1,34 @@
 "use client"
-import { Calendar, ChartNoAxesColumn, CheckCircle, CircleCheckBig, Clipboard, ShoppingBag, Truck } from "lucide-react"
+
+import {
+  Calendar,
+  Clipboard,
+  ShoppingBag,
+  Truck,
+  CheckCircle,
+  ClipboardList,
+  Hash,
+  CalendarFold,
+  CircleDollarSign,
+  CreditCardIcon,
+} from "lucide-react"
 import Image from "next/image"
-import Step from "@/components/Step"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
+import Step from "@/components/Step"
+import { IoCheckmarkDoneCircleSharp } from "react-icons/io5"
 
 const OrderSuccessPage = () => {
-  const orderId = "AJK1HYY7484BCV"
-  const orderDate = "25-11-2023"
-  const orderStatus = "Successful"
-  const deliveryFee = 200
+  const orderId = "24402"
+  const orderDate = "August 4, 2025"
+  const deliveryFee = 19
+  const paymentMethod = "Cash on delivery"
 
   const product = {
-    name: "Nike Airforce 1",
-    quantity: 3,
-    color: "White",
-    price: 5000,
-    image: "/airpods (1).png", // replace with real path
+    name: "Pro Sealed Head Ratchet",
+    quantity: 1,
+    price: 55,
+    image: "/airpods (1).png", // update as needed
   }
 
   const total = product.price + deliveryFee
@@ -24,100 +36,91 @@ const OrderSuccessPage = () => {
   return (
     <div className="min-h-screen bg-white pb-10 pt-5 px-4 poppins">
       <Step />
-      <Separator></Separator>
-      <div className="max-w-lg mx-auto bg-white pt-5">
-        <div className="flex justify-center mb-5 md:mb-0">   
+      <Separator />
+
+      {/* Success message */}
+      <div className="text-center mt-6">
+        <h2 className="text-gray-700 font-semibold text-lg md:text-xl flex justify-center items-center gap-2">
+          <IoCheckmarkDoneCircleSharp color="green" size={30}></IoCheckmarkDoneCircleSharp>
+          Thank you. Your order has been received.
+        </h2>
+      </div>
+
+      {/* Order Info Summary */}
+      <div className="border-dotted border-2 border-green-500 mt-5 max-w-3xl mx-auto rounded-md grid md:grid-cols-4 grid-cols-2 gap-y-5 md:gap-y-0 p-5 text-sm text-center">
+        <div>
+          <p className="text-gray-500 flex justify-center gap-1 mb-1 items-center"><Hash size={17}></Hash> Order Number</p>
+          <p className="font-semibold text-gray-800">{orderId}</p>
         </div>
-        
-
-        {/* Order Summary Box */}
-        <div className="bg-white border rounded-lg p-10 space-y-5 shadow-sm">
-
-          <div className="text-center mb-5">
-          <h1 className="text-2xl font-bold text-gray-800 flex items-center justify-center gap-2">
-          <div className="flex items-center justify-center">
-            <CheckCircle className="text-green-500 w-7 h-7" />
-          </div>  Payment Successful</h1>
-          <p className="text-gray-500 text-sm mt-1">
-            Thank you for shopping. Your order has been successfully placed and has been processed for delivery
-          </p>
+        <div>
+          <p className="text-gray-500 flex justify-center gap-1 mb-1 items-center">
+            <CalendarFold size={17}></CalendarFold>
+            Date</p>
+          <p className="font-semibold text-gray-800">{orderDate}</p>
         </div>
+        <div>
+          <p className="text-gray-500 flex justify-center gap-1 mb-1 items-center">
+            <CircleDollarSign size={17}></CircleDollarSign>
+            Total</p>
+          <p className="font-semibold text-gray-800">${total.toFixed(2)}</p>
+        </div>
+        <div>
+          <p className="text-gray-500 flex justify-center gap-1 mb-1 items-center">
+            <CreditCardIcon size={17}></CreditCardIcon>
+            Payment Method</p>
+          <p className="font-semibold text-gray-800 texsta">{paymentMethod}</p>
+        </div>
+      </div>
 
-          {/* Order Info */}
-          <div className="flex gap-3 text-sm text-gray-700 justify-between">
-            <div>
-              <p className="font-semibold flex items-center gap-1">
-                <Calendar size={15}></Calendar>
-                Order Date
-              </p>
-              <p>{orderDate}</p>
-            </div>
-            <div>
-              <p className="font-semibold flex items-center gap-1">
-               <Clipboard size={15}></Clipboard> 
-                Invoice Id</p>
-              <p>{orderId}</p>
-            </div>
-            
-          </div>
+      
 
-          {/* Product */}
-          <div className="border-t pt-4">
-           <div className="flex justify-between items-center">
-             <h3 className="text-sm font-semibold mb-3 text-gray-900">Items Ordered</h3>
-            <div className="bg-green-100 px-2 py-1 flex justify-center items-center text-green-600 rounded-full w-20 font-semibold text-[10px]">
-              {orderStatus}
+      {/* Order Details */}
+      <div className="max-w-3xl mx-auto mt-8 border rounded-md shadow-sm">
+        <div className="p-6">
+          <h3 className="text-xl font-semibold text-center text-gray-800 mb-6 flex justify-center items-center gap-2">
+            <ClipboardList size={20}></ClipboardList>
+            Order details</h3>
+
+          <div className="border-t border-gray-200 pt-4">
+            <div className="flex justify-between items-center mb-4">
+              <p className="text-gray-800 font-medium">{product.name} × {product.quantity}</p>
+              <p className="text-gray-800 font-medium">${product.price.toFixed(2)}</p>
             </div>
-           </div>
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded bg-gray-100 overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  width={56}
-                  height={56}
-                  className="object-cover"
-                />
+            <div className="border-t pt-4 text-sm text-gray-700 space-y-2">
+              <div className="flex justify-between">
+                <span className="font-semibold">Subtotal:</span>
+                <span>${product.price.toFixed(2)}</span>
               </div>
-              <div className="flex-1 text-sm">
-                <p className="text-gray-800 font-medium">{product.name}</p>
-                <p className="text-gray-500">Quantity: {product.quantity}</p>
-                <p className="text-gray-500">Color: {product.color}</p>
+              <div className="flex justify-between">
+                <span className="font-semibold">Shipping:</span>
+                <span>${deliveryFee.toFixed(2)} <span className="text-xs text-gray-400">via Flat rate</span></span>
               </div>
-              <div className="font-semibold text-gray-800">${product.price.toFixed(2)}</div>
+              <div className="flex justify-between">
+                <span className="font-semibold">Payment method:</span>
+                <span>{paymentMethod}</span>
+              </div>
+            </div>
+            <div className="flex justify-between font-bold text-gray-900 text-base border-t pt-4 mt-2">
+              <span>TOTAL:</span>
+              <span className="text-red-500">${total.toFixed(2)}</span>
             </div>
           </div>
 
-          {/* Price Breakdown */}
-          <div className="border-t pt-4 text-sm text-gray-700 space-y-2">
-            <div className="flex justify-between">
-              <span>Price</span>
-              <span>${product.price}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Delivery</span>
-              <span>${deliveryFee}</span>
-            </div>
-            <div className="flex justify-between font-bold text-gray-900 pt-1 border-t">
-              <span>Total</span>
-              <span>${total}</span>
-            </div>
+          {/* Buttons */}
+          <div className="mt-6 flex flex-col md:flex-row gap-3 justify-center items-center">
+            <Link
+              href="/"
+              className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 px-4 rounded-md font-semibold flex justify-center items-center gap-2 w-full text-sm"
+            >
+              <ShoppingBag size={18} />
+              Continue Shopping
+            </Link>
+            <button className="border border-gray-300 py-3 px-4 rounded-md font-semibold w-full text-gray-700 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer text-sm">
+              <Truck size={18} />
+              Track Your Order
+            </button>
           </div>
-
-           {/* Buttons */}
-        <div className="mt-6 flex flex-col gap-3">
-          <Link href='/' className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-3 rounded-md font-semibold cursor-pointer hover:bg-[linear-gradient(62,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] transition flex items-center gap-1.5 justify-center">
-          <ShoppingBag size={20}></ShoppingBag>
-            Continue Shopping
-          </Link>
-          <button className="border border-gray-300 py-3 rounded-md font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center justify-center gap-2">
-            <Truck size={20}></Truck>
-            Track Your Order
-          </button>
         </div>
-        </div>
-
-       
       </div>
     </div>
   )

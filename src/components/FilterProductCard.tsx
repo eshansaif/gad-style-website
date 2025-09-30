@@ -80,11 +80,12 @@ export default function FilterProductCard({
         )}
         <div className="w-32 h-32 flex-shrink-0 relative">
           <Image
+            // src='/tire.jpg'
             src={product.image || "/placeholder.svg"}
             alt={product.title}
             width={128}
             height={128}
-            className="object-contain w-full h-full"
+            className="object-contain w-full h-full rounded-sm"
           />
         </div>
         <div className="flex-1 grid gap-2">
@@ -178,8 +179,8 @@ export default function FilterProductCard({
       {/* Product Image */}
       <div className="relative flex justify-center items-center">
         <Image
-          //   src={product.image || "/placeholder.svg"}
-          src='/tire.jpg'
+            src={product.image || "/placeholder.svg"}
+          // src='/tire.jpg'
           alt={product.title}
           width={192}
           height={144}
