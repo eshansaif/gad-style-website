@@ -384,8 +384,7 @@ export function Header({ topbarData, menuData }: Props) {
     return () => clearInterval(interval); // cleanup on unmount
   }, []);
 
-  const menuItems = use(menuData);
-  console.log(menuItems);
+  const menuItems = use<MenuData>(menuData);
 
   return (
     <div className="relative -mb-2">

@@ -1,5 +1,3 @@
-import BannerSection from "@/components/BannerSection";
-import BannerMobile from "@/components/BannerMobile";
 import BigSave from "@/components/BigSave";
 import Categories from "@/components/Categories";
 import EventSection from "@/components/EventSection";
@@ -10,7 +8,6 @@ import InfiniteProducts from "@/components/InfiniteProducts";
 import HeroLoading from "@/components/loading-pages/HeroLoading";
 import NewArrival from "@/components/NewArrival";
 import {
-  getBannerFromServer,
   getNewArrivalsFromServer,
   getSlidersFromServer,
 } from "@/lib/api";
@@ -46,19 +43,13 @@ export default async function HomePage() {
         <EventSection />
       </div>
       <NewArrival newArrivals={newArrivals}></NewArrival>
-      {/* <BannerSection bannerData={bannerData}></BannerSection> */}
       <FlashDeals />
-      {/* <BannerMobile bannerData={bannerData}></BannerMobile> */}
       <div className="hidden md:block">
         <EventSection />
       </div>
       <BigSave></BigSave>
       <InfiniteProducts />
       <Feature></Feature>
-      {/* Featured Products with Suspense */}
-      {/* <Suspense fallback={<ProductsLoading />}>
-        <FeaturedProducts />
-      </Suspense> */}
     </div>
   );
 }
