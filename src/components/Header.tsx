@@ -4,7 +4,6 @@ import { Suspense, use, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RiMenu2Line } from "react-icons/ri";
-import { useSearchParams } from "next/navigation";
 import {
   CircleUser,
   Heart,
@@ -98,8 +97,8 @@ interface ApiResponseTopBar {
 }
 
 export interface Props {
-  topbarData: Promise<ApiResponseTopBar>;
-  menuData: Promise<ApiResponseMenuData>;
+  topbarData: Promise<ApiResponseTopBar> | null;
+  menuData: Promise<ApiResponseMenuData> | null;
 }
 
 export function Header({ topbarData, menuData }: Props) {
