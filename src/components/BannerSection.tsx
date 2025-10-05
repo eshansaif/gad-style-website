@@ -2,7 +2,29 @@ import Image from 'next/image'
 import React from 'react'
 import noImg from '../../public/no-image.jpg'
 
-const BannerSection = ({ bannerData }) => {
+interface ApiResponse {
+  status: number;
+  success: boolean;
+  message: string;
+  banners: Array<{
+    id: number;
+    user_id: number;
+    title: string;
+    status: number;
+    image_path: string;
+    background_color: string | null;
+    button_url: string | null;
+    button_text: string | null;
+  }>;
+}
+
+interface Props {
+  bannerPromise: Promise<ApiResponse>;
+}
+
+
+const BannerSection = async ({ bannerPromise } : Props) => {
+  const {banners} = await bannerPromise;
   return (
     <div className="w-11/12 mx-auto py-10 hidden md:block">
       
@@ -10,7 +32,7 @@ const BannerSection = ({ bannerData }) => {
         {/* First Banner Image */}
         <div className="w-full h-auto">
           <Image
-            src={bannerData?.[0]?.image_path || noImg}
+            src={banners?.[0]?.image_path || noImg}
             alt="Banner 1"
             width={650}
             height={700}
@@ -22,7 +44,7 @@ const BannerSection = ({ bannerData }) => {
         {/* Second Banner Image */}
         <div className="w-full h-auto">
           <Image
-            src={bannerData?.[1]?.image_path || noImg}
+            src={banners?.[1]?.image_path || noImg}
             alt="Banner 2"
             width={650}
             height={700}

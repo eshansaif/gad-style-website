@@ -88,7 +88,7 @@ interface Settings {
   bg_color: string;
 }
 
-interface ApiResponseTopBar {
+export interface ApiResponseTopBar {
   status: number;
   success: boolean;
   message: string;
@@ -104,7 +104,6 @@ export interface Props {
 export function Header({ topbarData, menuData }: Props) {
   const { data: session, status } = useSession();
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
-
   // Search states - matching original functionality
   const [keyword, setKeyword] = useState("");
   const [searchText, setSearchText] = useState(""); // Added for compatibility
@@ -127,9 +126,9 @@ export function Header({ topbarData, menuData }: Props) {
   const [scrollDirection, setScrollDirection] = useState("up");
   const [showPromoBanner, setShowPromoBanner] = useState(true);
 
-  const debounceRef = useRef(null);
-  const searchInputRef = useRef(null);
-  const searchResultsRef = useRef(null);
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const searchResultsRef = useRef<HTMLDivElement | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const [open, setOpen] = useState(false);
@@ -224,7 +223,7 @@ export function Header({ topbarData, menuData }: Props) {
   };
 
   // Enhanced search function that uses both API and local filtering
-  const searchedItems = (value) => {
+  const searchedItems = (value : string) => {
     if (value) {
       setShowBar(true);
       setLoading(true);
@@ -278,7 +277,7 @@ export function Header({ topbarData, menuData }: Props) {
   };
 
   // Handle search input change with debounce
-  const handleSearchChange = (e) => {
+  const handleSearchChange = (e : React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setKeyword(value);
     setSearchText(value); // Keep both states in sync
@@ -313,8 +312,8 @@ export function Header({ topbarData, menuData }: Props) {
       if (
         searchInputRef.current &&
         searchResultsRef.current &&
-        (searchInputRef.current.contains(e.target) ||
-          searchResultsRef.current.contains(e.target))
+        (searchInputRef.current.contains(e.target as Node) ||
+          searchResultsRef.current.contains(e.target as Node))
       ) {
         return;
       }
@@ -384,7 +383,11 @@ export function Header({ topbarData, menuData }: Props) {
     return () => clearInterval(interval); // cleanup on unmount
   }, []);
 
-  const menuItems = use<MenuData>(menuData);
+  if(!menuData){
+    return;
+  }
+
+  const menuItems = use(menuData);
 
   return (
     <div className="relative -mb-2">
