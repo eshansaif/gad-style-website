@@ -9,88 +9,38 @@ import { useEffect, useRef, useState } from "react";
 import CouponCard from "./CouponCard";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 import { ArrowRight } from "lucide-react";
+import FlippingCard, { product } from "@/components/FlippingCard"
+import Link from "next/link";
 
-// Interfaces
 interface SliderData {
   status: number;
-  data: Array<{
-    image_path: string[];
+  autoPlay: number;
+  autoPlayInterval : number;
+  sliders: Array<{
+    image_path: string;
+    id : number;
+    title : string;
+    link : string | null;
   }>;
 }
 
 interface HeroPageProps {
   slider: SliderData;
-  products: any;
+  products: product [];
 }
 
-const fallbackSlider = [
-  "/placeholder.svg?height=400&width=800",
-  "/placeholder.svg?height=400&width=800",
-  "/placeholder.svg?height=400&width=800",
-];
-
-const FlippingCard = ({ item }) => {
-  const [flipped, setFlipped] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFlipped((prev) => !prev);
-    }, Math.random() * 3000 + 3000); // Random 3–6 sec
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div
-      className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition"
-    >
-      <div className="relative w-full h-32 perspective">
-        <div
-          className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
-            flipped ? "rotate-y-180" : ""
-          }`}
-        >
-          {/* Front Side */}
-          <div className="absolute w-full h-full backface-hidden">
-            <Image
-              src={item.image_path || "/placeholder.svg"}
-              alt={item.title}
-              width={300}
-              height={300}
-              className="w-full h-28 object-contain rounded"
-            />
-          </div>
-
-          {/* Back Side */}
-          <div className="absolute w-full h-full rotate-y-180 backface-hidden bg-gradient-to-br from-cyan-400 to-blue-700 text-white flex items-center justify-center text-xs font-semibold rounded">
-            {/* You can customize this part */}
-            <p className="px-2">Special Offer! 🎁</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-2 text-blue-600 font-bold text-sm">
-        ৳{item.retails_price}
-        <span className="text-gray-400 text-xs line-through ml-1">
-          ৳{item.retails_price + 100}
-        </span>
-      </div>
-    </div>
-  );
-};
 
 
 const HeroPage = ({ slider, products }: HeroPageProps) => {
-  console.log(slider)
-  const sliderData =
-    slider[0]?.image_path?.length > 0 ? slider[0].image_path : fallbackSlider;
+  const sliderData = slider?.sliders?.length > 0 ? slider.sliders : [];
+  const allProducts = products.length ?  products.slice(0, 7) : [];
 
-  const allProducts = products?.data?.data?.slice(0, 7) || [];
 
   const [chunkSize, setChunkSize] = useState(3);
   const [isMobile, setIsMobile] = useState(false);
 
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
+  const prevRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const updateResponsiveValues = () => {
@@ -107,15 +57,15 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
   const firstSlideProducts = allProducts.slice(0, isMobile ? 2 : 3);
   const remainingProducts = allProducts.slice(3);
 
-  const chunkArray = (arr: any[], size: number) => {
-    const chunks = [];
+  const chunkArray = <T,>(arr: T[], size: number): T[][] => {
+    const chunks : T[][] = [];
     for (let i = 0; i < arr.length; i += size) {
       chunks.push(arr.slice(i, i + size));
     }
     return chunks;
   };
 
-  const productChunks = chunkArray(remainingProducts, chunkSize);
+  const productChunks = chunkArray<product>(remainingProducts, chunkSize);
 
   return (
     <div className="w-full md:bg-white py-2 sm:py-4 lg:py-4">
@@ -126,34 +76,43 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             {/* Hero Banner Slider */}
             <div className="h-[35vh] sm:h-[45vh] lg:h-full lg:col-span-2 relative overflow-hidden rounded-xl sm:rounded-2xl hidden md:block">
               <Swiper
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
+                autoplay={slider?.autoPlay ?{ delay: slider?.autoPlayInterval, disableOnInteraction: false } : false}
                 loop
                 speed={700}
                 pagination={{ dynamicBullets: true, clickable: true }}
-                modules={[Autoplay, Pagination]}
+                modules={[...(slider?.autoPlay ? [Autoplay] : []), Pagination]}
                 className="w-full h-full custom-swiper"
               >
-                {sliderData.map((img, idx) => (
+                {sliderData.map((item, idx) => (
                   <SwiperSlide key={idx} className="relative w-full h-full">
-                    <Image
-                      src={img || "/placeholder.svg?height=400&width=800"}
-                      alt={`slide ${idx + 1}`}
-                      fill
-                      className="object-cover"
-                      priority={idx === 0}
-                    />
+                    <Link href={item.link ? item.link : '#'}>
+                      <Image
+                        src={
+                          item.image_path ||
+                          "/placeholder.svg?height=400&width=800"
+                        }
+                        alt={`slide ${idx + 1}`}
+                        fill
+                        className="object-cover"
+                        priority={idx === 0}
+                      />
+                    </Link>
                   </SwiperSlide>
                 ))}
               </Swiper>
             </div>
 
-            
-
             {/* Promo Product Swiper */}
             <div className="md:bg-white md:border relative rounded-lg md:shadow-md flex flex-col w-full group">
               <div className="flex md:items-center justify-between md:bg-gradient-to-r from-blue-600 to-cyan-600 text-black md:text-white font-semibold text-base md:text-lg md:px-3 pb-4 rounded-t-lg pt-2">
                 <div className="flex items-start flex-col">
-                  <span className="font-medium">New User, Up To <span className="text-blue-500 font-bold md:text-white">90%</span> Off</span>
+                  <span className="font-medium">
+                    New User, Up To{" "}
+                    <span className="text-blue-500 font-bold md:text-white">
+                      90%
+                    </span>
+                     Off
+                  </span>
                   <p className="text-xs font-normal block md:hidden">
                     Lowest price item, free shipping
                   </p>
@@ -187,8 +146,12 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   }}
                   onBeforeInit={(swiper) => {
                     if (typeof swiper.params.navigation !== "boolean") {
-                      swiper.params.navigation.prevEl = prevRef.current;
-                      swiper.params.navigation.nextEl = nextRef.current;
+                      const nav = swiper.params.navigation as {
+                        prevEl: HTMLElement | null;
+                        nextEl: HTMLElement | null;
+                      };
+                      nav.prevEl = prevRef.current;
+                      nav.nextEl = nextRef.current;
                     }
                   }}
                   // pagination={{ clickable: true }}
@@ -198,31 +161,34 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   <SwiperSlide>
                     <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
                       <div className=" relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden">
+                        <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto">
+                          <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
+                          <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
 
-  <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto">
-    
-    <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
-    <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
+                          {/* <hr className="absolute mt-0.5 md:top-[3.8rem] top-[3.2rem] border-dashed w-full border-t border-blue-800 opacity-80" /> */}
 
-    {/* <hr className="absolute mt-0.5 md:top-[3.8rem] top-[3.2rem] border-dashed w-full border-t border-blue-800 opacity-80" /> */}
+                          <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">
+                            NEW USERS
+                          </p>
+                          <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight mb-2">
+                            BENEFITS
+                          </p>
 
+                          <p className="md:text-2xl text-lg font-bold text-blue-800">
+                            $10
+                          </p>
+                          <p className="md:text-sm text-xs text-blue-700/80">
+                            Coupon Pack
+                          </p>
+                        </div>
 
-    <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">NEW USERS</p>
-    <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight mb-2">BENEFITS</p>
+                        <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
+                          Collect
+                        </button>
+                      </div>
 
-    <p className="md:text-2xl text-lg font-bold text-blue-800">$10</p>
-    <p className="md:text-sm text-xs text-blue-700/80">Coupon Pack</p>
-  </div>
-
-  <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
-    Collect
-  </button>
-</div>
-
-
-
-                      {firstSlideProducts.map((item) => (
-                       <FlippingCard key={item.id} item={item} />
+                      {firstSlideProducts.map((item: product) => (
+                        <FlippingCard key={item.id} item={item} />
                       ))}
                     </div>
                   </SwiperSlide>
@@ -231,7 +197,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   {productChunks.map((chunk, index) => (
                     <SwiperSlide key={index}>
                       <div className="grid grid-cols-3 gap-2 md:gap-3 md:grid-cols-2 xl:grid-cols-2 md:p-4">
-                        {chunk.map((item) => (
+                        {chunk.map((item: product) => (
                           <FlippingCard key={item.id} item={item} />
                         ))}
                       </div>

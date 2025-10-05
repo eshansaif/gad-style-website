@@ -9,8 +9,8 @@ import { Suspense } from "react";
 import ScrollToTop from "@/components/ScrollToTop";
 import SignInPopUp from "@/components/SignInPopUp";
 import "yet-another-react-lightbox/styles.css";
-// import { getServerSession } from "next-auth";
 import authSession from "@/utils/authSession";
+import { getFooterData, getMenuData, getTopbarData } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Gadget Cheap",
@@ -20,23 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-const getTopbarData = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API}/public/topbars/${process.env.NEXT_PUBLIC_USER_ID}`,
-    {next : {revalidate : 300}}
-  );
-  const data = res.json();
-  return data;
-}
 
-const getMenuData = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API}/public/headers/${process.env.NEXT_PUBLIC_USER_ID}`,
-    { next: { revalidate: 300 } }
-  );
-  const data = res.json();
-  return data;
-}
 
 export default async function Layout({
   children,
@@ -48,10 +32,12 @@ export default async function Layout({
 
   let topbarData = null;
   let menuData = null;
+  let footerData;
 
   try {
     topbarData =  getTopbarData();
     menuData = getMenuData();
+    footerData = getFooterData();
   } catch (error) {
     console.error("Session error:", error);
   }
@@ -66,7 +52,7 @@ export default async function Layout({
         <WelcomePopupProvider>{children}</WelcomePopupProvider>
         <ScrollToTop />
         <SignInPopUp />
-        <Footer />
+        <Footer footerPromise={footerData}/>
       </ClientProviders>
     </div>
   );

@@ -1,71 +1,100 @@
-export async function getCategoriesFromServer() {
-  const BASE_API_URL = process.env.NEXT_PUBLIC_API
-  const DEFAULT_USER_ID = process.env.NEXT_PUBLIC_USER_ID
+import { ApiResponse } from "@/components/Footer"
+import { ApiResponseMenuData, ApiResponseTopBar } from "@/components/Header"
 
-  const res = await fetch(`${BASE_API_URL}/public/categories/${DEFAULT_USER_ID}`, {
-    next: { revalidate: 60 }, // ✅ ISR
-  })
+export async function getCategoriesFromServer() {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/categories/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {
+      next: { revalidate: 60 }, // ✅ ISR
+    }
+  );
 
   if (!res.ok) {
     throw new Error("Failed to fetch categories")
   }
 
-  return res.json() // ✅ returns data
+  return res.json();
 }
 
 export async function getNewArrivalsFromServer() {
-  const BASE_API_URL = process.env.NEXT_PUBLIC_API
-  const DEFAULT_USER_ID = process.env.NEXT_PUBLIC_USER_ID
-
-  const res = await fetch(`${BASE_API_URL}/public/new-arrivals/${DEFAULT_USER_ID}`, {
-    next: { revalidate: 60 }, // ✅ ISR
-  })
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/new-arrivals/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {
+      next: { revalidate: 300 }, // ✅ ISR
+    }
+  );
 
   if (!res.ok) {
     throw new Error("Failed to fetch new arrivals")
   }
 
-  return res.json() // ✅ returns data
+  return res.json()
 }
 
 export async function getSlidersFromServer() {
-  const BASE_API_URL = process.env.NEXT_PUBLIC_API!
-  const DEFAULT_USER_ID = process.env.NEXT_PUBLIC_USER_ID!
-  const url = `${BASE_API_URL}/get-sliders/${DEFAULT_USER_ID}`
-
-  console.log("Fetching sliders from:", url)
-
-  const res = await fetch(url, {
-    next: { revalidate: 60 },
-  })
-
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/sliders/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {
+      next: { revalidate: 300 },
+    }
+  );
+  
   if (!res.ok) {
-    const errorText = await res.text()
-    console.error("Failed to fetch sliders:", res.status, errorText)
-    throw new Error("Failed to fetch sliders")
+    const errorText = await res.text();
+    console.error("Failed to fetch sliders:", res.status, errorText);
+    throw new Error(`Failed to fetch sliders. Status ${res.status}`);
   }
 
-  const json = await res.json()
-  return json.data // Assuming the API wraps actual data under "data"
+  return res.json();
 }
 
 export async function getBannerFromServer() {
-  const BASE_API_URL = process.env.NEXT_PUBLIC_API!
-  const DEFAULT_USER_ID = process.env.NEXT_PUBLIC_USER_ID!
-  const url = `${BASE_API_URL}/get-banners/${DEFAULT_USER_ID}`
-
-  console.log("Fetching banner from:", url)
-
-  const res = await fetch(url, {
-    next: { revalidate: 60 },
-  })
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/banners/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {
+      next: { revalidate: 60 },
+    }
+  );
 
   if (!res.ok) {
     const errorText = await res.text()
-    console.error("Failed to fetch sliders:", res.status, errorText)
-    throw new Error("Failed to fetch sliders")
+    console.error("Failed to fetch banners:", res.status, errorText)
+    throw new Error("Failed to fetch banners")
   }
 
-  const json = await res.json()
-  return json.data // Assuming the API wraps actual data under "data"
+  return res.json();
+}
+
+
+
+export const getTopbarData = async (): Promise<ApiResponseTopBar> => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/topbars/${process.env.NEXT_PUBLIC_USER_ID}`,
+    { next: { revalidate: 300 } }
+  );
+  const data = res.json();
+  return data;
+};
+
+export const getMenuData = async () : Promise<ApiResponseMenuData> => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/headers/${process.env.NEXT_PUBLIC_USER_ID}`,
+    { next: { revalidate: 300 } }
+  );
+  const data = res.json();
+  return data;
+}
+
+export const getFooterData = async () : Promise<ApiResponse> => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/footers/${process.env.NEXT_PUBLIC_USER_ID}`,
+    { next: { revalidate: 300 } }
+  );
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.log(errorText);
+    throw new Error(`Failed to fetch footer. Status ${res.status}`);
+  }
+  const data = res.json();
+  return data;
 }
