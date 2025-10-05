@@ -2,36 +2,11 @@
 import Link from "next/link";
 import { use } from "react"
 import Marquee from "react-fast-marquee"
+import type { Props } from "./Header";
+ 
+type topbarData = Props['topbarData'];
 
-interface Topbar {
-  id: number;
-  title: string;
-  user_id: number;
-  description: string | null;
-  link: string | null;
-  status: boolean;
-  priority: number;
-  created_at: string;
-  updated_at : string;
-}
-
-interface Settings {
-  bg_color: string;
-}
-
-interface ApiResponse {
-  status: number;
-  success: boolean;
-  message: string;
-  topbars: Topbar[];
-  settings: Settings;
-}
-
-interface Props {
-  data: Promise<ApiResponse>;
-}
-
-const TopHeader =  ({data} : Props) => {
+const TopHeader =  ({data} : {data : topbarData}) => {
   const promoMessages = use(data);
   return (
     <>

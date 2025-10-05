@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, use, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RiMenu2Line } from "react-icons/ri";
@@ -30,7 +30,6 @@ import {
 import { IoSearchSharp, IoSearchOutline } from "react-icons/io5";
 import axios from "axios";
 import BottomNavbar from "./BottomNavbar";
-import { useGetNewArrivalsQuery } from "@/store/services/productsApi";
 import { useAppSelector } from "@/store/hooks";
 import TopHeader from "./TopHeader";
 import MobileSidebar from "./MobileSidebar";
@@ -45,10 +44,67 @@ const hotSearches = [
   "watch",
   "mens wallet",
 ];
-export function Header({ topbarData, menuData }) {
+
+interface nav_items {
+  id: number;
+  name: string;
+  link: string;
+  icon_path: string | null;
+  status: number;
+  sort_order: number;
+  header_id: number;
+  user_id: number;
+  created_at: string;
+  updated_at: string;
+}
+
+interface headers {
+  id: number;
+  user_id: number;
+  bg_color: string;
+  status: number;
+  created_at: string;
+  updated_at: string;
+  nav_items: nav_items[];
+}
+
+export interface ApiResponseMenuData {
+  success: boolean;
+  headers: headers[];
+}
+
+interface Topbar {
+  id: number;
+  title: string;
+  user_id: number;
+  description: string | null;
+  link: string | null;
+  status: boolean;
+  priority: number;
+  created_at: string;
+  updated_at: string;
+}
+
+interface Settings {
+  bg_color: string;
+}
+
+interface ApiResponseTopBar {
+  status: number;
+  success: boolean;
+  message: string;
+  topbars: Topbar[];
+  settings: Settings;
+}
+
+export interface Props {
+  topbarData: Promise<ApiResponseTopBar>;
+  menuData: Promise<ApiResponseMenuData>;
+}
+
+export function Header({ topbarData, menuData }: Props) {
   const { data: session, status } = useSession();
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
-  const [mounted, setMounted] = useState(false);
 
   // Search states - matching original functionality
   const [keyword, setKeyword] = useState("");
@@ -58,10 +114,7 @@ export function Header({ topbarData, menuData }) {
   const [searchBar, setSearchBar] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [focused, setfocused] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [inputFocused, setInputFocused] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [showCategory, setShowCategory] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
 
   // User ID constant - replace with your actual user ID
@@ -75,12 +128,9 @@ export function Header({ topbarData, menuData }) {
   const [scrollDirection, setScrollDirection] = useState("up");
   const [showPromoBanner, setShowPromoBanner] = useState(true);
 
-  const pathname = useSearchParams();
-  const searchBarRef = useRef(null);
   const debounceRef = useRef(null);
   const searchInputRef = useRef(null);
   const searchResultsRef = useRef(null);
-  const categoryRef = useRef(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const [open, setOpen] = useState(false);
@@ -93,18 +143,6 @@ export function Header({ topbarData, menuData }) {
       setHistory(saved);
     }
   }, [open]);
-
-  const saveSearch = (value: string) => {
-    const existing = JSON.parse(localStorage.getItem("searchHistory") || "[]");
-    const updated = [
-      value,
-      ...existing.filter((item: string) => item !== value),
-    ].slice(0, 6);
-    localStorage.setItem("searchHistory", JSON.stringify(updated));
-    setHistory(updated);
-  };
-
-
 
 
 
@@ -272,7 +310,7 @@ export function Header({ topbarData, menuData }) {
   };
 
   const handleClose = useCallback(
-    (e) => {
+    (e : MouseEvent) => {
       if (
         searchInputRef.current &&
         searchResultsRef.current &&
@@ -315,9 +353,6 @@ export function Header({ topbarData, menuData }) {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  const handleMobileSearch = () => {
-    setSearchBar(true);
-  };
 
   // Static categories data
   const categoriesData = [
@@ -350,20 +385,8 @@ export function Header({ topbarData, menuData }) {
     return () => clearInterval(interval); // cleanup on unmount
   }, []);
 
-  // if (!mounted) {
-  //   return (
-  //     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-  //       <div className="container flex h-12 items-center justify-between">
-  //         <div className="flex items-center space-x-2">
-  //           <span className="text-xl font-bold">ECommerce</span>
-  //         </div>
-  //         <div className="flex items-center space-x-4">
-  //           <div className="h-6 w-6 rounded-full bg-muted animate-pulse" />
-  //         </div>
-  //       </div>
-  //     </header>
-  //   )
-  // }
+  const menuItems = use(menuData);
+  console.log(menuItems);
 
   return (
     <div className="relative -mb-2">
@@ -442,7 +465,10 @@ export function Header({ topbarData, menuData }) {
         )}
 
         {/* Top Header Links - Smaller height */}
-        <div className="bg-black backdrop-blur-sm border-b border-slate-700/50">
+        <div
+          style={{ backgroundColor: menuItems?.headers[0].bg_color }}
+          className={` backdrop-blur-sm border-b border-slate-700/50`}
+        >
           <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
               {/* <div className="flex items-center gap-4">
@@ -544,10 +570,26 @@ export function Header({ topbarData, menuData }) {
 
         {/* Content - Smaller padding */}
         <div
-          className={`relative z-10 md:py-1 bg-gray-100 md:bg-black ${
+          className={`relative z-10 md:py-1  md:rounded-none ${
             !isScrolled ? " rounded-t-3xl" : "rounded-none"
           }`}
+          style={
+            {
+              "--bg-large": menuItems?.headers[0].bg_color,
+              "--bg-small": "var(--color-gray-100)",
+            } as React.CSSProperties
+          }
         >
+          <style jsx>{`
+            div {
+              background-color: var(--bg-small);
+            }
+            @media (min-width: 768px) {
+              div {
+                background-color: var(--bg-large);
+              }
+            }
+          `}</style>
           <div className="flex gap-2 justify-between items-center w-11/12 mx-auto md:px-2">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
@@ -1457,7 +1499,7 @@ export function Header({ topbarData, menuData }) {
             : "z-[9999]bottom-2 relative"
         } `}
       >
-        <BottomNavbar data={menuData} />
+        <BottomNavbar menuItems={menuItems} />
       </div>
     </div>
   );

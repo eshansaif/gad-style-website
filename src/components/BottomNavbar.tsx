@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Grid3X3,
   Smartphone,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import AllCategoriesMegaMenu from "./AllCategoriesMenu";
 import Image from "next/image";
+import type { ApiResponseMenuData } from "./Header";
 
 // Static megamenu data
 const megaMenuData = [
@@ -181,45 +182,17 @@ const megaMenuData = [
   },
 ];
 
-interface nav_items {
-  id: number;
-  name: string;
-  link: string;
-  icon_path: string | null;
-  status: number;
-  sort_order: number;
-  header_id: number;
-  user_id: number;
-  created_at: string;
-  updated_at: string;
-}
 
-interface headers {
-  id: number;
-  user_id: number;
-  bg_color: string;
-  status: number;
-  created_at: string;
-  updated_at: string;
-  nav_items: nav_items[]
-}
 
-interface ApiResponse {
-  success : boolean;
-  headers : headers[];
-}
-
-interface Props {
-  data : Promise<ApiResponse>
-}
-
-const BottomNavbar = ({ data } : Props) => {
+const BottomNavbar = ({ menuItems }: { menuItems : ApiResponseMenuData }) => {
   const categoryRef = useRef<HTMLDivElement | null>(null);
   const [showCategory, setShowCategory] = useState(false);
-  const menuItems = use(data);
 
-  const handleCategoryClose = (event : MouseEvent) => {
-    if (categoryRef.current && !categoryRef.current.contains(event.target as Node)) {
+  const handleCategoryClose = (event: MouseEvent) => {
+    if (
+      categoryRef.current &&
+      !categoryRef.current.contains(event.target as Node)
+    ) {
       setShowCategory(false);
     }
   };
@@ -229,11 +202,13 @@ const BottomNavbar = ({ data } : Props) => {
     return () => document.removeEventListener("click", handleCategoryClose);
   }, []);
 
-
   return (
     <div>
       {/* Desktop Category Navigation - Hidden on mobile */}
-      <div className="hidden lg:block bg-black backdrop-blur-sm border-b border-slate-700/50 relative inset-0">
+      <div
+        style={{backgroundColor : menuItems?.headers[0].bg_color}}
+        className="hidden lg:block  backdrop-blur-sm border-b border-slate-700/50 relative inset-0"
+      >
         <div className="w-10/12 relative mx-auto">
           <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
