@@ -14,6 +14,7 @@ export default function ProductCard({
     ((product.originalPrice - product.price) / product.originalPrice) * 100
   );
 
+
   return (
     <Link href={`/products/${product.id}`}>
       <div className="flex-shrink-0 xl:w-52 lg:w-48 md:w-44 w-40 bg-white rounded-md shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
@@ -38,8 +39,8 @@ export default function ProductCard({
         {/* Product Image */}
         <div className="relative flex justify-center items-center xl:pt-4 pt-0">
           <Image
-            src={product.image || "/placeholder.svg"}
-            alt={product.title}
+            src={product.image_path || "/placeholder.svg"}
+            alt={product.name}
             width={192}
             height={144}
             className="h-40 w-44 object-cover rounded-t-sm"
@@ -54,17 +55,17 @@ export default function ProductCard({
         {/* Product Details */}
         <div className="p-3">
           <h3 className="text-sm truncate open-sans font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
-            {product.title}
+            {product.name}
           </h3>
           <div className="flex items-center gap-2">
             <span className="md:text-lg text-sm font-bold text-gray-900">
-              ${product.price.toFixed(2)}
+              ${product.retails_price.toFixed(2)}
             </span>
-            {product.originalPrice > product.price && (
+            {/* {product.originalPrice > product.price && (
               <span className="md:text-sm text-xs text-gray-500 line-through">
                 ${product.originalPrice.toFixed(2)}
               </span>
-            )}
+            )} */}
           </div>
         </div>
       </div>
