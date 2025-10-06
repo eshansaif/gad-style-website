@@ -953,11 +953,9 @@ export function Header({ topbarData, menuData }: Props) {
                         size={24}
                         className=" group-hover:text-cyan-400 transition-colors duration-300"
                       />
-                      {cartItemCount > 0 && (
                         <span className="absolute -top-0.5 -right-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] rounded-full h-3 w-3 flex items-center justify-center font-medium shadow-lg border border-blue-400/30">
                           {cartItemCount > 99 ? "99+" : cartItemCount}
                         </span>
-                      )}
                     </div>
                   </div>
                 </Link>

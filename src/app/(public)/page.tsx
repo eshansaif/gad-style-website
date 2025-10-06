@@ -5,7 +5,7 @@ import EventSection from "@/components/EventSection";
 import Feature from "@/components/Feature";
 import FlashDeals from "@/components/FlashDeals";
 import HeroPage from "@/components/HeroPage";
-import InfiniteProducts from "@/components/InfiniteProducts";
+import InfiniteProduct from "@/components/infinite-query/infinite-product";
 import HeroLoading from "@/components/loading-pages/HeroLoading";
 import NewArrival from "@/components/NewArrival";
 import {
@@ -55,7 +55,7 @@ export default async function HomePage() {
         <EventSection />
       </div>
       <BigSave></BigSave>
-      <InfiniteProducts />
+      <InfiniteProduct />
       <Feature></Feature>
     </div>
   );

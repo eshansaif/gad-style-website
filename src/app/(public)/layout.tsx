@@ -9,8 +9,8 @@ import { Suspense } from "react";
 import ScrollToTop from "@/components/ScrollToTop";
 import SignInPopUp from "@/components/SignInPopUp";
 import "yet-another-react-lightbox/styles.css";
-import authSession from "@/utils/authSession";
 import { getFooterData, getMenuData, getTopbarData } from "@/lib/api";
+import Providers from "@/components/providers/Providers";
 
 export const metadata: Metadata = {
   title: "Gadget Cheap",
@@ -42,18 +42,19 @@ export default async function Layout({
     console.error("Session error:", error);
   }
 
-  const session = await authSession();
   return (
     <div>
-      <ClientProviders session={session}>
-        <Suspense fallback={null}>
-          <Header topbarData={topbarData} menuData={menuData}/>
-        </Suspense>
-        <WelcomePopupProvider>{children}</WelcomePopupProvider>
-        <ScrollToTop />
-        <SignInPopUp />
-        <Footer footerPromise={footerData}/>
-      </ClientProviders>
+      <Providers>
+        <ClientProviders>
+          <Suspense fallback={null}>
+            <Header topbarData={topbarData} menuData={menuData} />
+          </Suspense>
+          <WelcomePopupProvider>{children}</WelcomePopupProvider>
+          <ScrollToTop />
+          <SignInPopUp />
+          <Footer footerPromise={footerData} />
+        </ClientProviders>
+      </Providers>
     </div>
   );
 }

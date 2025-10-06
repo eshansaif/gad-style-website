@@ -98,3 +98,13 @@ export const getFooterData = async () : Promise<ApiResponse> => {
   const data = res.json();
   return data;
 }
+
+
+
+export const getProducts = async (page = 1) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/v1/publlic/products/userwise?user_id=188&page=${page}&per_page=20`
+  );
+  const data = await res.json();
+  return data;
+};
