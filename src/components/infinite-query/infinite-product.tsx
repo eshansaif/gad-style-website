@@ -5,7 +5,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import InfiniteProducts from '../InfiniteProducts';
-import { getProducts } from '@/lib/api';
+import { getFeaturedCategories, getProducts } from '@/lib/api';
 
 
 
@@ -16,6 +16,11 @@ export default async function InfiniteProduct() {
     queryKey : ['products','infinite'],
     queryFn : getProducts,
     initialPageParam : 1
+  })
+
+  await queryClient.fetchQuery({
+    queryKey : ['featured_categories'],
+    queryFn : getFeaturedCategories
   })
 
   return <HydrationBoundary state={dehydrate(queryClient)}>
