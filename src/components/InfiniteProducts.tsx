@@ -85,28 +85,28 @@ export default function InfiniteProducts() {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  // useEffect(() => {
-  //   const options = { root: null, threshold: 0.1 };
-  //   const observer = new IntersectionObserver((entries) => {
-  //     entries.forEach((e) => {
-  //       setIsSectionVisible(e.isIntersecting);
-  //     });
-  //   }, options);
-  //   if (sectionRef.current) observer.observe(sectionRef.current);
+  useEffect(() => {
+    const options = { root: null, threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        setIsSectionVisible(e.isIntersecting);
+      });
+    }, options);
+    if (sectionRef.current) observer.observe(sectionRef.current);
 
-  //   const handleScroll = () => {
-  //     if (!isSectionVisible || !tabsRef.current) return;
-  //     if (tabsOffset.current === 0)
-  //       tabsOffset.current = tabsRef.current.offsetTop;
-  //     const y = window.scrollY || document.documentElement.scrollTop;
-  //   };
-  //   window.addEventListener("scroll", handleScroll, { passive: true });
+    const handleScroll = () => {
+      if (!isSectionVisible || !tabsRef.current) return;
+      if (tabsOffset.current === 0)
+        tabsOffset.current = tabsRef.current.offsetTop;
+      const y = window.scrollY || document.documentElement.scrollTop;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-  //   return () => {
-  //     observer.disconnect();
-  //     window.removeEventListener("scroll", handleScroll);
-  //   };
-  // }, [isSectionVisible]);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isSectionVisible]);
 
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
