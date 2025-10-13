@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getFeaturedCategories, getProducts } from "@/lib/api";
 import { Button } from "./ui/button";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -136,10 +137,11 @@ export default function InfiniteProducts() {
       ref={sectionRef}
       className="w-full md:bg-gradient-to-br from-gray-50 to-white pb-6 sm:py-8 lg:py-10"
     >
-      <div className="mx-auto md:w-11/12">
+      <div className="mx-auto ">
         <>
+          {/* md:w-11/12 */}
           {isHomePage && (
-            <div className="mb-6 text-center">
+            <div className="mb-6 text-center mx-auto md:w-11/12">
               <div className="mb-3 hidden md:flex items-center gap-2">
                 <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
                   <Sparkles className="h-3 w-3 text-white sm:h-5 sm:w-5" />
@@ -153,111 +155,57 @@ export default function InfiniteProducts() {
         </>
 
         {/* ✅ Fixed Tab UI */}
+
         <div
           ref={tabsRef}
-          className={`transition-all duration-300 sticky top-0 bg-white z-10 mb-2 rounded-full shadow-xl`}
+          className="transition-all duration-300 sticky top-20 bg-white z-10 mb-2 rounded-full shadow-xl overflow-x-hidden w-11/12 mx-auto"
         >
-          <div className={`mb-0 sm:mb-8 md:w-full w-11/12 mx-auto`}>
+          <div className="p-3 md:w-full ">
             <Tabs
               value={activeCategoryId.toString()}
               onValueChange={handleCategoryChange}
               className="w-full open-sans"
             >
-              {/* Mobile Scroll Tabs */}
-              <div
-                style={{
-                  scrollbarWidth: "none" /* Firefox */,
-                  msOverflowStyle: "none" /* IE 10+ */,
-                }}
-                className="mb-4 flex gap-4 overflow-x-auto pb-2 lg:hidden"
-              >
-                <button>
-                  <div
-                    className={`flex justify-between flex-col items-center gap-2
-                      `}
-                  >
-                    <div>
+              <Carousel className="w-full">
+                <CarouselContent className="-ml-2">
+                  {/* "For You" tab */}
+                  <CarouselItem className="basis-[35%]  md:basis-[20%] lg:basis-[12%] pl-2">
+                    <button
+                      onClick={() => setActiveCategoryId(0)}
+                      className={`flex flex-col lg:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all py-1 px-2 w-full cursor-pointer ${
+                        activeCategoryId === 0
+                          ? "bg-gradient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white font-semibold"
+                          : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
+                      }`}
+                    >
                       <Image
-                        src={"/9.png"}
-                        alt={"for-you"}
-                        width={35}
-                        height={35}
+                        src="/9.png"
+                        alt="for-you"
+                        width={40}
+                        height={40}
                         className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
                       />
-
-                      <h5 className="md:text-sm tracking-wide text-[11px] text-center px-1 open-sans">
+                      <h5 className="text-[11px] md:text-sm text-center">
                         For You
                       </h5>
-                    </div>
-                  </div>
-                </button>
-                {featuredCategories?.data && featuredCategories?.data?.length
-                  ? featuredCategories.data.map((c) => (
+                    </button>
+                  </CarouselItem>
+
+                  {/* Dynamic categories */}
+                  {featuredCategories?.data?.map((c) => (
+                    <CarouselItem
+                      key={c.id}
+                      className="basis-[35%] sm:basis-[25%] md:basis-[20%] lg:basis-[12%] pl-2"
+                    >
                       <button
-                        key={c.name}
-                        onClick={() => handleCategoryChange(c.name)}
-                        className={`min-w-[16%] flex flex-col md:flex-row items-center gap-5 rounded-full text-sm font-medium transition-all py-2 ${
-                          activeCategory === c.name
-                            ? "bg-gradient-to-r from-gray-800/90 to-blue-600 text-white shadow-lg shadow-blue-500/25 font-semibold"
+                        onClick={() => setActiveCategoryId(c.id)}
+                        className={`flex flex-col lg:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all py-1 px-2 w-full cursor-pointer ${
+                          activeCategoryId === c.id
+                            ? "bg-gradient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white  font-semibold"
                             : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
                         }`}
                       >
-                        <div
-                          className={`flex justify-between flex-col items-center gap-2
-                      `}
-                        >
-                          <div>
-                            {c.image_url ? (
-                              <Image
-                                src={c.image_url}
-                                alt={c.name}
-                                width={40}
-                                height={40}
-                                className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                              />
-                            ) : (
-                              ""
-                            )}
-                          </div>
-
-                          <div className="leading-3.5">
-                            <h5 className="md:text-sm tracking-wide text-[11px] text-center px-1 open-sans">
-                              {c.name}
-                            </h5>
-                          </div>
-                        </div>
-                      </button>
-                    ))
-                  : ""}
-              </div>
-
-              {/* Desktop Grid Tabs */}
-              <TabsList className="hidden overflow-x-auto lg:flex justify-between rounded-2xl bg-transparent p-2  items-center gap-3 !h-fit">
-                <TabsTrigger
-                  value={"0"}
-                  className="relative flex md:flex-row justify-center flex-col items-center gap-2 rounded-full px-3 pr-4 py-1 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white data-[state=active]:font-semibold cursor-pointer"
-                  onClick={() => setActiveCategoryId(0)}
-                >
-                  <Image
-                    src={"/9.png"}
-                    alt={"for-you"}
-                    width={35}
-                    height={35}
-                    className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                  />
-                  For You
-                </TabsTrigger>
-                {featuredCategories?.data && featuredCategories?.data?.length
-                  ? featuredCategories.data.map((c) => (
-                      <TabsTrigger
-                        key={c.name}
-                        value={c.id.toString()}
-                        className="relative flex md:flex-row justify-center flex-col items-center gap-2 rounded-full px-3 pr-4 py-1 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white data-[state=active]:font-semibold cursor-pointer !w-fit"
-                        onClick={() => {
-                          setActiveCategoryId(c.id);
-                        }}
-                      >
-                        {c.image_url ? (
+                        {c.image_url && (
                           <Image
                             src={c.image_url}
                             alt={c.name}
@@ -265,14 +213,19 @@ export default function InfiniteProducts() {
                             height={35}
                             className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
                           />
-                        ) : (
-                          ""
                         )}
-                        {c.name}
-                      </TabsTrigger>
-                    ))
-                  : ""}
-              </TabsList>
+                        <h5 className="text-[11px] md:text-sm text-center">
+                          {c.name}
+                        </h5>
+                      </button>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+
+                {/* Carousel controls */}
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
             </Tabs>
           </div>
         </div>
@@ -280,7 +233,7 @@ export default function InfiniteProducts() {
         {/* Product Grid */}
         <div
           ref={sentinelRef}
-          className="grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
+          className="md:w-11/12 mx-auto grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
         >
           {isLoading && !isFetchingNextPage ? (
             <LoaderCircle
@@ -313,8 +266,8 @@ export default function InfiniteProducts() {
             size={40}
             className="mx-auto mt-5 animate-spin transition-transform delay-300 text-[#1E7EF5]"
           />
-        ) : products?.pages[products?.pages?.length - 1]?.pagination?.current_page <
-          products?.pages[0]?.pagination?.last_page ? (
+        ) : products?.pages[products?.pages?.length - 1]?.pagination
+            ?.current_page < products?.pages[0]?.pagination?.last_page ? (
           <Button
             onClick={handleLoadMore}
             disabled={isFetchingNextPage}
