@@ -5,18 +5,24 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import InfiniteProducts from '../InfiniteProducts';
-import { getProducts } from '@/lib/api';
+import { getFeaturedCategories, getProducts } from '@/lib/api';
 
 
 
 export default async function InfiniteProduct() {
   const queryClient = new QueryClient();
-
-  await queryClient.prefetchInfiniteQuery({
-    queryKey : ['products','infinite'],
-    queryFn : getProducts,
-    initialPageParam : 1
+  const defaultCategory = 0;
+  await Promise.all([
+    queryClient.prefetchInfiniteQuery({
+      queryKey: ["products", "infinite",defaultCategory],
+      queryFn: (context) => getProducts(context.pageParam,defaultCategory),
+      initialPageParam: 1,
+    }),
+    queryClient.fetchQuery({
+    queryKey : ['featured_categories'],
+    queryFn : getFeaturedCategories
   })
+  ]); 
 
   return <HydrationBoundary state={dehydrate(queryClient)}>
     <InfiniteProducts />

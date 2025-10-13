@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { ArrowRight, Camera, GlassesIcon as Sunglasses, ChevronLeft, ChevronRight } from "lucide-react"
+import { useState, useEffect } from "react"
+import { ArrowRight, GlassesIcon as Sunglasses, ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { Navigation, Autoplay } from "swiper/modules"
