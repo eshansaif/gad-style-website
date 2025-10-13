@@ -383,9 +383,6 @@ export function Header({ topbarData, menuData }: Props) {
     return () => clearInterval(interval); // cleanup on unmount
   }, []);
 
-  if(!menuData){
-    return;
-  }
 
   const menuItems = use(menuData);
 

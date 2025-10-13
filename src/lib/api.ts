@@ -103,9 +103,9 @@ export const getFooterData = async () : Promise<ApiResponse> => {
 
 
 export const getProducts = async (page = 1,category_id=0) => {
-  console.log(category_id)
+  // console.log(category_id)
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API}/v1/publlic/products/userwise?user_id=${process.env.NEXT_PUBLIC_USER_ID}&page=${page}&per_page=20&category_id=${category_id}`
+    `${process.env.NEXT_PUBLIC_API}/v1/publlic/products/userwise?user_id=188&page=${page}&per_page=20&category_id=${category_id}`
   );
   const data = await res.json();
   return data;
