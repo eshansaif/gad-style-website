@@ -5,9 +5,10 @@ import EventSection from "@/components/EventSection";
 import Feature from "@/components/Feature";
 import FlashDeals from "@/components/FlashDeals";
 import HeroPage from "@/components/HeroPage";
-import InfiniteProduct from "@/components/infinite-query/infinite-product";
+import InfiniteProductWrapper from "@/components/infinite-query/infinite-product-wrapper";
 import HeroLoading from "@/components/loading-pages/HeroLoading";
-import NewArrival from "@/components/NewArrival";
+import { NewArrivalSkeleton } from "@/components/new-arrival/new-arrival-skeleton";
+import NewArrival from "@/components/new-arrival/NewArrival";
 import {
   getBannerFromServer,
   getNewArrivalsFromServer,
@@ -33,7 +34,7 @@ async function HeroSection() {
 }
 
 export default async function HomePage() {
-  const newArrivals = await getNewArrivalsFromServer();
+  const newArrivalsPromise =  getNewArrivalsFromServer();
   const bannerData = getBannerFromServer();
   return (
     <div className="space-y-2">
@@ -46,16 +47,18 @@ export default async function HomePage() {
       <div className="md:hidden block">
         <EventSection />
       </div>
-      <NewArrival newArrivals={newArrivals}></NewArrival>
+      <Suspense fallback={<NewArrivalSkeleton />}>
+        <NewArrival newArrivalPromise={newArrivalsPromise}></NewArrival>
+      </Suspense>
       <Suspense>
-        <BannerSection bannerPromise={bannerData}/>
+        <BannerSection bannerPromise={bannerData} />
       </Suspense>
       <FlashDeals />
       <div className="hidden md:block">
         <EventSection />
       </div>
       <BigSave></BigSave>
-      <InfiniteProduct />
+      <InfiniteProductWrapper />
       <Feature></Feature>
     </div>
   );

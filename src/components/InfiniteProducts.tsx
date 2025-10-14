@@ -1,40 +1,18 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LoaderCircle, Sparkles, TrendingUp } from "lucide-react";
 import ProductCard from "./ProductCard";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { getFeaturedCategories, getProducts } from "@/lib/api";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { getProducts } from "@/lib/api";
 import { Button } from "./ui/button";
+import CategoryTabs from "./CategoryTabs";
 
 const PRODUCTS_PER_PAGE = 20;
 
-const categoryData = [
-  { name: "Humidifier", discount: 50, image: "/1.png" },
-
-  { name: "Eyewear", discount: 75, image: "/2.png" },
-
-  { name: "Lighter", discount: 40, image: "/3.png" },
-
-  { name: "Flashlight", discount: 15, image: "/10.jpg" },
-
-  { name: "Toys", discount: 20, image: "/4.png" },
-
-  { name: "Card", discount: 90, image: "/5.png" },
-
-  { name: "Umbrella", discount: 60, image: "/6.png" },
-
-  { name: "File", discount: 50, image: "/7.png" },
-
-  { name: "Clock", discount: 70, image: "/8.png" },
-];
-
 export default function InfiniteProducts() {
   const [pageFetchLimit, setPageFetchLimit] = useState(5);
-  const [wishlist, setWishlist] = useState(new Set());
-  const [activeCategory, setActiveCategory] = useState("For you");
+  const [wishlist, setWishlist] = useState<number []>([]);
   const [activeCategoryId, setActiveCategoryId] = useState<number>(0);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
 
@@ -60,13 +38,10 @@ export default function InfiniteProducts() {
     },
   });
 
-  const { data: featuredCategories } = useQuery({
-    queryKey: ["featured_categories"],
-    queryFn: async () => getFeaturedCategories(),
-  });
+  
 
   const sectionRef = useRef(null);
-  const tabsRef = useRef(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef(null);
   const tabsOffset = useRef(0);
 
@@ -98,7 +73,7 @@ export default function InfiniteProducts() {
       if (!isSectionVisible || !tabsRef.current) return;
       if (tabsOffset.current === 0)
         tabsOffset.current = tabsRef.current.offsetTop;
-      const y = window.scrollY || document.documentElement.scrollTop;
+      //  window.scrollY || document.documentElement.scrollTop;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -108,22 +83,19 @@ export default function InfiniteProducts() {
     };
   }, [isSectionVisible]);
 
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
-  };
 
   const handleLoadMore = useCallback(() => {
     if (products?.pages[0].pagination.last_page > pageFetchLimit)
       setPageFetchLimit((prev) => prev + 1);
   }, [pageFetchLimit]);
 
-  const handleWishlistToggle = (id) => {
-    setWishlist((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
+
+    const handleWishlistToggle = (id: number) => {
+      setWishlist((prev) =>
+        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+      );
+    };
+
 
   const pathname = usePathname();
 
@@ -131,15 +103,18 @@ export default function InfiniteProducts() {
 
   const paginatedProduct = products?.pages.flatMap((item) => item.data) || [];
 
+  
+
   return (
     <div
       ref={sectionRef}
       className="w-full md:bg-gradient-to-br from-gray-50 to-white pb-6 sm:py-8 lg:py-10"
     >
-      <div className="mx-auto md:w-11/12">
+      <div className="mx-auto ">
         <>
+          {/* md:w-11/12 */}
           {isHomePage && (
-            <div className="mb-6 text-center">
+            <div className="mb-6 text-center mx-auto md:w-11/12">
               <div className="mb-3 hidden md:flex items-center gap-2">
                 <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
                   <Sparkles className="h-3 w-3 text-white sm:h-5 sm:w-5" />
@@ -153,134 +128,17 @@ export default function InfiniteProducts() {
         </>
 
         {/* ✅ Fixed Tab UI */}
-        <div
-          ref={tabsRef}
-          className={`transition-all duration-300 sticky top-0 bg-white z-10 mb-2 rounded-full shadow-xl`}
-        >
-          <div className={`mb-0 sm:mb-8 md:w-full w-11/12 mx-auto`}>
-            <Tabs
-              value={activeCategoryId.toString()}
-              onValueChange={handleCategoryChange}
-              className="w-full open-sans"
-            >
-              {/* Mobile Scroll Tabs */}
-              <div
-                style={{
-                  scrollbarWidth: "none" /* Firefox */,
-                  msOverflowStyle: "none" /* IE 10+ */,
-                }}
-                className="mb-4 flex gap-4 overflow-x-auto pb-2 lg:hidden"
-              >
-                <button>
-                  <div
-                    className={`flex justify-between flex-col items-center gap-2
-                      `}
-                  >
-                    <div>
-                      <Image
-                        src={"/9.png"}
-                        alt={"for-you"}
-                        width={35}
-                        height={35}
-                        className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                      />
-
-                      <h5 className="md:text-sm tracking-wide text-[11px] text-center px-1 open-sans">
-                        For You
-                      </h5>
-                    </div>
-                  </div>
-                </button>
-                {featuredCategories?.data && featuredCategories?.data?.length
-                  ? featuredCategories.data.map((c) => (
-                      <button
-                        key={c.name}
-                        onClick={() => handleCategoryChange(c.name)}
-                        className={`min-w-[16%] flex flex-col md:flex-row items-center gap-5 rounded-full text-sm font-medium transition-all py-2 ${
-                          activeCategory === c.name
-                            ? "bg-gradient-to-r from-gray-800/90 to-blue-600 text-white shadow-lg shadow-blue-500/25 font-semibold"
-                            : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
-                        }`}
-                      >
-                        <div
-                          className={`flex justify-between flex-col items-center gap-2
-                      `}
-                        >
-                          <div>
-                            {c.image_url ? (
-                              <Image
-                                src={c.image_url}
-                                alt={c.name}
-                                width={40}
-                                height={40}
-                                className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                              />
-                            ) : (
-                              ""
-                            )}
-                          </div>
-
-                          <div className="leading-3.5">
-                            <h5 className="md:text-sm tracking-wide text-[11px] text-center px-1 open-sans">
-                              {c.name}
-                            </h5>
-                          </div>
-                        </div>
-                      </button>
-                    ))
-                  : ""}
-              </div>
-
-              {/* Desktop Grid Tabs */}
-              <TabsList className="hidden overflow-x-auto lg:flex justify-between rounded-2xl bg-transparent p-2  items-center gap-3 !h-fit">
-                <TabsTrigger
-                  value={"0"}
-                  className="relative flex md:flex-row justify-center flex-col items-center gap-2 rounded-full px-3 pr-4 py-1 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white data-[state=active]:font-semibold cursor-pointer"
-                  onClick={() => setActiveCategoryId(0)}
-                >
-                  <Image
-                    src={"/9.png"}
-                    alt={"for-you"}
-                    width={35}
-                    height={35}
-                    className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                  />
-                  For You
-                </TabsTrigger>
-                {featuredCategories?.data && featuredCategories?.data?.length
-                  ? featuredCategories.data.map((c) => (
-                      <TabsTrigger
-                        key={c.name}
-                        value={c.id.toString()}
-                        className="relative flex md:flex-row justify-center flex-col items-center gap-2 rounded-full px-3 pr-4 py-1 text-sm font-medium transition-all duration-300 hover:bg-gray-50 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-cyan-600 data-[state=active]:text-white data-[state=active]:font-semibold cursor-pointer !w-fit"
-                        onClick={() => {
-                          setActiveCategoryId(c.id);
-                        }}
-                      >
-                        {c.image_url ? (
-                          <Image
-                            src={c.image_url}
-                            alt={c.name}
-                            width={35}
-                            height={35}
-                            className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                          />
-                        ) : (
-                          ""
-                        )}
-                        {c.name}
-                      </TabsTrigger>
-                    ))
-                  : ""}
-              </TabsList>
-            </Tabs>
-          </div>
-        </div>
+          
+        <CategoryTabs
+          activeCategoryId={activeCategoryId}
+          setActiveCategoryId={setActiveCategoryId}
+          tabsRef={tabsRef}
+        />
 
         {/* Product Grid */}
         <div
           ref={sentinelRef}
-          className="grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
+          className="md:w-11/12 mx-auto grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
         >
           {isLoading && !isFetchingNextPage ? (
             <LoaderCircle
@@ -299,7 +157,7 @@ export default function InfiniteProducts() {
               >
                 <ProductCard
                   product={p}
-                  isWishlisted={wishlist.has(p.id)}
+                  isWishlisted={wishlist.includes(p.id)}
                   onWishlistToggle={handleWishlistToggle}
                 />
               </div>
@@ -313,8 +171,8 @@ export default function InfiniteProducts() {
             size={40}
             className="mx-auto mt-5 animate-spin transition-transform delay-300 text-[#1E7EF5]"
           />
-        ) : products?.pages[products?.pages?.length - 1]?.pagination?.current_page <
-          products?.pages[0]?.pagination?.last_page ? (
+        ) : products?.pages[products?.pages?.length - 1]?.pagination
+            ?.current_page < products?.pages[0]?.pagination?.last_page ? (
           <Button
             onClick={handleLoadMore}
             disabled={isFetchingNextPage}

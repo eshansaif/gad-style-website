@@ -22,7 +22,7 @@ export async function getNewArrivalsFromServer() {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/new-arrivals/${process.env.NEXT_PUBLIC_USER_ID}`,
     {
-      next: { revalidate: 300 }, // ✅ ISR
+      next: { revalidate: 60 * 10 }, // ✅ ISR
     }
   );
 

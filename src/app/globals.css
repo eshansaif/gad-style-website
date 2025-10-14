@@ -141,6 +141,13 @@ font-family: "Oswald", sans-serif;
   /* opacity: 0.8; */
 }
 
+/* .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
 
 
 
