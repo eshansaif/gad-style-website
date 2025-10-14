@@ -5,14 +5,27 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+type Product = {
+  id : number,
+  name : string,
+  image_path : string,
+  retails_price : number,
+}
+
+type ProductProps = {
+  product : Product;
+  isWishlisted : boolean;
+  onWishlistToggle : (id : number) => void;
+};
+
 export default function ProductCard({
   product,
   isWishlisted,
   onWishlistToggle,
-}) {
-  const discountPercentage = Math.round(
-    ((product.originalPrice - product.price) / product.originalPrice) * 100
-  );
+} : ProductProps) {
+  // const discountPercentage = Math.round(
+  //   ((product.originalPrice - product.price) / product.originalPrice) * 100
+  // );
 
 
   return (

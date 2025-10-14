@@ -1,41 +1,18 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LoaderCircle, Sparkles, TrendingUp } from "lucide-react";
 import ProductCard from "./ProductCard";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { getFeaturedCategories, getProducts } from "@/lib/api";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { getProducts } from "@/lib/api";
 import { Button } from "./ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
+import CategoryTabs from "./CategoryTabs";
 
 const PRODUCTS_PER_PAGE = 20;
 
-const categoryData = [
-  { name: "Humidifier", discount: 50, image: "/1.png" },
-
-  { name: "Eyewear", discount: 75, image: "/2.png" },
-
-  { name: "Lighter", discount: 40, image: "/3.png" },
-
-  { name: "Flashlight", discount: 15, image: "/10.jpg" },
-
-  { name: "Toys", discount: 20, image: "/4.png" },
-
-  { name: "Card", discount: 90, image: "/5.png" },
-
-  { name: "Umbrella", discount: 60, image: "/6.png" },
-
-  { name: "File", discount: 50, image: "/7.png" },
-
-  { name: "Clock", discount: 70, image: "/8.png" },
-];
-
 export default function InfiniteProducts() {
   const [pageFetchLimit, setPageFetchLimit] = useState(5);
-  const [wishlist, setWishlist] = useState(new Set());
-  const [activeCategory, setActiveCategory] = useState("For you");
+  const [wishlist, setWishlist] = useState<number []>([]);
   const [activeCategoryId, setActiveCategoryId] = useState<number>(0);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
 
@@ -61,13 +38,10 @@ export default function InfiniteProducts() {
     },
   });
 
-  const { data: featuredCategories } = useQuery({
-    queryKey: ["featured_categories"],
-    queryFn: async () => getFeaturedCategories(),
-  });
+  
 
   const sectionRef = useRef(null);
-  const tabsRef = useRef(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef(null);
   const tabsOffset = useRef(0);
 
@@ -99,7 +73,7 @@ export default function InfiniteProducts() {
       if (!isSectionVisible || !tabsRef.current) return;
       if (tabsOffset.current === 0)
         tabsOffset.current = tabsRef.current.offsetTop;
-      const y = window.scrollY || document.documentElement.scrollTop;
+      //  window.scrollY || document.documentElement.scrollTop;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -109,28 +83,27 @@ export default function InfiniteProducts() {
     };
   }, [isSectionVisible]);
 
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
-  };
 
   const handleLoadMore = useCallback(() => {
     if (products?.pages[0].pagination.last_page > pageFetchLimit)
       setPageFetchLimit((prev) => prev + 1);
   }, [pageFetchLimit]);
 
-  const handleWishlistToggle = (id) => {
-    setWishlist((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
+
+    const handleWishlistToggle = (id: number) => {
+      setWishlist((prev) =>
+        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+      );
+    };
+
 
   const pathname = usePathname();
 
   const isHomePage = pathname === "/";
 
   const paginatedProduct = products?.pages.flatMap((item) => item.data) || [];
+
+  
 
   return (
     <div
@@ -155,80 +128,12 @@ export default function InfiniteProducts() {
         </>
 
         {/* ✅ Fixed Tab UI */}
-
-        <div
-          ref={tabsRef}
-          className="transition-all duration-300 sticky top-20 bg-white z-10 mb-2 rounded-full shadow-xl overflow-x-hidden w-11/12 mx-auto"
-        >
-          <div className="p-3 md:w-full ">
-            <Tabs
-              value={activeCategoryId.toString()}
-              onValueChange={handleCategoryChange}
-              className="w-full open-sans"
-            >
-              <Carousel className="w-full">
-                <CarouselContent className="-ml-2">
-                  {/* "For You" tab */}
-                  <CarouselItem className="basis-[35%]  md:basis-[20%] lg:basis-[12%] pl-2">
-                    <button
-                      onClick={() => setActiveCategoryId(0)}
-                      className={`flex flex-col lg:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all py-1 px-2 w-full cursor-pointer ${
-                        activeCategoryId === 0
-                          ? "bg-gradient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white font-semibold"
-                          : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
-                      }`}
-                    >
-                      <Image
-                        src="/9.png"
-                        alt="for-you"
-                        width={40}
-                        height={40}
-                        className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                      />
-                      <h5 className="text-[11px] md:text-sm text-center">
-                        For You
-                      </h5>
-                    </button>
-                  </CarouselItem>
-
-                  {/* Dynamic categories */}
-                  {featuredCategories?.data?.map((c) => (
-                    <CarouselItem
-                      key={c.id}
-                      className="basis-[35%] sm:basis-[25%] md:basis-[20%] lg:basis-[12%] pl-2"
-                    >
-                      <button
-                        onClick={() => setActiveCategoryId(c.id)}
-                        className={`flex flex-col lg:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all py-1 px-2 w-full cursor-pointer ${
-                          activeCategoryId === c.id
-                            ? "bg-gradient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white  font-semibold"
-                            : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
-                        }`}
-                      >
-                        {c.image_url && (
-                          <Image
-                            src={c.image_url}
-                            alt={c.name}
-                            width={35}
-                            height={35}
-                            className="rounded-full border-2 p-[1px] bg-gray-100 border-white object-cover"
-                          />
-                        )}
-                        <h5 className="text-[11px] md:text-sm text-center">
-                          {c.name}
-                        </h5>
-                      </button>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-
-                {/* Carousel controls */}
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-            </Tabs>
-          </div>
-        </div>
+          
+        <CategoryTabs
+          activeCategoryId={activeCategoryId}
+          setActiveCategoryId={setActiveCategoryId}
+          tabsRef={tabsRef}
+        />
 
         {/* Product Grid */}
         <div
@@ -252,7 +157,7 @@ export default function InfiniteProducts() {
               >
                 <ProductCard
                   product={p}
-                  isWishlisted={wishlist.has(p.id)}
+                  isWishlisted={wishlist.includes(p.id)}
                   onWishlistToggle={handleWishlistToggle}
                 />
               </div>
