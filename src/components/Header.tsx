@@ -103,6 +103,7 @@ export interface Props {
 
 export function Header({ topbarData, menuData }: Props) {
   const { data: session, status } = useSession();
+  const [isClient, setIsClient] = useState(false);
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
   // Search states - matching original functionality
   const [keyword, setKeyword] = useState("");
@@ -141,6 +142,13 @@ export function Header({ topbarData, menuData }: Props) {
       setHistory(saved);
     }
   }, [open]);
+
+
+    useEffect(() => {
+      // This runs ONLY after the component has mounted on the client
+      setIsClient(true);
+    }, []);
+
 
 
 
@@ -528,8 +536,8 @@ export function Header({ topbarData, menuData }: Props) {
           <div className="text-white md:hidden py-2 w-11/12 mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Image
-                width={100}
-                height={100}
+                width={32}
+                height={47}
                 className="w-7"
                 alt="logo"
                 src="/logo.png"
@@ -620,9 +628,9 @@ export function Header({ topbarData, menuData }: Props) {
                 <Image
                   src="/gadcheap-white-logo.png"
                   alt="ECommerce"
-                  height={100}
-                  width={100}
-                  className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28"
+                  height={83}
+                  width={192}
+                  className=" group-hover:scale-105 transition-transform duration-300 "
                 />
               </div>
             </Link>
@@ -632,8 +640,8 @@ export function Header({ topbarData, menuData }: Props) {
                 <Image
                   src="/gadcheap-02.png"
                   alt="gadcheap"
-                  height={100}
-                  width={100}
+                  height={40}
+                  width={176}
                   className=" group-hover:scale-105 transition-transform duration-300 md:w-44 w-28 mr-4 mt-2"
                 />
               </Link>
@@ -950,9 +958,9 @@ export function Header({ topbarData, menuData }: Props) {
                         size={24}
                         className=" group-hover:text-cyan-400 transition-colors duration-300"
                       />
-                        <span className="absolute -top-0.5 -right-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] rounded-full h-3 w-3 flex items-center justify-center font-medium shadow-lg border border-blue-400/30">
-                          {cartItemCount > 99 ? "99+" : cartItemCount}
-                        </span>
+                      <span className="absolute -top-0.5 -right-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] rounded-full h-3 w-3 flex items-center justify-center font-medium shadow-lg border border-blue-400/30">
+                        {isClient ? cartItemCount : 0}
+                      </span>
                     </div>
                   </div>
                 </Link>
@@ -1209,17 +1217,16 @@ export function Header({ topbarData, menuData }: Props) {
                         size={28}
                         className="text-slate-200 group-hover:text-cyan-400 transition-colors duration-300"
                       />
-                      {cartItemCount > 0 && (
-                        <span className="absolute -top-1.5 -right-1.5 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] rounded-full h-4 w-4 flex items-center justify-center font-semibold shadow-lg border border-blue-400/30">
-                          {cartItemCount > 99 ? "99+" : cartItemCount}
-                        </span>
-                      )}
+
+                      <span className="absolute -top-1.5 -right-1.5 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] rounded-full h-4 w-4 flex items-center justify-center font-semibold shadow-lg border border-blue-400/30">
+                        {isClient ? cartItemCount : 0}
+                      </span>
                     </div>
 
                     <span className="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors duration-300">
                       <span className="hidden xl:inline">Cart</span>
                       <span className="xl:hidden">
-                        {cartItemCount > 99 ? "99+" : cartItemCount}
+                        {isClient ? cartItemCount : 0}
                       </span>
                     </span>
                   </div>
