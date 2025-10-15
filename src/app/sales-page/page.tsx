@@ -127,7 +127,6 @@ export default function HomePage() {
     return "State > City";
   };
 
-  console.log(addressData);
 
   const basePrice = selectedSize === "42mm" ? 299 : 349;
   const totalPrice = basePrice * quantity;

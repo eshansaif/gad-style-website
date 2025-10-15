@@ -42,7 +42,7 @@ export default async function Categories() {
           <Carousel className="w-full ">
             <CarouselContent className="-ml-2 py-10">
               {categories.map((category: category) => (
-                <CarouselItem key={category.id} className="basis-[14%]">
+                <CarouselItem key={category.id} className="basis-[10%]">
                   <Link
                     href="/product-category"
                     className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
