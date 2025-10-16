@@ -136,12 +136,12 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                         </h3>
                         <div className="flex items-end gap-2 mt-1">
                           <span className="text-base font-semibold text-gray-900">
-                            ${p.currentPrice.toFixed(2)}
+                            ৳{p.currentPrice.toFixed(2)}
                           </span>
                           {p.originalPrice !== undefined &&
                             p.originalPrice > p.currentPrice && (
                               <span className="text-xs line-through text-gray-400">
-                                ${p.originalPrice.toFixed(2)}
+                                ৳{p.originalPrice.toFixed(2)}
                               </span>
                             )}
                         </div>
@@ -150,8 +150,8 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="cursor-pointer hidden lg:flex"/>
-              <CarouselNext className="cursor-pointer hidden lg:flex"/>
+              <CarouselPrevious className="cursor-pointer hidden lg:flex" />
+              <CarouselNext className="cursor-pointer hidden lg:flex" />
             </Carousel>
           </div>
         </div>

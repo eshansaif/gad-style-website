@@ -72,13 +72,12 @@ export default function ProductCard({
           </h3>
           <div className="flex items-center gap-2">
             <span className="md:text-lg text-sm font-bold text-gray-900">
-              ${product.retails_price.toFixed(2)}
+              ৳{(product.retails_price.toFixed(2))}
             </span>
-            {/* {product.originalPrice > product.price && (
-              <span className="md:text-sm text-xs text-gray-500 line-through">
-                ${product.originalPrice.toFixed(2)}
-              </span>
-            )} */}
+
+              {/* <span className="md:text-sm text-xs text-gray-500 line-through">
+                ৳{product.retails_price.toFixed(2)}
+              </span> */}
           </div>
         </div>
       </div>
