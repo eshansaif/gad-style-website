@@ -149,9 +149,6 @@ export function Header({ topbarData, menuData }: Props) {
       setIsClient(true);
     }, []);
 
-
-
-
   // Enhanced scroll detection
   useEffect(() => {
     const handleScroll = () => {
@@ -235,20 +232,6 @@ export function Header({ topbarData, menuData }: Props) {
     if (value) {
       setShowBar(true);
       setLoading(true);
-
-      // First, try local filtering for faster results
-      // const localFiltered = allProducts?.filter(
-      //   (item) =>
-      //     item.name?.toLowerCase().startsWith(value.toLowerCase()) ||
-      //     item.brand_name?.toLowerCase().startsWith(value.toLowerCase()) ||
-      //     item.brands?.name?.toLowerCase().startsWith(value.toLowerCase()),
-      // )
-
-      // if (localFiltered && localFiltered.length > 0) {
-      //   setSearchedItem(localFiltered)
-      //   setLoading(false)
-      // }
-
       // Then make API call for comprehensive results
       axios
         .post(`${process.env.NEXT_PUBLIC_API}/public/search-product`, {
@@ -335,11 +318,6 @@ export function Header({ topbarData, menuData }: Props) {
     return () => document.removeEventListener("click", handleClose);
   }, [handleClose]);
 
-  // const handleLogout = () => {
-  //   setShowUserInfo(false);
-  //   setShowUserDropdown(false);
-  //   signOut();
-  // };
 
   // Updated logout function to use NextAuth signOut
   const handleLogout = async () => {
@@ -1022,8 +1000,8 @@ export function Header({ topbarData, menuData }: Props) {
                         {!session ? (
                           <div>
                             {/* Promotion Section */}
-                            <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center">
-                              <div className="flex items-center justify-center gap-2 mb-2">
+                            <div className="bg-gradient-to-r from-blue-600 to-cyan-500 p-4 rounded-t-xl text-white text-center ">
+                              <div className="flex items-center justify-center gap-2 mb-2 !bg-transparent">
                                 <Gift className="w-5 h-5" />
                                 <span className="font-bold text-lg">
                                   $15 off for New users
@@ -1032,7 +1010,7 @@ export function Header({ topbarData, menuData }: Props) {
                             </div>
 
                             {/* Auth Buttons */}
-                            <div className="p-4 space-y-3">
+                            <div className="p-4 space-y-3 !bg-white">
                               <Button
                                 // href="/auth/signup"
                                 className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-600 text-white font-bold py-0 px-4 rounded-lg transition duration-500 text-center block cursor-pointer"
@@ -1070,8 +1048,8 @@ export function Header({ topbarData, menuData }: Props) {
                         )}
 
                         {/* Menu Items */}
-                        <div className="px-4 pb-4 overflow-y-auto h-80">
-                          <div className="space-y-1 ">
+                        <div className="px-4 pb-4 overflow-y-auto h-80 !bg-white">
+                          <div className="space-y-1 !bg-white">
                             <Link
                               href="/dashboard"
                               className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors  duration-200"
@@ -1134,7 +1112,7 @@ export function Header({ topbarData, menuData }: Props) {
                             </Link>
                           </div>
 
-                          <div className="border-t border-gray-200 mt-3 pt-3 space-y-1">
+                          <div className="border-t border-gray-200 mt-3 pt-3 space-y-1 !bg-white">
                             <Link
                               href="/customer-service"
                               className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
@@ -1157,7 +1135,7 @@ export function Header({ topbarData, menuData }: Props) {
                             </Link>
                           </div>
 
-                          <div className="border-t border-gray-200 mt-3 pt-3">
+                          <div className="border-t border-gray-200 mt-3 pt-3 !bg-white">
                             <Link
                               href="/submit-buying-request"
                               className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
