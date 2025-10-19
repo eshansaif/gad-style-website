@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { formatPrice } from "@/lib/utils"
 import type { RelatedProduct } from "@/types/product-type"
-import Image from "next/image"
 import ProductCard from "../ProductCard"
 
 interface RelatedProductsProps {
@@ -21,15 +20,24 @@ export const RelatedProducts = memo(function RelatedProducts({
   onWishlistToggle,
   wishlist,
 }: RelatedProductsProps) {
+
   return (
     <div className="mb-8">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
         <div className="flex gap-2">
-          <Button variant="outline" size="icon" className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50">
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50"
+          >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <Button variant="outline" size="icon" className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50">
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-8 w-8 bg-white border-gray-200 hover:bg-gray-50"
+          >
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
@@ -40,10 +48,10 @@ export const RelatedProducts = memo(function RelatedProducts({
             key={product.id}
             product={{
               id: product.id,
-              title: product.name,
-              image: product.image,
-              price: product.price,
-              originalPrice: product.originalPrice,
+              name: product.name,
+              image_path: product.image_path,
+              retails_price: product.retails_price,
+              // originalPrice: product.originalPrice,
             }}
             isWishlisted={wishlist.has(product.id)}
             onWishlistToggle={onWishlistToggle}
@@ -51,7 +59,7 @@ export const RelatedProducts = memo(function RelatedProducts({
         ))}
       </div>
     </div>
-  )
+  );
 })
 
 

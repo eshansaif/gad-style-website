@@ -36,14 +36,14 @@ export const StickyCartBar = memo(function StickyCartBar({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
-              src={product.media.featured_image || "/placeholder.svg"}
-              alt={product.name}
+              src={product?.images?.[0] || "/placeholder.svg"}
+              alt={product?.name}
               width={50}
               height={50}
               className="rounded-lg object-cover border"
             />
             <div>
-              <h3 className="font-medium md:text-base text-xs text-gray-900 truncate">{product.name}</h3>
+              <h3 className="font-medium md:text-base text-xs text-gray-900 truncate">{product?.name}</h3>
               <p className="md:text-base text-xs text-gray-600">{formatPrice(totalPrice)}</p>
             </div>
           </div>
