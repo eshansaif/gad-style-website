@@ -14,15 +14,15 @@ import {
 import { QuantitySelector } from "@/components/QuantitySelector";
 import { formatPrice } from "@/lib/utils";
 import Link from "next/link";
-import { ProductData } from "@/types/product-type";
 import { CartModal } from "./cart-modal";
 import { useAppSelector } from "@/store/hooks";
 import { useCartActions } from "@/hooks/useCartActions";
 import { motion, AnimatePresence } from "framer-motion";
 import ColorSelector from "./ColorSelector";
+import { ProductDetails } from "@/app/(products)/products/[id]/DetailsWrapper";
 
 interface ProductInfoProps {
-  product: ProductData;
+  product: ProductDetails;
   quantity: number;
   selectedColor: string;
   selectedSize: string;
