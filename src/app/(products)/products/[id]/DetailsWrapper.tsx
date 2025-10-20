@@ -20,10 +20,61 @@ import {
 } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
 import ProductDes from "@/components/product/product-desc";
+import { product } from "@/components/FlippingCard";
 
-export default function DetailsWrapper({ productPromise, relatedProductPromise }) {
+type specs = {
+    product_id: number,
+    name: string,
+    description: string
+}
+
+export type ProductDetails = {
+    id: number,
+    name: string,
+    brand_id: number,
+    brand_name: string,
+    brand_image: string,
+    barcode: string,
+    sku: string,
+    retails_price: number,
+    wholesale_price: number,
+    discount: number,
+    discount_type: string,
+    image_paths: string,
+    color_code: string | null,
+    have_variant: number,
+    description: string,
+    short_description: string | null,
+    current_stock: number,
+    related_products: [],
+    status: string,
+    color: string | null [],
+    images: string[],
+    // items_values: [],
+    // imeis: [],
+    specifications: specs[],
+    // product_variants: [],
+    // items: [],
+    // bundles: [],
+    // quantity_discounts: [],
+    category: string | null,
+    sub_category: string | null,
+    child_category: string | null
+}
+
+type ApiResponse = {
+  data: ProductDetails;
+};
+
+type ProductProps = {
+  productPromise : Promise<ApiResponse>
+}
+
+
+export default function DetailsWrapper({ productPromise } : ProductProps) {
+
   const product = use(productPromise);
-  const relatedProducts = use(relatedProductPromise);
+  console.log(product)
   const [quantity, setQuantity] = useState(1);
   const [selectedBundles, setSelectedBundles] = useState<string[]>([]);
   const [wishlist, setWishlist] = useState(new Set<string>());
@@ -60,9 +111,13 @@ export default function DetailsWrapper({ productPromise, relatedProductPromise }
     return total + (bundle ? bundle.price * qty : 0);
   }, 0);
 
-  const totalPrice = product?.data?.retails_price * quantity + bundleTotal;
+  const totalPrice = !product?.data?.discount_type
+    ? product?.data?.retails_price * quantity + bundleTotal
+    : product?.data?.discount_type === "fixed"
+    ? (product?.data?.retails_price - product?.data?.discount) * quantity + bundleTotal
+    : (product?.data?.retails_price - (product?.data?.retails_price * product?.data?.discount) / 100) * quantity + bundleTotal ;
   const originalTotalPrice =
-    productData.pricing.original * quantity +
+    product?.data.retails_price * quantity +
     selectedBundles.reduce((total, bundleId) => {
       const bundle = productData.bundles?.find((b) => b.id === bundleId);
       const qty = bundleQuantities[bundleId] || 1;
@@ -192,8 +247,9 @@ export default function DetailsWrapper({ productPromise, relatedProductPromise }
       label: productData.category.name,
       href: `/category/${productData.category.slug}`,
     },
-    { label: productData.name },
+    { label: product?.data?.name },
   ];
+
 
   return (
     <>
@@ -265,8 +321,8 @@ export default function DetailsWrapper({ productPromise, relatedProductPromise }
           </div>
 
           <BundleProducts
-            product={productData}
-            bundles={productData.bundles}
+            product={product?.data}
+            bundles={product?.data.bundles}
             selectedBundles={selectedBundles}
             bundleQuantities={bundleQuantities}
             totalPrice={totalPrice}
@@ -278,7 +334,7 @@ export default function DetailsWrapper({ productPromise, relatedProductPromise }
           <ProductTabs product={product?.data} reviewsData={reviewsData} />
 
           <RelatedProducts
-            products={relatedProducts}
+            products={product?.data?.related_products}
             title="Related Products"
             onWishlistToggle={handleWishlistToggle}
             wishlist={wishlist}

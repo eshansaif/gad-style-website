@@ -2,14 +2,14 @@
 
 import { memo } from "react"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
+// import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/utils"
-import { ProductData } from "@/types/product-type"
+import { ProductDetails } from "@/app/(products)/products/[id]/DetailsWrapper"
 
 
 interface StickyCartBarProps {
   show: boolean
-  product: ProductData
+  product: ProductDetails
   totalPrice: number
   inCart: boolean
   quantity: number
@@ -23,9 +23,9 @@ export const StickyCartBar = memo(function StickyCartBar({
   product,
   totalPrice,
   inCart,
-  quantity,
-  selectedBundles,
-  onBuyNow,
+  // quantity,
+  // selectedBundles,
+  // onBuyNow,
   onAddToCart,
 }: StickyCartBarProps) {
   if (!show) return null

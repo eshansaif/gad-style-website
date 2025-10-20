@@ -1,4 +1,4 @@
-"use client";
+
 
 import { memo } from "react";
 import Image from "next/image";
@@ -126,19 +126,18 @@ export const ProductTabs = memo(function ProductTabs({
 
           <CardContent className="space-y-8">
             <div
-              className="prose"
-              dangerouslySetInnerHTML={{ __html: product?.description }}
             />
             {product?.specifications?.map((category, categoryIndex) => (
               <div key={categoryIndex}>
-                <div className="flex items-center gap-2 mb-4">
+                <div className="flex items-center gap-3 mb-4">
                   {/* <div className="text-blue-600">{category.icon}</div> */}
                   <h4 className="font-semibold text-lg text-gray-900">
-                    {category?.category}
+                    {category?.name}
                   </h4>
+                  <p>{category?.description}</p>
                 </div>
 
-                <div className="space-y-3">
+                {/* <div className="space-y-3">
                   {category?.items.map((spec, specIndex) => (
                     <div
                       key={specIndex}
@@ -155,7 +154,7 @@ export const ProductTabs = memo(function ProductTabs({
                       </Badge>
                     </div>
                   ))}
-                </div>
+                </div> */}
 
                 {categoryIndex < product?.specifications?.length - 1 && (
                   <div className="border-b border-gray-100 mt-6"></div>

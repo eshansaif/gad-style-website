@@ -11,10 +11,13 @@ export interface Product {
   name: string
   description: string
   price: number
-  image: string
+  image_path: string
   category: string
   stock: number
   rating: number
+  retails_price : number
+  discount : number
+  discount_type : string
 }
 
 export interface CartItem {

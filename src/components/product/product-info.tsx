@@ -54,15 +54,14 @@ export const ProductInfo = memo(function ProductInfo({
   onAddToCart,
   onBuyNow,
 }: ProductInfoProps) {
-  // const getStockStatus = () => {
-  //   if (product.inventory.status === "out_of_stock")
-  //     return { text: "Out of Stock", color: "destructive" };
-  //   if (product.inventory.status === "low_stock")
-  //     return { text: "Low Stock", color: "warning" };
-  //   return { text: "In Stock", color: "success" };
-  // };
+  const getStockStatus = () => {
+    if (product.status === "Stock Out")
+      return { text: "Out of Stock", color: "destructive" };
+    if (product.status === "In Stock")
+    return { text: "In Stock", color: "success" };
+  };
   // console.log(product);
-  // const stockStatus = getStockStatus();
+  const stockStatus = getStockStatus();
 
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -105,7 +104,7 @@ export const ProductInfo = memo(function ProductInfo({
       <div className="flex md:flex-row flex-col md:items-center gap-4 md:mb-7">
         <div className="text-sm text-gray-800">
           <span className="font-semibold">Brand:</span>{" "}
-          <Link href="/">{product?.brand?.name}</Link>
+          <Link href="/">{product?.brand_name}</Link>
         </div>
 
         <hr className="w-px hidden md:block h-4 bg-gray-700 opacity-50" />
@@ -134,29 +133,40 @@ export const ProductInfo = memo(function ProductInfo({
 
         <div className="text-sm text-gray-800">
           <span className="font-semibold">SKU:</span>{" "}
-          <Link href="/">FDK8SDGF345</Link>
+          <Link href="/">{product?.sku}</Link>
         </div>
       </div>
 
       <div className="flex items-center gap-4 md:mb-5">
         <div className="flex md:items-center gap-3 items-start">
           <span className="md:text-3xl text-2xl font-bold">
-            {formatPrice(product?.retails_price)}
+            {product?.discount
+              ? product.discount_type === "Fixed"
+                ? formatPrice(product?.retails_price - product?.discount)
+                : formatPrice(
+                    product?.retails_price -
+                      (product?.retails_price * product?.discount) / 100
+                  )
+              : formatPrice(product?.retails_price)}
           </span>
           <div className="flex md:flex-row md:gap-2 flex-col justify-start">
-            {product?.retails_price > product?.retails_price && (
+            {product?.discount ? (
               <span className="text-base text-gray-500 line-through">
                 {formatPrice(product?.retails_price)}
               </span>
-            )}
-            {/* {product.pricing.discount_percentage > 0 && (
+            ) : ''}
+            {!product?.discount ? " " : product.discount_type === "Fixed" ? (
+              <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
+                Save {formatPrice(product?.discount)}
+              </Badge>
+            ) : (
               <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
                 Save{" "}
                 {formatPrice(
-                  product?.pricing?.original - product?.pricing?.current
+                  (product?.retails_price * product?.discount) / 100
                 )}
               </Badge>
-            )} */}
+            )}
           </div>
         </div>
       </div>
@@ -241,7 +251,7 @@ export const ProductInfo = memo(function ProductInfo({
 
       <div className="flex md:flex-row-reverse flex-col justify-end gap-x-14 gap-y-5">
         <div className="flex items-center gap-3 mt-4 md:mt-0">
-          {/* <Badge
+          <Badge
             variant={
               stockStatus.color === "success" ? "default" : "destructive"
             }
@@ -259,10 +269,10 @@ export const ProductInfo = memo(function ProductInfo({
               <AlertCircle className="h-3 w-3 mr-1" />
             )}
             {stockStatus.text}
-          </Badge> */}
-          {product?.inventory?.stock > 0 && (
+          </Badge>
+          {product?.current_stock > 0 && (
             <span className="text-sm text-gray-600">
-              {product?.inventory?.stock} units available
+              {product?.current_stock} units available
             </span>
           )}
         </div>
@@ -273,8 +283,8 @@ export const ProductInfo = memo(function ProductInfo({
           <QuantitySelector
             value={quantity}
             onChange={onQuantityChange}
-            max={Math.min(product?.inventory?.stock, 10)}
-            disabled={product?.inventory?.status === "out_of_stock"}
+            max={Math.min(product?.current_stock, 10)}
+            disabled={product?.status === "Stock Out"}
           />
         </div>
       </div>
