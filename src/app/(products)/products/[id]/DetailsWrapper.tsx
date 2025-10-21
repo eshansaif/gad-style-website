@@ -20,7 +20,6 @@ import {
 } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
 import ProductDes from "@/components/product/product-desc";
-import { product } from "@/components/FlippingCard";
 
 type specs = {
     product_id: number,
@@ -89,7 +88,7 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
     productData.variants.sizes.find((s) => s.available)?.id || "m"
   );
 
-//   console.log(relatedProducts);
+  // console.log(quantity);
 
   const {
     handleAddToCart,
@@ -269,7 +268,7 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
           onAddToCart={
             selectedBundles.length > 0
               ? handleAddToCartWithBundles
-              : () => handleAddToCart(productData, quantity)
+              : () => handleAddToCart(product?.data, quantity)
           }
         />
 
@@ -305,7 +304,7 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
                 onAddToCart={
                   selectedBundles.length > 0
                     ? handleAddToCartWithBundles
-                    : () => handleAddToCart(productData, quantity)
+                    : () => handleAddToCart(product?.data, quantity)
                 }
                 onBuyNow={
                   selectedBundles.length > 0

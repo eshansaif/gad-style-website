@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { useCartActions } from "@/hooks/useCartActions";
 import { formatPrice } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
@@ -11,19 +11,20 @@ export const CartModal = ({ isOpen, onClose }) => {
   const cartItems = useAppSelector((state) => state.cart.items);
   const cartTotal = useAppSelector((state) => state.cart.total);
 
-  const {
-    handleIncrementQuantity,
-    handleDecrementQuantity,
-  } = useCartActions();
+  const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions();
 
   if (!isOpen) return null;
 
-  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + item.retails_price * item.quantity,
+    0
+  );
   const shippingThreshold = 4900; // $49.00 in cents
   const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900; // $19.00
-  const total = subtotal + shippingCost / 100;
+  const total = subtotal + shippingCost;
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
 
+  console.log(cartItems, subtotal);
   return (
     <AnimatePresence>
       {isOpen && (
@@ -42,7 +43,9 @@ export const CartModal = ({ isOpen, onClose }) => {
           >
             {/* Header */}
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-semibold text-base">Successfully added to your cart.</h2>
+              <h2 className="font-semibold text-base">
+                Successfully added to your cart.
+              </h2>
               <button
                 onClick={onClose}
                 className="text-gray-500 hover:text-gray-700 hover:bg-gray-200 rounded-full p-1.5 font-bold text-xl transition cursor-pointer"
@@ -53,48 +56,69 @@ export const CartModal = ({ isOpen, onClose }) => {
 
             {/* Main Content: Two Columns */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              
               {/* Left Column - Product Info */}
               <div>
                 {cartItems.length > 0 && (
                   <div className="flex gap-4 flex-col justify-between">
-                    <div className="flex justify-between gap-4 items-center">
+                    {cartItems.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex justify-between gap-4 items-center overflow-y-auto"
+                      >
                         <div className="relative w-28 h-28 rounded-xl">
-                      <Image
-                        src='/10.jpg'
-                        alt={cartItems[0].name}
-                        fill
-                        unoptimized
-                        className="object-contain rounded-xl"
-                      />
-                    </div>
-                     <div className="space-y-3">
-                        <p className="font-medium text-sm">{cartItems[0].name}</p>
+                          <Image
+                            src={item.images[0]}
+                            alt={item.name}
+                            fill
+                            className="object-contain rounded-xl"
+                          />
+                        </div>
+                        <div className="space-y-3">
+                          <p className="font-medium text-sm">{item.name}</p>
 
-                        <p className="text-gray-500 text-sm">Black</p>
-                      <div className="mt-2 flex items-center gap-2">
-                        <button
-                          className="border px-1.5 rounded-full cursor-pointer bg-slate-100"
-                          onClick={() => handleDecrementQuantity(cartItems[0].productId)}
-                          disabled={cartItems[0].quantity <= 1}
-                        >
-                          -
-                        </button>
-                        <span>{cartItems[0].quantity}</span>
-                        <button
-                          className="border px-1.5 rounded-full cursor-pointer bg-slate-100"
-                          onClick={() => handleIncrementQuantity(cartItems[0].productId)}
-                        >
-                          +
-                        </button>
-                        <span>× {formatPrice(cartItems[0].price * 100)}</span>
+                          <p className="text-gray-500 text-sm">Black</p>
+                          <div className="mt-2 flex items-center gap-2">
+                            <button
+                              className={`border px-1.5 rounded-full cursor-pointer ${
+                                item.quantity <= 1
+                                  ? "bg-gray-100 text-gray-400"
+                                  : "bg-slate-100"
+                              }`}
+                              onClick={() => handleDecrementQuantity(item.id)}
+                              disabled={item.quantity <= 1}
+                            >
+                              -
+                            </button>
+                            <span>{item.quantity}</span>
+                            <button
+                              disabled={item.quantity >= item.current_stock}
+                              className={`border px-1.5 rounded-full cursor-pointer ${
+                                item.quantity >= item.current_stock
+                                  ? "bg-gray-100 text-gray-400"
+                                  : "bg-slate-100"
+                              } `}
+                              onClick={() => handleIncrementQuantity(item.id)}
+                            >
+                              +
+                            </button>
+                            <span>
+                              ×{" "}
+                              {formatPrice(
+                                item.discount
+                                  ? item.discount_type === "amount"
+                                    ? item.retails_price - item.discount
+                                    : item.retails_price -
+                                      (item.retails_price * item.discount) / 100
+                                  : item.retails_price
+                              )}
+                            </span>
+                          </div>
+                          <p className="mt-2 font-bold text-xl">
+                            {formatPrice(item.retails_price * item.quantity)}
+                          </p>
+                        </div>
                       </div>
-                      <p className="mt-2 font-bold text-xl">
-                        {formatPrice(cartItems[0].price * cartItems[0].quantity * 100)}
-                      </p>
-                     </div>
-                    </div>
-                   
+                    ))}
                   </div>
                 )}
               </div>
@@ -104,22 +128,25 @@ export const CartModal = ({ isOpen, onClose }) => {
                 <p className="text-sm">
                   There are{" "}
                   <span className="text-blue-600 font-semibold">
-                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)} items
+                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)}{" "}
+                    items
                   </span>{" "}
                   in your cart.
                 </p>
 
                 <div className="flex justify-between mt-2 font-semibold text-sm">
                   <span>Subtotal</span>
-                  <span>{formatPrice(subtotal * 100)}</span>
+                  <span>{formatPrice(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm text-gray-500">
                   <span>Shipping</span>
-                  <span>{shippingCost === 0 ? "FREE" : formatPrice(shippingCost)}</span>
+                  <span>
+                    {shippingCost === 0 ? "FREE" : formatPrice(shippingCost)}
+                  </span>
                 </div>
                 <div className="flex justify-between mt-2 font-bold text-base">
                   <span>Total</span>
-                  <span>{formatPrice(total * 100)}</span>
+                  <span>{formatPrice(total)}</span>
                 </div>
 
                 {/* Free Shipping Progress */}
@@ -129,7 +156,10 @@ export const CartModal = ({ isOpen, onClose }) => {
                       <div
                         className="bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] h-2 rounded-full relative"
                         style={{
-                          width: `${Math.min(100, (cartTotal / shippingThreshold) * 100)}%`,
+                          width: `${Math.min(
+                            100,
+                            (cartTotal / shippingThreshold) * 100
+                          )}%`,
                         }}
                       >
                         <div className="absolute -top-2 right-0 bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] px-1 py-1.5 rounded-full">
@@ -139,25 +169,31 @@ export const CartModal = ({ isOpen, onClose }) => {
                     </div>
                     <p className="mt-4 text-sm">
                       Spend{" "}
-                      <span className="font-bold">{formatPrice(remainingForFreeShipping)}</span>{" "}
-                      more to reach <span className="font-bold">FREE SHIPPING!</span>
+                      <span className="font-bold">
+                        {formatPrice(remainingForFreeShipping)}
+                      </span>{" "}
+                      more to reach{" "}
+                      <span className="font-bold">FREE SHIPPING!</span>
                     </p>
                   </div>
                 )}
 
                 {/* Buttons */}
                 <div className="flex items-center flex-col justify-center">
-                     <Link href='/cart'
-                  onClick={onClose}
-                  className="mt-2 w-full border border-gray-300 py-2 rounded font-semibold text-center hover:bg-gray-100"
-                >
-                  VIEW CART
-                </Link>
-                <Link href='/checkout' className="mt-4 w-full bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-2 rounded font-bold text-center">
-                  CHECKOUT
-                </Link>
+                  <Link
+                    href="/cart"
+                    onClick={onClose}
+                    className="mt-2 w-full border border-gray-300 py-2 rounded font-semibold text-center hover:bg-gray-100"
+                  >
+                    VIEW CART
+                  </Link>
+                  <Link
+                    href="/checkout"
+                    className="mt-4 w-full bg-[linear-gradient(62deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-2 rounded font-bold text-center"
+                  >
+                    CHECKOUT
+                  </Link>
                 </div>
-               
               </div>
             </div>
           </motion.div>

@@ -21,11 +21,12 @@ export interface Product {
 }
 
 export interface CartItem {
-  id: string
-  productId: string
+  id: number
+  discount_type: string
+  discount : number
   name: string
-  price: number
-  image: string
+  retails_price: number
+  images: string[]
   quantity: number
 }
 

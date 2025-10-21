@@ -58,6 +58,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
   }, [products]);
 
 
+
   return (
     <div className="w-full md:bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
       <div className="w-11/12 mx-auto">
@@ -105,7 +106,9 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                           {/* Front */}
                           <div className="absolute inset-0 backface-hidden">
                             <Image
-                              src={p.image}
+                              src={
+                                p.image || "/placeholder.svg?height=60&width=60"
+                              }
                               alt={p.title}
                               fill
                               sizes="(max-width: 640px) 20vw,

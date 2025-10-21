@@ -58,7 +58,7 @@ export const ProductInfo = memo(function ProductInfo({
     if (product.status === "Stock Out")
       return { text: "Out of Stock", color: "destructive" };
     if (product.status === "In Stock")
-    return { text: "In Stock", color: "success" };
+      return { text: "In Stock", color: "success" };
   };
   // console.log(product);
   const stockStatus = getStockStatus();
@@ -89,6 +89,8 @@ export const ProductInfo = memo(function ProductInfo({
       setDrawerOpen(true);
     }
   };
+
+
 
   return (
     <div className="space-y-4">
@@ -154,8 +156,12 @@ export const ProductInfo = memo(function ProductInfo({
               <span className="text-base text-gray-500 line-through">
                 {formatPrice(product?.retails_price)}
               </span>
-            ) : ''}
-            {!product?.discount ? " " : product.discount_type === "Fixed" ? (
+            ) : (
+              ""
+            )}
+            {!product?.discount ? (
+              " "
+            ) : product.discount_type === "Fixed" ? (
               <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
                 Save {formatPrice(product?.discount)}
               </Badge>
@@ -218,6 +224,26 @@ export const ProductInfo = memo(function ProductInfo({
           )}
         </div>
       </div>
+
+      {/* Quantity based unit price */}
+
+      {/* <div className="flex gap-2">
+        {product?.quantity_discounts?.length
+          ? product.quantity_discounts.map((item) => (
+              <div key={item.id}>
+                <p className="line-through font-light">
+                  {product?.retails_price}
+                </p>
+                <p>
+                  {item.discount_type === "amount"
+                    ? product?.retails_price - item.discount_value
+                    : product?.retails_price -
+                      (product?.retails_price * item.discount_value) / 100}
+                </p>
+              </div>
+            ))
+          : ""}
+      </div> */}
 
       {/* Coupon Section */}
 
@@ -319,8 +345,8 @@ export const ProductInfo = memo(function ProductInfo({
               setModalOpen?.(true);
               openDrawer("cart");
             }}
-            disabled={product?.inventory?.status === "out_of_stock" || inCart}
-            className="flex-1 flex items-center justify-center gap-2 text-blue-700 font-semibold rounded-sm border-2 border-blue-700 bg-white hover:bg-blue-700 hover:text-white transition"
+            disabled={product?.status === "Stock Out" || product?.current_stock < quantity  || inCart}
+            className="flex-1 flex items-center justify-center gap-2 text-blue-700 font-semibold rounded-sm border-2 border-blue-700 bg-white hover:bg-blue-700 hover:text-white transition cursor-pointer"
           >
             <ShoppingCart className="h-5 w-5" />
             Add to Cart
@@ -332,16 +358,16 @@ export const ProductInfo = memo(function ProductInfo({
             cartItemQuantity={cartItemQuantity}
           />
 
-          {/* <Button
+          <Button
             onClick={() => {
               onBuyNow?.();
               openDrawer("buy");
             }}
-            disabled={product.inventory.status === "out_of_stock"}
-            className="flex-1 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-sm shadow-lg hover:shadow-xl transition"
+            disabled={product?.status === "Stock Out"}
+            className="flex-1 bg-gradient-to-r from-blue-700 to-cyan-400 text-white rounded-sm shadow-lg hover:shadow-xl transition cursor-pointer"
           >
             Buy Now
-          </Button> */}
+          </Button>
         </div>
 
         {/* Drawer */}

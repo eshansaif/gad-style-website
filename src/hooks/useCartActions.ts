@@ -24,14 +24,7 @@ export const useCartActions = () => {
   const handleAddToCart = (product: any, quantity = 1) => {
     try {
       dispatch(
-        addToCart({
-          id: `cart-${product.id}`,
-          productId: product.id.toString(),
-          name: product.name,
-          price: product.retails_price || product.price,
-          image: product.image_path || product.image,
-          quantity,
-        }),
+        addToCart({...product,quantity}),
       )
       // toast.success(`${product.name} added to cart!`)
     } catch (error) {
@@ -43,16 +36,7 @@ export const useCartActions = () => {
   const handleBuyNow = (product: any, quantity = 1) => {
     try {
       // Add to cart first
-      dispatch(
-        addToCart({
-          id: `cart-${product.id}`,
-          productId: product.id.toString(),
-          name: product.name,
-          price: product.retails_price || product.price,
-          image: product.image_path || product.image,
-          quantity,
-        }),
-      )
+      dispatch(addToCart({ ...product, quantity }));
       
       // router.push("/checkout")
       // toast.success("Redirecting to checkout...")

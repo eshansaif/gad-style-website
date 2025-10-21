@@ -12,7 +12,7 @@ const calculateTotals = (
   items: CartItem[]
 ): { total: number; itemCount: number } => {
   const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum +( item.discount ? item.discount_type === "amount" ? (item.retails_price - item.discount) * item.quantity : (item.retails_price - (item.retails_price * item.discount) / 100)* item.quantity : item.retails_price * item.quantity) ,
     0
   );
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -37,7 +37,7 @@ const cartSlice = createSlice({
     ) => {
       const { quantity = 1, ...item } = action.payload;
       const existingItem = state.items.find(
-        (cartItem) => cartItem.productId === item.productId
+        (cartItem) => cartItem.id === item.id
       );
 
       if (existingItem) {
@@ -52,9 +52,9 @@ const cartSlice = createSlice({
 
       cartStorage.set(state);
     },
-    removeFromCart: (state, action: PayloadAction<string>) => {
+    removeFromCart: (state, action: PayloadAction<number>) => {
       state.items = state.items.filter(
-        (item) => item.productId !== action.payload
+        (item) => item.id !== action.payload
       );
 
       const totals = calculateTotals(state.items);
@@ -65,17 +65,17 @@ const cartSlice = createSlice({
     },
     updateQuantity: (
       state,
-      action: PayloadAction<{ productId: string; quantity: number }>
+      action: PayloadAction<{ productId: number; quantity: number }>
     ) => {
       const { productId, quantity } = action.payload;
       const item = state.items.find(
-        (cartItem) => cartItem.productId === productId
+        (cartItem) => cartItem.id === productId
       );
 
       if (item) {
         if (quantity <= 0) {
           state.items = state.items.filter(
-            (cartItem) => cartItem.productId !== productId
+            (cartItem) => cartItem.id !== productId
           );
         } else {
           item.quantity = quantity;
@@ -88,9 +88,9 @@ const cartSlice = createSlice({
         cartStorage.set(state);
       }
     },
-    incrementQuantity: (state, action: PayloadAction<string>) => {
+    incrementQuantity: (state, action: PayloadAction<number>) => {
       const item = state.items.find(
-        (cartItem) => cartItem.productId === action.payload
+        (cartItem) => cartItem.id === action.payload
       );
       if (item) {
         item.quantity += 1;
@@ -100,9 +100,9 @@ const cartSlice = createSlice({
         cartStorage.set(state);
       }
     },
-    decrementQuantity: (state, action: PayloadAction<string>) => {
+    decrementQuantity: (state, action: PayloadAction<number>) => {
       const item = state.items.find(
-        (cartItem) => cartItem.productId === action.payload
+        (cartItem) => cartItem.id === action.payload
       );
       if (item && item.quantity > 1) {
         item.quantity -= 1;
