@@ -55,7 +55,7 @@ export const useCartActions = () => {
   }
 
   // Increment quantity
-  const handleIncrementQuantity = (productId: string) => {
+  const handleIncrementQuantity = (productId: number) => {
     try {
       dispatch(incrementQuantity(productId))
     } catch (error) {
@@ -64,7 +64,7 @@ export const useCartActions = () => {
   }
 
   // Decrement quantity
-  const handleDecrementQuantity = (productId: string) => {
+  const handleDecrementQuantity = (productId: number) => {
     try {
       dispatch(decrementQuantity(productId))
     } catch (error) {
@@ -73,7 +73,7 @@ export const useCartActions = () => {
   }
 
   // Remove from cart
-  const handleRemoveFromCart = (productId: string) => {
+  const handleRemoveFromCart = (productId: number) => {
     try {
       dispatch(removeFromCart(productId))
       toast.success("Item removed from cart")

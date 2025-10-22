@@ -19,10 +19,12 @@ interface ProductGalleryProps {
   productName: string;
   categoryName: string;
   brandName: string;
-  discountPercentage: number;
-  onWishlistToggle: () => void;
+  discountPercentage: number | null;
+  // onWishlistToggle: () => void;
   onShare: () => void;
-  isInWishlist: boolean;
+  // isInWishlist: boolean;
+  selectedImage : number;
+  setSelectedImage : React.Dispatch<React.SetStateAction<number>>
 }
 
 export const ProductGallery = memo(function ProductGallery({
@@ -31,9 +33,10 @@ export const ProductGallery = memo(function ProductGallery({
   categoryName,
   brandName,
   discountPercentage,
+  selectedImage,
+  setSelectedImage,
   onShare,
 }: ProductGalleryProps) {
-  const [selectedImage, setSelectedImage] = useState(0);
   const [thumbnailScrollTop, setThumbnailScrollTop] = useState(0);
   const [thumbnailScrollPosition, setThumbnailScrollPosition] = useState(0);
 
@@ -101,24 +104,25 @@ export const ProductGallery = memo(function ProductGallery({
             className="flex flex-col gap-3 h-[500px] overflow-y-auto scrollbar-hide py-2"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {images?.length && images.map((image, index) => (
-              <button
-                key={index}
-                onClick={() => setSelectedImage(index)}
-                className={`cursor-pointer aspect-square w-20 h-20 relative overflow-hidden rounded-lg border-2 transition-all duration-200 flex-shrink-0 ${
-                  selectedImage === index
-                    ? "border-blue-500 ring-2 ring-blue-200 shadow-md"
-                    : "border-gray-200 hover:border-blue-300 hover:shadow-sm"
-                }`}
-              >
-                <Image
-                  src={image || "/placeholder.svg"}
-                  alt={`${productName} view ${index + 1}`}
-                  fill
-                  className="object-cover"
-                />
-              </button>
-            ))}
+            {images?.length &&
+              images.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImage(index)}
+                  className={`cursor-pointer aspect-square w-20 h-20 relative overflow-hidden rounded-lg border-2 transition-all duration-200 flex-shrink-0 ${
+                    selectedImage === index
+                      ? "border-blue-500 ring-2 ring-blue-200 shadow-md"
+                      : "border-gray-200 hover:border-blue-300 hover:shadow-sm"
+                  }`}
+                >
+                  <Image
+                    src={image || "/placeholder.svg"}
+                    alt={`${productName} view ${index + 1}`}
+                    fill
+                    className="object-cover"
+                  />
+                </button>
+              ))}
           </div>
         </div>
         <div className="flex-1">
@@ -130,7 +134,7 @@ export const ProductGallery = memo(function ProductGallery({
               brandName={brandName}
             />
 
-            {discountPercentage > 0 && (
+            {discountPercentage && discountPercentage > 0 && (
               <Badge className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white border-0 shadow-lg">
                 -{discountPercentage}% OFF
               </Badge>
@@ -155,7 +159,7 @@ export const ProductGallery = memo(function ProductGallery({
             className="object-cover"
             priority
           />
-          {discountPercentage > 0 && (
+          {discountPercentage && discountPercentage > 0 && (
             <Badge className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white border-0 shadow-lg">
               -{discountPercentage}% OFF
             </Badge>

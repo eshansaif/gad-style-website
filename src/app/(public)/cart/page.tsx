@@ -225,6 +225,8 @@ export default function CartPage() {
     );
   }
 
+  console.log(cartItems)
+
   return (
     <div className="pb-8  poppins">
       {/* Progress Steps */}
@@ -293,15 +295,21 @@ export default function CartPage() {
 
                   {/* Cart Items */}
                   <div className="divide-y">
-                    {cartItems.map((item) => (
-                      <div key={item.id}>
+                    {cartItems.map((item, idx) => (
+                      <div key={idx}>
                         {/* Desktop Layout */}
                         <div className="hidden md:grid grid-cols-13 gap-4 p-4 items-center">
                           {/* Product Info */}
                           <div className="col-span-6 flex items-center gap-3">
                             <div className="relative w-14 h-14 bg-gray-100 rounded-sm overflow-hidden">
                               <Image
-                                src={item.images[0] || "/placeholder.svg"}
+                                src={
+                                  item.product_item_id
+                                    ? item.items_values.find(
+                                        (v) => v.id === item.product_item_id
+                                      ).images[0]
+                                    : item.images[0] || "/placeholder.svg"
+                                }
                                 alt={item.name}
                                 fill
                                 className="object-cover"
@@ -311,9 +319,34 @@ export default function CartPage() {
                               <h3 className="font-medium text-gray-900 line-clamp-1">
                                 {item.name}
                               </h3>
-                              {/* <p className="text-sm text-gray-500">
-                                Color: Yellow
-                              </p> */}
+                              {item.product_item_id && (
+                                <p className="text-sm text-gray-500">
+                                  Color:{" "}
+                                  {
+                                    item.attributes.Color.find(
+                                      (vrnt) =>
+                                        vrnt.id ===
+                                        item.items_values.find(
+                                          (v) => v.id === item.product_item_id
+                                        ).attributes.Color
+                                    ).name
+                                  }
+                                </p>
+                              )}
+                              {item.product_item_id && (
+                                <p className="text-sm text-gray-500">
+                                  Storage:{" "}
+                                  {
+                                    item.attributes.Storage.find(
+                                      (vrnt) =>
+                                        vrnt.id ===
+                                        item.items_values.find(
+                                          (v) => v.id === item.product_item_id
+                                        ).attributes.Storage
+                                    ).name
+                                  }
+                                </p>
+                              )}
                             </div>
                           </div>
                           {/* Price */}
@@ -337,7 +370,9 @@ export default function CartPage() {
                                 size="icon"
                                 className="h-8 w-8 cursor-pointer"
                                 onClick={() => handleDecrementQuantity(item.id)}
-                                disabled={item.quantity <= 1}
+                                disabled={
+                                  item.quantity <= 1 || item.product_item_id
+                                }
                               >
                                 <Minus className="h-3 w-3" />
                               </Button>
@@ -347,7 +382,10 @@ export default function CartPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                disabled={item.current_stock <= item.quantity}
+                                disabled={
+                                  item.current_stock <= item.quantity ||
+                                  item.product_item_id
+                                }
                                 className="h-8 w-8 cursor-pointer"
                                 onClick={() => handleIncrementQuantity(item.id)}
                               >
@@ -375,7 +413,13 @@ export default function CartPage() {
                               variant="ghost"
                               size="icon"
                               className="h-6 w-6 text-gray-400 cursor-pointer hover:rotate-90 hover:text-red-500"
-                              onClick={() => handleRemoveFromCart(item.id)}
+                              onClick={() =>
+                                handleRemoveFromCart(
+                                  item.product_item_id
+                                    ? item.product_item_id
+                                    : item.id
+                                )
+                              }
                             >
                               <X className="h-4 w-4" />
                             </Button>

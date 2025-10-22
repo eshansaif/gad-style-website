@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Cart, CartItem } from "@/types";
 import { cartStorage } from "@/lib/localStorage";
+import { toast } from "sonner";
 
 const initialState: Cart = {
   items: [],
@@ -36,13 +37,17 @@ const cartSlice = createSlice({
       action: PayloadAction<Omit<CartItem, "quantity"> & { quantity?: number }>
     ) => {
       const { quantity = 1, ...item } = action.payload;
+      console.log(item)
       const existingItem = state.items.find(
         (cartItem) => cartItem.id === item.id
       );
-
-      if (existingItem) {
+       if ( existingItem && !existingItem.product_item_id) {
         existingItem.quantity += quantity;
-      } else {
+      } else if(existingItem && existingItem.product_item_id === item.product_item_id){
+        toast.error('already in cart');
+        return;
+      }
+      else {
         state.items.push({ ...item, quantity });
       }
 
@@ -53,8 +58,9 @@ const cartSlice = createSlice({
       cartStorage.set(state);
     },
     removeFromCart: (state, action: PayloadAction<number>) => {
+      console.log(action.payload)
       state.items = state.items.filter(
-        (item) => item.id !== action.payload
+        (item) => item.product_item_id ? item.product_item_id !== action.payload : item.id !== action.payload
       );
 
       const totals = calculateTotals(state.items);

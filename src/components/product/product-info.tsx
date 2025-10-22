@@ -10,6 +10,7 @@ import {
   AlertCircle,
   ShoppingCart,
   Heart,
+  Key,
 } from "lucide-react";
 import { QuantitySelector } from "@/components/QuantitySelector";
 import { formatPrice } from "@/lib/utils";
@@ -20,12 +21,14 @@ import { useCartActions } from "@/hooks/useCartActions";
 import { motion, AnimatePresence } from "framer-motion";
 import ColorSelector from "./ColorSelector";
 import { ProductDetails } from "@/app/(products)/products/[id]/DetailsWrapper";
+import ProductAttributes from "./product-attributes";
 
 interface ProductInfoProps {
   product: ProductDetails;
   quantity: number;
-  selectedColor: string;
+  selectedColor: number;
   selectedSize: string;
+  selectedStorage : number;
   inCart: boolean;
   inWishlist: boolean;
   cartItemQuantity?: number;
@@ -36,12 +39,15 @@ interface ProductInfoProps {
   onSizeChange: (sizeId: string) => void;
   onAddToCart: () => void;
   onBuyNow: () => void;
+  onImageChange : (key : string,id : number) => void;
 }
 
 export const ProductInfo = memo(function ProductInfo({
   product,
   quantity,
   selectedColor,
+  onImageChange,
+  selectedStorage,
   selectedSize,
   inCart,
   inWishlist,
@@ -89,6 +95,8 @@ export const ProductInfo = memo(function ProductInfo({
       setDrawerOpen(true);
     }
   };
+
+
 
 
 
@@ -275,6 +283,8 @@ export const ProductInfo = memo(function ProductInfo({
         <div className="absolute md:right-32 right-24 md:bottom-10 bottom-9 overflow-hidden bg-[#ffffff] h-4 w-4 rounded-4xl"></div>
       </div>
 
+      {/* quantity fields */}
+
       <div className="flex md:flex-row-reverse flex-col justify-end gap-x-14 gap-y-5">
         <div className="flex items-center gap-3 mt-4 md:mt-0">
           <Badge
@@ -315,6 +325,20 @@ export const ProductInfo = memo(function ProductInfo({
         </div>
       </div>
 
+      {/* attributes  */}
+      {product.attributes && (
+        <div className="grid grid-cols-2 gap-5">
+          <ProductAttributes
+            selectedColor={selectedColor}
+            selectedStorage={selectedStorage}
+            onImageChange={onImageChange}
+            attributes={product.attributes}
+          />
+        </div>
+      )}
+
+      {/* Action buttons */}
+
       <button
         onClick={onWishlistToggle}
         className={`h-9 md:hidden w-9 p-1.5 cursor-pointer transition-all border rounded-full border-gray-500 flex justify-center items-center ${
@@ -325,7 +349,6 @@ export const ProductInfo = memo(function ProductInfo({
       </button>
 
       <>
-        {/* Action buttons */}
         <div className="fixed -bottom-1 left-0 w-full bg-white md:bg-transparent p-3 md:border-none border-t border-gray-200 flex gap-3 items-center md:static z-50">
           <button
             onClick={onWishlistToggle}
@@ -345,7 +368,11 @@ export const ProductInfo = memo(function ProductInfo({
               setModalOpen?.(true);
               openDrawer("cart");
             }}
-            disabled={product?.status === "Stock Out" || product?.current_stock < quantity  || inCart}
+            disabled={
+              product?.status === "Stock Out" ||
+              product?.current_stock < quantity ||
+              inCart
+            }
             className="flex-1 flex items-center justify-center gap-2 text-blue-700 font-semibold rounded-sm border-2 border-blue-700 bg-white hover:bg-blue-700 hover:text-white transition cursor-pointer"
           >
             <ShoppingCart className="h-5 w-5" />

@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { useCartActions } from "@/hooks/useCartActions";
 import {
   productData,
-//   relatedProducts,
+  //   relatedProducts,
   reviewsData,
 } from "@/lib/mock-data/product-details-data";
 import { StickyCartBar } from "@/components/product/sticky-cart-bar";
@@ -20,61 +20,86 @@ import {
 } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
 import ProductDes from "@/components/product/product-desc";
+import { ProductAttributes } from "@/components/product/product-attributes";
+import { toast } from "sonner";
 
 type specs = {
-    product_id: number,
-    name: string,
-    description: string
-}
+  product_id: number;
+  name: string;
+  description: string;
+};
+
+type attrvals = {
+  [key: string]: number;
+};
+
+type variants = {
+  id: number;
+  sku: string;
+  barcode: string | number;
+  sell_price: string;
+  purchase_price: string;
+  quantity: 6;
+  images: string[];
+  discount: string;
+  description: string;
+  status: string;
+  attributes: attrvals;
+};
 
 export type ProductDetails = {
-    id: number,
-    name: string,
-    brand_id: number,
-    brand_name: string,
-    brand_image: string,
-    barcode: string,
-    sku: string,
-    retails_price: number,
-    wholesale_price: number,
-    discount: number,
-    discount_type: string,
-    image_paths: string,
-    color_code: string | null,
-    have_variant: number,
-    description: string,
-    short_description: string | null,
-    current_stock: number,
-    related_products: [],
-    status: string,
-    color: string | null [],
-    images: string[],
-    // items_values: [],
-    // imeis: [],
-    specifications: specs[],
-    // product_variants: [],
-    // items: [],
-    // bundles: [],
-    // quantity_discounts: [],
-    category: string | null,
-    sub_category: string | null,
-    child_category: string | null
-}
+  id: number;
+  name: string;
+  brand_id: number;
+  brand_name: string;
+  brand_image: string;
+  barcode: string;
+  sku: string;
+  retails_price: number;
+  wholesale_price: number;
+  discount: number;
+  discount_type: string;
+  image_paths: string;
+  color_code: string | null;
+  have_variant: number;
+  description: string;
+  short_description: string | null;
+  current_stock: number;
+  related_products: [];
+  status: string;
+  color: string | null[];
+  images: string[];
+  attributes: ProductAttributes;
+  items_values: variants[];
+  // imeis: [],
+  specifications: specs[];
+  // product_variants: [],
+  // items: [],
+  // bundles: [],
+  // quantity_discounts: [],
+  category: string | null;
+  sub_category: string | null;
+  child_category: string | null;
+};
 
 type ApiResponse = {
   data: ProductDetails;
 };
 
 type ProductProps = {
-  productPromise : Promise<ApiResponse>
-}
+  productPromise: Promise<ApiResponse>;
+};
 
-
-export default function DetailsWrapper({ productPromise } : ProductProps) {
-
+export default function DetailsWrapper({ productPromise }: ProductProps) {
   const product = use(productPromise);
-  console.log(product)
+  console.log(product);
   const [quantity, setQuantity] = useState(1);
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [selectedStorage, setSelectedStorage] = useState(
+    product.data?.attributes && Object.entries(product.data.attributes).length
+      ? product.data.items_values[0].attributes["Storage"]
+      : 0
+  );
   const [selectedBundles, setSelectedBundles] = useState<string[]>([]);
   const [wishlist, setWishlist] = useState(new Set<string>());
   const [bundleQuantities, setBundleQuantities] = useState<{
@@ -82,7 +107,9 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
   }>({});
   const [showStickyCart, setShowStickyCart] = useState(false);
   const [selectedColor, setSelectedColor] = useState(
-    productData.variants.colors[0].id
+    product.data?.attributes && Object.entries(product.data.attributes).length
+      ? product.data.items_values[0].attributes["Color"]
+      : 0
   );
   const [selectedSize, setSelectedSize] = useState(
     productData.variants.sizes.find((s) => s.available)?.id || "m"
@@ -113,8 +140,12 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
   const totalPrice = !product?.data?.discount_type
     ? product?.data?.retails_price * quantity + bundleTotal
     : product?.data?.discount_type === "fixed"
-    ? (product?.data?.retails_price - product?.data?.discount) * quantity + bundleTotal
-    : (product?.data?.retails_price - (product?.data?.retails_price * product?.data?.discount) / 100) * quantity + bundleTotal ;
+    ? (product?.data?.retails_price - product?.data?.discount) * quantity +
+      bundleTotal
+    : (product?.data?.retails_price -
+        (product?.data?.retails_price * product?.data?.discount) / 100) *
+        quantity +
+      bundleTotal;
   const originalTotalPrice =
     product?.data.retails_price * quantity +
     selectedBundles.reduce((total, bundleId) => {
@@ -250,6 +281,34 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
   ];
 
 
+  const handleSyncVariant = (key : string,id : number) => {
+    if(key === "Color"){
+      const currIdx = product.data.items_values.findIndex(
+        (item) => item.attributes[key] === id && selectedStorage === item.attributes['Storage']
+      );
+      const selectedUrl = currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
+      const findFromParentIdx = product.data.images.findIndex(item => item === selectedUrl);
+      if(findFromParentIdx > -1){
+        setSelectedImage(findFromParentIdx);
+        setSelectedColor(id);
+      }else{
+        toast.error("this variant is not available");
+      }
+    }else if(key === "Storage"){
+      const currIdx = product.data.items_values.findIndex(
+        (item) => item.attributes[key] === id && item.attributes['Color'] === selectedColor
+      );
+      const selected = product.data.items_values[currIdx];
+       const findFromParent =selected ? selected.attributes[key] === id && selected.attributes['Color'] === selectedColor : null;
+       if(findFromParent){
+        setSelectedStorage(id)
+       }else{
+        toast.error('this variant is not available');
+       }
+    }
+  }
+
+
   return (
     <>
       <div className="min-h-screen bg-gray-50">
@@ -268,7 +327,21 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
           onAddToCart={
             selectedBundles.length > 0
               ? handleAddToCartWithBundles
-              : () => handleAddToCart(product?.data, quantity)
+              : () =>
+                  handleAddToCart(
+                    product?.data?.attributes &&
+                      Object.entries(product.data.attributes).length
+                      ? {
+                          ...product?.data,
+                          product_item_id: product.data.items_values.find(
+                            (item) =>
+                              item.attributes.Color === selectedColor &&
+                              item.attributes.Storage === selectedStorage
+                          )?.id,
+                        }
+                      : product?.data,
+                    quantity
+                  )
           }
         />
 
@@ -282,8 +355,14 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
               images={product?.data?.images}
               productName={product?.data?.name}
               categoryName={product?.data?.name}
-              //   brandName={productData.brand.name}
-              //   discountPercentage={productData.pricing.discount_percentage}
+              selectedImage={selectedImage}
+              setSelectedImage={setSelectedImage}
+              brandName={product.data.brand_name}
+              discountPercentage={
+                product.data.discount_type === "percentage"
+                  ? product.data.discount
+                  : null
+              }
               onShare={handleShare}
             />
 
@@ -291,6 +370,7 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
               <CountdownTimer />
 
               <ProductInfo
+                selectedStorage={selectedStorage}
                 product={product?.data}
                 quantity={quantity}
                 selectedColor={selectedColor}
@@ -304,7 +384,21 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
                 onAddToCart={
                   selectedBundles.length > 0
                     ? handleAddToCartWithBundles
-                    : () => handleAddToCart(product?.data, quantity)
+                    : () =>
+                        handleAddToCart(
+                          product?.data?.attributes &&
+                            Object.entries(product.data.attributes).length
+                            ? {
+                                ...product?.data,
+                                product_item_id: product.data.items_values.find(
+                                  (item) =>
+                                    item.attributes.Color === selectedColor &&
+                                    item.attributes.Storage === selectedStorage
+                                )?.id,
+                              }
+                            : product?.data,
+                          quantity
+                        )
                 }
                 onBuyNow={
                   selectedBundles.length > 0
@@ -312,6 +406,7 @@ export default function DetailsWrapper({ productPromise } : ProductProps) {
                     : () => handleBuyNow(productData, quantity)
                 }
                 onWishlistToggle={() => handleToggleWishlist(productData)}
+                onImageChange={handleSyncVariant}
                 isInWishlist={inWishlist}
               />
 

@@ -57,26 +57,57 @@ export const CartModal = ({ isOpen, onClose }) => {
             {/* Main Content: Two Columns */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               {/* Left Column - Product Info */}
-              <div>
+              <div className="h-80 overflow-y-auto">
                 {cartItems.length > 0 && (
-                  <div className="flex gap-4 flex-col justify-between">
-                    {cartItems.map((item) => (
+                  <div className="flex gap-4 flex-col justify-between ">
+                    {cartItems.map((item, idx) => (
                       <div
-                        key={item.id}
-                        className="flex justify-between gap-4 items-center overflow-y-auto"
+                        key={idx}
+                        className="flex justify-between gap-4 items-center "
                       >
-                        <div className="relative w-28 h-28 rounded-xl">
+                        <div className="relative  rounded-xl">
                           <Image
-                            src={item.images[0]}
+                            src={
+                              item?.product_item_id
+                                ? item.items_values.find(
+                                    (v) => v.id === item.product_item_id
+                                  ).images[0]
+                                : item.images[0] || "/placeholder.svg"
+                            }
                             alt={item.name}
-                            fill
+                            height={60}
+                            width={60}
                             className="object-contain rounded-xl"
                           />
                         </div>
                         <div className="space-y-3">
                           <p className="font-medium text-sm">{item.name}</p>
-
-                          <p className="text-gray-500 text-sm">Black</p>
+                          {item.attributes && (
+                            <>
+                              <p className="text-gray-500 text-sm">
+                                {
+                                  item.attributes.Color.find(
+                                    (vrnt) =>
+                                      vrnt.id ===
+                                      item.items_values.find(
+                                        (v) => v.id === item.product_item_id
+                                      ).attributes.Color
+                                  ).name
+                                }
+                              </p>
+                              <p className="text-gray-500 text-sm">
+                                {
+                                  item.attributes.Storage.find(
+                                    (vrnt) =>
+                                      vrnt.id ===
+                                      item.items_values.find(
+                                        (v) => v.id === item.product_item_id
+                                      ).attributes.Storage
+                                  ).name
+                                }
+                              </p>
+                            </>
+                          )}
                           <div className="mt-2 flex items-center gap-2">
                             <button
                               className={`border px-1.5 rounded-full cursor-pointer ${

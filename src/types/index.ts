@@ -27,7 +27,8 @@ export interface CartItem {
   name: string
   retails_price: number
   images: string[]
-  quantity: number
+  quantity: number,
+  product_item_id? : number,
 }
 
 export interface Cart {
