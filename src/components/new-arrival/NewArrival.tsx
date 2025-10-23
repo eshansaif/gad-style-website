@@ -18,7 +18,8 @@ interface ArrivalItem {
   id: string;
   title?: string;
   name?: string;
-  image_path: string;
+  image_path?: string;
+  image_paths? : string [];
   retails_price: string | number;
   original_price?: string | number;
   discount?: number;
@@ -30,7 +31,6 @@ interface NewArrivalProps {
 
 export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
   const newArrivals = use(newArrivalPromise);
-
   const products = useMemo(() => {
     const list = newArrivals?.data?.data ?? [];
     return list.map((item) => ({
@@ -42,7 +42,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
           ? Number(item.original_price)
           : undefined,
       discount: typeof item.discount === "number" ? item.discount : undefined,
-      image: item.image_path,
+      image: item.image_path || item.image_paths?.[0],
     }));
   }, [newArrivals]);
 

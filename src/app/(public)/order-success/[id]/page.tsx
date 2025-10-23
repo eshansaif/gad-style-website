@@ -1,4 +1,4 @@
-"use client"
+
 
 import {
   Calendar,
@@ -18,7 +18,8 @@ import { Separator } from "@/components/ui/separator"
 import Step from "@/components/Step"
 import { IoCheckmarkDoneCircleSharp } from "react-icons/io5"
 
-const OrderSuccessPage = () => {
+const OrderSuccessPage = async({params}) => {
+  const {id} = await params;
   const orderId = "24402"
   const orderDate = "August 4, 2025"
   const deliveryFee = 19
@@ -31,7 +32,9 @@ const OrderSuccessPage = () => {
     image: "/airpods (1).png", // update as needed
   }
 
-  const total = product.price + deliveryFee
+  const total = product.price + deliveryFee;
+
+  console.log(id);
 
   return (
     <div className="min-h-screen bg-white pb-10 pt-5 px-4 poppins">

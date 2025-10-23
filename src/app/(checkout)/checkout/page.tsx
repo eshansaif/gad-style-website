@@ -41,6 +41,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import { Button } from "@/components/ui/button";
 import { useCartActions } from "@/hooks/useCartActions";
 import { Checkbox } from "@/components/ui/checkbox";
+import axios from "axios";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function CheckoutPage() {
 
   // console.log(cartItems);
   const [paymentType, setPaymentType] = useState("full"); // "initial" or "full"
-  const [paymentAmount, setPaymentAmount] = useState(300);
+  const [paymentAmount, setPaymentAmount] = useState(0);
 
   const handleSelect = (type) => {
     setPaymentType(type);
@@ -71,7 +72,6 @@ export default function CheckoutPage() {
   // Form data
   const [formData, setFormData] = useState({
     fullName: "",
-    lastName: "",
     country: "Bangladesh",
     address: "",
     area: "",
@@ -80,9 +80,10 @@ export default function CheckoutPage() {
     orderNotes: "",
   });
 
+
   // Shipping options
   const shippingOptions = [
-    { id: "flat-rate", name: "Flat rate", price: 100, description: "$19.00" },
+    { id: "flat-rate", name: "Flat rate", price: 70, description: "$19.00" },
     {
       id: "local-pickup",
       name: "Local pickup",
@@ -140,7 +141,11 @@ export default function CheckoutPage() {
     },
   ];
 
-  const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions();
+  const {
+    handleIncrementQuantity,
+    handleDecrementQuantity,
+    handleRemoveFromCart,
+  } = useCartActions();
 
   const selectedShipping = shippingOptions.find(
     (option) => option.id === shippingMethod
@@ -163,11 +168,11 @@ export default function CheckoutPage() {
     dispatch(loadCartFromStorage());
   }, [dispatch]);
 
-  useEffect(() => {
-    if (mounted && cartItems.length === 0) {
-      router.push("/order-success");
-    }
-  }, [mounted, cartItems.length, router]);
+  // useEffect(() => {
+  //   if (mounted && cartItems.length === 0) {
+  //     router.push("/order-success");
+  //   }
+  // }, [mounted, cartItems.length, router]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -200,16 +205,94 @@ export default function CheckoutPage() {
   };
 
   const handlePlaceOrder = async () => {
+    if (
+      !formData.fullName &&
+      !formData.phone &&
+      !formData.address &&
+      !formData.area
+    ) {
+      toast.error("Add * marked information first");
+      return;
+    }
+    const payload = {
+      pay_mode: "Cash",
+      paid_amount: cartTotal,
+      sub_total: cartTotal,
+      vat: 0,
+      tax: 0,
+      discount: "",
+      coupon_code: "",
+      product: cartItems.map((item) => {
+        if (item.product_item_id) {
+          return {
+            product_id: item.id,
+            qty: 1,
+            price: item.discount
+              ? item.discount_type === "amount"
+                ? item.retails_price - item.discount
+                : item.retails_price -
+                  (item.retails_price * item.discount) / 100
+              : item.retails_price,
+            mode: 1,
+            size: 1,
+            sales_id: 3,
+            product_item_id: item.product_item_id,
+          };
+        } else {
+          return {
+            product_id: item.id,
+            qty: item.quantity,
+            price: item.discount
+              ? item.discount_type === "amount"
+                ? item.retails_price - item.discount
+                : item.retails_price -
+                  (item.retails_price * item.discount) / 100
+              : item.retails_price,
+            mode: 1,
+            size: 1,
+            sales_id: 3,
+          };
+        }
+      }),
+      delivery_method_id: 1,
+      delivery_note: formData.orderNotes,
+      email: formData.email,
+      delivery_info_id: 1,
+      delivery_customer_name: formData.fullName,
+      delivery_customer_address: formData.address,
+      delivery_customer_phone: formData.phone,
+      delivery_fee: 70,
+      payment_method: [
+        {
+          payment_type_category_id: 392,
+          payment_type_id: 448,
+          payment_amount: cartTotal,
+        },
+      ],
+      variants: [],
+      imeis: [],
+      created_at: "",
+      customer_id: "",
+      customer_name: formData.fullName,
+      customer_phone: formData.phone,
+      sales_id: 215,
+      user_id: 215,
+      wholeseller_id: null,
+      status: 3,
+    };
+
     try {
-      // Simulate order processing
-      toast.success("Order placed successfully!");
-      // Clear cart
-      // router.push("/order-success");
-      dispatch(clearCart());
-      // Redirect to success page
-      setTimeout(() => {
-        router.push("/order-success");
-      }, 500);
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}/public/ecommerce-sales-with-check`,
+        payload
+      );
+      if(res.data?.data?.invoice_id){
+        toast.success("Order placed successfully!");
+        dispatch(clearCart());
+        setTimeout(() => {
+          router.push(`/order-success/${res.data.data.invoice_id}`);
+        }, 500);
+      }
     } catch (error) {
       toast.error("Failed to place order. Please try again.");
     }
@@ -241,9 +324,26 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const cleanedNumber = sanitizeBDPhoneNumber(formData.phone);
-    if (cleanedNumber) {
-      setShowModal(true);
+
+    if (!cleanedNumber) {
+      return;
     }
+    const handleGetOtp = async (
+      phone_number: string,
+      otp_code: string | null = null
+    ) => {
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}/public/verify-phone-otp`,
+        {
+          phone: phone_number,
+          user_id: process.env.NEXT_PUBLIC_USER_ID,
+          otp_code,
+        }
+      );
+      console.log(res.data);
+      return res.data;
+    };
+    handleGetOtp(cleanedNumber);
   }, [formData.phone]);
 
   const handleOTPChange = (index: number, value: string) => {
@@ -333,9 +433,9 @@ export default function CheckoutPage() {
     );
   }
 
-  if (cartItems.length === 0) {
-    return null; // Will redirect to cart
-  }
+  // if (cartItems.length === 0) {
+  //   return null; // Will redirect to cart
+  // }
 
   return (
     <div className="md:w-10/12 w-11/12 mx-auto py-8 poppins">
@@ -477,7 +577,7 @@ export default function CheckoutPage() {
                               onClick={handleResend}
                               className="text-gray-800 font-medium"
                             >
-                              Didn't get a code?{" "}
+                              Didn&apos;t get a code?{" "}
                               <Link
                                 className="font-semibold hover:underline"
                                 href="#"
@@ -608,19 +708,28 @@ export default function CheckoutPage() {
                           className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
                         >
                           <div className="relative">
-                            <Image
-                              src={
-                                cart?.product_item_id
-                                  ? cart.items_values.find(
-                                      (v) => v.id === cart.product_item_id
-                                    ).images[0]
-                                  : cart.images[0] || "/placeholder.svg"
-                              }
-                              alt="Product"
-                              width={60}
-                              height={60}
-                              className="rounded-md object-cover"
-                            />
+                            {cart?.product_item_id ? (
+                              cart.items_values.find(
+                                (v) => v.id === cart.product_item_id
+                              ).images[0]
+                            ) : cart.images[0] ? (
+                              <Image
+                                src={
+                                  cart?.product_item_id
+                                    ? cart.items_values.find(
+                                        (v) => v.id === cart.product_item_id
+                                      ).images[0]
+                                    : cart.images[0] || "/placeholder.svg"
+                                }
+                                alt="Product"
+                                width={60}
+                                height={60}
+                                className="rounded-md object-cover"
+                              />
+                            ) : (
+                              ""
+                            )}
+
                             <div className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-semibold w-5 h-5 flex items-center justify-center rounded-full">
                               {cart.quantity}
                             </div>
@@ -1000,19 +1109,27 @@ export default function CheckoutPage() {
                     <div className="flex items-center justify-between gap-3 mt-2 flex-1">
                       <div className="relative inline-block">
                         {/* Your image */}
-                        <Image
-                          src={
-                            cart?.product_item_id
+                        {
+                           cart?.product_item_id
                               ? cart.items_values.find(
                                   (v) => v.id === cart.product_item_id
                                 ).images[0]
-                              : cart.images[0] || "/placeholder.svg"
-                          }
-                          alt="Product"
-                          width={60}
-                          height={60}
-                          className="rounded-md object-cover"
-                        />
+                              : cart.images[0] ?
+                          <Image
+                              src={
+                                cart?.product_item_id
+                                  ? cart.items_values.find(
+                                      (v) => v.id === cart.product_item_id
+                                    ).images[0]
+                                  : cart.images[0] || "/placeholder.svg"
+                              }
+                              alt="Product"
+                              width={60}
+                              height={60}
+                              className="rounded-md object-cover"
+                            /> : ""
+                        }
+                       
                         {/* Badge */}
                         <div className="absolute top-1 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
                           {cart.quantity}
@@ -1023,7 +1140,14 @@ export default function CheckoutPage() {
                           {cart.name}
                         </span>
                         <span className="font-bold text-base">
-                          {formatPrice(cart.discount ? cart.discount_type === "amount" ? cart.retails_price - cart.discount : (cart.retails_price - (cart.retails_price * cart.discount) / 100) : cart.retails_price)}
+                          {formatPrice(
+                            cart.discount
+                              ? cart.discount_type === "amount"
+                                ? cart.retails_price - cart.discount
+                                : cart.retails_price -
+                                  (cart.retails_price * cart.discount) / 100
+                              : cart.retails_price
+                          )}
                         </span>
                       </div>
                       <div key={idx} className="flex items-center gap-1.5">
@@ -1051,7 +1175,16 @@ export default function CheckoutPage() {
                           </Button>
                         </div>
 
-                        <div className="flex justify-center hover:rotate-90 cursor-pointer transition duration-300 items-center w-7 h-7 hover:scale-110 p-1 rounded-full border border-red-500">
+                        <div
+                          onClick={() =>
+                            handleRemoveFromCart(
+                              cart.product_item_id
+                                ? cart.product_item_id
+                                : cart.id
+                            )
+                          }
+                          className="flex justify-center hover:rotate-90 cursor-pointer transition duration-300 items-center w-7 h-7 hover:scale-110 p-1 rounded-full border border-red-500"
+                        >
                           <RxCross2 size={20} color="red"></RxCross2>
                         </div>
                       </div>

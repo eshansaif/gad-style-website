@@ -24,7 +24,7 @@ export const CartModal = ({ isOpen, onClose }) => {
   const total = subtotal + shippingCost;
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
 
-  console.log(cartItems, subtotal);
+  // console.log(cartItems, subtotal);
   return (
     <AnimatePresence>
       {isOpen && (
@@ -66,45 +66,51 @@ export const CartModal = ({ isOpen, onClose }) => {
                         className="flex justify-between gap-4 items-center "
                       >
                         <div className="relative  rounded-xl">
-                          <Image
-                            src={
-                              item?.product_item_id
-                                ? item.items_values.find(
-                                    (v) => v.id === item.product_item_id
-                                  ).images[0]
-                                : item.images[0] || "/placeholder.svg"
-                            }
-                            alt={item.name}
-                            height={60}
-                            width={60}
-                            className="object-contain rounded-xl"
-                          />
+                          {item?.product_item_id ? (
+                            item.items_values.find(
+                              (v) => v.id === item.product_item_id
+                            ).images[0]
+                          ) : item.images[0] ? (
+                            <Image
+                              src={
+                                item?.product_item_id
+                                  ? item.items_values.find(
+                                      (v) => v.id === item.product_item_id
+                                    ).images[0]
+                                  : item.images[0] || "/placeholder.svg"
+                              }
+                              alt={item.name}
+                              height={60}
+                              width={60}
+                              className="object-contain rounded-xl"
+                            />
+                          ) : (
+                            ""
+                          )}
                         </div>
                         <div className="space-y-3">
                           <p className="font-medium text-sm">{item.name}</p>
                           {item.attributes && (
                             <>
                               <p className="text-gray-500 text-sm">
-                                {
-                                  item.attributes.Color.find(
+                                {item?.attributes?.Color &&
+                                  item?.attributes?.Color.find(
                                     (vrnt) =>
                                       vrnt.id ===
                                       item.items_values.find(
                                         (v) => v.id === item.product_item_id
                                       ).attributes.Color
-                                  ).name
-                                }
+                                  ).name}
                               </p>
                               <p className="text-gray-500 text-sm">
-                                {
-                                  item.attributes.Storage.find(
+                                {item?.attributes?.Storage &&
+                                  item?.attributes?.Storage.find(
                                     (vrnt) =>
                                       vrnt.id ===
                                       item.items_values.find(
                                         (v) => v.id === item.product_item_id
                                       ).attributes.Storage
-                                  ).name
-                                }
+                                  ).name}
                               </p>
                             </>
                           )}

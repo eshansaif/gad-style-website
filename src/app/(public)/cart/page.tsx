@@ -302,7 +302,13 @@ export default function CartPage() {
                           {/* Product Info */}
                           <div className="col-span-6 flex items-center gap-3">
                             <div className="relative w-14 h-14 bg-gray-100 rounded-sm overflow-hidden">
-                              <Image
+                              {
+                                item.product_item_id
+                                    ? item.items_values.find(
+                                        (v) => v.id === item.product_item_id
+                                      ).images[0]
+                                    : item.images[0] ? 
+                                      <Image
                                 src={
                                   item.product_item_id
                                     ? item.items_values.find(
@@ -313,7 +319,9 @@ export default function CartPage() {
                                 alt={item.name}
                                 fill
                                 className="object-cover"
-                              />
+                              /> : ""
+                              }
+                              
                             </div>
                             <div>
                               <h3 className="font-medium text-gray-900 line-clamp-1">
@@ -323,7 +331,7 @@ export default function CartPage() {
                                 <p className="text-sm text-gray-500">
                                   Color:{" "}
                                   {
-                                    item.attributes.Color.find(
+                                   item.attributes.Color && item.attributes.Color.find(
                                       (vrnt) =>
                                         vrnt.id ===
                                         item.items_values.find(
@@ -337,7 +345,7 @@ export default function CartPage() {
                                 <p className="text-sm text-gray-500">
                                   Storage:{" "}
                                   {
-                                    item.attributes.Storage.find(
+                                   item.attributes.Storage && item.attributes.Storage.find(
                                       (vrnt) =>
                                         vrnt.id ===
                                         item.items_values.find(
