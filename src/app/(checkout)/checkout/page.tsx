@@ -80,7 +80,6 @@ export default function CheckoutPage() {
     orderNotes: "",
   });
 
-
   // Shipping options
   const shippingOptions = [
     { id: "flat-rate", name: "Flat rate", price: 70, description: "$19.00" },
@@ -286,7 +285,7 @@ export default function CheckoutPage() {
         `${process.env.NEXT_PUBLIC_API}/public/ecommerce-sales-with-check`,
         payload
       );
-      if(res.data?.data?.invoice_id){
+      if (res.data?.data?.invoice_id) {
         toast.success("Order placed successfully!");
         dispatch(clearCart());
         setTimeout(() => {
@@ -708,27 +707,25 @@ export default function CheckoutPage() {
                           className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
                         >
                           <div className="relative">
-                            {cart?.product_item_id ? (
+                            {(cart?.product_item_id &&
                               cart.items_values.find(
                                 (v) => v.id === cart.product_item_id
-                              ).images[0]
-                            ) : cart.images[0] ? (
+                              )?.images?.[0]) ||
+                            cart?.images?.[0] ? (
                               <Image
                                 src={
                                   cart?.product_item_id
                                     ? cart.items_values.find(
                                         (v) => v.id === cart.product_item_id
-                                      ).images[0]
-                                    : cart.images[0] || "/placeholder.svg"
+                                      )?.images?.[0]
+                                    : cart?.images?.[0] || "/placeholder.svg"
                                 }
-                                alt="Product"
-                                width={60}
+                                alt={cart?.name || "Product image"}
                                 height={60}
-                                className="rounded-md object-cover"
+                                width={60}
+                                className="object-contain rounded-xl"
                               />
-                            ) : (
-                              ""
-                            )}
+                            ) : null}
 
                             <div className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-semibold w-5 h-5 flex items-center justify-center rounded-full">
                               {cart.quantity}
@@ -1109,27 +1106,26 @@ export default function CheckoutPage() {
                     <div className="flex items-center justify-between gap-3 mt-2 flex-1">
                       <div className="relative inline-block">
                         {/* Your image */}
-                        {
-                           cart?.product_item_id
-                              ? cart.items_values.find(
-                                  (v) => v.id === cart.product_item_id
-                                ).images[0]
-                              : cart.images[0] ?
+                        {(cart?.product_item_id &&
+                          cart.items_values.find(
+                            (v) => v.id === cart.product_item_id
+                          )?.images?.[0]) ||
+                        cart?.images?.[0] ? (
                           <Image
-                              src={
-                                cart?.product_item_id
-                                  ? cart.items_values.find(
-                                      (v) => v.id === cart.product_item_id
-                                    ).images[0]
-                                  : cart.images[0] || "/placeholder.svg"
-                              }
-                              alt="Product"
-                              width={60}
-                              height={60}
-                              className="rounded-md object-cover"
-                            /> : ""
-                        }
-                       
+                            src={
+                              cart?.product_item_id
+                                ? cart.items_values.find(
+                                    (v) => v.id === cart.product_item_id
+                                  )?.images?.[0]
+                                : cart?.images?.[0] || "/placeholder.svg"
+                            }
+                            alt={cart?.name || "Product image"}
+                            height={60}
+                            width={60}
+                            className="object-contain rounded-xl"
+                          />
+                        ) : null}
+
                         {/* Badge */}
                         <div className="absolute top-1 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
                           {cart.quantity}

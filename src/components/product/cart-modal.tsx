@@ -66,27 +66,25 @@ export const CartModal = ({ isOpen, onClose }) => {
                         className="flex justify-between gap-4 items-center "
                       >
                         <div className="relative  rounded-xl">
-                          {item?.product_item_id ? (
+                          {(item?.product_item_id &&
                             item.items_values.find(
                               (v) => v.id === item.product_item_id
-                            ).images[0]
-                          ) : item.images[0] ? (
+                            )?.images?.[0]) ||
+                          item?.images?.[0] ? (
                             <Image
                               src={
                                 item?.product_item_id
                                   ? item.items_values.find(
                                       (v) => v.id === item.product_item_id
-                                    ).images[0]
-                                  : item.images[0] || "/placeholder.svg"
+                                    )?.images?.[0]
+                                  : item?.images?.[0] || "/placeholder.svg"
                               }
-                              alt={item.name}
+                              alt={item?.name || "Product image"}
                               height={60}
                               width={60}
                               className="object-contain rounded-xl"
                             />
-                          ) : (
-                            ""
-                          )}
+                          ) : null}
                         </div>
                         <div className="space-y-3">
                           <p className="font-medium text-sm">{item.name}</p>

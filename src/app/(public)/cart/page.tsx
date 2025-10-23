@@ -121,7 +121,6 @@ export default function CartPage() {
   const [showAll, setShowAll] = useState(false);
   const [maxVisible, setMaxVisible] = useState(3);
 
-
   useEffect(() => {
     const updateMaxVisible = () => {
       if (window.innerWidth < 768) {
@@ -225,7 +224,7 @@ export default function CartPage() {
     );
   }
 
-  console.log(cartItems)
+  console.log(cartItems);
 
   return (
     <div className="pb-8  poppins">
@@ -302,26 +301,25 @@ export default function CartPage() {
                           {/* Product Info */}
                           <div className="col-span-6 flex items-center gap-3">
                             <div className="relative w-14 h-14 bg-gray-100 rounded-sm overflow-hidden">
-                              {
-                                item.product_item_id
-                                    ? item.items_values.find(
-                                        (v) => v.id === item.product_item_id
-                                      ).images[0]
-                                    : item.images[0] ? 
-                                      <Image
-                                src={
-                                  item.product_item_id
-                                    ? item.items_values.find(
-                                        (v) => v.id === item.product_item_id
-                                      ).images[0]
-                                    : item.images[0] || "/placeholder.svg"
-                                }
-                                alt={item.name}
-                                fill
-                                className="object-cover"
-                              /> : ""
-                              }
-                              
+                              {(item?.product_item_id &&
+                                item.items_values.find(
+                                  (v) => v.id === item.product_item_id
+                                )?.images?.[0]) ||
+                              item?.images?.[0] ? (
+                                <Image
+                                  src={
+                                    item?.product_item_id
+                                      ? item.items_values.find(
+                                          (v) => v.id === item.product_item_id
+                                        )?.images?.[0]
+                                      : item?.images?.[0] || "/placeholder.svg"
+                                  }
+                                  alt={item?.name || "Product image"}
+                                  height={60}
+                                  width={60}
+                                  className="object-contain rounded-xl"
+                                />
+                              ) : null}
                             </div>
                             <div>
                               <h3 className="font-medium text-gray-900 line-clamp-1">
@@ -330,29 +328,27 @@ export default function CartPage() {
                               {item.product_item_id && (
                                 <p className="text-sm text-gray-500">
                                   Color:{" "}
-                                  {
-                                   item.attributes.Color && item.attributes.Color.find(
+                                  {item.attributes.Color &&
+                                    item.attributes.Color.find(
                                       (vrnt) =>
                                         vrnt.id ===
                                         item.items_values.find(
                                           (v) => v.id === item.product_item_id
                                         ).attributes.Color
-                                    ).name
-                                  }
+                                    ).name}
                                 </p>
                               )}
                               {item.product_item_id && (
                                 <p className="text-sm text-gray-500">
                                   Storage:{" "}
-                                  {
-                                   item.attributes.Storage && item.attributes.Storage.find(
+                                  {item.attributes.Storage &&
+                                    item.attributes.Storage.find(
                                       (vrnt) =>
                                         vrnt.id ===
                                         item.items_values.find(
                                           (v) => v.id === item.product_item_id
                                         ).attributes.Storage
-                                    ).name
-                                  }
+                                    ).name}
                                 </p>
                               )}
                             </div>
@@ -439,12 +435,25 @@ export default function CartPage() {
                           <div className="flex gap-4">
                             {/* Product Image */}
                             <div className="relative w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                              <Image
-                                src={item.images[0] || "/placeholder.svg"}
-                                alt={item.name}
-                                fill
-                                className="object-cover"
-                              />
+                              {(item?.product_item_id &&
+                                item.items_values.find(
+                                  (v) => v.id === item.product_item_id
+                                )?.images?.[0]) ||
+                              item?.images?.[0] ? (
+                                <Image
+                                  src={
+                                    item?.product_item_id
+                                      ? item.items_values.find(
+                                          (v) => v.id === item.product_item_id
+                                        )?.images?.[0]
+                                      : item?.images?.[0] || "/placeholder.svg"
+                                  }
+                                  alt={item?.name || "Product image"}
+                                  height={60}
+                                  width={60}
+                                  className="object-contain rounded-xl"
+                                />
+                              ) : null}
                             </div>
 
                             {/* Product Info */}
