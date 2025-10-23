@@ -38,7 +38,6 @@ export default function InfiniteProducts() {
     },
   });
 
-  
 
   const sectionRef = useRef(null);
   const tabsRef = useRef<HTMLDivElement>(null);

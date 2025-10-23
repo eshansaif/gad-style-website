@@ -69,15 +69,16 @@ export interface ProductData {
 }
 
 export interface RelatedProduct {
-  id: string
+  id: number
   name: string
-  price: number
+  retails_price: number
   originalPrice: number
-  image: string
+  image_path: string
   rating: number
   category: string
   stock: number
   discount: number
+  discount_type : string
 }
 
 export interface ReviewData {

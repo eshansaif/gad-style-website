@@ -67,7 +67,23 @@ export async function getBannerFromServer() {
   return res.json();
 }
 
-
+export const getRelatedProduct = async ( product_id : string) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/get-related-products`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        product_id,
+        user_id: process.env.NEXT_PUBLIC_USER_ID,
+      }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+  // const data = res.json();
+  return await res.json();
+};
 
 export const getTopbarData = async (): Promise<ApiResponseTopBar> => {
   const res = await fetch(

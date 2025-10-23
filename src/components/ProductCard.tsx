@@ -4,12 +4,15 @@ import { Heart } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { formatPrice } from "@/lib/utils";
 
 type Product = {
   id : number,
   name : string,
   image_path : string,
   retails_price : number,
+  discount : number,
+  discount_type : string
 }
 
 type ProductProps = {
@@ -71,13 +74,27 @@ export default function ProductCard({
             {product.name}
           </h3>
           <div className="flex items-center gap-2">
-            <span className="md:text-lg text-sm font-bold text-gray-900">
-              ৳{(product.retails_price.toFixed(2))}
-            </span>
+            {product?.discount ? (
+              <>
+                <span className="md:text-lg text-sm font-bold text-gray-900">
+                  ৳
+                  {product.discount_type === "Fixed"
+                    ? (product.retails_price - product.discount).toFixed(2)
+                    : product.retails_price -
+                      (product.retails_price * product.discount) / 100}
+                </span>
 
-              {/* <span className="md:text-sm text-xs text-gray-500 line-through">
-                ৳{product.retails_price.toFixed(2)}
-              </span> */}
+                <span className="md:text-sm text-xs text-gray-500 line-through">
+                  ৳{product.retails_price.toFixed(2)}
+                </span>
+              </>
+            ) : (
+              <span className="md:text-lg text-sm font-bold text-gray-900">
+                
+                {formatPrice(product.retails_price)}
+              </span>
+            )}
+           
           </div>
         </div>
       </div>

@@ -2,14 +2,14 @@
 
 import { memo } from "react"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
+// import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/utils"
-import { ProductData } from "@/types/product-type"
+import { ProductDetails } from "@/app/(products)/products/[id]/DetailsWrapper"
 
 
 interface StickyCartBarProps {
   show: boolean
-  product: ProductData
+  product: ProductDetails
   totalPrice: number
   inCart: boolean
   quantity: number
@@ -23,9 +23,9 @@ export const StickyCartBar = memo(function StickyCartBar({
   product,
   totalPrice,
   inCart,
-  quantity,
-  selectedBundles,
-  onBuyNow,
+  // quantity,
+  // selectedBundles,
+  // onBuyNow,
   onAddToCart,
 }: StickyCartBarProps) {
   if (!show) return null
@@ -36,15 +36,24 @@ export const StickyCartBar = memo(function StickyCartBar({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
-              src={product.media.featured_image || "/placeholder.svg"}
-              alt={product.name}
+              src={
+                product?.product_item_id
+                  ? product.items_values.find((v) => v.id === product.product_item_id)
+                      .images[0]
+                  : product.images[0] || "/placeholder.svg"
+              }
+              alt={product?.name}
               width={50}
               height={50}
               className="rounded-lg object-cover border"
             />
             <div>
-              <h3 className="font-medium md:text-base text-xs text-gray-900 truncate">{product.name}</h3>
-              <p className="md:text-base text-xs text-gray-600">{formatPrice(totalPrice)}</p>
+              <h3 className="font-medium md:text-base text-xs text-gray-900 truncate">
+                {product?.name}
+              </h3>
+              <p className="md:text-base text-xs text-gray-600">
+                {formatPrice(totalPrice)}
+              </p>
             </div>
           </div>
           <div className="flex md:flex-row flex-col items-center md:gap-3 gap-2">
@@ -64,5 +73,5 @@ export const StickyCartBar = memo(function StickyCartBar({
         </div>
       </div>
     </div>
-  )
+  );
 })

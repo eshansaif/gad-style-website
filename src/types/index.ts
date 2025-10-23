@@ -11,19 +11,24 @@ export interface Product {
   name: string
   description: string
   price: number
-  image: string
+  image_path: string
   category: string
   stock: number
   rating: number
+  retails_price : number
+  discount : number
+  discount_type : string
 }
 
 export interface CartItem {
-  id: string
-  productId: string
+  id: number
+  discount_type: string
+  discount : number
   name: string
-  price: number
-  image: string
-  quantity: number
+  retails_price: number
+  images: string[]
+  quantity: number,
+  product_item_id? : number,
 }
 
 export interface Cart {
