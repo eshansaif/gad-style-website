@@ -1,6 +1,5 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -55,17 +54,6 @@ export const authOptions: NextAuthOptions = {
         }
       },
     }),
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      authorization: {
-        params: {
-          prompt: "consent",
-          access_type: "offline",
-          response_type: "code",
-        },
-      },
-    }),
   ],
   callbacks: {
     async jwt({ token, user, account }) {
@@ -80,28 +68,15 @@ export const authOptions: NextAuthOptions = {
       session.customer = token.customer as any;
       return session;
     },
-    async signIn({ user, account, profile }) {
-      // Handle Google sign-in
-      if (account?.provider === "google") {
-        try {
-          // You might want to register the Google user in your system here
-          // For now, we'll allow the sign-in
-          return true;
-        } catch (error) {
-          console.error("Google sign-in error:", error);
-          return false;
-        }
-      }
-      return true;
-    },
+
   },
   pages: {
-    signIn: "/",
+    signIn: "/?signin=false",
     error: "/auth/error",
   },
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
-  debug: process.env.NODE_ENV === "development",
+  // debug: process.env.NODE_ENV === "development",
 };

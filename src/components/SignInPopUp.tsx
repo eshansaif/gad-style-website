@@ -7,6 +7,7 @@ import { X, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { useSearchParams } from "next/navigation";
 
 export default function SignInPopUp() {
   const [activeTab, setActiveTab] = useState<"signin" | "register">("signin");
@@ -21,6 +22,9 @@ export default function SignInPopUp() {
     email: "",
     password: "",
   });
+  const searchParams = useSearchParams();
+  const isLoggedIn = searchParams.get('callbackUrl');
+  console.log(isLoggedIn);
 
   const { data: session, status } = useSession();
 
@@ -32,6 +36,12 @@ export default function SignInPopUp() {
       window.removeEventListener("openSignInModal", handleOpenSignIn);
     };
   }, []);
+
+  useEffect(() => {
+    if(isLoggedIn){
+      setIsOpen(true)
+    }
+  },[isLoggedIn])
 
   // Close modal when user is authenticated
   useEffect(() => {
@@ -64,7 +74,7 @@ export default function SignInPopUp() {
       const result = await signIn("credentials", {
         email: formData.email,
         password: formData.password,
-        redirect: false,
+        callbackUrl : isLoggedIn || "/dashboard"
       });
 
       if (result?.ok) {
@@ -78,6 +88,7 @@ export default function SignInPopUp() {
           email: "",
           password: "",
         });
+      
       } else {
         toast.error(
           result?.error || "Invalid email or password. Please try again."
