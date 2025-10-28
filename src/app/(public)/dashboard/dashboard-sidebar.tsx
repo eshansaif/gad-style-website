@@ -50,13 +50,13 @@ const DashboardSidebar = () => {
       items: [
         {
           title: "Orders",
-          href: "/dashboard/orders",
-          isActive: pathname === "/dashboard/orders",
+          href: "/dashboard/my-orders",
+          isActive: pathname === "/dashboard/my-orders",
         },
         {
           title: "Order Tracking",
-          href: "/dashboard/tracking",
-          isActive: pathname === "/dashboard/tracking",
+          href: "/dashboard/order-tracking",
+          isActive: pathname === "/dashboard/order-tracking",
         },
         {
           title: "Purchase History",

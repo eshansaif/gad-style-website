@@ -542,7 +542,7 @@ export function Header({ topbarData, menuData }: Props) {
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full z-[9999] ${
+        className={`w-full z-[99999] ${
           isScrolled
             ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md"
             : "relative bottom-1.5"
@@ -557,14 +557,14 @@ export function Header({ topbarData, menuData }: Props) {
           className={`relative z-10 md:py-1  md:rounded-none ${
             !isScrolled ? " rounded-t-3xl" : "rounded-none"
           }`}
-          style={
-            {
-              "--bg-large": menuItems?.headers[0].bg_color,
-              "--bg-small": "var(--color-gray-100)",
-            } as React.CSSProperties
-          }
+          // style={
+          //   {
+          //     "--bg-large": menuItems?.headers[0].bg_color,
+          //     "--bg-small": "var(--color-gray-100)",
+          //   } as React.CSSProperties
+          // }
         >
-          <style jsx>{`
+          {/* <style jsx>{`
             div {
               background-color: var(--bg-small);
             }
@@ -573,7 +573,7 @@ export function Header({ topbarData, menuData }: Props) {
                 background-color: var(--bg-large);
               }
             }
-          `}</style>
+          `}</style> */}
           <div className="flex gap-2 justify-between items-center w-11/12 mx-auto md:px-2">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
@@ -631,7 +631,7 @@ export function Header({ topbarData, menuData }: Props) {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-                  <div className="fixed h-screen inset-0 top-32 z-10 bg-black/60 transition ease-in-out duration-300"></div>
+                  <div className="fixed h-screen inset-0 top-20 z-10 bg-black/60 transition ease-in-out duration-300"></div>
                 )}
 
                 <div className="relative z-20">
@@ -666,7 +666,7 @@ export function Header({ topbarData, menuData }: Props) {
                   <div>
                     <div
                       ref={searchResultsRef}
-                      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
+                      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 dark:bg-white bg-white z-[99999] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
                     >
                       <div className="flex justify-between items-center mb-2">
                         <h2 className="text-base font-semibold text-black">
@@ -1476,8 +1476,8 @@ export function Header({ topbarData, menuData }: Props) {
       <div
         className={`col-span-full hidden md:block transition relative bottom-2 ${
           !showUserDropdown && !focused && !keyword
-            ? " isolate z-[9999]"
-            : "z-[9999]bottom-2 relative"
+            ? "isolate z-[9]"
+            : "z-[99] bottom-2 relative"
         } `}
       >
         <BottomNavbar menuItems={menuItems} />
