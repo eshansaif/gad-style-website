@@ -28,7 +28,7 @@ interface ProductInfoProps {
   quantity: number;
   selectedColor: number;
   selectedSize: string;
-  selectedStorage : number;
+  selectedStorage: number;
   inCart: boolean;
   inWishlist: boolean;
   cartItemQuantity?: number;
@@ -39,7 +39,8 @@ interface ProductInfoProps {
   onSizeChange: (sizeId: string) => void;
   onAddToCart: () => void;
   onBuyNow: () => void;
-  onImageChange : (key : string,id : number) => void;
+  onImageChange: (key: string, id: number) => void;
+  activeDiscountQuantity: () => number;
 }
 
 export const ProductInfo = memo(function ProductInfo({
@@ -59,6 +60,7 @@ export const ProductInfo = memo(function ProductInfo({
   onSizeChange,
   onAddToCart,
   onBuyNow,
+  activeDiscountQuantity,
 }: ProductInfoProps) {
   const getStockStatus = () => {
     if (product.status === "Stock Out")
@@ -79,14 +81,8 @@ export const ProductInfo = memo(function ProductInfo({
 
   const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions();
 
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
   const shippingThreshold = 4900; // $49.00 in cents
   const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900;
-  const total = subtotal + shippingCost / 100;
-  const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
 
   const openDrawer = (mode) => {
     if (window.innerWidth < 768) {
@@ -95,10 +91,6 @@ export const ProductInfo = memo(function ProductInfo({
       setDrawerOpen(true);
     }
   };
-
-
-
-
 
   return (
     <div className="space-y-4">
@@ -150,14 +142,32 @@ export const ProductInfo = memo(function ProductInfo({
       <div className="flex items-center gap-4 md:mb-5">
         <div className="flex md:items-center gap-3 items-start">
           <span className="md:text-3xl text-2xl font-bold">
-            {product?.discount
-              ? product.discount_type === "Fixed"
-                ? formatPrice(product?.retails_price - product?.discount)
-                : formatPrice(
-                    product?.retails_price -
-                      (product?.retails_price * product?.discount) / 100
+            {product?.quantity_discounts?.length ? (
+              <>
+                BDT ৳{Math.min(
+                  ...product?.quantity_discounts.map(
+                    (item) => item.per_unit_price
                   )
-              : formatPrice(product?.retails_price)}
+                )}{"-"}
+                {Math.max(
+                  ...product?.quantity_discounts.map(
+                    (item) => item.per_unit_price
+                  )
+                )}
+                <span className="text-gray-400 text-sm ml-2">/ item</span>
+              </>
+            ) : product?.discount ? (
+              product.discount_type === "Fixed" ? (
+                formatPrice(product?.retails_price - product?.discount)
+              ) : (
+                formatPrice(
+                  product?.retails_price -
+                    (product?.retails_price * product?.discount) / 100
+                )
+              )
+            ) : (
+              formatPrice(product?.retails_price)
+            )}
           </span>
           <div className="flex md:flex-row md:gap-2 flex-col justify-start">
             {product?.discount ? (
@@ -235,23 +245,37 @@ export const ProductInfo = memo(function ProductInfo({
 
       {/* Quantity based unit price */}
 
-      {/* <div className="flex gap-2">
+      <div className="flex gap-2">
         {product?.quantity_discounts?.length
           ? product.quantity_discounts.map((item) => (
-              <div key={item.id}>
-                <p className="line-through font-light">
-                  {product?.retails_price}
-                </p>
-                <p>
+              <div
+                onClick={() =>
+                  product.current_stock > quantity &&
+                  onQuantityChange(item.min_quantity)
+                }
+                key={item.id}
+                className={`${
+                  activeDiscountQuantity() === item.id
+                    ? "border-2 border-foreground"
+                    : "border-2 border-gray-400"
+                }  rounded-lg px-4 py-3 bg-muted/30 inline-block cursor-pointer
+              `}
+              >
+                <p className="text-lg font-semibold text-foreground">
+                  BDT ৳
                   {item.discount_type === "amount"
-                    ? product?.retails_price - item.discount_value
-                    : product?.retails_price -
-                      (product?.retails_price * item.discount_value) / 100}
+                    ? product.retails_price - parseInt(item.discount_value)
+                    : product.retails_price -
+                      (product.retails_price * parseInt(item.discount_value)) /
+                        100}
+                </p>
+                <p className="text-center text-muted-foreground font-semibold">
+                  {item.min_quantity}+
                 </p>
               </div>
             ))
           : ""}
-      </div> */}
+      </div>
 
       {/* Coupon Section */}
 
@@ -430,7 +454,6 @@ export const ProductInfo = memo(function ProductInfo({
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-16 rounded-md">
                             <Image
-                              unoptimized
                               className="rounded-md"
                               width={200}
                               height={200}

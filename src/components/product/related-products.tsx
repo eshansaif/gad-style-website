@@ -47,7 +47,7 @@ export const RelatedProducts = memo(function RelatedProducts({
             product={{
               id: product.id,
               name: product.name,
-              image_path: product.image_path,
+              image_path: product.image_paths?.[0],
               retails_price: product.retails_price,
               discount_type : product.discount_type,
               discount : product.discount

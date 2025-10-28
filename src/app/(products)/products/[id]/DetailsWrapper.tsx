@@ -47,6 +47,16 @@ type variants = {
   attributes: attrvals;
 };
 
+type qtyDiscounts = {
+  id: number;
+  product_id: number;
+  min_quantity: number;
+  discount_type: string;
+  discount_value: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type ProductDetails = {
   id: number;
   name: string;
@@ -76,7 +86,7 @@ export type ProductDetails = {
   // product_variants: [],
   // items: [],
   // bundles: [],
-  // quantity_discounts: [],
+  quantity_discounts?: qtyDiscounts[];
   category: string | null;
   sub_category: string | null;
   child_category: string | null;
@@ -280,33 +290,55 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
     { label: product?.data?.name },
   ];
 
-
-  const handleSyncVariant = (key : string,id : number) => {
-    if(key === "Color"){
+  const handleSyncVariant = (key: string, id: number) => {
+    if (key === "Color") {
       const currIdx = product.data.items_values.findIndex(
-        (item) => item.attributes[key] === id && selectedStorage === item.attributes['Storage']
+        (item) =>
+          item.attributes[key] === id &&
+          selectedStorage === item.attributes["Storage"]
       );
-      const selectedUrl = currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
-      const findFromParentIdx = product.data.images.findIndex(item => item === selectedUrl);
-      if(findFromParentIdx > -1){
+      const selectedUrl =
+        currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
+      const findFromParentIdx = product.data.images.findIndex(
+        (item) => item === selectedUrl
+      );
+      if (findFromParentIdx > -1) {
         setSelectedImage(findFromParentIdx);
         setSelectedColor(id);
-      }else{
+      } else {
         toast.error("this variant is not available");
       }
-    }else if(key === "Storage"){
+    } else if (key === "Storage") {
       const currIdx = product.data.items_values.findIndex(
-        (item) => item.attributes[key] === id && item.attributes['Color'] === selectedColor
+        (item) =>
+          item.attributes[key] === id &&
+          item.attributes["Color"] === selectedColor
       );
       const selected = product.data.items_values[currIdx];
-       const findFromParent =selected ? selected.attributes[key] === id && selected.attributes['Color'] === selectedColor : null;
-       if(findFromParent){
-        setSelectedStorage(id)
-       }else{
-        toast.error('this variant is not available');
-       }
+      const findFromParent = selected
+        ? selected.attributes[key] === id &&
+          selected.attributes["Color"] === selectedColor
+        : null;
+      if (findFromParent) {
+        setSelectedStorage(id);
+      } else {
+        toast.error("this variant is not available");
+      }
     }
-  }
+  };
+
+  const activeDiscountQuantity = () => {
+    if (!product.data.quantity_discounts?.length) return null;
+    if(quantity > product.data.current_stock) return null;
+    const matched = product.data.quantity_discounts.reduce((best, curr) => {
+        if (quantity >= curr.min_quantity) {
+          return curr.id;
+        }
+        return best;
+    }, null);
+
+    return matched;
+  };
 
 
   return (
@@ -321,14 +353,8 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
           onBuyNow={
             selectedBundles.length > 0
               ? handleBuyNowWithBundles
-              : () => handleBuyNow(productData, quantity)
-          }
-          inCart={inCart}
-          onAddToCart={
-            selectedBundles.length > 0
-              ? handleAddToCartWithBundles
               : () =>
-                  handleAddToCart(
+                  handleBuyNow(
                     product?.data?.attributes &&
                       Object.entries(product.data.attributes).length
                       ? {
@@ -339,7 +365,46 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
                               item.attributes.Storage === selectedStorage
                           )?.id,
                         }
-                      : product?.data,
+                      : product?.data.quantity_discounts?.length
+                      ? {
+                          ...product.data,
+                          discounted_id: activeDiscountQuantity(),
+                        }
+                      : product.data,
+                    quantity
+                  )
+          }
+          inCart={inCart}
+          onAddToCart={
+            selectedBundles.length > 0
+              ? handleAddToCartWithBundles
+              : () =>
+                  handleAddToCart(
+                    product?.data?.attributes &&
+                      Object.entries(product.data.attributes).length
+                      ? product.data.quantity_discounts?.length
+                        ? {
+                            ...product?.data,
+                            product_item_id: product.data.items_values.find(
+                              (item) =>
+                                item.attributes.Color === selectedColor &&
+                                item.attributes.Storage === selectedStorage
+                            )?.id,
+                          }
+                        : {
+                            ...product?.data,
+                            product_item_id: product.data.items_values.find(
+                              (item) =>
+                                item.attributes.Color === selectedColor &&
+                                item.attributes.Storage === selectedStorage
+                            )?.id,
+                          }
+                      : product?.data.quantity_discounts?.length
+                      ? {
+                          ...product.data,
+                          discounted_id: activeDiscountQuantity(),
+                        }
+                      : product.data,
                     quantity
                   )
           }
@@ -370,6 +435,7 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
               <CountdownTimer />
 
               <ProductInfo
+                activeDiscountQuantity={activeDiscountQuantity}
                 selectedStorage={selectedStorage}
                 product={product?.data}
                 quantity={quantity}
@@ -396,14 +462,38 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
                                     item.attributes.Storage === selectedStorage
                                 )?.id,
                               }
-                            : product?.data,
+                            : product?.data.quantity_discounts?.length
+                            ? {
+                                ...product.data,
+                                discounted_id: activeDiscountQuantity(),
+                              }
+                            : product.data,
                           quantity
                         )
                 }
                 onBuyNow={
                   selectedBundles.length > 0
                     ? handleBuyNowWithBundles
-                    : () => handleBuyNow(productData, quantity)
+                    : () =>
+                        handleBuyNow(
+                          product?.data?.attributes &&
+                            Object.entries(product.data.attributes).length
+                            ? {
+                                ...product?.data,
+                                product_item_id: product.data.items_values.find(
+                                  (item) =>
+                                    item.attributes.Color === selectedColor &&
+                                    item.attributes.Storage === selectedStorage
+                                )?.id,
+                              }
+                            : product?.data.quantity_discounts?.length
+                            ? {
+                                ...product.data,
+                                discounted_id: activeDiscountQuantity(),
+                              }
+                            : product.data,
+                          quantity
+                        )
                 }
                 onWishlistToggle={() => handleToggleWishlist(productData)}
                 onImageChange={handleSyncVariant}

@@ -47,7 +47,6 @@ export default function CheckoutPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cart.items);
-  const cartTotal = useAppSelector((state) => state.cart.total);
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
   const [mounted, setMounted] = useState(false);
   const [currentStep, setCurrentStep] = useState("information");
@@ -159,6 +158,31 @@ export default function CheckoutPage() {
     return appliedCoupon.discount;
   };
 
+  const getDiscountedPrice = (item) => {
+    const currProductDiscount = cartItems.map((p) =>
+      p.quantity_discounts.find((d) => d.id === item.discounted_id)
+    );
+    if (currProductDiscount?.[0].discount_type !== "amount") {
+      return (
+        item.retails_price -
+        (item.retails_price *
+          parseInt(currProductDiscount?.[0]?.discount_value)) /
+          100
+      );
+    }
+    return (
+      item.retails_price - parseInt(currProductDiscount?.[0]?.discount_value)
+    );
+  };
+
+  const cartTotal = cartItems.reduce((prev, curr) => {
+    if (curr.discounted_id) {
+      return prev + getDiscountedPrice(curr) * curr.quantity;
+    } else {
+      return prev + curr.retails_price * curr.quantity;
+    }
+  }, 0);
+
   const discount = calculateDiscount();
   const finalTotal = cartTotal + shippingCost - discount;
 
@@ -241,7 +265,7 @@ export default function CheckoutPage() {
           return {
             product_id: item.id,
             qty: item.quantity,
-            price: item.discount
+            price:item.discounted_id ? getDiscountedPrice(item) : item.discount
               ? item.discount_type === "amount"
                 ? item.retails_price - item.discount
                 : item.retails_price -
@@ -279,7 +303,7 @@ export default function CheckoutPage() {
       wholeseller_id: null,
       status: 3,
     };
-
+  
     try {
       const res = await axios.post(
         `${process.env.NEXT_PUBLIC_API}/public/ecommerce-sales-with-check`,
@@ -435,6 +459,8 @@ export default function CheckoutPage() {
   // if (cartItems.length === 0) {
   //   return null; // Will redirect to cart
   // }
+
+  console.log(cartItems);
 
   return (
     <div className="md:w-10/12 w-11/12 mx-auto py-8 poppins">
@@ -1137,6 +1163,9 @@ export default function CheckoutPage() {
                         </span>
                         <span className="font-bold text-base">
                           {formatPrice(
+                            cart.discounted_id ?
+                            getDiscountedPrice(cart)
+                            :
                             cart.discount
                               ? cart.discount_type === "amount"
                                 ? cart.retails_price - cart.discount

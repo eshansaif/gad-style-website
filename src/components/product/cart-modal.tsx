@@ -14,9 +14,22 @@ export const CartModal = ({ isOpen, onClose }) => {
   const { handleIncrementQuantity, handleDecrementQuantity } = useCartActions();
 
   if (!isOpen) return null;
+  const getDiscountedPrice = (item ) => {
+    const currProductDiscount = cartItems.map(p => p.quantity_discounts.find(d => d.id === item.discounted_id));
+    if(currProductDiscount?.[0].discount_type !== "amount"){
+      return item.retails_price - (item.retails_price * parseInt(currProductDiscount?.[0]?.discount_value)) / 100;
+    }
+    return item.retails_price - parseInt(currProductDiscount?.[0]?.discount_value);
+  }
 
   const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.retails_price * item.quantity,
+    (sum, item) => {
+      if(item.discounted_id){
+        return sum + getDiscountedPrice(item) * item.quantity;
+      }else{
+       return sum + item.retails_price * item.quantity;
+      }
+    },
     0
   );
   const shippingThreshold = 4900; // $49.00 in cents
@@ -24,7 +37,6 @@ export const CartModal = ({ isOpen, onClose }) => {
   const total = subtotal + shippingCost;
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
 
-  // console.log(cartItems, subtotal);
   return (
     <AnimatePresence>
       {isOpen && (
@@ -139,6 +151,9 @@ export const CartModal = ({ isOpen, onClose }) => {
                             <span>
                               ×{" "}
                               {formatPrice(
+                                item.discounted_id ? 
+                                getDiscountedPrice(item)
+                                :
                                 item.discount
                                   ? item.discount_type === "amount"
                                     ? item.retails_price - item.discount
@@ -149,7 +164,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             </span>
                           </div>
                           <p className="mt-2 font-bold text-xl">
-                            {formatPrice(item.retails_price * item.quantity)}
+                            {formatPrice(item.discounted_id ? getDiscountedPrice(item) * item.quantity : item.retails_price * item.quantity)}
                           </p>
                         </div>
                       </div>
