@@ -1,11 +1,14 @@
+
 import { withAuth } from "next-auth/middleware";
+import { NextResponse } from "next/server";
 
 export default withAuth(
   // The Middleware function itself is mostly for advanced logic
   // like checking user roles or redirecting within authenticated routes.
-  function middleware(req) {
-    // console.log("Token:", req.nextauth.token);
-    // console.log(req);
+  async function middleware(req) {
+    // if(req.nextauth.token.accessToken){
+    //  return NextResponse.redirect(req.nextUrl.pathname);
+    // }
   },
   {
     // The key NextAuth configuration for the Middleware
@@ -15,7 +18,7 @@ export default withAuth(
     },
     // Optional: Specify the sign-in page to redirect unauthenticated users
     pages: {
-        signIn: '/?signin=false',
+        signIn: '/',
     }
   }
 );

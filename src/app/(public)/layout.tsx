@@ -20,22 +20,17 @@ export const metadata: Metadata = {
   },
 };
 
-
-
 export default async function Layout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-
-
-
   let topbarData = null;
   let menuData = null;
   let footerData;
 
   try {
-    topbarData =  getTopbarData();
+    topbarData = getTopbarData();
     menuData = getMenuData();
     footerData = getFooterData();
   } catch (error) {
@@ -51,7 +46,9 @@ export default async function Layout({
           </Suspense>
           <WelcomePopupProvider>{children}</WelcomePopupProvider>
           <ScrollToTop />
-          <SignInPopUp />
+          <Suspense>
+            <SignInPopUp />
+          </Suspense>
           <Footer footerPromise={footerData} />
         </ClientProviders>
       </Providers>
