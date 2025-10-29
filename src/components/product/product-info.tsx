@@ -10,7 +10,6 @@ import {
   AlertCircle,
   ShoppingCart,
   Heart,
-  Key,
 } from "lucide-react";
 import { QuantitySelector } from "@/components/QuantitySelector";
 import { formatPrice } from "@/lib/utils";
@@ -263,11 +262,12 @@ export const ProductInfo = memo(function ProductInfo({
               >
                 <p className="text-lg font-semibold text-foreground">
                   BDT ৳
-                  {item.discount_type === "amount"
+                  {/* {item.discount_type === "amount"
                     ? product.retails_price - parseInt(item.discount_value)
                     : product.retails_price -
                       (product.retails_price * parseInt(item.discount_value)) /
-                        100}
+                        100} */}
+                        {item.per_unit_price}
                 </p>
                 <p className="text-center text-muted-foreground font-semibold">
                   {item.min_quantity}+

@@ -117,7 +117,6 @@ export default function CartPage() {
   const cartItems = useAppSelector((state) => state.cart.items);
   const cartTotal = useAppSelector((state) => state.cart.total);
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
-
   const [showAll, setShowAll] = useState(false);
   const [maxVisible, setMaxVisible] = useState(3);
 
@@ -222,6 +221,11 @@ export default function CartPage() {
         </div>
       </div>
     );
+  }
+
+  const getDiscountedPrice = (item ) => {
+    const [currProductDiscount] = cartItems.map(p => p.quantity_discounts.findIndex(d => d.id === item.discounted_id));
+    return item.quantity_discounts[currProductDiscount].per_unit_price;
   }
 
   console.log(cartItems);
@@ -357,7 +361,9 @@ export default function CartPage() {
                           <div className="col-span-2 text-center">
                             <span className="font-semibold text-sm">
                               {formatPrice(
-                                item.discount
+                                item.discounted_id ? 
+                                getDiscountedPrice(item)
+                                :item.discount
                                   ? item.discount_type === "amount"
                                     ? item.retails_price - item.discount
                                     : item.retails_price -
@@ -401,7 +407,9 @@ export default function CartPage() {
                           <div className="col-span-2 text-center">
                             <span className="font-bold text-gray-800">
                               {formatPrice(
-                                (item.discount
+                                (item.discounted_id ? 
+                                  getDiscountedPrice(item)
+                                  :item.discount
                                   ? item.discount_type === "amount"
                                     ? item.retails_price - item.discount
                                     : item.retails_price -

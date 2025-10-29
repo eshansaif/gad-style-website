@@ -13,7 +13,13 @@ const calculateTotals = (
   items: CartItem[]
 ): { total: number; itemCount: number } => {
   const total = items.reduce(
-    (sum, item) => sum +( item.discount ? item.discount_type === "amount" ? (item.retails_price - item.discount) * item.quantity : (item.retails_price - (item.retails_price * item.discount) / 100)* item.quantity : item.retails_price * item.quantity) ,
+    (sum, item) => {
+      if(item?.discounted_id){
+        const currDisIdx = item.quantity_discounts.findIndex(d => d.id === item.discounted_id);
+        return sum +  (item.quantity_discounts[currDisIdx].per_unit_price * item.quantity);
+      }
+     return sum +( item.discount ? item.discount_type === "amount" ? (item.retails_price - item.discount) * item.quantity : (item.retails_price - (item.retails_price * item.discount) / 100)* item.quantity : item.retails_price * item.quantity)
+    } ,
     0
   );
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -37,7 +43,6 @@ const cartSlice = createSlice({
       action: PayloadAction<Omit<CartItem, "quantity"> & { quantity?: number }>
     ) => {
       const { quantity = 1, ...item } = action.payload;
-      console.log(item)
       const existingItem = state.items.find(
         (cartItem) => cartItem.id === item.id
       );

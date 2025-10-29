@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, use } from "react";
+import { useState, useEffect, useCallback, use, useMemo } from "react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { useCartActions } from "@/hooks/useCartActions";
 import {
@@ -47,7 +47,7 @@ type variants = {
   attributes: attrvals;
 };
 
-type qtyDiscounts = {
+export type qtyDiscounts = {
   id: number;
   product_id: number;
   min_quantity: number;
@@ -55,6 +55,7 @@ type qtyDiscounts = {
   discount_value: string;
   created_at: string;
   updated_at: string;
+  per_unit_price: number;
 };
 
 export type ProductDetails = {
@@ -125,8 +126,6 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
     productData.variants.sizes.find((s) => s.available)?.id || "m"
   );
 
-  // console.log(quantity);
-
   const {
     handleAddToCart,
     handleBuyNow,
@@ -141,28 +140,81 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
   const cartItem = getCartItem(productData.id.toString());
 
   // Calculate bundle total
-  const bundleTotal = selectedBundles.reduce((total, bundleId) => {
-    const bundle = productData.bundles?.find((b) => b.id === bundleId);
-    const qty = bundleQuantities[bundleId] || 1;
-    return total + (bundle ? bundle.price * qty : 0);
-  }, 0);
-
-  const totalPrice = !product?.data?.discount_type
-    ? product?.data?.retails_price * quantity + bundleTotal
-    : product?.data?.discount_type === "fixed"
-    ? (product?.data?.retails_price - product?.data?.discount) * quantity +
-      bundleTotal
-    : (product?.data?.retails_price -
-        (product?.data?.retails_price * product?.data?.discount) / 100) *
-        quantity +
-      bundleTotal;
-  const originalTotalPrice =
-    product?.data.retails_price * quantity +
-    selectedBundles.reduce((total, bundleId) => {
-      const bundle = productData.bundles?.find((b) => b.id === bundleId);
+  const bundleTotal = useMemo(() => {
+    return selectedBundles.reduce((total, bundleId) => {
+      const bundle = product?.data?.bundles?.[0]?.items?.find(
+        (b) => b.id === bundleId
+      );
       const qty = bundleQuantities[bundleId] || 1;
-      return total + (bundle ? bundle.original_price * qty : 0);
+      console.log(qty);
+      return (
+        total +
+        (bundle
+          ? bundle.product_item
+            ? bundle.discount_type === "percentage"
+              ? (parseInt(bundle.product_item.sell_price) -
+                  (parseInt(bundle.product_item.sell_price) *
+                    parseInt(bundle.discount_value)) /
+                    100) *
+                qty
+              : (parseInt(bundle.product_item.sell_price) -
+                  parseInt(bundle.discount_value)) *
+                qty
+            : bundle.discount_type === "percentage"
+            ? (bundle.product.retails_price -
+                (bundle.product.retails_price *
+                  parseInt(bundle.discount_value)) /
+                  100) *
+              qty
+            : (bundle.product.retails_price - parseInt(bundle.discount_value)) *
+              qty
+          : 0)
+      );
     }, 0);
+  }, [selectedBundles, bundleQuantities]);
+
+  const totalPrice = useMemo(() => {
+    if (product?.data.quantity_discounts?.length) {
+      const bestPrice =
+        product.data.quantity_discounts.reduce((best, curr) => {
+          if (quantity >= curr.min_quantity) {
+            return curr.per_unit_price;
+          }
+          return best;
+        }, 0) || product.data.retails_price;
+
+      return bestPrice * quantity + bundleTotal;
+    }
+
+    if (!product?.data?.discount_type) {
+      return product?.data?.retails_price * quantity + bundleTotal;
+    }
+
+    if (product?.data?.discount_type === "amount") {
+      return (
+        (product.data.retails_price - product.data.discount) * quantity +
+        bundleTotal
+      );
+    }
+
+    return (
+      (product.data.retails_price -
+        (product.data.retails_price * product.data.discount) / 100) *
+        quantity +
+      bundleTotal
+    );
+  }, [product, quantity, bundleTotal]);
+
+  const originalTotalPrice = useMemo(() => {
+    return (
+      product?.data.retails_price * quantity +
+      selectedBundles.reduce((total, bundleId) => {
+        const bundle = productData.bundles?.find((b) => b.id === bundleId);
+        const qty = bundleQuantities[bundleId] || 1;
+        return total + (bundle ? bundle.original_price * qty : 0);
+      }, 0)
+    );
+  }, [quantity, selectedBundles]);
 
   const totalSavings = originalTotalPrice - totalPrice;
 
@@ -204,17 +256,12 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
   );
 
   const handleAddToCartWithBundles = useCallback(() => {
-    handleAddToCart(productData, quantity);
+    handleAddToCart(product.data, quantity);
     selectedBundles.forEach((bundleId) => {
-      const bundle = productData.bundles?.find((b) => b.id === bundleId);
+      const bundle = product.data?.bundles?.[0]?.items.find((b) => b.id === bundleId);
       if (bundle) {
         handleAddToCart(
-          {
-            ...bundle,
-            id: bundle.id,
-            retails_price: bundle.price,
-            image_path: bundle.image,
-          },
+         bundle,
           bundleQuantities[bundleId] || 1
         );
       }
@@ -290,56 +337,60 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
     { label: product?.data?.name },
   ];
 
-  const handleSyncVariant = (key: string, id: number) => {
-    if (key === "Color") {
-      const currIdx = product.data.items_values.findIndex(
-        (item) =>
-          item.attributes[key] === id &&
-          selectedStorage === item.attributes["Storage"]
-      );
-      const selectedUrl =
-        currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
-      const findFromParentIdx = product.data.images.findIndex(
-        (item) => item === selectedUrl
-      );
-      if (findFromParentIdx > -1) {
-        setSelectedImage(findFromParentIdx);
-        setSelectedColor(id);
-      } else {
-        toast.error("this variant is not available");
-      }
-    } else if (key === "Storage") {
-      const currIdx = product.data.items_values.findIndex(
-        (item) =>
-          item.attributes[key] === id &&
-          item.attributes["Color"] === selectedColor
-      );
-      const selected = product.data.items_values[currIdx];
-      const findFromParent = selected
-        ? selected.attributes[key] === id &&
-          selected.attributes["Color"] === selectedColor
-        : null;
-      if (findFromParent) {
-        setSelectedStorage(id);
-      } else {
-        toast.error("this variant is not available");
-      }
-    }
-  };
-
-  const activeDiscountQuantity = () => {
-    if (!product.data.quantity_discounts?.length) return null;
-    if(quantity > product.data.current_stock) return null;
-    const matched = product.data.quantity_discounts.reduce((best, curr) => {
-        if (quantity >= curr.min_quantity) {
-          return curr.id;
+  const handleSyncVariant = useCallback(
+    (key: string, id: number) => {
+      if (key === "Color") {
+        const currIdx = product.data.items_values.findIndex(
+          (item) =>
+            item.attributes[key] === id &&
+            selectedStorage === item.attributes["Storage"]
+        );
+        const selectedUrl =
+          currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
+        const findFromParentIdx = product.data.images.findIndex(
+          (item) => item === selectedUrl
+        );
+        if (findFromParentIdx > -1) {
+          setSelectedImage(findFromParentIdx);
+          setSelectedColor(id);
+        } else {
+          toast.error("this variant is not available");
         }
-        return best;
+      } else if (key === "Storage") {
+        const currIdx = product.data.items_values.findIndex(
+          (item) =>
+            item.attributes[key] === id &&
+            item.attributes["Color"] === selectedColor
+        );
+        const selected = product.data.items_values[currIdx];
+        const findFromParent = selected
+          ? selected.attributes[key] === id &&
+            selected.attributes["Color"] === selectedColor
+          : null;
+        if (findFromParent) {
+          setSelectedStorage(id);
+        } else {
+          toast.error("this variant is not available");
+        }
+      }
+    },
+    [selectedColor, selectedStorage]
+  );
+
+  const activeDiscountQuantity = useCallback(() => {
+    if (!product.data.quantity_discounts?.length) return null;
+    if (quantity > product.data.current_stock) return null;
+    const matched = product.data.quantity_discounts.reduce((best, curr) => {
+      if (quantity >= curr.min_quantity) {
+        return curr.id;
+      }
+      return best;
     }, null);
 
     return matched;
-  };
+  }, [quantity]);
 
+  console.log(cartItem);
 
   return (
     <>
@@ -506,13 +557,14 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
 
           <BundleProducts
             product={product?.data}
-            bundles={product?.data.bundles}
             selectedBundles={selectedBundles}
             bundleQuantities={bundleQuantities}
             totalPrice={totalPrice}
             totalSavings={totalSavings}
             onBundleToggle={handleBundleToggle}
             onBundleQuantityChange={handleBundleQuantityChange}
+            activeDiscountQuantity={activeDiscountQuantity}
+            quantity={quantity}
           />
 
           <ProductTabs product={product?.data} reviewsData={reviewsData} />
