@@ -34,6 +34,7 @@ import TopHeader from "./TopHeader";
 import MobileSidebar from "./MobileSidebar";
 import { signOut, useSession } from "next-auth/react";
 import { Button } from "./ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 
 const hotSearches = [
   "sunglasses",
@@ -131,8 +132,8 @@ export function Header({ topbarData, menuData }: Props) {
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchResultsRef = useRef<HTMLDivElement | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
   const [open, setOpen] = useState(false);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
 
   const [history, setHistory] = useState<string[]>([]);
 
@@ -451,7 +452,7 @@ export function Header({ topbarData, menuData }: Props) {
         {/* Top Header Links - Smaller height */}
         <div
           style={{ backgroundColor: menuItems?.headers[0].bg_color }}
-          className={` backdrop-blur-sm border-b border-slate-700/50`}
+          className={`backdrop-blur-sm border-b border-slate-700/50`}
         >
           <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
@@ -542,7 +543,7 @@ export function Header({ topbarData, menuData }: Props) {
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full z-[9999] ${
+        className={`w-full z-[99999] ${
           isScrolled
             ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md"
             : "relative bottom-1.5"
@@ -557,14 +558,14 @@ export function Header({ topbarData, menuData }: Props) {
           className={`relative z-10 md:py-1  md:rounded-none ${
             !isScrolled ? " rounded-t-3xl" : "rounded-none"
           }`}
-          style={
-            {
-              "--bg-large": menuItems?.headers[0].bg_color,
-              "--bg-small": "var(--color-gray-100)",
-            } as React.CSSProperties
-          }
+          // style={
+          //   {
+          //     "--bg-large": menuItems?.headers[0].bg_color,
+          //     "--bg-small": "var(--color-gray-100)",
+          //   } as React.CSSProperties
+          // }
         >
-          <style jsx>{`
+          {/* <style jsx>{`
             div {
               background-color: var(--bg-small);
             }
@@ -573,7 +574,7 @@ export function Header({ topbarData, menuData }: Props) {
                 background-color: var(--bg-large);
               }
             }
-          `}</style>
+          `}</style> */}
           <div className="flex gap-2 justify-between items-center w-11/12 mx-auto md:px-2">
             {/* Mobile Menu Button - Smaller */}
             <div className="lg:hidden block" onClick={toggleSidebar}>
@@ -631,7 +632,7 @@ export function Header({ topbarData, menuData }: Props) {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-                  <div className="fixed h-screen inset-0 top-32 z-10 bg-black/60 transition ease-in-out duration-300"></div>
+                  <div className={`fixed h-screen inset-0 ${!isScrolled ? 'top-32' : 'top-20'} z-10 bg-black/60 transition ease-in-out duration-300`}></div>
                 )}
 
                 <div className="relative z-20">
@@ -666,7 +667,7 @@ export function Header({ topbarData, menuData }: Props) {
                   <div>
                     <div
                       ref={searchResultsRef}
-                      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 bg-white z-[200] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
+                      className="absolute top-full mt-2 backdrop-blur-xl rounded-xl shadow-2xl border border-slate-700/80 dark:bg-white bg-white z-[99999] max-h-[80vh] overflow-hidden w-full lg:w-[100%] lg:left-0 animate-in slide-in-from-top-4 duration-300 p-4"
                     >
                       <div className="flex justify-between items-center mb-2">
                         <h2 className="text-base font-semibold text-black">
@@ -1168,14 +1169,38 @@ export function Header({ topbarData, menuData }: Props) {
                 </div>
 
                 {/* History */}
-                <Link href="/history" className="group">
-                  <div className="p-2.5 rounded-xl transition-all duration-300">
-                    <Clock
-                      size={30}
-                      className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
-                    />
-                  </div>
-                </Link>
+                  <div
+      className="relative"
+      onMouseEnter={() => setShowHistoryModal(true)}
+      onMouseLeave={() => setShowHistoryModal(false)}
+    >
+      {/* The Link */}
+      <Link href="/history" className="group">
+        <div className="p-2.5 rounded-xl transition-all duration-300">
+          <Clock
+            size={30}
+            className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
+          />
+        </div>
+      </Link>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {showHistoryModal && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-64 bg-white text-slate-900 rounded-md p-4 shadow-sm"
+          >
+            <p className="text-sm font-medium text-center">
+              View your browsing or purchase history here.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
 
                 {/* Wishlist */}
                 <Link href="/wishlist" className="group">
@@ -1476,8 +1501,8 @@ export function Header({ topbarData, menuData }: Props) {
       <div
         className={`col-span-full hidden md:block transition relative bottom-2 ${
           !showUserDropdown && !focused && !keyword
-            ? " isolate z-[9999]"
-            : "z-[9999]bottom-2 relative"
+            ? "isolate z-[9]"
+            : "z-[99] bottom-2 relative"
         } `}
       >
         <BottomNavbar menuItems={menuItems} />
