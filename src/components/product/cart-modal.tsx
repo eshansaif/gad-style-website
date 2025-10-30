@@ -60,7 +60,7 @@ export const CartModal = ({ isOpen, onClose }) => {
     }
   }, 0);
   const shippingThreshold = 4900; // $49.00 in cents
-  const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900; // $19.00
+  const shippingCost = cartTotal >= shippingThreshold ? 0 : 70; // $19.00
   const total = subtotal + shippingCost;
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
 

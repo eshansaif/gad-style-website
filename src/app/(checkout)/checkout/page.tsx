@@ -724,63 +724,120 @@ export default function CheckoutPage() {
                   <div className="flex-1 overflow-y-auto p-4 space-y-6 max-h-[calc(90vh-80px)]">
                     {/* Cart Items */}
                     <div className="space-y-4">
-                      {cartItems.map((cart, idx) => (
-                        <motion.div
-                          key={idx}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.1 }}
-                          className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
-                        >
-                          <div className="relative">
-                            {(cart?.product_item_id &&
-                              cart.items_values.find(
-                                (v) => v.id === cart.product_item_id
-                              )?.images?.[0]) ||
-                            cart?.images?.[0] ? (
-                              <Image
-                                src={
-                                  cart?.product_item_id
-                                    ? cart.items_values.find(
-                                        (v) => v.id === cart.product_item_id
-                                      )?.images?.[0]
-                                    : cart?.images?.[0] || "/placeholder.svg"
-                                }
-                                alt={cart?.name || "Product image"}
-                                height={60}
-                                width={60}
-                                className="object-contain rounded-xl"
-                              />
-                            ) : null}
+  {cartItems.length > 0 ? (
+    cartItems.map((cart, idx) => {
+      // ✅ Helper: get image
+      const getImage = () => {
+        if (
+          cart?.product_item_id &&
+          !cart?.bundle_id &&
+          cart.items_values?.find((v) => v.id === cart.product_item_id)?.images?.[0]
+        ) {
+          return cart.items_values.find((v) => v.id === cart.product_item_id)?.images?.[0];
+        } else if (cart?.product_item) {
+          return (
+            cart?.product_item?.images?.[0] ||
+            cart?.product_item?.product?.image_paths?.[0] ||
+            null
+          );
+        } else {
+          return cart?.product?.image_paths?.[0] || cart?.images?.[0] || null;
+        }
+      };
 
-                            <div className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-semibold w-5 h-5 flex items-center justify-center rounded-full">
-                              {cart.quantity}
-                            </div>
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-medium text-sm text-gray-900 line-clamp-2">
-                              {cart.name}
-                            </h3>
-                            <div className="flex items-center gap-2 mt-2">
-                              <button className="p-1 hover:bg-gray-200 rounded">
-                                <Minus size={14} />
-                              </button>
-                              <span className="text-sm font-medium">
-                                {cart.quantity}
-                              </span>
-                              <button className="p-1 hover:bg-gray-200 rounded">
-                                <Plus size={14} />
-                              </button>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <span className="font-semibold text-gray-900">
-                              {formatPrice(cart.price * cart.quantity)}
-                            </span>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+      // ✅ Helper: get name
+      const getName = () => {
+        return (
+          cart?.name ||
+          cart?.product_item?.product?.name ||
+          cart?.product?.name ||
+          'n/a'
+        );
+      };
+
+      // ✅ Helper: get variations (color, storage, etc.)
+      const getVariant = () => {
+        if (cart?.product_item?.attributes?.length) {
+          return cart.product_item.attributes
+            .map((attr) => `${attr.attribute_name}: ${attr.attribute_value_name}`)
+            .join(", ");
+        } else if (cart?.color || cart?.storage) {
+          return `${cart.color ? `Color: ${cart.color}` : ""} ${
+            cart.storage ? `Storage: ${cart.storage}` : ""
+          }`.trim();
+        } else {
+          return null;
+        }
+      };
+
+      const imageSrc = getImage();
+      const name = getName();
+      const variant = getVariant();
+
+      return (
+        <motion.div
+          key={idx}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: idx * 0.1 }}
+          className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
+        >
+          <div className="relative">
+            {imageSrc ? (
+              <Image
+                src={imageSrc}
+                alt={name || "Product image"}
+                height={60}
+                width={60}
+                className="object-contain rounded-xl"
+              />
+            ) : (
+              <div className="w-[60px] h-[60px] bg-gray-200 flex items-center justify-center rounded-xl text-xs text-gray-500">
+                No Image
+              </div>
+            )}
+
+            <div className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-semibold w-5 h-5 flex items-center justify-center rounded-full">
+              {cart.quantity || 0}
+            </div>
+          </div>
+
+          <div className="flex-1">
+            <h3 className="font-medium text-sm text-gray-900 line-clamp-2">
+              {name || "No product name available"}
+            </h3>
+
+            <p className="text-xs text-gray-500 mt-1">
+              {variant || "No color/storage info"}
+            </p>
+
+            <div className="flex items-center gap-2 mt-2">
+              <button className="p-1 hover:bg-gray-200 rounded">
+                <Minus size={14} />
+              </button>
+              <span className="text-sm font-medium">{cart.quantity}</span>
+              <button className="p-1 hover:bg-gray-200 rounded">
+                <Plus size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="text-right">
+            <span className="font-semibold text-gray-900">
+              {cart.price
+                ? formatPrice(cart.price * cart.quantity)
+                : "No price"}
+            </span>
+          </div>
+        </motion.div>
+      );
+    })
+  ) : (
+    <div className="text-center text-sm text-gray-500 py-6">
+      🛒 No items in cart
+    </div>
+  )}
+</div>
 
                     {/* Coupon Section */}
                     <motion.div
@@ -1126,97 +1183,136 @@ export default function CheckoutPage() {
                 <Box size={15}></Box>
                 <h4 className="font-semibold">Products</h4>
               </div>
-              <div className="flex flex-col items-center justify-between">
-                {cartItems.map((cart, idx) => (
-                  <div key={idx} className=" flex w-full">
-                    <div className="flex items-center justify-between gap-3 mt-2 flex-1">
-                      <div className="relative inline-block">
-                        {/* Your image */}
-                        {(cart?.product_item_id &&
-                          cart.items_values.find(
-                            (v) => v.id === cart.product_item_id
-                          )?.images?.[0]) ||
-                        cart?.images?.[0] ? (
-                          <Image
-                            src={
-                              cart?.product_item_id
-                                ? cart.items_values.find(
-                                    (v) => v.id === cart.product_item_id
-                                  )?.images?.[0]
-                                : cart?.images?.[0] || "/placeholder.svg"
-                            }
-                            alt={cart?.name || "Product image"}
-                            height={60}
-                            width={60}
-                            className="object-contain rounded-xl"
-                          />
-                        ) : null}
+             <div className="flex flex-col items-center justify-between">
+  {cartItems.length > 0 ? (
+    cartItems.map((cart, idx) => {
+      // 🧠 Helper: get image
+      const getImage = () => {
+        if (
+          cart?.product_item_id &&
+          !cart?.bundle_id &&
+          cart.items_values?.find((v) => v.id === cart.product_item_id)?.images?.[0]
+        ) {
+          return cart.items_values.find((v) => v.id === cart.product_item_id)?.images?.[0];
+        } else if (cart?.product_item) {
+          return (
+            cart?.product_item?.images?.[0] ||
+            cart?.product_item?.product?.image_paths?.[0] ||
+            null
+          );
+        } else {
+          return cart?.product?.image_paths?.[0] || cart?.images?.[0] || null;
+        }
+      };
 
-                        {/* Badge */}
-                        <div className="absolute top-1 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
-                          {cart.quantity}
-                        </div>
-                      </div>
-                      <div>
-                        <span className="font-medium text-black text-sm text-ellipsis line-clamp-2">
-                          {cart.name}
-                        </span>
-                        <span className="font-bold text-base">
-                          {formatPrice(
-                            cart.discounted_id ?
-                            getDiscountedPrice(cart)
-                            :
-                            cart.discount
-                              ? cart.discount_type === "amount"
-                                ? cart.retails_price - cart.discount
-                                : cart.retails_price -
-                                  (cart.retails_price * cart.discount) / 100
-                              : cart.retails_price
-                          )}
-                        </span>
-                      </div>
-                      <div key={idx} className="flex items-center gap-1.5">
-                        {/* Quantity Controls */}
-                        <div className="flex items-center border rounded-full bg-slate-100 px-3 py-1.5">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
-                            onClick={() => handleDecrementQuantity(cart.id)}
-                            disabled={cart.quantity <= 1}
-                          >
-                            <Minus size={5} />
-                          </Button>
-                          <span className="w-8 text-center text-xs font-medium">
-                            {cart.quantity}
-                          </span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
-                            onClick={() => handleIncrementQuantity(cart.id)}
-                          >
-                            <Plus size={5} />
-                          </Button>
-                        </div>
+      // 🧠 Helper: get name
+      const getName = () => {
+        return (
+          cart?.name ||
+          cart?.product_item?.product?.name ||
+          cart?.product?.name ||
+          "No product name available"
+        );
+      };
 
-                        <div
-                          onClick={() =>
-                            handleRemoveFromCart(
-                              cart.product_item_id
-                                ? cart.product_item_id
-                                : cart.id
-                            )
-                          }
-                          className="flex justify-center hover:rotate-90 cursor-pointer transition duration-300 items-center w-7 h-7 hover:scale-110 p-1 rounded-full border border-red-500"
-                        >
-                          <RxCross2 size={20} color="red"></RxCross2>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+      // 🧠 Helper: get price safely
+      const getPrice = () => {
+        if (cart.discounted_id) return getDiscountedPrice(cart);
+        if (cart.discount) {
+          return cart.discount_type === "amount"
+            ? cart.retails_price - cart.discount
+            : cart.retails_price -
+                (cart.retails_price * cart.discount) / 100;
+        }
+        return cart.retails_price || 0;
+      };
+
+      const imageSrc = getImage();
+      const name = getName();
+      const price = getPrice();
+
+      return (
+        <div key={idx} className="flex w-full">
+          <div className="flex items-center justify-between gap-3 mt-2 flex-1">
+            {/* 🖼 Product Image */}
+            <div className="relative inline-block">
+              {imageSrc ? (
+                <Image
+                  src={imageSrc}
+                  alt={name}
+                  height={60}
+                  width={60}
+                  className="object-contain rounded-xl"
+                />
+              ) : (
+                <div className="w-[60px] h-[60px] bg-gray-200 flex items-center justify-center rounded-xl text-[10px] text-gray-500">
+                  No Image
+                </div>
+              )}
+
+              {/* 🔵 Quantity Badge */}
+              <div className="absolute top-1 right-1 transform translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
+                {cart.quantity}
               </div>
+            </div>
+
+            {/* 🏷 Product Name + Price */}
+            <div>
+              <span className="font-medium text-black text-sm line-clamp-2">
+                {name}
+              </span>
+              <span className="font-bold text-base block">
+                {price > 0 ? formatPrice(price) : "No price"}
+              </span>
+            </div>
+
+            {/* ➕➖ Quantity & Remove Buttons */}
+            <div key={idx} className="flex items-center gap-1.5">
+              <div className="flex items-center border rounded-full bg-slate-100 px-3 py-1.5">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
+                  onClick={() => handleDecrementQuantity(cart.id)}
+                  disabled={cart.quantity <= 1}
+                >
+                  <Minus size={5} />
+                </Button>
+                <span className="w-8 text-center text-xs font-medium">
+                  {cart.quantity}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 cursor-pointer bg-white p-2 rounded-full"
+                  onClick={() => handleIncrementQuantity(cart.id)}
+                >
+                  <Plus size={5} />
+                </Button>
+              </div>
+
+              <div
+                onClick={() =>
+                  handleRemoveFromCart(
+                    cart.product_item_id ? cart.product_item_id : cart.id
+                  )
+                }
+                className="flex justify-center hover:rotate-90 cursor-pointer transition duration-300 items-center w-7 h-7 hover:scale-110 p-1 rounded-full border border-red-500"
+              >
+                <RxCross2 size={20} color="red" />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  ) : (
+    <div className="text-center text-sm text-gray-500 py-6">
+      🛒 No items in cart
+    </div>
+  )}
+</div>
+
             </CardHeader>
           </Card>
 
