@@ -34,6 +34,7 @@ import TopHeader from "./TopHeader";
 import MobileSidebar from "./MobileSidebar";
 import { signOut, useSession } from "next-auth/react";
 import { Button } from "./ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 
 const hotSearches = [
   "sunglasses",
@@ -131,8 +132,8 @@ export function Header({ topbarData, menuData }: Props) {
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchResultsRef = useRef<HTMLDivElement | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
   const [open, setOpen] = useState(false);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
 
   const [history, setHistory] = useState<string[]>([]);
 
@@ -451,7 +452,7 @@ export function Header({ topbarData, menuData }: Props) {
         {/* Top Header Links - Smaller height */}
         <div
           style={{ backgroundColor: menuItems?.headers[0].bg_color }}
-          className={` backdrop-blur-sm border-b border-slate-700/50`}
+          className={`backdrop-blur-sm border-b border-slate-700/50`}
         >
           <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
             <div className="flex items-center justify-between">
@@ -631,7 +632,7 @@ export function Header({ topbarData, menuData }: Props) {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-                  <div className="fixed h-screen inset-0 top-20 z-10 bg-black/60 transition ease-in-out duration-300"></div>
+                  <div className={`fixed h-screen inset-0 ${!isScrolled ? 'top-32' : 'top-20'} z-10 bg-black/60 transition ease-in-out duration-300`}></div>
                 )}
 
                 <div className="relative z-20">
@@ -1168,14 +1169,38 @@ export function Header({ topbarData, menuData }: Props) {
                 </div>
 
                 {/* History */}
-                <Link href="/history" className="group">
-                  <div className="p-2.5 rounded-xl transition-all duration-300">
-                    <Clock
-                      size={30}
-                      className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
-                    />
-                  </div>
-                </Link>
+                  <div
+      className="relative"
+      onMouseEnter={() => setShowHistoryModal(true)}
+      onMouseLeave={() => setShowHistoryModal(false)}
+    >
+      {/* The Link */}
+      <Link href="/history" className="group">
+        <div className="p-2.5 rounded-xl transition-all duration-300">
+          <Clock
+            size={30}
+            className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
+          />
+        </div>
+      </Link>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {showHistoryModal && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-64 bg-white text-slate-900 rounded-md p-4 shadow-sm"
+          >
+            <p className="text-sm font-medium text-center">
+              View your browsing or purchase history here.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
 
                 {/* Wishlist */}
                 <Link href="/wishlist" className="group">
