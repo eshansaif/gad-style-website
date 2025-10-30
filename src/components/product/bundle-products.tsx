@@ -1,5 +1,5 @@
 "use client";
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
@@ -15,22 +15,31 @@ interface BundleProductsProps {
   totalSavings: number;
   onBundleToggle: (bundleId: string) => void;
   onBundleQuantityChange: (bundleId: string, quantity: number) => void;
+  activeDiscountQuantity: () => number | null;
+  quantity: number;
 }
 
 export const BundleProducts = memo(function BundleProducts({
-  bundles,
   product,
   selectedBundles,
   bundleQuantities,
   totalPrice,
   totalSavings,
   onBundleToggle,
+  activeDiscountQuantity,
+  quantity,
   onBundleQuantityChange,
 }: BundleProductsProps) {
-  if (!bundles || bundles.length === 0) return null;
+  const disQty = useMemo(() => {
+    return product.quantity_discounts.find(
+      (item) => item.id === activeDiscountQuantity()
+    )?.per_unit_price;
+  }, [quantity]);
+
+  if (!product.bundles || product.bundles.length === 0) return null;
 
   const selectedCount = selectedBundles.length + 1; // Always include the main product
-  const displayBundles = bundles.slice(0, 3);
+  const displayBundles = product.bundles[0].items.slice(0, 3);
 
   const ProductCard = ({
     name,
@@ -50,75 +59,75 @@ export const BundleProducts = memo(function BundleProducts({
     onToggle: () => void;
     isCurrentProduct?: boolean;
     disabled?: boolean;
-  }) => (
-    
-    <div
-      className={`flex flex-col items-start bg-gray-50 rounded-lg p-2 sm:p-3 w-full min-w-[130px] max-w-[140px] sm:max-w-[170px] h-52 sm:h-64 relative border border-gray-300 transition-all duration-200 ${
-        isSelected
-          ? "opacity-100 ring-2 ring-blue-200"
-          : "opacity-60 hover:opacity-80"
-      }`}
-    >
-      {/* Current Product Badge */}
-      {isCurrentProduct && (
-        <div className="absolute -top-1 -left-1 sm:-top-0 sm:-left-2 bg-blue-500 text-white text-xs font-semibold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full z-50">
-          Current
-        </div>
-      )}
+  }) => {
 
-      {/* Discount Badge */}
-      {originalPrice && originalPrice > price && (
+    return (
+      <div
+        className={`flex flex-col items-start bg-gray-50 rounded-lg p-2 sm:p-3 w-full min-w-[130px] max-w-[140px] sm:max-w-[170px] h-52 sm:h-64 relative border border-gray-300 transition-all duration-200 ${
+          isSelected
+            ? "opacity-100 ring-2 ring-blue-200"
+            : "opacity-60 hover:opacity-80"
+        }`}
+      >
+        {/* Current Product Badge */}
+        {isCurrentProduct && (
+          <div className="absolute -top-1 -left-1 sm:-top-0 sm:-left-2 bg-blue-500 text-white text-xs font-semibold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full z-50">
+            Current
+          </div>
+        )}
+
+        {/* Discount Badge */}
+        {/* {originalPrice && originalPrice > price && (
         <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-red-500 text-white text-xs font-semibold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full z-50">
           -{Math.round(price)}%
         </div>
-      )}
+      )} */}
 
-      {/* Product Image */}
-      <div className="relative mb-2 sm:mb-3 w-full flex justify-center items-center h-20 sm:h-32">
-        <Image
-          src={image || "/placeholder.svg?height=120&width=120"}
-          alt={name}
-          width={150}
-          height={150}
-          className="rounded-lg object-cover max-w-full max-h-full"
-        />
-      </div>
+        {/* Product Image */}
+        <div className="relative mb-2 sm:mb-3 w-full flex justify-center items-center h-20 sm:h-32">
+          <Image
+            src={image || "/placeholder.svg?height=120&width=120"}
+            alt={name}
+            width={150}
+            height={150}
+            className="rounded-lg object-cover max-w-full max-h-full"
+          />
+        </div>
 
-      {/* Product Info */}
-      <div className="flex-1 w-full">
-        <h4 className="font-medium text-start text-xs sm:text-sm mb-1 sm:mb-2 line-clamp-1 leading-tight">
-          {name}
-        </h4>
-        <div className="text-start mb-2 sm:mb-3">
-          {originalPrice && originalPrice > price && (
-            <p className="text-xs text-gray-500 line-through mb-0.5 sm:mb-1">
-              {formatPrice(originalPrice)}
+        {/* Product Info */}
+        <div className="flex-1 w-full">
+          <h4 className="font-medium text-start text-xs sm:text-sm mb-1 sm:mb-2 line-clamp-1 leading-tight">
+            {name}
+          </h4>
+          <div className="text-start mb-2 sm:mb-3">
+            {originalPrice && originalPrice > price && (
+              <p className="text-xs text-gray-500 line-through mb-0.5 sm:mb-1">
+                {formatPrice(originalPrice)}
+              </p>
+            )}
+            <p className="font-semibold text-gray-900 text-xs sm:text-sm">
+              {formatPrice(price)}
             </p>
-          )}
-          <p className="font-semibold text-gray-900 text-xs sm:text-sm">
-            {formatPrice(price)}
-          </p>
+          </div>
+        </div>
+
+        {/* Checkbox */}
+        <div className="flex items-center gap-1 sm:gap-2 mt-auto w-full">
+          <input
+            type="checkbox"
+            checked={isSelected}
+            onChange={onToggle}
+            disabled={disabled}
+            className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 disabled:opacity-100"
+          />
+          <span className="text-xs text-gray-600 truncate">
+            {isCurrentProduct ? "This product" : "Add to bundle"}
+          </span>
         </div>
       </div>
+    );
+  };
 
-      {/* Checkbox */}
-      <div className="flex items-center gap-1 sm:gap-2 mt-auto w-full">
-        <input
-          type="checkbox"
-          checked={isSelected}
-          onChange={onToggle}
-          disabled={disabled}
-          className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 disabled:opacity-100"
-        />
-        <span className="text-xs text-gray-600 truncate">
-          {isCurrentProduct ? "This product" : "Add to bundle"}
-        </span>
-      </div>
-    </div>
-  );
-
-
-  console.log(product)
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-3 sm:p-4 lg:p-6">
@@ -135,9 +144,18 @@ export const BundleProducts = memo(function BundleProducts({
             <div className="flex justify-center">
               <ProductCard
                 name={product.name}
-                price={product?.discount ? product?.discount_type === "fixed" ? product.retails_price - product?.discount : (product?.retails_price - (product?.retails_price * product?.discount) / 100) : product?.retails_price}
+                price={
+                  product?.quantity_discounts?.length && disQty
+                    ? disQty
+                    : product?.discount
+                    ? product?.discount_type === "fixed"
+                      ? product.retails_price - product?.discount
+                      : product?.retails_price -
+                        (product?.retails_price * product?.discount) / 100
+                    : product?.retails_price
+                }
                 originalPrice={product?.retails_price}
-                image={product.image_path}
+                image={product.image_paths?.[0]}
                 isSelected={true}
                 onToggle={() => {}}
                 isCurrentProduct={true}
@@ -152,17 +170,48 @@ export const BundleProducts = memo(function BundleProducts({
                   <Plus className="h-4 w-4 text-gray-400" />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-2 gap-3 justify-items-center">
-                  {displayBundles.map((bundle) => (
-                    <ProductCard
-                      key={bundle.id}
-                      name={bundle.name}
-                      price={bundle.price}
-                      originalPrice={bundle.original_price}
-                      image={bundle.image}
-                      isSelected={selectedBundles.includes(bundle.id)}
-                      onToggle={() => onBundleToggle(bundle.id)}
-                    />
-                  ))}
+                  {displayBundles.map((bundle, idx) =>
+                    bundle?.product_item || bundle?.product ? (
+                      <ProductCard
+                        key={idx}
+                        name={
+                          bundle?.product_item?.product?.name ||
+                          bundle?.product?.name
+                        }
+                        price={
+                          bundle.product_item
+                            ? bundle?.discount_type === "percentage"
+                              ?parseInt( bundle.product_item.sell_price) -
+                                (parseInt(bundle.product_item.sell_price) *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : parseInt(bundle.product_item.sell_price) -
+                                parseInt(bundle.discount_value)
+                            : bundle.product
+                            ? bundle?.discount_type === "percentage"
+                              ? bundle.product.retails_price -
+                                (bundle.product.retails_price *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : bundle.product.retails_price -
+                                parseInt(bundle.discount_value)
+                            : 0
+                        }
+                        originalPrice={
+                          bundle.product_item?.sell_price ||
+                          bundle?.product?.retails_price
+                        }
+                        image={
+                          bundle?.product?.image_paths?.[0] ||
+                          bundle.product_item.images?.[0]
+                        }
+                        isSelected={selectedBundles.includes(bundle.id)}
+                        onToggle={() => onBundleToggle(bundle.id)}
+                      />
+                    ) : (
+                      ""
+                    )
+                  )}
                 </div>
               </div>
             )}
@@ -175,8 +224,12 @@ export const BundleProducts = memo(function BundleProducts({
               <div className="flex-shrink-0">
                 <ProductCard
                   name={product.name}
-                  price={product.retails_price}
-                  image={product.image_path}
+                  price={
+                    product.quantity_discounts.length && disQty
+                      ? disQty
+                      : product.retails_price
+                  }
+                  image={product.image_paths[0]}
                   isSelected={true}
                   onToggle={() => {}}
                   isCurrentProduct={true}
@@ -196,10 +249,37 @@ export const BundleProducts = memo(function BundleProducts({
                 <div key={bundle.id} className="flex items-center gap-3">
                   <div className="flex-shrink-0">
                     <ProductCard
-                      name={bundle.name}
-                      price={bundle.price}
-                      originalPrice={bundle.original_price}
-                      image={bundle.image}
+                      name={
+                        bundle?.product_item?.product?.name ||
+                        bundle?.product?.name
+                      }
+                      price={
+                          bundle.product_item
+                            ? bundle?.discount_type === "percentage"
+                              ?parseInt( bundle.product_item.sell_price) -
+                                (parseInt(bundle.product_item.sell_price) *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : parseInt(bundle.product_item.sell_price) -
+                                parseInt(bundle.discount_value)
+                            : bundle.product
+                            ? bundle?.discount_type === "percentage"
+                              ? bundle.product.retails_price -
+                                (bundle.product.retails_price *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : bundle.product.retails_price -
+                                parseInt(bundle.discount_value)
+                            : 0
+                        }
+                      originalPrice={
+                        bundle.product_item?.sell_price ||
+                        bundle?.product?.retails_price
+                      }
+                      image={
+                        bundle?.product?.image_paths?.[0] ||
+                        bundle?.product_item?.images?.[0]
+                      }
                       isSelected={selectedBundles.includes(bundle.id)}
                       onToggle={() => onBundleToggle(bundle.id)}
                     />
@@ -232,17 +312,21 @@ export const BundleProducts = memo(function BundleProducts({
                     {product.name}
                   </span>
                   <span className="font-semibold whitespace-nowrap">
-                    {product.discount_type
+                    {product.quantity_discounts.length && disQty
+                      ? disQty
+                      : product.discount_type
                       ? product?.discount_type === "fixed"
                         ? formatPrice(product.retails_price - product.discount)
-                        : formatPrice(product.retails_price -
-                          (product.retails_price * product.discount) / 100)
+                        : formatPrice(
+                            product.retails_price -
+                              (product.retails_price * product.discount) / 100
+                          )
                       : formatPrice(product.retails_price)}
                   </span>
                 </div>
 
                 {/* Bundle Products */}
-                {bundles
+                {product?.bundles?.[0]?.items
                   .filter((bundle) => selectedBundles.includes(bundle.id))
                   .map((bundle) => (
                     <div
@@ -250,10 +334,26 @@ export const BundleProducts = memo(function BundleProducts({
                       className="flex justify-between items-center text-xs sm:text-sm gap-2"
                     >
                       <span className="flex-1 pr-2 line-clamp-1 text-ellipsis">
-                        {bundle.name}
+                        {bundle?.product?.name || bundle?.product_item?.product?.name}
                       </span>
                       <span className="font-semibold whitespace-nowrap">
-                        {formatPrice(bundle.price)}
+                        {formatPrice(bundle.product_item
+                            ? bundle?.discount_type === "percentage"
+                              ?parseInt( bundle.product_item.sell_price) -
+                                (parseInt(bundle.product_item.sell_price) *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : parseInt(bundle.product_item.sell_price) -
+                                parseInt(bundle.discount_value)
+                            : bundle.product
+                            ? bundle?.discount_type === "percentage"
+                              ? bundle.product.retails_price -
+                                (bundle.product.retails_price *
+                                  parseInt(bundle.discount_value)) /
+                                  100
+                              : bundle.product.retails_price -
+                                parseInt(bundle.discount_value)
+                            : 0)}
                       </span>
                     </div>
                   ))}
@@ -265,7 +365,9 @@ export const BundleProducts = memo(function BundleProducts({
               <div className="bg-green-50 border border-green-200 rounded-lg p-2 sm:p-3">
                 <div className="flex justify-between items-center text-xs sm:text-sm">
                   <span className="text-green-700 font-medium">You Save:</span>
-                  <span className="text-green-700 font-bold">{formatPrice(totalSavings)}</span>
+                  <span className="text-green-700 font-bold">
+                    {formatPrice(totalSavings)}
+                  </span>
                 </div>
               </div>
             )}
