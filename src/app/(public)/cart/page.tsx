@@ -897,7 +897,6 @@
 //     </div>
 //   );
 // }
-
 "use client"
 
 import { useState, useEffect } from "react"
@@ -911,15 +910,34 @@ import { useAppSelector, useAppDispatch } from "@/store/hooks"
 import { useCartActions } from "@/hooks/useCartActions"
 import { loadCartFromStorage } from "@/store/slices/cartSlice"
 import { formatPrice } from "@/lib/utils"
-import { X, Plus, Minus, ShoppingCart, ArrowRight, Star, Clock, Tag } from "lucide-react"
+import { X, Plus, Minus, ShoppingCart, ArrowRight, Clock, Tag } from "lucide-react"
 import ProductCard from "@/components/ProductCard"
 import Step from "@/components/Step"
+import { noImage } from "@/app/(products)/products/[id]/layout"
 
 // Declare variables here
 const customerReviews = [
-  { id: 1, comment: "Great product!", rating: 5, name: "John Doe", avatar: "/avatar1.jpg" },
-  { id: 2, comment: "Good quality.", rating: 4, name: "Jane Smith", avatar: "/avatar2.jpg" },
-  { id: 3, comment: "Not as expected.", rating: 2, name: "Sam Johnson", avatar: "/avatar3.jpg" },
+  {
+    id: 1,
+    comment: "Great product!",
+    rating: 5,
+    name: "John Doe",
+    avatar: "https://www.outletexpense.xyz/uploads/243-MD-Akter-Hossain/1762446134.jpg",
+  },
+  {
+    id: 2,
+    comment: "Good quality.",
+    rating: 4,
+    name: "Jane Smith",
+    avatar: "https://www.outletexpense.xyz/uploads/243-MD-Akter-Hossain/1762446227.jpg",
+  },
+  {
+    id: 3,
+    comment: "Not as expected.",
+    rating: 2,
+    name: "Sam Johnson",
+    avatar: "https://www.outletexpense.xyz/uploads/243-MD-Akter-Hossain/1762446227.jpg",
+  },
 ]
 
 const availableCoupons = [
@@ -959,16 +977,14 @@ export default function CartPage() {
 
   const visibleReviews = showAll ? customerReviews : customerReviews.slice(0, maxVisible)
 
-  const { handleUpdateQuantity, handleRemoveFromCart, handleIncrementQuantity, handleDecrementQuantity } =
-    useCartActions()
+  const { handleIncrementQuantity, handleDecrementQuantity, handleRemoveFromCart } = useCartActions()
 
   const [couponCode, setCouponCode] = useState("")
   const [appliedCoupon, setAppliedCoupon] = useState(null)
   const [mounted, setMounted] = useState(false)
 
-  // Shipping calculation
   const shippingThreshold = 4900 // $49.00 in cents
-  const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900 // $19.00
+  const shippingCost = cartTotal >= shippingThreshold ? 0 : 70 // $0.70
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal)
 
   useEffect(() => {
@@ -992,8 +1008,49 @@ export default function CartPage() {
     return appliedCoupon.discount
   }
 
+  const getDiscountedPrice = (item) => {
+    const [currProductDiscount] = cartItems.map((p) =>
+      p.quantity_discounts.findIndex((d) => d.id === item.discounted_id),
+    )
+    return item.quantity_discounts[currProductDiscount].per_unit_price
+  }
+
+  const subtotal = cartItems.reduce((sum, item) => {
+    if (item.discounted_id && !item.bundle_id) {
+      return sum + getDiscountedPrice(item) * item.quantity
+    } else {
+      if (item.product) {
+        if (item?.discount_type === "percentage") {
+          return (
+            sum +
+            (item.product.retails_price -
+              ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) * item.quantity)
+          )
+        } else {
+          return sum + (item.product.retails_price - Number.parseInt(item.discount_value) * item.quantity)
+        }
+      }
+      if (item.product_item) {
+        if (item?.discount_type === "percentage") {
+          return (
+            sum +
+            (Number.parseInt(item.product_item.sell_price) -
+              ((Number.parseInt(item.product_item.sell_price) * Number.parseInt(item.discount_value)) / 100) *
+                item.quantity)
+          )
+        }
+        return (
+          sum + (Number.parseInt(item.product_item.sell_price) - Number.parseInt(item.discount_value) * item.quantity)
+        )
+      }
+      return sum + item.retails_price * item.quantity
+    }
+  }, 0)
+
   const discount = calculateDiscount()
-  const finalTotal = cartTotal + shippingCost - discount
+  const total = subtotal + shippingCost - discount
+  const finalTotal = total
+
   const [wishlist, setWishlist] = useState(new Set())
   const handleWishlistToggle = (id) => {
     setWishlist((prev) => {
@@ -1019,32 +1076,6 @@ export default function CartPage() {
         </div>
       </div>
     )
-  }
-
-  const getDiscountedPrice = (item) => {
-    const discount = item.quantity_discounts?.find((d) => d.id === item.discounted_id)
-    return discount?.per_unit_price || item.retails_price
-  }
-
-  const getItemPrice = (item) => {
-    if (item.discounted_id && !item.bundle_id) {
-      return getDiscountedPrice(item)
-    } else if (item.product) {
-      if (item?.discount_type === "percentage") {
-        return item.product.retails_price - (item.product.retails_price * Number.parseInt(item.discount_value)) / 100
-      } else {
-        return item.product.retails_price - Number.parseInt(item.discount_value)
-      }
-    } else if (item.product_item) {
-      if (item?.discount_type === "percentage") {
-        return (
-          Number.parseInt(item.product_item.sell_price) -
-          (Number.parseInt(item.product_item.sell_price) * Number.parseInt(item.discount_value)) / 100
-        )
-      }
-      return Number.parseInt(item.product_item.sell_price) - Number.parseInt(item.discount_value)
-    }
-    return item.retails_price
   }
 
   console.log(cartItems)
@@ -1128,7 +1159,7 @@ export default function CartPage() {
                                 const productImage = item?.product?.image_paths?.[0]
 
                                 const imageUrl =
-                                  itemValueImage || productItemImage || itemImage || productImage || "/placeholder.svg"
+                                  itemValueImage || productItemImage || itemImage || productImage || noImage
 
                                 return (
                                   <Image
@@ -1142,7 +1173,9 @@ export default function CartPage() {
                               })()}
                             </div>
                             <div>
-                              <h3 className="font-medium text-gray-900 line-clamp-1">{item.name}</h3>
+                              <h3 className="font-medium text-gray-900 line-clamp-1">
+                                {item.name || item.product_item.product.name}
+                              </h3>
                               {item.product_item_id && (
                                 <p className="text-sm text-gray-500">
                                   Color:{" "}
@@ -1177,17 +1210,42 @@ export default function CartPage() {
                           </div>
                           {/* Price */}
                           <div className="col-span-2 text-center">
-                            <span className="font-semibold text-sm">{formatPrice(getItemPrice(item))}</span>
+                            <span className="font-semibold text-sm">
+                              {formatPrice(
+                                item.discounted_id && !item.bundle_id
+                                  ? getDiscountedPrice(item)
+                                  : item.product
+                                    ? item?.discount_type === "percentage"
+                                      ? item.product.retails_price -
+                                        (item.product.retails_price * Number.parseInt(item.discount_value)) / 100
+                                      : item.product.retails_price - Number.parseInt(item.discount_value)
+                                    : item.product_item
+                                      ? item?.discount_type === "percentage"
+                                        ? Number.parseInt(item.product_item.sell_price) -
+                                          (Number.parseInt(item.product_item.sell_price) *
+                                            Number.parseInt(item.discount_value)) /
+                                            100
+                                        : Number.parseInt(item.product_item.sell_price) -
+                                          Number.parseInt(item.discount_value)
+                                      : item.discount
+                                        ? item.discount_type === "amount"
+                                          ? item.retails_price - item.discount
+                                          : item.retails_price - (item.retails_price * item.discount) / 100
+                                        : item.retails_price,
+                              )}
+                            </span>
                           </div>
-                          {/* Quantity */}
+                          {/* Quantity - Updated conditions to match cart modal */}
                           <div className="col-span-2 flex items-center justify-center">
-                            <div className="flex items-center border rounded-sm">
+                            <div className="flex items-center border rounded-full">
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 cursor-pointer"
-                                onClick={() => handleDecrementQuantity(item.id)}
-                                disabled={item.quantity <= 1 || item.product_item_id}
+                                className={`h-8 w-8 cursor-pointer rounded-full ${
+                                  item.quantity <= 1 ? "bg-gray-100 text-gray-400" : "bg-slate-100"
+                                }`}
+                                onClick={() => handleDecrementQuantity(item?.id)}
+                                disabled={item.quantity <= 1 || item.bundle_id}
                               >
                                 <Minus className="h-3 w-3" />
                               </Button>
@@ -1195,8 +1253,10 @@ export default function CartPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                disabled={item.current_stock <= item.quantity || item.product_item_id}
-                                className="h-8 w-8 cursor-pointer"
+                                disabled={item.current_stock <= item.quantity || item.bundle_id}
+                                className={`h-8 w-8 cursor-pointer rounded-full ${
+                                  item.quantity >= item.current_stock ? "bg-gray-100 text-gray-400" : "bg-slate-100"
+                                }`}
                                 onClick={() => handleIncrementQuantity(item.id)}
                               >
                                 <Plus className="h-3 w-3" />
@@ -1206,7 +1266,26 @@ export default function CartPage() {
                           {/* Subtotal */}
                           <div className="col-span-2 text-center">
                             <span className="font-bold text-gray-800">
-                              {formatPrice(getItemPrice(item) * item.quantity)}
+                              {formatPrice(
+                                item.product
+                                  ? item?.discount_type === "percentage"
+                                    ? item.product.retails_price -
+                                      ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) *
+                                        item.quantity
+                                    : item.product.retails_price - Number.parseInt(item.discount_value) * item.quantity
+                                  : item.product_item
+                                    ? item?.discount_type === "percentage"
+                                      ? Number.parseInt(item.product_item.sell_price) -
+                                        ((Number.parseInt(item.product_item.sell_price) *
+                                          Number.parseInt(item.discount_value)) /
+                                          100) *
+                                          item.quantity
+                                      : Number.parseInt(item.product_item.sell_price) -
+                                        Number.parseInt(item.discount_value) * item.quantity
+                                    : item.discounted_id
+                                      ? getDiscountedPrice(item) * item.quantity
+                                      : item.retails_price * item.quantity,
+                              )}
                             </span>
                           </div>
 
@@ -1240,7 +1319,7 @@ export default function CartPage() {
                                 const productImage = item?.product?.image_paths?.[0]
 
                                 const imageUrl =
-                                  itemValueImage || productItemImage || itemImage || productImage || "/placeholder.svg"
+                                  itemValueImage || productItemImage || itemImage || productImage || noImage
 
                                 return (
                                   <Image
@@ -1267,25 +1346,45 @@ export default function CartPage() {
                                   <X className="h-4 w-4" />
                                 </Button>
                               </div>
-                              {/* <p className="text-sm text-gray-500 mb-3">
-                                Color: Yellow
-                              </p> */}
 
                               {/* Price and Quantity Row */}
                               <div className="flex items-center justify-between">
                                 <div className="text-left">
                                   <div className="text-sm text-gray-600">Price</div>
-                                  <div className="font-semibold">{formatPrice(getItemPrice(item))}</div>
+                                  <div className="font-semibold">
+                                    {formatPrice(
+                                      item.discounted_id && !item.bundle_id
+                                        ? getDiscountedPrice(item)
+                                        : item.product
+                                          ? item?.discount_type === "percentage"
+                                            ? item.product.retails_price -
+                                              (item.product.retails_price * Number.parseInt(item.discount_value)) / 100
+                                            : item.product.retails_price - Number.parseInt(item.discount_value)
+                                          : item.product_item
+                                            ? item?.discount_type === "percentage"
+                                              ? Number.parseInt(item.product_item.sell_price) -
+                                                (Number.parseInt(item.product_item.sell_price) *
+                                                  Number.parseInt(item.discount_value)) /
+                                                  100
+                                              : Number.parseInt(item.product_item.sell_price) -
+                                                Number.parseInt(item.discount_value)
+                                            : item.discount
+                                              ? item.discount_type === "amount"
+                                                ? item.retails_price - item.discount
+                                                : item.retails_price - (item.retails_price * item.discount) / 100
+                                              : item.retails_price,
+                                    )}
+                                  </div>
                                 </div>
 
-                                {/* Quantity Controls */}
+                                {/* Quantity Controls - Updated conditions to match cart modal */}
                                 <div className="flex items-center border rounded-sm">
                                   <Button
                                     variant="ghost"
                                     size="icon"
                                     className="h-9 w-9 cursor-pointer"
                                     onClick={() => handleDecrementQuantity(item.id)}
-                                    disabled={item.quantity <= 1}
+                                    disabled={item.quantity <= 1 || item.bundle_id}
                                   >
                                     <Minus className="h-4 w-4" />
                                   </Button>
@@ -1293,7 +1392,7 @@ export default function CartPage() {
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    disabled={item.current_stock <= item.quantity}
+                                    disabled={item.current_stock <= item.quantity || item.bundle_id}
                                     className="h-9 w-9 cursor-pointer"
                                     onClick={() => handleIncrementQuantity(item.id)}
                                   >
@@ -1306,7 +1405,27 @@ export default function CartPage() {
                               <div className="flex justify-between items-center mt-3 pt-3 border-t border-gray-100">
                                 <span className="text-sm text-gray-600">Subtotal</span>
                                 <span className="font-bold text-gray-800">
-                                  {formatPrice(getItemPrice(item) * item.quantity)}
+                                  {formatPrice(
+                                    item.product
+                                      ? item?.discount_type === "percentage"
+                                        ? item.product.retails_price -
+                                          ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) *
+                                            item.quantity
+                                        : item.product.retails_price -
+                                          Number.parseInt(item.discount_value) * item.quantity
+                                      : item.product_item
+                                        ? item?.discount_type === "percentage"
+                                          ? Number.parseInt(item.product_item.sell_price) -
+                                            ((Number.parseInt(item.product_item.sell_price) *
+                                              Number.parseInt(item.discount_value)) /
+                                              100) *
+                                              item.quantity
+                                          : Number.parseInt(item.product_item.sell_price) -
+                                            Number.parseInt(item.discount_value) * item.quantity
+                                        : item.discounted_id
+                                          ? getDiscountedPrice(item) * item.quantity
+                                          : item.retails_price * item.quantity,
+                                  )}
                                 </span>
                               </div>
                             </div>
@@ -1347,66 +1466,7 @@ export default function CartPage() {
                   )}
                 </div>
 
-                <div className="hidden md:block">
-                  {/* Customer Reviews */}
-                  <Card className="mt-8 rounded-sm shadow-xs border border-gray-200">
-                    <CardHeader>
-                      <CardTitle className="text-xl">Reviews From Customers</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {visibleReviews.map((review) => (
-                          <div
-                            key={review.id}
-                            className="flex flex-col justify-between min-h-36 p-4 rounded-md border border-gray-100"
-                          >
-                            {/* Comment */}
-                            <p className="text-sm text-gray-600 mb-4">{review.comment}</p>
-
-                            {/* Bottom Section */}
-                            <div className="mt-auto space-y-2">
-                              {/* Star Rating */}
-                              <div className="flex items-center gap-1">
-                                {Array.from({ length: 5 }).map((_, i) => (
-                                  <Star
-                                    key={i}
-                                    className={`h-4 w-4 ${
-                                      i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-
-                              {/* Avatar + Name */}
-                              <div className="flex items-center gap-2">
-                                <Image
-                                  src={review.avatar || "/placeholder.svg"}
-                                  alt={review.name}
-                                  width={30}
-                                  height={30}
-                                  className="rounded-full"
-                                />
-                                <span className="text-sm font-medium">{review.name}</span>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Toggle Button */}
-                      {customerReviews.length > maxVisible && (
-                        <div className="text-center mt-2">
-                          <button
-                            onClick={() => setShowAll(!showAll)}
-                            className="text-blue-600 hover:underline text-sm font-medium"
-                          >
-                            {showAll ? "See Less" : "See More"}
-                          </button>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
+                <div className="hidden md:block"></div>
               </div>
 
               {/* Cart Summary */}
@@ -1418,7 +1478,7 @@ export default function CartPage() {
                   <CardContent className="space-y-4 md:space-y-2.5">
                     <div className="flex justify-between">
                       <span>Subtotal</span>
-                      <span className="font-semibold">{formatPrice(cartTotal)}</span>
+                      <span className="font-semibold">{formatPrice(subtotal)}</span>
                     </div>
 
                     <div className="flex justify-between">
@@ -1504,85 +1564,11 @@ export default function CartPage() {
                         <ArrowRight></ArrowRight>
                       </Button>
                     </Link>
-
-                    {/* Payment Icons */}
-                    {/* <div className="flex items-center justify-center gap-2 pt-4">
-                    <div className="w-8 h-6 bg-blue-600 rounded flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">VISA</span>
-                    </div>
-                    <div className="w-8 h-6 bg-blue-500 rounded flex items-center justify-center">
-                      <span className="text-white text-xs">P</span>
-                    </div>
-                    <div className="w-8 h-6 bg-red-500 rounded"></div>
-                    <div className="w-8 h-6 bg-orange-500 rounded flex items-center justify-center">
-                      <span className="text-white text-xs">a</span>
-                    </div>
-                    <Apple className="w-6 h-6" />
-                  </div> */}
                   </CardContent>
                 </Card>
               </div>
 
-              <div className="md:hidden block">
-                {/* Customer Reviews */}
-                <Card className="rounded-sm shadow-xs border border-gray-200">
-                  <CardHeader>
-                    <CardTitle className="text-xl">Reviews From Customers</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      {visibleReviews.map((review) => (
-                        <div
-                          key={review.id}
-                          className="flex flex-col justify-between min-h-36 p-4 rounded-md border border-gray-100"
-                        >
-                          {/* Comment */}
-                          <p className="text-sm text-gray-600 mb-4">{review.comment}</p>
-
-                          {/* Bottom Section */}
-                          <div className="mt-auto space-y-2">
-                            {/* Star Rating */}
-                            <div className="flex items-center gap-1">
-                              {Array.from({ length: 5 }).map((_, i) => (
-                                <Star
-                                  key={i}
-                                  className={`h-4 w-4 ${
-                                    i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
-                                  }`}
-                                />
-                              ))}
-                            </div>
-
-                            {/* Avatar + Name */}
-                            <div className="flex items-center gap-2">
-                              <Image
-                                src={review.avatar || "/placeholder.svg"}
-                                alt={review.name}
-                                width={30}
-                                height={30}
-                                className="rounded-full"
-                              />
-                              <span className="text-sm font-medium">{review.name}</span>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Toggle Button */}
-                    {customerReviews.length > maxVisible && (
-                      <div className="text-center mt-2">
-                        <button
-                          onClick={() => setShowAll(!showAll)}
-                          className="text-blue-600 hover:underline text-sm font-medium"
-                        >
-                          {showAll ? "See Less" : "See More"}
-                        </button>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </div>
+              <div className="md:hidden block"></div>
             </div>
 
             {/* You may be interested in */}

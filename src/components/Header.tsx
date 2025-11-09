@@ -794,9 +794,7 @@ export function Header({ topbarData, menuData }: Props) {
                               {searchedItem?.slice(0, 12)?.map((item, idx) => (
                                 <Link
                                   key={idx}
-                                  href={`/products/${sanitizeSlug(
-                                    item?.name
-                                  )}/${item?.id}`}
+                                  href={`/products/${item?.id}`}
                                   onClick={() => handleProductClick(item)}
                                   className="flex flex-col border border-slate-400/30 rounded-lg p-3 hover:shadow-xl transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 group"
                                 >
@@ -1156,7 +1154,7 @@ export function Header({ topbarData, menuData }: Props) {
                             <div className="border-t border-gray-200 mt-3 pt-3">
                               <button
                                 onClick={handleLogout}
-                                className="w-full text-left px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-200 text-sm font-medium"
+                                className="w-full cursor-pointer text-left px-3 py-2 text-red-600 hover:bg-red-50 rounded-sm transition-colors duration-200 text-sm font-medium"
                               >
                                 Sign Out
                               </button>

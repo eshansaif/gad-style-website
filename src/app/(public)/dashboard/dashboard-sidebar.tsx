@@ -15,6 +15,7 @@ import {
   ChevronUp,
   CoinsIcon,
   CircleDollarSign,
+  TicketPercent,
 } from "lucide-react";
 import Image from "next/image"
 
@@ -68,6 +69,25 @@ const DashboardSidebar = () => {
           href: "/dashboard/reviews",
           isActive: pathname === "/dashboard/reviews",
         },
+        {
+          title: "Buying Request",
+          href: "/dashboard/buying-request",
+          isActive: pathname === "/dashboard/buying-request",
+        },
+      ],
+    },
+    {
+      id: "assets",
+      title: "My Assets",
+      icon: TicketPercent,
+      expandable: true,
+      items: [
+        {
+          title: "Coupon",
+          href: "/dashboard/my-coupon",
+          isActive: pathname === "/dashboard/my-coupon",
+        },
+        
         {
           title: "Buying Request",
           href: "/dashboard/buying-request",
@@ -188,7 +208,7 @@ const DashboardSidebar = () => {
                 <>
                   <button
                     onClick={() => toggleSection(section.id)}
-                    className={`w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 ${
+                    className={`w-full cursor-pointer flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 ${
                       hasActiveChild
                         ? "bg-blue-50 border-r-2 border-blue-500"
                         : ""
@@ -226,7 +246,7 @@ const DashboardSidebar = () => {
 
                   {/* Submenu */}
                   <div
-                    className={`bg-gray-50 overflow-hidden transition-[max-height] duration-500 ease-in-out ${
+                    className={`bg-gray-50 cursor-pointer overflow-hidden transition-[max-height] duration-500 ease-in-out ${
                       isExpanded && !isCollapsed ? "max-h-96" : "max-h-0"
                     }`}
                   >

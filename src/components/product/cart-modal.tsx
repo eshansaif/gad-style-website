@@ -1,4 +1,5 @@
 "use client";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 import { useCartActions } from "@/hooks/useCartActions";
 import { formatPrice } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
@@ -59,6 +60,7 @@ export const CartModal = ({ isOpen, onClose }) => {
       return sum + item.retails_price * item.quantity;
     }
   }, 0);
+
   const shippingThreshold = 4900; // $49.00 in cents
   const shippingCost = cartTotal >= shippingThreshold ? 0 : 70; // $19.00
   const total = subtotal + shippingCost;
@@ -96,7 +98,7 @@ export const CartModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Main Content: Two Columns */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 gap-y-10 items-center">
               {/* Left Column - Product Info */}
               <div className="h-80 overflow-y-auto">
                 {cartItems.length > 0 && (
@@ -104,7 +106,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                     {cartItems.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex justify-between gap-4 items-center "
+                        className="flex justify-start gap-4 items-center "
                       >
                         <div className="relative  rounded-xl">
                           {(item?.product_item_id &&
@@ -115,11 +117,11 @@ export const CartModal = ({ isOpen, onClose }) => {
                           item?.images?.[0] ? (
                             <Image
                               src={
-                                item?.product_item_id
+                                item.product_item_id && item?.bundles.length > 0
                                   ? item.items_values.find(
                                       (v) => v.id === item.product_item_id
                                     )?.images?.[0]
-                                  : item?.images?.[0] || "/placeholder.svg"
+                                  : item?.images?.[0] || item?.image_paths[0] || noImage
                               }
                               alt={item?.name || "Product image"}
                               height={60}
@@ -130,7 +132,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             <Image
                               src={
                                 item?.product_item?.images?.[0] ||
-                                "/placeholder.svg"
+                                noImage
                               }
                               alt={item?.name || "Product image"}
                               height={60}
@@ -141,7 +143,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             <Image
                               src={
                                 item?.product?.image_paths?.[0] ||
-                                "/placeholder.svg"
+                                noImage
                               }
                               alt={item?.name || "Product image"}
                               height={60}
@@ -188,13 +190,13 @@ export const CartModal = ({ isOpen, onClose }) => {
                                   : "bg-slate-100"
                               }`}
                               onClick={() => handleDecrementQuantity(item.id)}
-                              disabled={item.quantity <= 1}
+                              disabled={item.quantity <= 1 || item.bundle_id}
                             >
                               -
                             </button>
                             <span>{item.quantity}</span>
                             <button
-                              disabled={item.quantity >= item.current_stock}
+                              disabled={item.current_stock <= item.quantity || item.bundle_id}
                               className={`border px-1.5 rounded-full cursor-pointer ${
                                 item.quantity >= item.current_stock
                                   ? "bg-gray-100 text-gray-400"
