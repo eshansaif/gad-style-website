@@ -1,6 +1,11 @@
+'use client'
+
 import { Home, Package, Calendar, Cake, Headphones, Tag, CreditCard, Box, Truck, MessageSquare, RotateCcw, FileText, Info, Gift } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 
 export default function DashboardPage() {
+   const { data: session } = useSession();
+
   return (
     <div>
       <div className="space-y-6">
@@ -17,7 +22,7 @@ export default function DashboardPage() {
               <Home className="w-7 h-7 text-blue-800" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-3">Hello, Rifat Rahman</h1>
+              <h1 className="text-2xl font-bold text-gray-900 mb-3">Hello, {session?.user?.name}</h1>
               <div className="space-y-2 text-gray-700">
                 <div className=" items-center gap-6 text-sm">
                   <div className="flex items-center gap-2">

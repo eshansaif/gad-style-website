@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { User, Package, Truck, MessageSquare, Star, Heart, Coins, CreditCard, Gift, ShoppingCart, Search, Bell, Globe, Shield, ChevronDown, Home, FileText, History, MessageCircle, Users, Headphones, Crown, Award, Cake, Zap, Tag, DollarSign, RefreshCw, ClipboardList } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { useSession } from "next-auth/react"
 
 const sidebarItems = [
   {
@@ -123,7 +124,10 @@ const orderStatuses = [
   },
 ]
 
+
+
 export function CustomerDashboard() {
+  const { data: session, status } = useSession();
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -172,7 +176,7 @@ export function CustomerDashboard() {
               <div className="flex items-center gap-2">
                 <User className="w-5 h-5" />
                 <div>
-                  <div className="text-sm">Hi, Rifat Rahman</div>
+                  <div className="text-sm">Hi, {session?.user?.name}</div>
                   <div className="text-xs text-gray-300">My GadCheap</div>
                 </div>
                 <ChevronDown className="w-4 h-4" />
@@ -260,7 +264,7 @@ export function CustomerDashboard() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-semibold text-gray-800 mb-2">
-                        Hello, Rifat Rahman
+                        Hello, {session?.user?.name}
                       </h2>
                       <div className="space-y-1 text-sm text-gray-600">
                         <div className="flex items-center gap-2">

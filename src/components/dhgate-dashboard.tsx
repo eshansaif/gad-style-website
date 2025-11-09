@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Home, Package, Truck, History, Star, FileText, Coins, Tag, CreditCard, Heart, MessageCircle, Users, Headphones, Crown, ShoppingCart, ChevronDown, ChevronRight, Menu, X, Award, Cake, Zap, DollarSign, RefreshCw, ClipboardList } from 'lucide-react'
+import { useSession } from "next-auth/react"
 
 const sidebarItems = [
   {
@@ -115,6 +116,7 @@ const orderStatuses = [
 export default function GadCheapDashboard() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [expandedItems, setExpandedItems] = useState<string[]>(["my-orders"])
+ const { data: session, status } = useSession();
 
   const toggleSidebar = () => {
     setSidebarCollapsed(!sidebarCollapsed)
