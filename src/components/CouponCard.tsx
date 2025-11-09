@@ -15,28 +15,24 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { userId } from "@/app/(products)/products/[id]/layout";
+import { FadeLoader } from "react-spinners";
+import { getCoupons } from "@/lib/get-coupons";
 
 export default function CouponCard() {
-  const [coupon, setCoupon] = useState(null);
   const { data: session, status } = useSession();
+  const [coupon, setCoupon] = useState(null);
+
 
   useEffect(() => {
-    const fetchCoupons = async () => {
-      try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/public/coupon-list/${userId}`,
-          { cache: "no-cache" }
-        );
-        const data = await res.json();
-        console.log(data);
-        setCoupon(data?.data?.[0] || null);
-      } catch (error) {
-        console.error("Failed to fetch coupons:", error);
-      }
+    const fetchData = async () => {
+      const coupons = await getCoupons(userId);
+      setCoupon(coupons?.[0] || null);
     };
 
-    fetchCoupons();
-  }, [session]);
+    fetchData();
+  }, [userId]);
+
+  
 
   console.log(coupon);
   const handleSignInClick = () => {
@@ -45,16 +41,16 @@ export default function CouponCard() {
 
   // Loading state
   if (status === "loading") {
-    return <div className="text-center py-10">Loading...</div>;
+    return <div className="text-center py-10"><FadeLoader color="blue" /></div>;
   }
 
   // ✅ Logged-in view (Profile dashboard style)
   if (session && status === "authenticated") {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6 w-full max-w-md mx-auto h-[65vh]">
+      <div className="bg-white rounded-xl border-2 border-blue-600 border-dashed p-6 w-full shadow-sm max-w-md mx-auto h-[65vh]">
         {/* Profile Header */}
         <div className="flex flex-col items-center mb-6">
-          <div className="w-20 h-20 bg-blue-700 rounded-full flex items-center justify-center text-white font-semibold poppins text-2xl">
+          <div className="w-20 h-20 bg-[linear-gradient(156deg,rgba(0,212,255,1)_14%,rgba(5,5,245,1)_65%,rgba(0,0,20,1)_100%)] rounded-full flex items-center justify-center text-white font-semibold poppins text-2xl">
             {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
           <h2 className="text-lg font-semibold mt-3">{session?.user?.name}</h2>
