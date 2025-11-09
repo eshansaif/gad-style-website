@@ -11,6 +11,11 @@ import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 import { ArrowRight } from "lucide-react";
 import FlippingCard, { product } from "@/components/FlippingCard"
 import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { getCoupons, getCustomerCoupons } from "@/lib/get-coupons";
+import {FadeLoader} from 'react-spinners'
+import { userId } from "@/app/(products)/products/[id]/layout";
+import axios from "axios";
 
 interface SliderData {
   status: number;
@@ -34,7 +39,9 @@ interface HeroPageProps {
 const HeroPage = ({ slider, products }: HeroPageProps) => {
   const sliderData = slider?.sliders?.length > 0 ? slider.sliders : [];
   const allProducts = products.length ?  products.slice(0, 7) : [];
-
+ const { data: session, status } = useSession();
+ const customerId = session?.customer?.id;
+ 
 
   const [chunkSize, setChunkSize] = useState(3);
   const [isMobile, setIsMobile] = useState(false);
@@ -66,6 +73,77 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
   };
 
   const productChunks = chunkArray<product>(remainingProducts, chunkSize);
+
+ const handleSignInClick = () => {
+    // Dispatch custom event to open the modal
+    window.dispatchEvent(new CustomEvent("openSignInModal"));
+  };
+
+  // coupon
+
+    const [coupon, setCoupon] = useState(null);
+   const [isCollecting, setIsCollecting] = useState(false);
+  const [collected, setCollected] = useState(false);
+
+   useEffect(() => {
+      const fetchData = async () => {
+        const coupons = await getCoupons(userId);
+        setCoupon(coupons?.[1] || null);
+      };
+  
+      fetchData();
+    }, [userId]);
+  
+  
+ 
+  useEffect(() => {
+    const checkIfCollected = async () => {
+      try {
+        const res = await axios.get(
+          `${process.env.NEXT_PUBLIC_API}/public/get-customer-coupon/${customerId}`
+        );
+        const collectedCoupons = res.data?.data || [];
+
+        // Check if this coupon code exists in the collected coupons list
+        const alreadyCollected = collectedCoupons.some(
+          (item) => item.coupon_code === coupon?.coupon_code
+        );
+
+        if (alreadyCollected) {
+          setCollected(true);
+        }
+      } catch (error) {
+        console.error("Error checking collected coupons:", error);
+      }
+    };
+
+    if (customerId && coupon?.coupon_code) {
+      checkIfCollected();
+    }
+  }, [customerId, coupon?.coupon_code]);
+
+  // ✅ Handle Collect button click
+  const handleCollect = async (couponCode) => {
+    try {
+      setIsCollecting(true);
+
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API}/public/collect-coupon`,
+        {
+          coupon_code: couponCode,
+          customer_id: customerId,
+          user_id: userId,
+        }
+      );
+
+      console.log("Coupon collected:", res.data);
+      setCollected(true);
+    } catch (error) {
+      console.error("Error collecting coupon:", error);
+    } finally {
+      setIsCollecting(false);
+    }
+  };
 
   return (
     <div className="w-full md:bg-white py-2 sm:py-4 lg:py-4">
@@ -168,23 +246,38 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                           {/* <hr className="absolute mt-0.5 md:top-[3.8rem] top-[3.2rem] border-dashed w-full border-t border-blue-800 opacity-80" /> */}
 
                           <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">
-                            NEW USERS
+                            {coupon?.coupon_name || "New user benifits"}
                           </p>
-                          <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight mb-2">
-                            BENEFITS
-                          </p>
+                          
 
                           <p className="md:text-2xl text-lg font-bold text-blue-800">
-                            $10
+                            ৳{coupon?.amount || 0}
                           </p>
                           <p className="md:text-sm text-xs text-blue-700/80">
                             Coupon Pack
                           </p>
                         </div>
 
-                        <button className="mt-3 md:mt-2 md:mb-2 mb-1 rounded-full bg-white text-blue-800 md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto">
-                          Collect
-                        </button>
+                          <button
+  disabled={isCollecting || collected}
+  onClick={() =>
+    status === "authenticated"
+      ? handleCollect(coupon?.coupon_code)
+      : handleSignInClick()
+  }
+  className={`mt-3 md:mt-5 md:mb-2 mb-1  rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
+    collected
+      ? "bg-gray-50 text-blue-700 cursor-not-allowed"
+      : "bg-white text-blue-800 hover:bg-blue-50 cursor-pointer"
+  }`}
+>
+  {isCollecting
+    ? "Collecting..."
+    : collected
+    ? "Collected"
+    : "Collect"}
+</button>
+
                       </div>
 
                       {firstSlideProducts.map((item: product) => (
