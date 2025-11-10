@@ -28,6 +28,7 @@ export default function SignInPopUp() {
     email: "",
     password: "",
   });
+  const [phoneError, setPhoneError] = useState("");
   const router = useRouter();
   const searchParams = useSearchParams();
   const isLoggedIn = searchParams.get("callbackUrl");
@@ -50,6 +51,19 @@ export default function SignInPopUp() {
     }
   }, [isLoggedIn]);
 
+  // focus first input when modal opens
+  useEffect(() => {
+    if (isOtpModalOpen) {
+      // Use a small delay to ensure DOM is rendered
+      const timer = setTimeout(() => {
+        const firstInput = document.getElementById("otp-0");
+        firstInput?.focus();
+      }, 50);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isOtpModalOpen]);
+
   // Close modal when user is authenticated
   useEffect(() => {
     if (status === "authenticated") {
@@ -60,20 +74,46 @@ export default function SignInPopUp() {
 
   if (!isOpen) return null;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+  // const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     [e.target.name]: e.target.value,
+  //   }));
+  // };
 
   // login
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    if (name === "phone") {
+      // ✅ Allow only digits
+      const numeric = value.replace(/\D/g, "");
+      if (numeric.length > 11) return; // Limit input to 11 digits
+      setFormData((prev) => ({ ...prev, phone: numeric }));
+
+      // ✅ Validate and show message
+      if (numeric.length !== 11 && numeric.length > 0) {
+        setPhoneError("Mobile number must be exactly 11 digits");
+      } else {
+        setPhoneError("");
+      }
+
+      return; // skip rest, since we already set phone separately
+    }
+
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSignIn = async (e) => {
     e.preventDefault();
 
     if (!formData.phone || !formData.email || !formData.password) {
       toast.error("Please fill in all fields");
+      return;
+    }
+    if (formData.phone.length !== 11) {
+      toast.error("Please enter a valid 11-digit mobile number");
       return;
     }
     setIsLoading(true);
@@ -471,8 +511,13 @@ export default function SignInPopUp() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       className="w-full px-3 py-3 outline-none"
+                      pattern="\d{11}"
+                      maxLength={11}
                     />
                   </div>
+                  {phoneError && (
+                    <p className="text-red-500 text-xs mt-1">{phoneError}</p>
+                  )}
                 </div>
 
                 <button
