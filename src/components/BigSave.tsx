@@ -14,7 +14,7 @@ import { campaignsProps } from "./flash-deals/FlashDeals";
 export default function BigSave({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
   const campaigns = data?.campaigns ?? [];
-  const bigSaveDeals = campaigns.find((item) => item?.name?.includes("Big"));
+  const bigSaveDeals = campaigns?.find((item) => item?.name?.includes("Big"));
   console.log({ campaigns, bigSaveDeals });
 
   const prevRef = useRef(null);
@@ -35,8 +35,8 @@ export default function BigSave({ campaignsPromise }: campaignsProps) {
           <DealsCountdown
             title="Big Saves"
             url="/big-saves"
-            image={bigSaveDeals.bg_image}
-            endDate={bigSaveDeals.end_at}
+            image={bigSaveDeals?.bg_image || "no-image.jpg"}
+            endDate={bigSaveDeals?.end_at || new Date().toISOString()}
           />
 
           {/* Products Swiper */}
