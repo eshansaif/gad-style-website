@@ -48,7 +48,7 @@ export default async function HomePage() {
       <Categories />
       <Suspense>
         <div className="md:hidden block">
-          <EventSection campaignsPromise={campaignsPromise}/>
+          <EventSection campaignsPromise={campaignsPromise} />
         </div>
       </Suspense>
 
@@ -58,12 +58,12 @@ export default async function HomePage() {
       <Suspense>
         <BannerSection bannerPromise={bannerData} />
       </Suspense>
-      <Suspense>
+      <Suspense fallback={<div>Loading flash deals...</div>}>
         <FlashDeals campaignsPromise={campaignsPromise} />
       </Suspense>
       <Suspense>
         <div className="hidden md:block">
-          <EventSection campaignsPromise={campaignsPromise}/>
+          <EventSection campaignsPromise={campaignsPromise} />
         </div>
       </Suspense>
 

@@ -1,15 +1,12 @@
-
 import { ReactNode } from "react";
 import DashboardSidebar from "./dashboard-sidebar";
-import AuthSessionProvider from "@/components/providers/session-providers";
-
+import { ClientProviders } from "@/components/providers/ClientProviders";
+// import AuthSessionProvider from "@/components/providers/session-providers";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-  
-
   return (
-    <AuthSessionProvider>
-    <div className="bg-gray-50">
+    <ClientProviders>
+      <div className="bg-gray-50">
         <div className="flex h-screen w-11/12 mx-auto ">
           {/* Sidebar */}
           <DashboardSidebar />
@@ -19,7 +16,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             <div className="p-6">{children}</div>
           </main>
         </div>
-    </div>
-    </AuthSessionProvider>
+      </div>
+    </ClientProviders>
   );
 }

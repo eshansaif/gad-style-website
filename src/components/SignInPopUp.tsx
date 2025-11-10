@@ -2,12 +2,12 @@
 
 import type React from "react";
 import { useState, useEffect } from "react";
-import { signIn, useSession } from "next-auth/react";
+import { getSession, signIn, useSession } from "next-auth/react";
 import { X, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { FaApple, FaFacebook } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -28,6 +28,7 @@ export default function SignInPopUp() {
     email: "",
     password: "",
   });
+  const router = useRouter();
   const searchParams = useSearchParams();
   const isLoggedIn = searchParams.get("callbackUrl");
   console.log(isLoggedIn);
@@ -94,6 +95,8 @@ export default function SignInPopUp() {
       const data = await res.json();
 
       console.log(data);
+      const session = await getSession();
+      console.log("SESSION:", session);
 
       if (res.ok && data.customer) {
         // toast.success("Login successful, please verify OTP.");
@@ -173,6 +176,52 @@ export default function SignInPopUp() {
   };
 
   // ✅ Step 2: After user enters OTP → Verify OTP via set-customer-otp API
+  // const handleVerifyOtp = async () => {
+  //   if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
+
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await fetch(
+  //       "https://www.outletexpense.xyz/api/public/set-customer-otp",
+  //       {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify({
+  //           phone: formData.phone,
+  //           user_id: 215,
+  //           otp_code: otp,
+  //         }),
+  //       }
+  //     );
+  //     const data = await res.json();
+  //     console.log("data after otp verified:", data);
+  //     if (data.status === 200 && data?.token) {
+  //       toast.success("OTP verified!");
+
+  //       // ✅ Create NextAuth session with token + user
+  //       // await signIn("credentials", {
+  //       //   redirect: true,
+  //       //   token: data.token,
+  //       //   customer: JSON.stringify(data.customer),
+  //       //   callbackUrl: "/dashboard",
+  //       // });
+  //       await signIn("credentials", {
+  //         token: data.token,
+  //         customer: JSON.stringify(data.customer),
+  //         redirect: true,
+  //         callbackUrl: "/dashboard",
+  //       });
+  //     } else {
+  //       toast.error(data.message || "Invalid OTP");
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("OTP verification failed");
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
   const handleVerifyOtp = async () => {
     if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
 
@@ -190,23 +239,28 @@ export default function SignInPopUp() {
           }),
         }
       );
+
       const data = await res.json();
-      console.log("data after otp verified:", data);
-      if (data.status === 200 && data?.token) {
+
+      if (data.status === 200 && data.token) {
         toast.success("OTP verified!");
 
-        // ✅ Create NextAuth session with token + user
-        await signIn("credentials", {
-          redirect: true,
+        const result = await signIn("credentials", {
+          redirect: false, // 👈 prevents full reload
           token: data.token,
           customer: JSON.stringify(data.customer),
-          callbackUrl: "/dashboard",
         });
+
+        if (result?.ok) {
+          router.push("/dashboard"); // 👈 client‑side navigate
+        } else {
+          toast.error("Session sign‑in failed");
+        }
       } else {
         toast.error(data.message || "Invalid OTP");
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       toast.error("OTP verification failed");
     } finally {
       setIsLoading(false);
