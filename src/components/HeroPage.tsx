@@ -9,39 +9,36 @@ import { useEffect, useRef, useState } from "react";
 import CouponCard from "./CouponCard";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 import { ArrowRight } from "lucide-react";
-import FlippingCard, { product } from "@/components/FlippingCard"
+import FlippingCard, { product } from "@/components/FlippingCard";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { getCoupons, getCustomerCoupons } from "@/lib/get-coupons";
-import {FadeLoader} from 'react-spinners'
+import { FadeLoader } from "react-spinners";
 import { userId } from "@/app/(products)/products/[id]/layout";
 import axios from "axios";
 
 interface SliderData {
   status: number;
   autoPlay: number;
-  autoPlayInterval : number;
+  autoPlayInterval: number;
   sliders: Array<{
     image_path: string;
-    id : number;
-    title : string;
-    link : string | null;
+    id: number;
+    title: string;
+    link: string | null;
   }>;
 }
 
 interface HeroPageProps {
   slider: SliderData;
-  products: product [];
+  products: product[];
 }
-
-
 
 const HeroPage = ({ slider, products }: HeroPageProps) => {
   const sliderData = slider?.sliders?.length > 0 ? slider.sliders : [];
-  const allProducts = products.length ?  products.slice(0, 7) : [];
- const { data: session, status } = useSession();
- const customerId = session?.customer?.id;
- 
+  const allProducts = products.length ? products.slice(0, 7) : [];
+  const { data: session, status } = useSession();
+  const customerId = session?.customer?.id;
 
   const [chunkSize, setChunkSize] = useState(3);
   const [isMobile, setIsMobile] = useState(false);
@@ -65,7 +62,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
   const remainingProducts = allProducts.slice(3);
 
   const chunkArray = <T,>(arr: T[], size: number): T[][] => {
-    const chunks : T[][] = [];
+    const chunks: T[][] = [];
     for (let i = 0; i < arr.length; i += size) {
       chunks.push(arr.slice(i, i + size));
     }
@@ -74,28 +71,26 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
 
   const productChunks = chunkArray<product>(remainingProducts, chunkSize);
 
- const handleSignInClick = () => {
+  const handleSignInClick = () => {
     // Dispatch custom event to open the modal
     window.dispatchEvent(new CustomEvent("openSignInModal"));
   };
 
   // coupon
 
-    const [coupon, setCoupon] = useState(null);
-   const [isCollecting, setIsCollecting] = useState(false);
+  const [coupon, setCoupon] = useState(null);
+  const [isCollecting, setIsCollecting] = useState(false);
   const [collected, setCollected] = useState(false);
 
-   useEffect(() => {
-      const fetchData = async () => {
-        const coupons = await getCoupons(userId);
-        setCoupon(coupons?.[1] || null);
-      };
-  
-      fetchData();
-    }, [userId]);
-  
-  
- 
+  useEffect(() => {
+    const fetchData = async () => {
+      const coupons = await getCoupons(userId);
+      setCoupon(coupons?.[1] || null);
+    };
+
+    fetchData();
+  }, [userId]);
+
   useEffect(() => {
     const checkIfCollected = async () => {
       try {
@@ -154,7 +149,14 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
             {/* Hero Banner Slider */}
             <div className="h-[35vh] sm:h-[45vh] lg:h-full lg:col-span-2 relative overflow-hidden rounded-xl sm:rounded-2xl hidden md:block">
               <Swiper
-                autoplay={slider?.autoPlay ?{ delay: slider?.autoPlayInterval, disableOnInteraction: false } : false}
+                autoplay={
+                  slider?.autoPlay
+                    ? {
+                        delay: slider?.autoPlayInterval,
+                        disableOnInteraction: false,
+                      }
+                    : false
+                }
                 loop
                 speed={700}
                 pagination={{ dynamicBullets: true, clickable: true }}
@@ -163,7 +165,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
               >
                 {sliderData.map((item, idx) => (
                   <SwiperSlide key={idx} className="relative w-full h-full">
-                    <Link href={item.link ? item.link : '#'}>
+                    <Link href={item.link ? item.link : "#"}>
                       <Image
                         src={
                           item.image_path ||
@@ -248,7 +250,6 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                           <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">
                             {coupon?.coupon_name || "New user benifits"}
                           </p>
-                          
 
                           <p className="md:text-2xl text-lg font-bold text-blue-800">
                             ৳{coupon?.amount || 0}
@@ -258,26 +259,25 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                           </p>
                         </div>
 
-                          <button
-  disabled={isCollecting || collected}
-  onClick={() =>
-    status === "authenticated"
-      ? handleCollect(coupon?.coupon_code)
-      : handleSignInClick()
-  }
-  className={`mt-3 md:mt-5 md:mb-2 mb-1  rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
-    collected
-      ? "bg-gray-50 text-blue-700 cursor-not-allowed"
-      : "bg-white text-blue-800 hover:bg-blue-50 cursor-pointer"
-  }`}
->
-  {isCollecting
-    ? "Collecting..."
-    : collected
-    ? "Collected"
-    : "Collect"}
-</button>
-
+                        <button
+                          disabled={isCollecting || collected}
+                          onClick={() =>
+                            status === "authenticated"
+                              ? handleCollect(coupon?.coupon_code)
+                              : handleSignInClick()
+                          }
+                          className={`mt-3 md:mt-5 md:mb-2 mb-1  rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
+                            collected
+                              ? "bg-gray-50 text-blue-700 cursor-not-allowed"
+                              : "bg-white text-blue-800 hover:bg-blue-50 cursor-pointer"
+                          }`}
+                        >
+                          {isCollecting
+                            ? "Collecting..."
+                            : collected
+                            ? "Collected"
+                            : "Collect"}
+                        </button>
                       </div>
 
                       {firstSlideProducts.map((item: product) => (

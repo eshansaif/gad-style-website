@@ -11,12 +11,11 @@ import FlashDealsCard from "./FlashDealsCard";
 import DealsCountdown from "./deals-countdown";
 import { campaignsProps } from "./flash-deals/FlashDeals";
 
-
-
 export default function BigSave({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
   const campaigns = data?.campaigns ?? [];
-  const bigSaveDeals = campaigns.find((item) => item.name.includes("Big"));
+  const bigSaveDeals = campaigns.find((item) => item?.name?.includes("Big"));
+  console.log({ campaigns, bigSaveDeals });
 
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -24,8 +23,8 @@ export default function BigSave({ campaignsPromise }: campaignsProps) {
 
   // Countdown timer effect
 
-  if(!bigSaveDeals){
-    return <p>No Big Saves Avialable</p>
+  if (!bigSaveDeals) {
+    return <p>No Big Saves Avialable</p>;
   }
 
   return (

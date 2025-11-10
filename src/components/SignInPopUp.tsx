@@ -2,12 +2,12 @@
 
 import type React from "react";
 import { useState, useEffect } from "react";
-import { signIn, useSession } from "next-auth/react";
+import { getSession, signIn, useSession } from "next-auth/react";
 import { X, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { FaApple, FaFacebook } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -28,8 +28,9 @@ export default function SignInPopUp() {
     email: "",
     password: "",
   });
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const isLoggedIn = searchParams.get('callbackUrl');
+  const isLoggedIn = searchParams.get("callbackUrl");
   console.log(isLoggedIn);
 
   const { data: session, status } = useSession();
@@ -44,10 +45,10 @@ export default function SignInPopUp() {
   }, []);
 
   useEffect(() => {
-    if(isLoggedIn){
-      setIsOpen(true)
+    if (isLoggedIn) {
+      setIsOpen(true);
     }
-  },[isLoggedIn])
+  }, [isLoggedIn]);
 
   // Close modal when user is authenticated
   useEffect(() => {
@@ -66,73 +67,64 @@ export default function SignInPopUp() {
     }));
   };
 
-
   // login
 
- const handleSignIn = async (e) => {
-  e.preventDefault();
+  const handleSignIn = async (e) => {
+    e.preventDefault();
 
-  if (
-      
-      !formData.phone ||
-      !formData.email ||
-      !formData.password
-    ) {
+    if (!formData.phone || !formData.email || !formData.password) {
       toast.error("Please fill in all fields");
       return;
     }
-  setIsLoading(true);
+    setIsLoading(true);
 
-  try {
-    // Step 1️⃣: Call backend directly (not signIn yet)
-    const res = await fetch("https://www.outletexpense.xyz/api/customer-login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: formData.email,
-        password: formData.password,
-        user_id: '215',
-      }),
-    });
-    const data = await res.json();
+    try {
+      // Step 1️⃣: Call backend directly (not signIn yet)
+      const res = await fetch(
+        "https://www.outletexpense.xyz/api/customer-login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+            user_id: "215",
+          }),
+        }
+      );
+      const data = await res.json();
 
-    console.log(data);
+      console.log(data);
+      const session = await getSession();
+      console.log("SESSION:", session);
 
+      if (res.ok && data.customer) {
+        // toast.success("Login successful, please verify OTP.");
+        setIsOtpModalOpen(true);
+        // setIsOpen(false)
 
-
-    if (res.ok && data.customer) {
-      // toast.success("Login successful, please verify OTP.");
-     setIsOtpModalOpen(true);
-    // setIsOpen(false)
-      
-      // Step 2️⃣: Send OTP
-      await fetch("https://www.outletexpense.xyz/api/public/get-customer-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: formData.phone,
-          user_id: 215,
-        }),
-      });
-
-    } else {
-      toast.error(data.message || "Login failed");
+        // Step 2️⃣: Send OTP
+        await fetch(
+          "https://www.outletexpense.xyz/api/public/get-customer-otp",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: formData.phone,
+              user_id: 215,
+            }),
+          }
+        );
+      } else {
+        toast.error(data.message || "Login failed");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Something went wrong");
+    } finally {
+      setIsLoading(false);
     }
-  } catch (err) {
-    console.error(err);
-    toast.error("Something went wrong");
-  } finally {
-    setIsLoading(false);
-  }
-};
-
-
-
-
- 
-
-  
-
+  };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,12 +140,12 @@ export default function SignInPopUp() {
     //   return;
     // }
 
-    registerUser()
+    registerUser();
 
     setIsLoading(true);
 
     // try {
-     
+
     //   const otpResponse = await fetch(
     //     "https://www.outletexpense.xyz/api/public/get-customer-otp",
     //     {
@@ -184,46 +176,96 @@ export default function SignInPopUp() {
   };
 
   // ✅ Step 2: After user enters OTP → Verify OTP via set-customer-otp API
-const handleVerifyOtp = async () => {
-  if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
+  // const handleVerifyOtp = async () => {
+  //   if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
 
-  setIsLoading(true);
-  try {
-    const res = await fetch(
-      "https://www.outletexpense.xyz/api/public/set-customer-otp",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: formData.phone,
-          user_id: 215,
-          otp_code: otp,
-        }),
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await fetch(
+  //       "https://www.outletexpense.xyz/api/public/set-customer-otp",
+  //       {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify({
+  //           phone: formData.phone,
+  //           user_id: 215,
+  //           otp_code: otp,
+  //         }),
+  //       }
+  //     );
+  //     const data = await res.json();
+  //     console.log("data after otp verified:", data);
+  //     if (data.status === 200 && data?.token) {
+  //       toast.success("OTP verified!");
+
+  //       // ✅ Create NextAuth session with token + user
+  //       // await signIn("credentials", {
+  //       //   redirect: true,
+  //       //   token: data.token,
+  //       //   customer: JSON.stringify(data.customer),
+  //       //   callbackUrl: "/dashboard",
+  //       // });
+  //       await signIn("credentials", {
+  //         token: data.token,
+  //         customer: JSON.stringify(data.customer),
+  //         redirect: true,
+  //         callbackUrl: "/dashboard",
+  //       });
+  //     } else {
+  //       toast.error(data.message || "Invalid OTP");
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("OTP verification failed");
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
+  const handleVerifyOtp = async () => {
+    if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
+
+    setIsLoading(true);
+    try {
+      const res = await fetch(
+        "https://www.outletexpense.xyz/api/public/set-customer-otp",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: formData.phone,
+            user_id: 215,
+            otp_code: otp,
+          }),
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.status === 200 && data.token) {
+        toast.success("OTP verified!");
+
+        const result = await signIn("credentials", {
+          redirect: false, // 👈 prevents full reload
+          token: data.token,
+          customer: JSON.stringify(data.customer),
+        });
+
+        if (result?.ok) {
+          router.push("/dashboard"); // 👈 client‑side navigate
+        } else {
+          toast.error("Session sign‑in failed");
+        }
+      } else {
+        toast.error(data.message || "Invalid OTP");
       }
-    );
-    const data = await res.json();
-    console.log('data after otp verified:',data);
-    if (data.status === 200 && data?.token) {
-  toast.success("OTP verified!");
-
-  // ✅ Create NextAuth session with token + user
-  await signIn("credentials", {
-    redirect: true,
-    token: data.token,
-    customer: JSON.stringify(data.customer), 
-    callbackUrl: "/dashboard",
-  });
-} else {
-      toast.error(data.message || "Invalid OTP");
+    } catch (err) {
+      console.error(err);
+      toast.error("OTP verification failed");
+    } finally {
+      setIsLoading(false);
     }
-  } catch (error) {
-    console.error(error);
-    toast.error("OTP verification failed");
-  } finally {
-    setIsLoading(false);
-  }
-};
-
+  };
 
   // Register user after OTP success
   const registerUser = async () => {
@@ -257,7 +299,9 @@ const handleVerifyOtp = async () => {
           password: "",
         });
       } else {
-        toast.error(registerData.message || "Registration failed. Please try again.");
+        toast.error(
+          registerData.message || "Registration failed. Please try again."
+        );
       }
     } catch (error) {
       console.error("Registration error:", error);
@@ -265,9 +309,7 @@ const handleVerifyOtp = async () => {
     }
   };
 
-// Signin
-  
-
+  // Signin
 
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
@@ -305,521 +347,262 @@ const handleVerifyOtp = async () => {
   };
 
   return (
-//     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[999999999] p-4">
-//       <div className="bg-white rounded-lg p-8 w-full max-w-md mx-4 relative shadow-2xl">
-//         <button
-//           onClick={handleClose}
-//           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-//         >
-//           <X size={24} />
-//         </button>
+    <>
+      <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm  transition duration-500 ease-in-out">
+        <div
+          className="relative w-full max-w-md rounded-2xl bg-white shadow-2xl"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-title"
+        >
+          <button
+            aria-label="Close"
+            onClick={handleClose}
+            className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          >
+            <span className="text-2xl leading-none">×</span>
+          </button>
 
-//         {/* Tabs */}
-//         <div className="flex mb-8">
-//           <button
-//             onClick={() => setActiveTab("register")}
-//             className={`flex-1 pb-2 text-center cursor-pointer transition-colors ${
-//               activeTab === "register"
-//                 ? "text-blue-500 border-b-2 border-blue-500"
-//                 : "text-gray-500 hover:text-gray-700"
-//             }`}
-//           >
-//             Register
-//           </button>
-//           <button
-//             onClick={() => setActiveTab("signin")}
-//             className={`flex-1 pb-2 text-center transition-colors cursor-pointer ${
-//               activeTab === "signin"
-//                 ? "text-blue-500 border-b-2 border-blue-500"
-//                 : "text-gray-500 hover:text-gray-700"
-//             }`}
-//           >
-//             Sign in
-//           </button>
-//         </div>
+          <div className="p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            {/* Logo and title (styled similar to the provided screenshot) */}
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <Image
+                src="/gadcheap-02.png"
+                alt="logo"
+                width={200}
+                height={200}
+                className="w-28"
+              ></Image>
+            </div>
 
-//         {/* Sign In Form */}
-//         {activeTab === "signin" && (
-//           <form onSubmit={handleSignIn} className="space-y-4">
-//             <div>
-//               <Input
-//                 type="email"
-//                 name="email"
-//                 placeholder="Email Address"
-//                 value={formData.email}
-//                 onChange={handleInputChange}
-//                 // required
-//                 className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//             </div>
-//             <div>
-//               <Input
-//                 type="tel"
-//                 name="phone"
-//                 placeholder="Enter your number"
-//                 value={formData.phone}
-//                 onChange={handleInputChange}
-//                 required
-//                 className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//             </div>
+            <h2
+              id="login-title"
+              className="text-xl sm:text-2xl font-semibold text-center mb-6"
+            >
+              {activeTab === "signin"
+                ? "Log In to your Account"
+                : "Register your Account"}
+            </h2>
 
-//             <div className="relative">
-//               <Input
-//                 type={showPassword ? "text" : "password"}
-//                 name="password"
-//                 placeholder="Password"
-//                 value={formData.password}
-//                 onChange={handleInputChange}
-//                 // required
-//                 className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//               <button
-//                 type="button"
-//                 onClick={() => setShowPassword(!showPassword)}
-//                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
-//               >
-//                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-//               </button>
-//             </div>
+            {/* Tabs */}
+            <div className="mb-6 flex border-b border-gray-200">
+              <button
+                onClick={() => setActiveTab("signin")}
+                className={`flex-1 pb-2 cursor-pointer text-center transition-colors ${
+                  activeTab === "signin"
+                    ? "text-blue-800 border-b-2 border-blue-800 font-medium"
+                    : "text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                Login
+              </button>
+              <button
+                onClick={() => setActiveTab("register")}
+                className={`flex-1 cursor-pointer pb-2 text-center transition-colors ${
+                  activeTab === "register"
+                    ? "text-blue-800 border-b-2 border-blue-800 font-medium"
+                    : "text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                Register
+              </button>
+            </div>
 
-//             <div className="text-right">
-//               <a href="#" className="text-blue-500 text-sm hover:underline">
-//                 Forgot password
-//               </a>
-//             </div>
-
-//             <Button
-//               type="submit"
-//               disabled={isLoading}
-//               className="w-full bg-blue-500 hover:bg-blue-800 text-white py-3 rounded-md font-medium transition-colors"
-//             >
-//               {isLoading ? "Signing in..." : "Sign in"}
-//             </Button>
-//           </form>
-//         )}
-
-//         {/* Register Form */}
-//         {activeTab === "register" && (
-//           <form onSubmit={handleRegister} className="space-y-4">
-//             <div className="grid grid-cols-2 gap-4">
-//               <Input
-//                 type="text"
-//                 name="firstName"
-//                 placeholder="First Name"
-//                 value={formData.firstName}
-//                 onChange={handleInputChange}
-//                 required
-//                 className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//               <Input
-//                 type="text"
-//                 name="lastName"
-//                 placeholder="Last Name"
-//                 value={formData.lastName}
-//                 onChange={handleInputChange}
-//                 required
-//                 className="p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//             </div>
-
-//             <Input
-//               type="tel"
-//               name="phone"
-//               placeholder="Phone Number"
-//               value={formData.phone}
-//               onChange={handleInputChange}
-//               required
-//               className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//             />
-
-//             <Input
-//               type="email"
-//               name="email"
-//               placeholder="Email Address"
-//               value={formData.email}
-//               onChange={handleInputChange}
-//               // required
-//               className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//             />
-
-//             <div className="relative">
-//               <Input
-//                 type={showPassword ? "text" : "password"}
-//                 name="password"
-//                 placeholder="Password"
-//                 value={formData.password}
-//                 onChange={handleInputChange}
-//                 // required
-//                 className="w-full p-3 border border-gray-300 rounded-md pr-12 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-//               />
-//               <button
-//                 type="button"
-//                 onClick={() => setShowPassword(!showPassword)}
-//                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
-//               >
-//                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-//               </button>
-//             </div>
-
-//             <Button
-//               type="submit"
-//               disabled={isLoading}
-//               className="w-full bg-blue-500 hover:bg-blue-800 text-white py-3 rounded-md font-medium transition-colors"
-//             >
-//              {isLoading ? "Processing..." : "Register"}
-//             </Button>
-//           </form>
-//         )}
-
-//          {/* OTP Modal */}
-//       {isOtpModalOpen && (
-//   <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-//     <div className="bg-white p-6 rounded-2xl shadow-2xl w-80 relative animate-fadeIn">
-//       {/* Close Button */}
-//       <button
-//         onClick={() => setIsOtpModalOpen(false)}
-//         className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 transition-colors"
-//         aria-label="Close"
-//       >
-//         ✕
-//       </button>
-
-//       <h2 className="text-lg font-semibold mb-3 text-center text-gray-800">
-//         Enter OTP
-//       </h2>
-
-//       <p className="text-sm text-gray-500 mb-4 text-center">
-//         Please enter the 4-digit code sent to your phone
-//       </p>
-
-//       <div className="flex justify-center gap-3 mb-5">
-//         {[0, 1, 2, 3].map((i) => (
-//           <input
-//             key={i}
-//             id={`otp-${i}`}
-//             type="text"
-//             maxLength={1}
-//             value={otp[i] || ""}
-//             onChange={(e) => {
-//               const val = e.target.value.replace(/\D/, "");
-//               const newOtp = otp.split("");
-//               newOtp[i] = val;
-//               setOtp(newOtp.join(""));
-
-//               // move to next input automatically
-//               if (val && i < 3) {
-//                 const next = document.getElementById(`otp-${i + 1}`);
-//                 next?.focus();
-//               }
-//             }}
-//             onKeyDown={(e) => {
-//               if (e.key === "Backspace" && !otp[i] && i > 0) {
-//                 const prev = document.getElementById(`otp-${i - 1}`);
-//                 prev?.focus();
-//               }
-//             }}
-//             className="w-12 h-12 text-center text-lg font-semibold border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
-//           />
-//         ))}
-//       </div>
-
-//       <button
-//         onClick={handleVerifyOtp}
-//         disabled={isLoading || otp.length < 4}
-//         className="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 disabled:opacity-60 transition-all"
-//       >
-//         {isLoading ? "Verifying..." : "Verify OTP"}
-//       </button>
-//     </div>
-//   </div>
-// )}
-
-
-   
-
-      
-       
-//       </div>
-//     </div>
-
-<>
-       
-         <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm  transition duration-500 ease-in-out">
-           <div
-             className="relative w-full max-w-md rounded-2xl bg-white shadow-2xl"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="login-title"
-           >
-             <button
-               aria-label="Close"
-               onClick={handleClose}
-               className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-             >
-               <span className="text-2xl leading-none">×</span>
-             </button>
-
-             <div className="p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-               {/* Logo and title (styled similar to the provided screenshot) */}
-               <div className="flex items-center justify-center gap-2 mb-6">
-                 <Image src='/gadcheap-02.png' alt="logo" width={200} height={200} className="w-28"></Image>
-               </div>
-
-               <h2 id="login-title" className="text-xl sm:text-2xl font-semibold text-center mb-6">
-                 {activeTab === "signin" ? 'Log In to your Account' : 'Register your Account'}
-               </h2>
-
-               {/* Tabs */}
-               <div className="mb-6 flex border-b border-gray-200">
-                 <button
-                   onClick={() => setActiveTab("signin")}
-                   className={`flex-1 pb-2 cursor-pointer text-center transition-colors ${
-                     activeTab === "signin"
-                       ? "text-blue-800 border-b-2 border-blue-800 font-medium"
-                       : "text-gray-500 hover:text-gray-700"
-                   }`}
-                 >
-                   Login
-                 </button>
-                 <button
-                   onClick={() => setActiveTab("register")}
-                   className={`flex-1 cursor-pointer pb-2 text-center transition-colors ${
-                     activeTab === "register"
-                       ? "text-blue-800 border-b-2 border-blue-800 font-medium"
-                       : "text-gray-500 hover:text-gray-700"
-                   }`}
-                 >
-                   Register
-                 </button>
-               </div>
-
-               {/* LOGIN: Phone only */}
-               {activeTab === "signin" && (
-                 <form onSubmit={handleSignIn} className="space-y-4">
-                   <div className="text-left">
-                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                       Email
-                     </label>
-                     <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-                       
-                       <input
-                         id="email"
-                         name="email"
-                         inputMode="email"
-                         
-                         placeholder="Enter your email"
-                         value={formData.email}
-                        onChange={handleInputChange}
-                         className="w-full px-3 py-3 outline-none"
-                         
-                       />
-                     </div>
-                     
-                   </div>
-
-                   <div className="text-left">
-                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                       Password
-                     </label>
-                     <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-                       
-                       <input
-                         id="password"
-                         name="password"
-                         type="password"
-                         
-                         placeholder="Enter your password"
-                         value={formData.password}
-                        onChange={handleInputChange}
-                         className="w-full px-3 py-3 outline-none"
-                         
-                       />
-                     </div>
-                     
-                   </div>
-                   
-                   <div className="text-left">
-                     <label htmlFor="login-phone" className="block text-sm font-medium text-gray-700 mb-2">
-                       Mobile Number
-                     </label>
-                     <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-                       <span className="px-3 flex items-center bg-gray-50 text-gray-700 border-r border-gray-200 select-none">
-                         +88
-                       </span>
-                       <input
-                         id="phone"
-                         name="phone"
-                         inputMode="numeric"
-                         autoComplete="tel"
-                         placeholder="Enter Here"
-                         value={formData.phone}
-                        onChange={handleInputChange}
-                         className="w-full px-3 py-3 outline-none"
-                         
-                       />
-                     </div>
-                     
-                   </div>
-
-                   <button
-                     type="submit"
-                     className="w-full rounded-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-2 cursor-pointer font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                   >
-                     Continue
-                   </button>
-
-                   <p className="text-center text-xs text-gray-500">
-                     By clicking on proceed, you agree to the{" "}
-                     <a className="text-blue-800 hover:underline" href="#" aria-label="Terms of Use">
-                       Terms of Use
-                     </a>{" "}
-                     &{" "}
-                     <a className="text-blue-800 hover:underline" href="#" aria-label="Privacy Policy">
-                       Privacy Policy
-                     </a>
-                     .
-                   </p>
-
-                 <div className="w-full flex flex-col items-center gap-4">
-      
-       <div className="flex items-center w-full">
-         <div className="flex-1 h-px bg-gray-300"></div>
-         <span className="px-3 text-gray-500 text-sm">Or Login with</span>
-         <div className="flex-1 h-px bg-gray-300"></div>
-       </div>
-
-      
-       <div className="flex gap-4">
-         <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
-           <FcGoogle size={24} />
-         </button>
-
-         <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
-           <FaFacebook size={22} className="text-blue-800" />
-         </button>
-
-         <button className="w-12 cursor-pointer h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 border border-gray-200">
-           <FaApple size={24} className="text-black" />
-         </button>
-       </div>
-     </div> 
-
-      <p className="mt-5 text-center font-medium text-xs text-gray-600">
-                     Don&apos;t have an account?{" "}
-                     <button 
-                     onClick={()=>setActiveTab("register")}
-                     className="text-blue-800 hover:underline" aria-label="Terms of Use">
-                       Register now
-                     </button>
-                     .
-                   </p>
-                 </form>
-               )}
-
-               {/* REGISTER: name, phone, email */}
-               {activeTab === "register" && (
-                 <form onSubmit={handleRegister} className="space-y-4">
-                   <div>
-                     <label htmlFor="reg-name" className="block text-sm font-medium text-gray-700 mb-2">
-                       Full Name
-                     </label>
-                     <input
-                       id="reg-name"
-                       name="reg-name"
-                       placeholder="Enter your name"
-                       value={formData.firstName}
+            {/* LOGIN: Phone only */}
+            {activeTab === "signin" && (
+              <form onSubmit={handleSignIn} className="space-y-4">
+                <div className="text-left">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Email
+                  </label>
+                  <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+                    <input
+                      id="email"
+                      name="email"
+                      inputMode="email"
+                      placeholder="Enter your email"
+                      value={formData.email}
                       onChange={handleInputChange}
-                       className="w-full px-3 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                     />
-                   </div>
-                   <div>
-                     <label htmlFor="reg-phone" className="block text-sm font-medium text-gray-700 mb-2">
-                       Mobile Number
-                     </label>
-                     <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-                       <span className="px-3 flex items-center bg-gray-50 text-gray-700 border-r border-gray-200 select-none">
-                         +88
-                       </span>
-                       <input
-                         id="reg-phone"
-                         name="reg-phone"
-                         inputMode="numeric"
-                         autoComplete="tel"
-                         placeholder="Enter Here"
-                         value={formData.phone}
-                         onChange={handleInputChange}
-                         className="w-full px-3 py-3 outline-none"
-                       />
-                     </div>
-                   </div>
-                   <div>
-                     <label htmlFor="reg-email" className="block text-sm font-medium text-gray-700 mb-2">
-                       Email
-                     </label>
-                     <input
-                       id="reg-email"
-                       name="reg-email"
-                       type="email"
-                       placeholder="you@example.com"
-                       value={formData.email}
-                onChange={handleInputChange}
-                       className="w-full px-3 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                     />
-                   </div>
+                      className="w-full px-3 py-3 outline-none"
+                    />
+                  </div>
+                </div>
 
-                   {/* {regError && <p className="text-sm text-red-600">{regError}</p>}
-                   {regSuccess && <p className="text-sm text-green-600">{regSuccess}</p>} */}
+                <div className="text-left">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Password
+                  </label>
+                  <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      placeholder="Enter your password"
+                      value={formData.password}
+                      onChange={handleInputChange}
+                      className="w-full px-3 py-3 outline-none"
+                    />
+                  </div>
+                </div>
 
-                   <button
-                     type="submit"
-                     className="w-full rounded-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-2 font-medium  transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                   >
-                     Create Account
-                   </button>
+                <div className="text-left">
+                  <label
+                    htmlFor="login-phone"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Mobile Number
+                  </label>
+                  <div className="flex items-stretch rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+                    <span className="px-3 flex items-center bg-gray-50 text-gray-700 border-r border-gray-200 select-none">
+                      +88
+                    </span>
+                    <input
+                      id="phone"
+                      name="phone"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      placeholder="Enter Here"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      className="w-full px-3 py-3 outline-none"
+                    />
+                  </div>
+                </div>
 
-                   <div className="w-full flex flex-col items-center gap-4">
-       {/* Divider */}
-       <div className="flex items-center w-full">
-         <div className="flex-1 h-px bg-gray-300"></div>
-         <span className="px-3 text-gray-500 text-sm">Or SignUp with</span>
-         <div className="flex-1 h-px bg-gray-300"></div>
-       </div>
+                <button
+                  type="submit"
+                  className="w-full rounded-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white py-2 cursor-pointer font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  Continue
+                </button>
 
-       {/* Social Buttons */}
-       <div className="flex gap-4">
-         <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
-           <FcGoogle size={24} />
-         </button>
+                <p className="text-center text-xs text-gray-500">
+                  By clicking on proceed, you agree to the{" "}
+                  <a
+                    className="text-blue-800 hover:underline"
+                    href="#"
+                    aria-label="Terms of Use"
+                  >
+                    Terms of Use
+                  </a>{" "}
+                  &{" "}
+                  <a
+                    className="text-blue-800 hover:underline"
+                    href="#"
+                    aria-label="Privacy Policy"
+                  >
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
 
-         <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
-           <FaFacebook size={22} className="text-blue-800" />
-         </button>
+                <div className="w-full flex flex-col items-center gap-4">
+                  <div className="flex items-center w-full">
+                    <div className="flex-1 h-px bg-gray-300"></div>
+                    <span className="px-3 text-gray-500 text-sm">
+                      Or Login with
+                    </span>
+                    <div className="flex-1 h-px bg-gray-300"></div>
+                  </div>
 
-         <button className="w-12 cursor-pointer h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 border border-gray-200">
-           <FaApple size={24} className="text-black" />
-         </button>
-       </div>
-     </div>
+                  <div className="flex gap-4">
+                    <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
+                      <FcGoogle size={24} />
+                    </button>
 
-                   <p className="mt-5 text-center font-medium text-xs text-gray-600">
-                     Already have an account?{" "}
-                     <button 
-                     onClick={()=>setActiveTab("signin")}
-                     className="text-blue-800 hover:underline" aria-label="Terms of Use">
-                       Login now
-                     </button>
-                     .
-                   </p>
-                 </form>
-               )}
-             </div>
-           </div>
-         </div>
-       
+                    <button className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 cursor-pointer border border-gray-200">
+                      <FaFacebook size={22} className="text-blue-800" />
+                    </button>
 
-       {/* OTP MODAL */}
-       {/* {isOtpOpen && (
+                    <button className="w-12 cursor-pointer h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 border border-gray-200">
+                      <FaApple size={24} className="text-black" />
+                    </button>
+                  </div>
+                </div>
+
+                <p className="mt-5 text-center font-medium text-xs text-gray-600">
+                  Don&apos;t have an account?{" "}
+                  <button
+                    onClick={() => setActiveTab("register")}
+                    className="text-blue-800 hover:underline"
+                    aria-label="Terms of Use"
+                  >
+                    Register now
+                  </button>
+                  .
+                </p>
+              </form>
+            )}
+
+            {/* REGISTER: name, phone, email */}
+            {/* Registration form */}
+            {activeTab === "register" && (
+              <form onSubmit={handleRegister} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    placeholder="First Name"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-md"
+                  />
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Last Name"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    className="p-3 border border-gray-300 rounded-md"
+                  />
+                </div>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  placeholder="Phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  className="w-full p-3 border border-gray-300 rounded-md"
+                />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="w-full p-3 border border-gray-300 rounded-md"
+                />
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Password"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  className="w-full p-3 border border-gray-300 rounded-md"
+                />
+                <button
+                  className="w-full rounded-full bg-blue-600 text-white py-2"
+                  type="submit"
+                >
+                  Register
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* OTP MODAL */}
+      {/* {isOtpOpen && (
          <div className="fixed inset-0 z-[999999] backdrop-blur-sm flex items-center justify-center p-4">
            <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
            <div
@@ -900,73 +683,70 @@ const handleVerifyOtp = async () => {
          </div>
        )} */}
 
+      {isOtpModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-[9999999]">
+          <div className="bg-white p-6 rounded-2xl shadow-2xl w-80 relative animate-fadeIn">
+            {/* Close Button */}
+            <button
+              onClick={() => setIsOtpModalOpen(false)}
+              className="absolute cursor-pointer top-3 right-3 text-gray-500 hover:text-gray-700 transition-colors"
+              aria-label="Close"
+            >
+              ✕
+            </button>
 
-       {isOtpModalOpen &&  (
-   <div className="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-[9999999]">
-     <div className="bg-white p-6 rounded-2xl shadow-2xl w-80 relative animate-fadeIn">
-       {/* Close Button */}
-       <button
-         onClick={() => setIsOtpModalOpen(false)}
-         className="absolute cursor-pointer top-3 right-3 text-gray-500 hover:text-gray-700 transition-colors"
-         aria-label="Close"
-       >
-         ✕
-       </button>
+            <h2 className="text-lg font-semibold mb-3 text-center text-gray-800">
+              Enter OTP
+            </h2>
 
-       <h2 className="text-lg font-semibold mb-3 text-center text-gray-800">
-         Enter OTP
-       </h2>
+            <p className="text-sm text-gray-500 mb-4 text-center">
+              Please enter the 4-digit code sent to your phone
+            </p>
 
-       <p className="text-sm text-gray-500 mb-4 text-center">
-         Please enter the 4-digit code sent to your phone
-       </p>
+            <div className="flex justify-center gap-3 mb-5">
+              {[0, 1, 2, 3].map((i) => (
+                <input
+                  key={i}
+                  id={`otp-${i}`}
+                  type="text"
+                  maxLength={1}
+                  value={otp[i] || ""}
+                  onChange={(e) => {
+                    const val = e.target.value.replace(/\D/, "");
+                    const newOtp = otp.split("");
+                    newOtp[i] = val;
+                    setOtp(newOtp.join(""));
 
-       <div className="flex justify-center gap-3 mb-5">
-         {[0, 1, 2, 3].map((i) => (
-           <input
-             key={i}
-             id={`otp-${i}`}
-             type="text"
-             maxLength={1}
-             value={otp[i] || ""}
-             onChange={(e) => {
-               const val = e.target.value.replace(/\D/, "");
-               const newOtp = otp.split("");
-               newOtp[i] = val;
-               setOtp(newOtp.join(""));
+                    //move to next input automatically
+                    if (val && i < 3) {
+                      const next = document.getElementById(`otp-${i + 1}`);
+                      next?.focus();
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Backspace" && !otp[i] && i > 0) {
+                      const prev = document.getElementById(`otp-${i - 1}`);
+                      prev?.focus();
+                    }
+                  }}
+                  className="w-12 h-12 text-center text-lg font-semibold border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-purple-200 outline-none transition-all"
+                />
+              ))}
+            </div>
 
-            //move to next input automatically
-               if (val && i < 3) {
-                 const next = document.getElementById(`otp-${i + 1}`);
-                 next?.focus();
-               }
-             }}
-             onKeyDown={(e) => {
-               if (e.key === "Backspace" && !otp[i] && i > 0) {
-                 const prev = document.getElementById(`otp-${i - 1}`);
-                 prev?.focus();
-               }
-             }}
-             className="w-12 h-12 text-center text-lg font-semibold border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-purple-200 outline-none transition-all"
-           />
-         ))}
-       </div>
-
-       <button
-         onClick={handleVerifyOtp}
-         disabled={isLoading || otp.length < 4}
-         className="w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] cursor-pointer hover:bg-blue-700 text-white py-2 rounded-lg disabled:opacity-60 transition-all"
-       >
-         {isLoading ? "Verifying..." : "Verify OTP"}
-       </button>
-     </div>
-   </div>
- )}
-     </>
+            <button
+              onClick={handleVerifyOtp}
+              disabled={isLoading || otp.length < 4}
+              className="w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] cursor-pointer hover:bg-blue-700 text-white py-2 rounded-lg disabled:opacity-60 transition-all"
+            >
+              {isLoading ? "Verifying..." : "Verify OTP"}
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
-
-
 
 //---------------new form----------------
 
@@ -976,7 +756,6 @@ const handleVerifyOtp = async () => {
 // import React from "react"
 // import { FaApple, FaFacebook, FaFacebookF } from "react-icons/fa"
 // import { FcGoogle } from "react-icons/fc";
-
 
 // export default function Page() {
 //   return (
@@ -1264,7 +1043,7 @@ const handleVerifyOtp = async () => {
 
 //      <p className="mt-5 text-center font-medium text-xs text-gray-600">
 //                     Don&apos;t have an account?{" "}
-//                     <button 
+//                     <button
 //                     onClick={()=>setActiveTab("register")}
 //                     className="text-blue-800 hover:underline" aria-label="Terms of Use">
 //                       Register now
@@ -1364,7 +1143,7 @@ const handleVerifyOtp = async () => {
 
 //                   <p className="mt-5 text-center font-medium text-xs text-gray-600">
 //                     Already have an account?{" "}
-//                     <button 
+//                     <button
 //                     onClick={()=>setActiveTab("login")}
 //                     className="text-blue-800 hover:underline" aria-label="Terms of Use">
 //                       Login now
@@ -1467,4 +1246,3 @@ const handleVerifyOtp = async () => {
 //   const digits = p.replace(/\D/g, "").padStart(10, " ")
 //   return `${digits.slice(0, 5)} ${digits.slice(5, 10)}`.trim()
 // }
-
