@@ -169,17 +169,6 @@ export default function SignInPopUp() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // if (
-    //   !formData.firstName ||
-    //   !formData.lastName ||
-    //   !formData.phone ||
-    //   !formData.email ||
-    //   !formData.password
-    // ) {
-    //   toast.error("Please fill in all fields");
-    //   return;
-    // }
-
     registerUser();
 
     setIsLoading(true);
