@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { useRef, use } from "react";
@@ -18,27 +16,27 @@ interface campaigns {
   end_at: string;
   name: string;
   id: number;
-  products : productType[]
+  products: productType[];
 }
 
 interface campaignsResponse {
-  success : boolean;
-  campaigns? : campaigns []
+  success: boolean;
+  campaigns?: campaigns[];
 }
 
-export type campaignsProps = {campaignsPromise :  Promise<campaignsResponse>}
+export type campaignsProps = { campaignsPromise: Promise<campaignsResponse> };
 
-export default function FlashDeals({ campaignsPromise } : campaignsProps) {
-
+export default function FlashDeals({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
   const campaigns = data?.campaigns ?? [];
-  const flashDeal = campaigns.find(item => item.name.includes('Flash'));
+  console.log(campaigns);
+  const flashDeal = campaigns?.find((item) => item?.name?.includes("Flash"));
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
 
-  if(!flashDeal){
-    return <p className="text-center">No Deals Available</p>
+  if (!flashDeal) {
+    return <p className="text-center">No Deals Available</p>;
   }
   return (
     <div className="w-full md:bg-gray-50 text-[#fc3450] py-4 sm:py-6 md:mt-5">

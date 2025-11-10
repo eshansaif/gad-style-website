@@ -20,13 +20,9 @@ import Link from "next/link";
 export default function EventSection({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
   const campaigns = data?.campaigns || [];
-  const seasonalDeals = campaigns.filter(
-    (item) => !item.name.includes("Flash") && !item.name.includes("Big")
+  const seasonalDeals = campaigns?.filter(
+    (item) => !item?.name.includes("Flash") && !item?.name?.includes("Big")
   )[0];
-  
-
-
-
 
   return (
     <section className="relative group w-11/12 mx-auto min-h-[60vh] overflow-hidden md:mt-6 lg:mt-10 md:rounded-[100px] rounded-3xl">
@@ -34,7 +30,7 @@ export default function EventSection({ campaignsPromise }: campaignsProps) {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `url(${seasonalDeals.bg_image})`,
+          backgroundImage: `url(${seasonalDeals?.bg_image})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundBlendMode: "overlay",

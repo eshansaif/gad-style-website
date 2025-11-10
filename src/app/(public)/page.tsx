@@ -67,7 +67,7 @@ export default async function HomePage() {
         </div>
       </Suspense>
 
-      <Suspense>
+      <Suspense fallback={<div>Loading big saves...</div>}>
         <BigSave campaignsPromise={campaignsPromise} />
       </Suspense>
       <InfiniteProductWrapper />
