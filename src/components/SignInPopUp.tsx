@@ -275,13 +275,13 @@ export default function SignInPopUp() {
         toast.success("OTP verified!");
 
         const result = await signIn("credentials", {
-          redirect: false, // 👈 prevents full reload
+          redirect: false, 
           token: data.token,
           customer: JSON.stringify(data.customer),
         });
 
         if (result?.ok) {
-          router.push("/dashboard"); // 👈 client‑side navigate
+          router.push("/dashboard"); 
         } else {
           toast.error("Session sign‑in failed");
         }

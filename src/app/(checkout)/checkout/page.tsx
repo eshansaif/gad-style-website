@@ -1587,6 +1587,7 @@ import { useCartActions } from "@/hooks/useCartActions"
 import { Checkbox } from "@/components/ui/checkbox"
 import axios from "axios"
 import { noImage } from "@/app/(products)/products/[id]/layout"
+import { useSession } from "next-auth/react"
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -1726,13 +1727,20 @@ export default function CheckoutPage() {
     }
   }, 0)
 
-  const calculateDiscount = () => {
-    if (!appliedCoupon) return 0
-    if (appliedCoupon.isPercentage) {
-      return Math.round(subtotal * appliedCoupon.discount)
-    }
-    return appliedCoupon.discount
+ // calculate discount based on coupon type
+const calculateDiscount = () => {
+  if (!appliedCoupon) return 0;
+
+  const discountValue = parseFloat(appliedCoupon.amount);
+
+  if (appliedCoupon.coupon_amount_type === "percentage") {
+    // For percentage, divide by 100 and apply to cart total
+    return Math.round(cartTotal * (discountValue / 100));
   }
+
+  // For fixed discount
+  return discountValue;
+};
 
   const shippingThreshold = 4900
   const shippingFee = subtotal >= shippingThreshold ? 0 : 70
@@ -1748,16 +1756,66 @@ export default function CheckoutPage() {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleApplyCoupon = () => {
-    const coupon = availableCoupons.find((c) => c.code.toLowerCase() === couponCode.toLowerCase())
-    if (coupon) {
-      setAppliedCoupon(coupon)
-      setCouponCode("")
-      toast.success(`Coupon ${coupon.code} applied successfully!`)
-    } else {
-      toast.error("Invalid coupon code")
+  const [coupons, setCoupons] = useState([]);
+      const [loading, setLoading] = useState(true);
+    
+      console.log('coupons---',coupons);
+    
+         const { data: session, status } = useSession();
+  
+         console.log(session);
+    
+    
+      useEffect(() => {
+        const fetchCoupons = async () => {
+          try {
+            const res = await axios.get(
+              `${process.env.NEXT_PUBLIC_API}/public/get-customer-coupon/14881`
+            );
+    
+            console.log(res.data);
+            if (res.data.success) {
+              setCoupons(res.data.data);
+            }
+          } catch (error) {
+            console.error("Error fetching coupons:", error);
+          } finally {
+            setLoading(false);
+          }
+        };
+    
+        fetchCoupons();
+      }, []);
+    
+
+   const handleApplyCoupon = () => {
+  const selectedCoupon = coupons.find(
+    (c) => c.coupon_code.toLowerCase() === couponCode.toLowerCase()
+  );
+
+  if (selectedCoupon) {
+    // check if coupon is still valid and order total meets limit
+    if (selectedCoupon.is_expired) {
+      alert("This coupon has expired.");
+      return;
     }
+
+    if (
+      cartTotal < parseFloat(selectedCoupon.minimum_order_amount)
+    ) {
+      alert(
+        `Minimum order amount should be ${selectedCoupon.minimum_order_amount} to use this coupon.`
+      );
+      return;
+    }
+
+    setAppliedCoupon(selectedCoupon);
+    setCouponCode("");
+  } else {
+    alert("Invalid coupon code!");
   }
+};
+
 
   const handleContinueToShipping = () => {
     if (!formData.fullName || !formData.address || !formData.phone) {
@@ -1776,6 +1834,8 @@ export default function CheckoutPage() {
       toast.error("Add * marked information first")
       return
     }
+
+   
     const payload = {
       pay_mode: "Cash",
       paid_amount: subtotal,
@@ -1856,15 +1916,18 @@ export default function CheckoutPage() {
       wholeseller_id: null,
       status: 3,
     }
+    console.log(payload);
+
+    // return
 
     try {
       const res = await axios.post(`${process.env.NEXT_PUBLIC_API}/public/ecommerce-sales-with-check`, payload)
       if (res.data?.data?.invoice_id) {
         toast.success("Order placed successfully!")
         dispatch(clearCart())
-        setTimeout(() => {
+       
           router.push(`/order-success/${res.data.data.invoice_id}`)
-        }, 500)
+        
       }
     } catch (error) {
       toast.error("Failed to place order. Please try again.")
@@ -2060,6 +2123,7 @@ export default function CheckoutPage() {
                       />
                       <button
                         type="button"
+                        disabled={status === "authenticated"}
                         onClick={() => {
                           const cleaned = sanitizeBDPhoneNumber(formData.phone)
                           if (cleaned) {
@@ -2069,7 +2133,7 @@ export default function CheckoutPage() {
                           }
                         }}
                         className={`absolute right-2 top-1/2 -translate-y-1/2     ${
-                          sanitizeBDPhoneNumber(formData.phone)
+                          sanitizeBDPhoneNumber(formData.phone) && status === "authenticated"
                             ? "bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] hover:bg-blue-700 cursor-pointer"
                             : "bg-gray-300 cursor-not-allowed"
                         }     text-white text-xs px-3 py-1.5 font-medium rounded-sm transition`}
@@ -2368,9 +2432,9 @@ export default function CheckoutPage() {
                       <div className="space-y-3">
                         <div className="text-sm font-medium text-gray-900">Available Coupon</div>
                         <div className="grid grid-cols-2 gap-3">
-                          {availableCoupons.map((coupon, idx) => (
+                          {coupons.map((coupon, idx) => (
                             <motion.div
-                              key={coupon.code}
+                              key={coupon.coupon_id}
                               initial={{ opacity: 0, scale: 0.9 }}
                               animate={{ opacity: 1, scale: 1 }}
                               transition={{ delay: 0.4 + idx * 0.1 }}
@@ -2381,14 +2445,14 @@ export default function CheckoutPage() {
                                 <input
                                   type="radio"
                                   name="coupon"
-                                  checked={appliedCoupon?.code === coupon.code}
+                                  checked={appliedCoupon?.coupon_code === coupon.coupon_code}
                                   onChange={() => setAppliedCoupon(coupon)}
                                   className="cursor-pointer"
                                 />
-                                <span className="font-bold text-xs text-gray-900">{coupon.description}</span>
+                                <span className="font-bold text-xs text-gray-900">{coupon.coupon_code}</span>
                               </div>
-                              <div className="text-xs text-gray-600 mb-1">{coupon.code}</div>
-                              <div className="text-xs text-gray-400">{coupon.expiry}</div>
+                              <div className="text-xs text-gray-600 mb-1">{coupon.coupon_name}</div>
+                              <div className="text-xs text-gray-400">{new Date(coupon.expire_date).toLocaleDateString()}</div>
                             </motion.div>
                           ))}
                         </div>
@@ -2781,20 +2845,20 @@ export default function CheckoutPage() {
                     <div className="space-y-2">
                       <div className="text-sm font-medium">Available Coupon</div>
                       <div className="flex gap-2 flex-wrap">
-                        {availableCoupons.map((coupon: any) => (
+                        {coupons.map((coupon: any) => (
                           <div key={coupon.code} className="border rounded-sm border-gray-200 p-3 flex-1 min-w-[150px]">
                             <div className="flex items-center gap-2 mb-1">
                               <input
                                 className="cursor-pointer"
                                 type="radio"
                                 name="coupon"
-                                checked={appliedCoupon?.code === coupon.code}
+                                checked={appliedCoupon?.coupon_code === coupon.coupon_code}
                                 onChange={() => setAppliedCoupon(coupon)}
                               />
-                              <span className="font-bold text-xs">{coupon.description}</span>
+                              <span className="font-bold text-xs">{coupon.coupon_code}</span>
                             </div>
-                            <div className="text-xs text-gray-500 mb-1">{coupon.code}</div>
-                            <div className="text-xs text-gray-400">{coupon.expiry}</div>
+                            <div className="text-xs text-gray-500 mb-1">{coupon.coupon_name}</div>
+                            <div className="text-xs text-gray-400">Exp: {new Date(coupon.expire_date).toLocaleDateString()}</div>
                           </div>
                         ))}
                       </div>
@@ -2858,7 +2922,7 @@ export default function CheckoutPage() {
               )}
               {appliedCoupon && (
                 <div className="flex justify-between text-sm font-medium">
-                  <span>Discount ({appliedCoupon.code})</span>
+                  <span>Discount  ({appliedCoupon.coupon_code})</span>
                   <span className="text-red-500 ">-{formatPrice(discount)}</span>
                 </div>
               )}

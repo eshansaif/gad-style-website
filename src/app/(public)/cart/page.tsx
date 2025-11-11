@@ -897,6 +897,8 @@
 //     </div>
 //   );
 // }
+
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -914,6 +916,8 @@ import { X, Plus, Minus, ShoppingCart, ArrowRight, Clock, Tag } from "lucide-rea
 import ProductCard from "@/components/ProductCard"
 import Step from "@/components/Step"
 import { noImage } from "@/app/(products)/products/[id]/layout"
+import axios from "axios"
+import { useSession } from "next-auth/react"
 
 // Declare variables here
 const customerReviews = [
@@ -940,10 +944,6 @@ const customerReviews = [
   },
 ]
 
-const availableCoupons = [
-  { code: "SAVE10", description: "10% off", discount: 0.1, isPercentage: true, expiry: "2023-12-31" },
-  { code: "OFF20", description: "$20 off", discount: 2000, isPercentage: false, expiry: "2023-11-30" },
-]
 
 const recommendedProducts = [
   { id: 1, name: "Product 1", images: ["/product1.jpg"] },
@@ -987,26 +987,86 @@ export default function CartPage() {
   const shippingCost = cartTotal >= shippingThreshold ? 0 : 70 // $0.70
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal)
 
+  const [coupons, setCoupons] = useState([]);
+    const [loading, setLoading] = useState(true);
+  
+    console.log('coupons---',coupons);
+  
+       const { data: session } = useSession();
+
+       console.log(session);
+  
+  
+    useEffect(() => {
+      const fetchCoupons = async () => {
+        try {
+          const res = await axios.get(
+            `${process.env.NEXT_PUBLIC_API}/public/get-customer-coupon/14881`
+          );
+  
+          console.log(res.data);
+          if (res.data.success) {
+            setCoupons(res.data.data);
+          }
+        } catch (error) {
+          console.error("Error fetching coupons:", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      fetchCoupons();
+    }, []);
+  
+
   useEffect(() => {
     setMounted(true)
     dispatch(loadCartFromStorage())
   }, [dispatch])
 
   const handleApplyCoupon = () => {
-    const coupon = availableCoupons.find((c) => c.code.toLowerCase() === couponCode.toLowerCase())
-    if (coupon) {
-      setAppliedCoupon(coupon)
-      setCouponCode("")
+  const selectedCoupon = coupons.find(
+    (c) => c.coupon_code.toLowerCase() === couponCode.toLowerCase()
+  );
+
+  if (selectedCoupon) {
+    // check if coupon is still valid and order total meets limit
+    if (selectedCoupon.is_expired) {
+      alert("This coupon has expired.");
+      return;
     }
+
+    if (
+      cartTotal < parseFloat(selectedCoupon.minimum_order_amount)
+    ) {
+      alert(
+        `Minimum order amount should be ${selectedCoupon.minimum_order_amount} to use this coupon.`
+      );
+      return;
+    }
+
+    setAppliedCoupon(selectedCoupon);
+    setCouponCode("");
+  } else {
+    alert("Invalid coupon code!");
+  }
+};
+
+// calculate discount based on coupon type
+const calculateDiscount = () => {
+  if (!appliedCoupon) return 0;
+
+  const discountValue = parseFloat(appliedCoupon.amount);
+
+  if (appliedCoupon.coupon_amount_type === "percentage") {
+    // For percentage, divide by 100 and apply to cart total
+    return Math.round(cartTotal * (discountValue / 100));
   }
 
-  const calculateDiscount = () => {
-    if (!appliedCoupon) return 0
-    if (appliedCoupon.isPercentage) {
-      return Math.round(cartTotal * appliedCoupon.discount)
-    }
-    return appliedCoupon.discount
-  }
+  // For fixed discount
+  return discountValue;
+};
+
 
   const getDiscountedPrice = (item) => {
     const [currProductDiscount] = cartItems.map((p) =>
@@ -1444,7 +1504,7 @@ export default function CartPage() {
                           <span className="font-bold">FREE SHIPPING!</span>
                         </span>
                         <Link
-                          href="/products"
+                          href="/"
                           className="text-sm text-blue-600 hover:underline self-start sm:self-auto"
                         >
                           Continue Shopping
@@ -1525,32 +1585,39 @@ export default function CartPage() {
                       <div className="space-y-2">
                         <div className="text-sm font-medium">Available Coupon:</div>
                         <div className="flex gap-4">
-                          {availableCoupons.map((coupon) => (
-                            <div key={coupon.code} className="border rounded-sm cursor-pointer p-3 flex-1">
-                              <div className="flex items-center gap-2 mb-1">
-                                <input
-                                  type="radio"
-                                  name="coupon"
-                                  checked={appliedCoupon?.code === coupon.code}
-                                  onChange={() => setAppliedCoupon(coupon)}
-                                />
-                                <span className="font-bold text-sm">{coupon.description}</span>
-                              </div>
-                              <div className="text-xs text-gray-500 mb-1">{coupon.code}</div>
-                              <div className="text-xs text-gray-400">{coupon.expiry}</div>
-                            </div>
-                          ))}
+                          {coupons.map((coupon) => (
+  <div
+    key={coupon.coupon_id}
+    className="border rounded-sm cursor-pointer p-3 flex-1"
+  >
+    <div className="flex items-center gap-2 mb-1">
+      <input
+        type="radio"
+        name="coupon"
+        className="cursor-pointer"
+        checked={appliedCoupon?.coupon_code === coupon.coupon_code}
+        onChange={() => setAppliedCoupon(coupon)}
+      />
+      <span className="font-bold text-sm">{coupon.coupon_code}</span>
+    </div>
+    <div className="text-xs text-gray-500 mb-1">
+      {coupon.coupon_name}
+    </div>
+    <div className="text-xs text-gray-400">
+      Exp: {new Date(coupon.expire_date).toLocaleDateString()}
+    </div>
+  </div>
+))}
                         </div>
                       </div>
                     </div>
 
                     {appliedCoupon && (
-                      <div className="flex justify-between text-green-600 text-sm font-semibold">
-                        <span>Discount ({appliedCoupon.code})</span>
-                        <span>-{formatPrice(discount)}</span>
-                      </div>
-                    )}
-
+  <div className="flex justify-between text-green-600 text-sm font-semibold">
+    <span>Discount ({appliedCoupon.coupon_code})</span>
+    <span className="text-red-500">-{formatPrice(calculateDiscount())}</span>
+  </div>
+)}
                     <Separator />
 
                     <div className="flex justify-between text-lg font-bold">
