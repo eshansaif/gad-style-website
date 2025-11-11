@@ -182,9 +182,12 @@ const megaMenuData = [
   },
 ];
 
-
-
-const BottomNavbar = ({ menuItems }: { menuItems : ApiResponseMenuData }) => {
+const BottomNavbar = ({
+  menuItems,
+  categories,
+}: {
+  menuItems: ApiResponseMenuData;
+}) => {
   const categoryRef = useRef<HTMLDivElement | null>(null);
   const [showCategory, setShowCategory] = useState(false);
 
@@ -206,14 +209,16 @@ const BottomNavbar = ({ menuItems }: { menuItems : ApiResponseMenuData }) => {
     <div>
       {/* Desktop Category Navigation - Hidden on mobile */}
       <div
-        style={{backgroundColor : menuItems?.headers[0].bg_color}}
+        style={{ backgroundColor: menuItems?.headers[0].bg_color }}
         className="hidden lg:block  backdrop-blur-sm border-b border-slate-700/50 relative inset-0"
       >
         <div className="w-10/12 relative mx-auto">
           <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
             <div className="relative">
-              <AllCategoriesMegaMenu></AllCategoriesMegaMenu>
+              <AllCategoriesMegaMenu
+                categories={categories}
+              ></AllCategoriesMegaMenu>
 
               {/* Megamenu Dropdown */}
               {showCategory && (

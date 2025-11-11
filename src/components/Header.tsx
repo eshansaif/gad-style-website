@@ -102,7 +102,7 @@ export interface Props {
   menuData: Promise<ApiResponseMenuData> | null;
 }
 
-export function Header({ topbarData, menuData }: Props) {
+export function Header({ topbarData, menuData, categories }: Props) {
   const { data: session, status } = useSession();
   const [isClient, setIsClient] = useState(false);
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
@@ -144,11 +144,10 @@ export function Header({ topbarData, menuData }: Props) {
     }
   }, [open]);
 
-
-    useEffect(() => {
-      // This runs ONLY after the component has mounted on the client
-      setIsClient(true);
-    }, []);
+  useEffect(() => {
+    // This runs ONLY after the component has mounted on the client
+    setIsClient(true);
+  }, []);
 
   // Enhanced scroll detection
   useEffect(() => {
@@ -229,7 +228,7 @@ export function Header({ topbarData, menuData }: Props) {
   };
 
   // Enhanced search function that uses both API and local filtering
-  const searchedItems = (value : string) => {
+  const searchedItems = (value: string) => {
     if (value) {
       setShowBar(true);
       setLoading(true);
@@ -269,7 +268,7 @@ export function Header({ topbarData, menuData }: Props) {
   };
 
   // Handle search input change with debounce
-  const handleSearchChange = (e : React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setKeyword(value);
     setSearchText(value); // Keep both states in sync
@@ -300,7 +299,7 @@ export function Header({ topbarData, menuData }: Props) {
   };
 
   const handleClose = useCallback(
-    (e : MouseEvent) => {
+    (e: MouseEvent) => {
       if (
         searchInputRef.current &&
         searchResultsRef.current &&
@@ -319,7 +318,6 @@ export function Header({ topbarData, menuData }: Props) {
     return () => document.removeEventListener("click", handleClose);
   }, [handleClose]);
 
-
   // Updated logout function to use NextAuth signOut
   const handleLogout = async () => {
     setShowUserInfo(false);
@@ -337,7 +335,6 @@ export function Header({ topbarData, menuData }: Props) {
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
-
 
   // Static categories data
   const categoriesData = [
@@ -369,7 +366,6 @@ export function Header({ topbarData, menuData }: Props) {
 
     return () => clearInterval(interval); // cleanup on unmount
   }, []);
-
 
   const menuItems = use(menuData);
 
@@ -632,7 +628,11 @@ export function Header({ topbarData, menuData }: Props) {
             <div className="hidden lg:flex flex-1 justify-center xl:w-4xl lg:max-w-2xl mx-3">
               <div className="relative w-full">
                 {focused && (
-                  <div className={`fixed h-screen inset-0 ${!isScrolled ? 'top-32' : 'top-20'} z-10 bg-black/60 transition ease-in-out duration-300`}></div>
+                  <div
+                    className={`fixed h-screen inset-0 ${
+                      !isScrolled ? "top-32" : "top-20"
+                    } z-10 bg-black/60 transition ease-in-out duration-300`}
+                  ></div>
                 )}
 
                 <div className="relative z-20">
@@ -1167,38 +1167,38 @@ export function Header({ topbarData, menuData }: Props) {
                 </div>
 
                 {/* History */}
-                  <div
-      className="relative"
-      onMouseEnter={() => setShowHistoryModal(true)}
-      onMouseLeave={() => setShowHistoryModal(false)}
-    >
-      {/* The Link */}
-      <Link href="/history" className="group">
-        <div className="p-2.5 rounded-xl transition-all duration-300">
-          <Clock
-            size={30}
-            className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
-          />
-        </div>
-      </Link>
+                <div
+                  className="relative"
+                  onMouseEnter={() => setShowHistoryModal(true)}
+                  onMouseLeave={() => setShowHistoryModal(false)}
+                >
+                  {/* The Link */}
+                  <Link href="/history" className="group">
+                    <div className="p-2.5 rounded-xl transition-all duration-300">
+                      <Clock
+                        size={30}
+                        className="text-slate-200 group-hover:text-purple-400 transition-colors duration-300"
+                      />
+                    </div>
+                  </Link>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {showHistoryModal && (
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-64 bg-white text-slate-900 rounded-md p-4 shadow-sm"
-          >
-            <p className="text-sm font-medium text-center">
-              View your browsing or purchase history here.
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+                  {/* Modal */}
+                  <AnimatePresence>
+                    {showHistoryModal && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 50 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-64 bg-white text-slate-900 rounded-md p-4 shadow-sm"
+                      >
+                        <p className="text-sm font-medium text-center">
+                          View your browsing or purchase history here.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
                 {/* Wishlist */}
                 <Link href="/wishlist" className="group">
@@ -1503,7 +1503,7 @@ export function Header({ topbarData, menuData }: Props) {
             : "z-[99] bottom-2 relative"
         } `}
       >
-        <BottomNavbar menuItems={menuItems} />
+        <BottomNavbar menuItems={menuItems} categories={categories} />
       </div>
     </div>
   );

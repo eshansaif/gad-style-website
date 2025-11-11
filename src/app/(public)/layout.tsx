@@ -20,6 +20,22 @@ export const metadata: Metadata = {
   },
 };
 
+// Server-side data fetch
+async function getCategories() {
+  const res = await fetch(
+    "https://www.outletexpense.xyz/api/v1/public/categories?user_id=215",
+    {
+      next: { revalidate: 3600 }, // optional caching
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch categories");
+
+  const json = await res.json();
+  // Depending on real API structure, maybe json.data instead
+  return json.data || [];
+}
+
 export default async function Layout({
   children,
 }: {
@@ -36,13 +52,18 @@ export default async function Layout({
   } catch (error) {
     console.error("Session error:", error);
   }
+  const categories = await getCategories();
 
   return (
     <div>
       <Providers>
         <ClientProviders>
           <Suspense fallback={null}>
-            <Header topbarData={topbarData} menuData={menuData} />
+            <Header
+              topbarData={topbarData}
+              menuData={menuData}
+              categories={categories}
+            />
           </Suspense>
           <WelcomePopupProvider>{children}</WelcomePopupProvider>
           <ScrollToTop />
