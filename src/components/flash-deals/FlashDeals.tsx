@@ -46,8 +46,8 @@ export default function FlashDeals({ campaignsPromise }: campaignsProps) {
 
           <DealsCountdown
             title={"Flash Deals"}
-            image={flashDeal.bg_image}
-            endDate={flashDeal.end_at}
+            image={flashDeal?.bg_image}
+            endDate={flashDeal?.end_at || new Date().toString()}
             url="/flash-deals"
           />
 
@@ -70,7 +70,7 @@ export default function FlashDeals({ campaignsPromise }: campaignsProps) {
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
-            {flashDeal.products.length ? (
+            {flashDeal?.products?.length ? (
               <Swiper
                 ref={swiperRef}
                 modules={[Navigation, Autoplay]}
@@ -112,7 +112,7 @@ export default function FlashDeals({ campaignsPromise }: campaignsProps) {
                 // className="px-1 sm:px-8 py-4"
                 className="px-2 sm:px-8 py-4"
               >
-                {flashDeal.products.map((product, index) => (
+                {flashDeal?.products.map((product, index) => (
                   <SwiperSlide key={`${product.id}-${index}`}>
                     <div
                       className="transform transition-all duration-300 cursor-pointer"
