@@ -8,6 +8,7 @@ import { store } from "@/store/store";
 import { useEffect } from "react";
 import { useAppDispatch } from "@/store/hooks";
 import { loadCartFromStorage } from "@/store/slices/cartSlice";
+import { loadCouponFromStorage } from "@/store/slices/couponSlice";
 
 function CartInitializer() {
   const dispatch = useAppDispatch();
@@ -16,6 +17,7 @@ function CartInitializer() {
     // Only load cart from storage on client side
     if (typeof window !== "undefined") {
       dispatch(loadCartFromStorage());
+      dispatch(loadCouponFromStorage());
     }
   }, [dispatch]);
 
