@@ -5,6 +5,7 @@ import { getFeaturedCategories } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 type category = {
   id: number;
@@ -126,7 +127,7 @@ export default function CategoryTabs({
                 >
                   {c.image_url && (
                     <Image
-                      src={c.image_url}
+                      src={c.image_url || noImage}
                       alt={c.name}
                       width={35}
                       height={35}

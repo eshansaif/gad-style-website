@@ -12,8 +12,8 @@ const Step = () => {
 
   return (
     <div>
-      <div className="flex w-full items-center px-3 py-4 md:py-6 md:rounded-none rounded-sm">
-        <div className="flex items-center md:space-x-28 space-x-5 overflow-x-auto no-scrollbar px-5">
+      <div className="flex w-full items-center justify-center px-3 py-4 md:py-6 md:rounded-none rounded-sm">
+        <div className="flex items-center md:space-x-28 space-x-5 no-scrollbar px-5">
 
           {/* Step 1: Shopping Cart */}
           <div className="flex items-center flex-shrink-0 md:gap-2">
