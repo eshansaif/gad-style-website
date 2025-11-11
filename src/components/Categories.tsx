@@ -8,6 +8,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "./ui/carousel";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 type category = {
   id: number;
@@ -49,7 +50,7 @@ export default async function Categories() {
                   >
                     <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">
                       <Image
-                        src={category.image_url || "/placeholder.svg"}
+                        src={category.image_url || noImage}
                         alt={category.name}
                         width={90}
                         height={90}
