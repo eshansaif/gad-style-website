@@ -134,10 +134,10 @@ const OrderSuccessPageClient = ({ id, data, paymentMethod }) => {
               <ShoppingBag size={18} />
               Continue Shopping
             </Link>
-            <button className="border border-gray-300 py-3 px-4 rounded-md font-semibold w-full text-gray-700 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer text-sm">
+            <Link href={`/dashboard/order-tracking`} className="border border-gray-300 py-3 px-4 rounded-md font-semibold w-full text-gray-700 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer text-sm">
               <Truck size={18} />
               Track Your Order
-            </button>
+            </Link>
           </div>
         </div>
       </div>

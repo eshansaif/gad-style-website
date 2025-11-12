@@ -1604,7 +1604,9 @@ const calculateDiscount = () => {
       {coupon.coupon_name}
     </div>
     <div className="text-xs text-gray-400">
-      Exp: {new Date(coupon.expire_date).toLocaleDateString()}
+      Exp: {new Date(coupon.expire_date)
+  .toLocaleDateString("en-GB")
+  .replace(/\//g, "-")}
     </div>
   </div>
 ))}

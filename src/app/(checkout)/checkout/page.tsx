@@ -44,15 +44,40 @@ import axios from "axios";
 import { noImage } from "@/app/(products)/products/[id]/layout";
 import { useSession } from "next-auth/react";
 import { setCoupon } from "@/store/slices/couponSlice";
+import AddressSelect from "@/components/AddressSelect";
+
+/* eslint-disable */
+
+type StateOption = {
+  value: string
+  label: string
+  type: "state"
+}
+
+type CityOption = {
+  value: string
+  label: string
+  type: "city"
+  stateId: string
+  cityId: string
+  stateName: string
+  cityName: string
+}
+
+type CombinedOption = {
+  value: string
+  label: string
+  type: "combined"
+}
+
+type AddressOption = StateOption | CityOption | CombinedOption
 
 export default function CheckoutPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cart.items);
-
   const selectedCouponData = useAppSelector((state) => state.coupon.current);
   const couponDiscountAmount = parseInt(selectedCouponData?.amount) || 0;
-
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
   const [mounted, setMounted] = useState(false);
   const [currentStep, setCurrentStep] = useState("information");
@@ -61,12 +86,24 @@ export default function CheckoutPage() {
   const [couponCode, setCouponCode] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [deliveryCharge, setDeliveryCharge] = useState(0);
-
-  // Mobile cart drawer state
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-
   const [paymentType, setPaymentType] = useState("full");
   const [paymentAmount, setPaymentAmount] = useState(0);
+  const [selected, setSelected] = useState([]);
+  const [shippingFee, setShippingFee] = useState(0);
+
+  useEffect(() => {
+    const cityCode = selected[0]?.value?.substring(0, 5);
+
+    if (cityCode === "BD-13") {
+      setShippingFee(70);
+    } else if (cityCode) {
+      setShippingFee(130);
+    }
+  }, [selected]); // ✅ only run when `selected` changes
+
+  // console.log(selected[0]?.value?.substring(0, 5));
+
 
   const handleSelect = (type) => {
     setPaymentType(type);
@@ -142,7 +179,7 @@ export default function CheckoutPage() {
     };
 
     fetchCoupons();
-  }, [allCoupon]);
+  }, []);
 
   // console.log(allCoupon);
 
@@ -250,7 +287,7 @@ const handleApplyCoupon = () => {
 
 
   const shippingThreshold = 1000;
-  const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
+  // const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
   const discount = calculateDiscount();
   console.log(discount);
   const finalTotal = subtotal + shippingFee - discount;
@@ -783,13 +820,16 @@ const handleApplyCoupon = () => {
                   </div>
                 </div>
                 <div className="space-y-1">
+                  <AddressSelect selected={selected} setSelected={setSelected}></AddressSelect>
+                </div>
+                <div className="space-y-1">
                   <Label htmlFor="address">
                     Full Address<span className="text-red-500">*</span>
                   </Label>
-                  <Input
-                    className="rounded-sm py-5"
+                  <Textarea
+                    className="rounded-sm pb-5"
                     id="address"
-                    placeholder="Address"
+                    placeholder="Enter Your Full Address"
                     value={formData.address}
                     onChange={(e) =>
                       handleInputChange("address", e.target.value)
@@ -797,19 +837,7 @@ const handleApplyCoupon = () => {
                     required
                   />
                 </div>
-                <div className="space-y-1">
-                  <Label htmlFor="address">
-                    Delivery area<span className="text-red-500">*</span>
-                  </Label>
-                  <Input
-                    className="rounded-sm py-5"
-                    id="area"
-                    placeholder="Search area"
-                    value={formData.area}
-                    onChange={(e) => handleInputChange("area", e.target.value)}
-                    required
-                  />
-                </div>
+                
               </CardContent>
             </Card>
           )}
@@ -1119,9 +1147,10 @@ const handleApplyCoupon = () => {
                                 {coupon.coupon_name}
                               </div>
                               <div className="text-xs text-gray-400">
-                                {new Date(
-                                  coupon.expire_date
-                                ).toLocaleDateString()}
+                                {new Date(coupon.expire_date)
+  .toLocaleDateString("en-GB")
+  .replace(/\//g, "-")}
+
                               </div>
                             </motion.div>
                           ))}
@@ -1198,7 +1227,7 @@ const handleApplyCoupon = () => {
               <div className="relative flex gap-5">
                 <motion.button
                   onClick={() => handleSelect("initial")}
-                  className={`relative z-10 w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                     paymentType === "initial"
                       ? "text-white"
                       : "text-gray-800 hover:text-gray-800"
@@ -1221,7 +1250,7 @@ const handleApplyCoupon = () => {
                 </motion.button>
                 <motion.button
                   onClick={() => handleSelect("full")}
-                  className={`relative z-10 w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative w-1/2 py-2.5 md:py-3 md:px-4 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                     paymentType === "full"
                       ? "text-white"
                       : "text-gray-800 hover:text-gray-800"
@@ -1320,7 +1349,7 @@ const handleApplyCoupon = () => {
               </CardHeader>
               {/* Guaranteed Safe Checkout */}
               <div className="flex flex-col items-center gap-2  relative">
-                <h1 className="font-medium text-center text-sm text-gray-700 relative top-5 z-50 bg-white px-2">
+                <h1 className="font-medium text-center text-sm text-gray-700 relative top-5 z-30 bg-white px-2">
                   Guaranteed Safe Checkout
                 </h1>
                 <div className="border md:rounded-lg rounded-md p-3 pt-4 mb-3 flex justify-center w-[94%] mx-auto">
@@ -1628,9 +1657,9 @@ const handleApplyCoupon = () => {
                             </div>
                             <div className="text-xs text-gray-400">
                               Exp:{" "}
-                              {new Date(
-                                coupon.expire_date
-                              ).toLocaleDateString()}
+                              {new Date(coupon.expire_date)
+  .toLocaleDateString("en-GB")
+  .replace(/\//g, "-")}
                             </div>
                           </div>
                         ))}
