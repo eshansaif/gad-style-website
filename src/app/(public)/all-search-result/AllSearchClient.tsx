@@ -218,9 +218,9 @@ export default function AllSearchClient({
             {/* Filter bar */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-4 text-gray-600 text-sm">
-                {filteredProducts.length} Products Found
+                {filteredProducts.length} Products Found
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 items-center">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 items-center justify-end justify-items-end">
                 <div className="md:hidden block">
                   <Sheet
                     open={mobileFiltersOpen}
@@ -229,7 +229,7 @@ export default function AllSearchClient({
                     <SheetTrigger asChild>
                       <Button variant="outline" size="sm">
                         <Filter className="w-4 h-4 mr-2" />
-                         Filters
+                        Filters
                       </Button>
                     </SheetTrigger>
                     <SheetContent side="left" className="w-80 overflow-y-auto">
@@ -265,17 +265,17 @@ export default function AllSearchClient({
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="latest">Latest</SelectItem>
-                      <SelectItem value="price-low">Price Low→High</SelectItem>
-                      <SelectItem value="price-high">Price High→Low</SelectItem>
+                      <SelectItem value="price-low">Price Low→High</SelectItem>
+                      <SelectItem value="price-high">Price High→Low</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
-                <div className="flex overflow-hidden rounded border">
+                <div className="w-fit flex overflow-hidden rounded border">
                   <Button
                     variant={viewMode === "grid" ? "default" : "ghost"}
                     size="sm"
-                    className="rounded-none"
+                    className="rounded-none cursor-pointer"
                     onClick={() => setViewMode("grid")}
                   >
                     <Grid3X3 className="w-4 h-4" />
@@ -283,7 +283,7 @@ export default function AllSearchClient({
                   <Button
                     variant={viewMode === "list" ? "default" : "ghost"}
                     size="sm"
-                    className="rounded-none border-l"
+                    className="rounded-none cursor-pointer border-l"
                     onClick={() => setViewMode("list")}
                   >
                     <List className="w-4 h-4" />

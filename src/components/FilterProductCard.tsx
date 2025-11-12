@@ -96,11 +96,11 @@ export default function FilterProductCard({
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-xl font-bold">
-              ${product.price.toFixed(2)}
+              ৳{product.price.toFixed(2)}
             </span>
             {product.originalPrice && (
               <span className="text-gray-500 line-through">
-                ${product.originalPrice.toFixed(2)}
+                ৳{product.originalPrice.toFixed(2)}
               </span>
             )}
           </div>
@@ -179,7 +179,7 @@ export default function FilterProductCard({
       {/* Product Image */}
       <div className="relative flex justify-center items-center">
         <Image
-            src={product.image || "/placeholder.svg"}
+          src={product.image || "/placeholder.svg"}
           // src='/tire.jpg'
           alt={product.title}
           width={192}
@@ -194,11 +194,11 @@ export default function FilterProductCard({
         </h3>
         <div className="flex items-center gap-2">
           <span className="md:text-lg text-sm font-bold text-gray-900">
-            ${product.price.toFixed(2)}
+            ৳{product.price.toFixed(2)}
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
             <span className="md:text-sm text-xs text-gray-500 line-through">
-              ${product.originalPrice.toFixed(2)}
+              ৳{product.originalPrice.toFixed(2)}
             </span>
           )}
         </div>
