@@ -20,7 +20,7 @@ export const CartModal = ({ isOpen, onClose }) => {
     const [currProductDiscount] = cartItems.map((p) =>
       p.quantity_discounts.findIndex((d) => d.id === item.discounted_id)
     );
-    return item.quantity_discounts[currProductDiscount].per_unit_price;
+    return item?.quantity_discounts[currProductDiscount]?.per_unit_price || 0;
   };
 
   const subtotal = cartItems.reduce((sum, item) => {
@@ -29,32 +29,36 @@ export const CartModal = ({ isOpen, onClose }) => {
     } else {
       if (item.product) {
         if (item?.discount_type === "percentage") {
-          return sum +(
-            item.product.retails_price -
-            ((item.product.retails_price * parseInt(item.discount_value)) /
-              100) *
-              item.quantity
+          return (
+            sum +
+            (item.product.retails_price -
+              ((item.product.retails_price * parseInt(item.discount_value)) /
+                100) *
+                item.quantity)
           );
         } else {
-          return sum + (
-            item.product.retails_price -
-            parseInt(item.discount_value) * item.quantity
+          return (
+            sum +
+            (item.product.retails_price -
+              parseInt(item.discount_value) * item.quantity)
           );
         }
       }
       if (item.product_item) {
         if (item?.discount_type === "percentage") {
-          return sum + (
-            parseInt(item.product_item.sell_price) -
-            ((parseInt(item.product_item.sell_price) *
-              parseInt(item.discount_value)) /
-              100) *
-              item.quantity
+          return (
+            sum +
+            (parseInt(item.product_item.sell_price) -
+              ((parseInt(item.product_item.sell_price) *
+                parseInt(item.discount_value)) /
+                100) *
+                item.quantity)
           );
         }
-        return sum + (
-          parseInt(item.product_item.sell_price) -
-          parseInt(item.discount_value) * item.quantity
+        return (
+          sum +
+          (parseInt(item.product_item.sell_price) -
+            parseInt(item.discount_value) * item.quantity)
         );
       }
       return sum + item.retails_price * item.quantity;
@@ -121,7 +125,9 @@ export const CartModal = ({ isOpen, onClose }) => {
                                   ? item.items_values.find(
                                       (v) => v.id === item.product_item_id
                                     )?.images?.[0]
-                                  : item?.images?.[0] || item?.image_paths[0] || noImage
+                                  : item?.images?.[0] ||
+                                    item?.image_paths[0] ||
+                                    noImage
                               }
                               alt={item?.name || "Product image"}
                               height={60}
@@ -130,10 +136,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             />
                           ) : item?.product_item ? (
                             <Image
-                              src={
-                                item?.product_item?.images?.[0] ||
-                                noImage
-                              }
+                              src={item?.product_item?.images?.[0] || noImage}
                               alt={item?.name || "Product image"}
                               height={60}
                               width={60}
@@ -141,10 +144,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             />
                           ) : (
                             <Image
-                              src={
-                                item?.product?.image_paths?.[0] ||
-                                noImage
-                              }
+                              src={item?.product?.image_paths?.[0] || noImage}
                               alt={item?.name || "Product image"}
                               height={60}
                               width={60}
@@ -196,7 +196,10 @@ export const CartModal = ({ isOpen, onClose }) => {
                             </button>
                             <span>{item.quantity}</span>
                             <button
-                              disabled={item.current_stock <= item.quantity || item.bundle_id}
+                              disabled={
+                                item.current_stock <= item.quantity ||
+                                item.bundle_id
+                              }
                               className={`border px-1.5 rounded-full cursor-pointer ${
                                 item.quantity >= item.current_stock
                                   ? "bg-gray-100 text-gray-400"
