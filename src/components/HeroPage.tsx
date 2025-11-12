@@ -267,8 +267,8 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                           }
                           className={`mt-3 md:mt-5 md:mb-2 mb-1  rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
                             collected
-                              ? "bg-gray-50 text-blue-700 cursor-not-allowed"
-                              : "bg-white text-blue-800 hover:bg-blue-50 cursor-pointer"
+                              ? "bg-gray-50 opacity-60 text-blue-500 cursor-not-allowed"
+                              : "bg-white text-blue-800 opacity-100 hover:bg-blue-50 cursor-pointer"
                           }`}
                         >
                           {isCollecting
