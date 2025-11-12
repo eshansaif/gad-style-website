@@ -92,7 +92,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                   <CarouselItem key={idx} className="basis-1/2 lg:basis-1/6">
                     <Link
                       href={`/products/${p.id}`}
-                      className="bg-white rounded-lg overflow-hidden shadow-sm group
+                      className="bg-white rounded-lg overflow-hidden shadow-sm group md:h-80
                                hover:shadow-lg hover:-translate-y-1.5 border border-gray-200 transition
                                duration-300 flex flex-col"
                     >
@@ -125,11 +125,11 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                           </div>
                         </div>
 
-                        {p.discount !== undefined && (
+                        {p.discount && p.discount > 0 !== undefined ? (
                           <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded z-10">
                             {p.discount}% OFF
                           </span>
-                        )}
+                        ):""}
                       </div>
 
                       {/* Body */}

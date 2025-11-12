@@ -13,6 +13,7 @@ import {
   getBannerFromServer,
   getCampaigns,
   getNewArrivalsFromServer,
+  getNewUserProductFromServer,
   getSlidersFromServer,
 } from "@/lib/api";
 import { Suspense } from "react";
@@ -20,8 +21,10 @@ import { Suspense } from "react";
 async function HeroSection() {
   try {
     const sliderData = await getSlidersFromServer();
-    const productsData = await getNewArrivalsFromServer();
-    return <HeroPage slider={sliderData} products={productsData?.data?.data} />;
+    const productsData = await getNewUserProductFromServer();
+
+    // console.log(productsData.data);
+    return <HeroPage slider={sliderData} products={productsData?.data[0].products} />;
   } catch (error) {
     console.error("Failed to fetch slider data:", error);
     // Return with fallback data

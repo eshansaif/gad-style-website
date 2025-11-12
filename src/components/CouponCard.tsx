@@ -15,8 +15,8 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { userId } from "@/app/(products)/products/[id]/layout";
-import { FadeLoader } from "react-spinners";
 import { getCoupons } from "@/lib/get-coupons";
+import ProfileCardSkeleton from "./ProfileCardSkeleton";
 
 export default function CouponCard() {
   const { data: session, status } = useSession();
@@ -34,20 +34,20 @@ export default function CouponCard() {
 
   
 
-  console.log(coupon);
+  // console.log(coupon);
   const handleSignInClick = () => {
     window.dispatchEvent(new CustomEvent("openSignInModal"));
   };
 
   // Loading state
   if (status === "loading") {
-    return <div className="text-center py-10"><FadeLoader color="blue" /></div>;
+    return <div className="text-center"><ProfileCardSkeleton></ProfileCardSkeleton></div>;
   }
 
   // ✅ Logged-in view (Profile dashboard style)
   if (session && status === "authenticated") {
     return (
-      <div className="bg-white rounded-xl border-2 border-blue-600 border-dashed p-6 w-full shadow-sm max-w-md mx-auto h-[65vh]">
+      <div className="bg-white rounded-xl border-2 border-blue-600 border-dotted p-6 w-full shadow-sm max-w-md mx-auto h-[65vh]">
         {/* Profile Header */}
         <div className="flex flex-col items-center mb-6">
           <div className="w-20 h-20 bg-[linear-gradient(156deg,rgba(0,212,255,1)_14%,rgba(5,5,245,1)_65%,rgba(0,0,20,1)_100%)] rounded-full flex items-center justify-center text-white font-semibold poppins text-2xl">
