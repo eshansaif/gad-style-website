@@ -5,6 +5,7 @@ import cartReducer from "./slices/cartSlice";
 import authReducer from "./slices/authSlice";
 import wishlistReducer from "./slices/wishlistSlice";
 import couponReducer from "./slices/couponSlice";
+import { searchApi } from "./services/searchApi";
 
 export const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ export const store = configureStore({
     coupon: couponReducer,
     [productsApi.reducerPath]: productsApi.reducer,
     [slidersApi.reducerPath]: slidersApi.reducer, // ✅ add the reducer
+    [searchApi.reducerPath]: searchApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -22,7 +24,8 @@ export const store = configureStore({
       },
     }).concat(
       productsApi.middleware,
-      slidersApi.middleware // ✅ add the middleware
+      slidersApi.middleware, // ✅ add the middleware
+      searchApi.middleware // ✅ add the middleware
     ),
 });
 
