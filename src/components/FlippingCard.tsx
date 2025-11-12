@@ -1,5 +1,7 @@
 'use client'
+import { noImage } from "@/app/(products)/products/[id]/layout";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export interface product { 
@@ -36,8 +38,11 @@ const FlippingCard = ({ item } : {item : product}) => {
     return () => clearInterval(interval);
   }, []);
 
+
+  console.log(item);
+
   return (
-    <div className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition">
+    <Link href={`/products/${item?.id}`} className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition">
       <div className="relative w-full h-32 perspective">
         <div
           className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
@@ -47,7 +52,7 @@ const FlippingCard = ({ item } : {item : product}) => {
           {/* Front Side */}
           <div className="absolute w-full h-full backface-hidden">
             <Image
-              src={item.image_path || "/placeholder.svg"}
+              src={item?.image_paths[0] || noImage}
               alt={item.name}
               width={300}
               height={300}
@@ -56,10 +61,25 @@ const FlippingCard = ({ item } : {item : product}) => {
           </div>
 
           {/* Back Side */}
-          <div className="absolute w-full h-full rotate-y-180 backface-hidden bg-gradient-to-br from-cyan-400 to-blue-700 text-white flex items-center justify-center text-xs font-semibold rounded">
-            {/* You can customize this part */}
+          
+         {item.image_paths[1] ? ( <div className="absolute w-full h-full rotate-y-180 backface-hidden bg-white text-white flex items-center justify-center text-xs font-semibold rounded">
+         
+            {/* <p className="px-2">Special Offer! 🎁</p> */}
+
+             <Image
+              src={item?.image_paths[1] || noImage}
+              alt={item.name}
+              width={300}
+              height={300}
+              className="w-full h-28 object-contain rounded"
+            />
+          </div>): (
+             <div className="absolute w-full h-full rotate-y-180 backface-hidden bg-gradient-to-br from-cyan-400 to-blue-700 text-white flex items-center justify-center text-xs font-semibold rounded">
+         
             <p className="px-2">Special Offer! 🎁</p>
+
           </div>
+          )}
         </div>
       </div>
 
@@ -69,7 +89,7 @@ const FlippingCard = ({ item } : {item : product}) => {
           ৳{item.retails_price + 100}
         </span>
       </div>
-    </div>
+    </Link>
   );
 };
 

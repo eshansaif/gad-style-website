@@ -33,6 +33,23 @@ export async function getNewArrivalsFromServer() {
   return res.json()
 }
 
+
+export async function getNewUserProductFromServer() {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/new-customer-discount/${process.env.NEXT_PUBLIC_USER_ID}`,
+    {
+      // next: { revalidate: 60 * 10 },
+      cache:"no-cache"
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch new arrivals")
+  }
+
+  return res.json()
+}
+
 export async function getSlidersFromServer() {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/sliders/${process.env.NEXT_PUBLIC_USER_ID}`,

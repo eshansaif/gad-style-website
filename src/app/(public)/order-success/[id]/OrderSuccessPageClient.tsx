@@ -110,7 +110,6 @@ const OrderSuccessPageClient = ({ id, data, paymentMethod }) => {
                 <span className="font-semibold">Shipping:</span>
                 <span>
                   ৳{data?.data?.delivery_fee}{" "}
-                  <span className="text-xs text-gray-400">via Flat rate</span>
                 </span>
               </div>
               <div className="flex justify-between">

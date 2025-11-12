@@ -12,8 +12,7 @@ import { ArrowRight } from "lucide-react";
 import FlippingCard, { product } from "@/components/FlippingCard";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { getCoupons, getCustomerCoupons } from "@/lib/get-coupons";
-import { FadeLoader } from "react-spinners";
+import { getCoupons } from "@/lib/get-coupons";
 import { userId } from "@/app/(products)/products/[id]/layout";
 import axios from "axios";
 

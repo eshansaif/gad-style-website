@@ -127,22 +127,24 @@ export default function CheckoutPage() {
     },
   ];
 
-  // Mock coupon data
-  const availableCoupons = [
-    {
-      code: "GIFT",
-      discount: 1000,
-      description: "$10.00 Discount",
-      expiry: "Never expire",
-    },
-    {
-      code: "NS30",
-      discount: 0.3,
-      description: "30% Discount",
-      expiry: "Valid until 03/31/2030",
-      isPercentage: true,
-    },
-  ];
+  const [allCoupon, setAllCoupon] = useState([])
+    useEffect(() => {
+    const fetchCoupons = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get("https://www.outletexpense.xyz/api/public/coupon-list/215");
+        setAllCoupon(response?.data); 
+      } catch (err: any) {
+       toast.error(err.message)
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCoupons();
+  }, [allCoupon]);
+
+  // console.log(allCoupon);
 
   const {
     handleIncrementQuantity,
@@ -205,24 +207,52 @@ export default function CheckoutPage() {
     }
   }, 0);
 
+  
+
+
   // calculate discount based on coupon type
-  const calculateDiscount = () => {
-    if (!appliedCoupon) return 0;
+const calculateDiscount = () => {
+  if (!appliedCoupon) return 0; // no coupon applied
 
-    const discountValue = parseFloat(appliedCoupon.amount);
+  const discountValue = parseFloat(appliedCoupon.amount);
 
-    if (appliedCoupon.coupon_amount_type === "percentage") {
-      // For percentage, divide by 100 and apply to cart total
-      return Math.round(cartTotal * (discountValue / 100));
-    }
+  if (appliedCoupon.coupon_amount_type === "percentage") {
+    return Math.round(cartTotal * (discountValue / 100));
+  }
 
-    // For fixed discount
-    return discountValue;
-  };
+  return discountValue; // fixed amount
+};
 
-  const shippingThreshold = 4900;
+const handleApplyCoupon = () => {
+  if (!couponCode) {
+    toast.error("Please enter a coupon code");
+    return;
+  }
+
+  const appliedCouponData = allCoupon?.data.find(
+    (coupon) => coupon.coupon_code === couponCode
+  );
+
+  if (!appliedCouponData) {
+    toast.error("Coupon not found!");
+    setAppliedCoupon(null);
+    return;
+  }
+
+  // set the applied coupon state
+  setAppliedCoupon(appliedCouponData);
+  toast.success(`Coupon ${appliedCouponData.coupon_code} applied!`);
+
+  // optionally calculate discount immediately
+  const discount = calculateDiscount();
+  console.log("Discount Applied:", discount);
+};
+
+
+  const shippingThreshold = 1000;
   const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
   const discount = calculateDiscount();
+  console.log(discount);
   const finalTotal = subtotal + shippingFee - discount;
 
   useEffect(() => {
@@ -237,20 +267,20 @@ export default function CheckoutPage() {
   const [coupons, setCoupons] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  console.log("coupons---", coupons);
+  // console.log("coupons---", coupons);
 
   const { data: session, status } = useSession();
 
-  console.log(session);
+  // console.log(session);
 
   useEffect(() => {
     const fetchCoupons = async () => {
       try {
         const res = await axios.get(
-          `${process.env.NEXT_PUBLIC_API}/public/get-customer-coupon/14881`
+          `${process.env.NEXT_PUBLIC_API}/public/get-customer-coupon/${session?.customer?.id}`
         );
 
-        console.log(res.data);
+        // console.log(res.data);
         if (res.data.success) {
           setCoupons(res.data.data);
         }
@@ -264,13 +294,14 @@ export default function CheckoutPage() {
     fetchCoupons();
   }, []);
 
-  const handleApplyCoupon = () => {
+  
+
+  const handleApplyAvailableCoupon = () => {
     const selectedCoupon = coupons.find(
       (c) => c.coupon_code.toLowerCase() === couponCode.toLowerCase()
     );
 
     if (selectedCoupon) {
-      // check if coupon is still valid and order total meets limit
       if (selectedCoupon.is_expired) {
         alert("This coupon has expired.");
         return;
@@ -417,6 +448,7 @@ export default function CheckoutPage() {
       if (res.data?.data?.invoice_id) {
         toast.success("Order placed successfully!");
         dispatch(clearCart());
+      
 
         router.push(`/order-success/${res.data.data.invoice_id}`);
       }
@@ -454,19 +486,56 @@ export default function CheckoutPage() {
       phone_number: string,
       otp_code: string | null = null
     ) => {
+      if(session?.user) {
+        return;
+      }
       const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API}/public/verify-phone-otp`,
+        `${process.env.NEXT_PUBLIC_API}/public/get-customer-otp`,
         {
           phone: phone_number,
           user_id: process.env.NEXT_PUBLIC_USER_ID,
-          otp_code,
+        
         }
       );
-      console.log(res.data);
+      // console.log(res.data);
       return res.data;
     };
     handleGetOtp(cleanedNumber);
   }, [formData.phone]);
+
+  const handleVerifyOtp = async () => {
+      if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
+  
+      setLoading(true);
+      try {
+        const res = await fetch(
+          "https://www.outletexpense.xyz/api/public/set-customer-otp",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: formData.phone,
+              user_id: 215,
+              otp_code: otp,
+            }),
+          }
+        );
+  
+        const data = await res.json();
+  
+        if (data.status === 200 && data.token) {
+          toast.success("OTP verified!");
+          
+        } else {
+          toast.error(data.message || "Invalid OTP");
+        }
+      } catch (err) {
+        console.error(err);
+        toast.error("OTP verification failed");
+      } finally {
+        setLoading(false);
+      }
+    };
 
   const handleOTPChange = (index: number, value: string) => {
     if (!/^\d?$/.test(value)) return;
@@ -631,14 +700,17 @@ export default function CheckoutPage() {
                       <button
                         type="button"
                         disabled={status === "authenticated"}
-                        onClick={() => {
-                          const cleaned = sanitizeBDPhoneNumber(formData.phone);
-                          if (cleaned) {
-                            setShowModal(true);
-                          } else {
-                            toast.error("Invalid phone number format!");
-                          }
-                        }}
+                      onClick={() => {
+  const cleaned = sanitizeBDPhoneNumber(formData.phone);
+  if (cleaned) {
+    setShowModal(true);
+    handleApplyAvailableCoupon();
+  } else {
+    toast.error("Invalid phone number format!");
+  }
+}}
+
+                        
                         className={`absolute right-2 top-1/2 -translate-y-1/2     ${
                           sanitizeBDPhoneNumber(formData.phone) &&
                           status === "authenticated"
@@ -678,7 +750,7 @@ export default function CheckoutPage() {
                           ))}
                         </div>
                         <button
-                          onClick={handleOTPSubmit}
+                          onClick={handleVerifyOtp}
                           className="w-full py-2 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white rounded transition"
                         >
                           Verify OTP!
@@ -1003,7 +1075,7 @@ export default function CheckoutPage() {
                           className="flex-1"
                         />
                         <button
-                          onClick={handleApplyCoupon}
+                          onClick={handleApplyAvailableCoupon}
                           className="bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white px-4 py-1 rounded text-sm font-medium"
                         >
                           Apply
@@ -1073,7 +1145,7 @@ export default function CheckoutPage() {
                       <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Shipping</span>
                         <span className="font-semibold text-gray-900">
-                          Flat rate: {formatPrice(shippingFee)}
+                        {formatPrice(shippingFee)}
                         </span>
                       </div>
                       {paymentAmount > 0 && (
@@ -1185,7 +1257,7 @@ export default function CheckoutPage() {
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Shipping</span>
               <span className="font-semibold text-gray-900">
-                Flat rate: {formatPrice(shippingFee)}
+                {formatPrice(shippingFee)}
               </span>
             </div>
             {paymentAmount > 0 && (
@@ -1621,7 +1693,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between">
                 <span>Shipping</span>
                 <span className="font-semibold">
-                  BDT {shippingFee ? shippingFee : "Flat rate: $19.00"}
+                  BDT {shippingFee ? shippingFee : 70}
                 </span>
               </div>
               {paymentAmount ? (
