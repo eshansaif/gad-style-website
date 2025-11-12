@@ -1,11 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import {
-  differenceInMinutes,
-  format,
-  parseISO,
-} from "date-fns";
+import { differenceInMinutes, format, parseISO } from "date-fns";
 
 type FlashDealProps = {
   image: string;
@@ -15,23 +11,27 @@ type FlashDealProps = {
 };
 
 const calculateTimeLeft = (endDate: string) => {
-  const now = new Date();
-  const formatted = format(now, "yyyy-MM-dd HH:mm");
-  const start = parseISO(formatted);
-  const end = parseISO(endDate);
-  const dfrncMinTotal = differenceInMinutes(end, start);
-  const dfrncDays = Math.floor(dfrncMinTotal / 1440);
-  const remainingMinsAfterDays = dfrncMinTotal % 1440;
+  try {
+    const now = new Date();
+    const end = parseISO(endDate);
 
-  const dfrncHours = Math.floor(remainingMinsAfterDays / 60);
-  const dfrncMin = Math.floor(remainingMinsAfterDays % 60);
-  return {
-    days: dfrncDays,
-    hours: dfrncHours,
-    minutes: dfrncMin,
-  };
+    if (isNaN(end.getTime())) {
+      // Return zeros if invalid date
+      return { days: 0, hours: 0, minutes: 0 };
+    }
+
+    const dfrncMinTotal = differenceInMinutes(end, now);
+    const dfrncDays = Math.floor(dfrncMinTotal / 1440);
+    const remainingMinsAfterDays = dfrncMinTotal % 1440;
+
+    const dfrncHours = Math.floor(remainingMinsAfterDays / 60);
+    const dfrncMin = Math.floor(remainingMinsAfterDays % 60);
+
+    return { days: dfrncDays, hours: dfrncHours, minutes: dfrncMin };
+  } catch {
+    return { days: 0, hours: 0, minutes: 0 };
+  }
 };
-
 export default function DealsCountdown({
   title,
   url,
@@ -48,6 +48,24 @@ export default function DealsCountdown({
     setTimeLeft(calculateTimeLeft(endDate));
   }, [endDate]);
 
+  // useEffect(() => {
+  //   const timer = setInterval(() => {
+  //     setTimeLeft((prev) => {
+  //       if (prev.days <= 0 && prev.hours <= 0 && prev.minutes <= 0) {
+  //         clearInterval(timer);
+  //         return prev;
+  //       }
+  //       if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1 };
+  //       if (prev.hours > 0) return { hours: prev.hours - 1, minutes: 59 };
+  //       if (prev.days > 0)
+  //         return { ...prev, days: prev.days - 1, hours: 23, minutes: 59 };
+  //       return prev;
+  //     });
+  //   }, 60000);
+
+  //   return () => clearInterval(timer);
+  // }, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -55,10 +73,19 @@ export default function DealsCountdown({
           clearInterval(timer);
           return prev;
         }
-        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1 };
-        if (prev.hours > 0) return { hours: prev.hours - 1, minutes: 59 };
-        if (prev.days > 0)
-          return { ...prev, days: prev.days - 1, hours: 23, minutes: 59 };
+
+        if (prev.minutes > 0) {
+          return { ...prev, minutes: prev.minutes - 1 };
+        }
+
+        if (prev.hours > 0) {
+          return { ...prev, hours: prev.hours - 1, minutes: 59 };
+        }
+
+        if (prev.days > 0) {
+          return { days: prev.days - 1, hours: 23, minutes: 59 };
+        }
+
         return prev;
       });
     }, 60000);
