@@ -25,6 +25,7 @@ import {
   RefreshCcw,
   ShoppingCart,
   Trash2,
+  History,
 } from "lucide-react";
 import { IoSearchSharp, IoSearchOutline } from "react-icons/io5";
 import axios from "axios";
@@ -35,6 +36,7 @@ import MobileSidebar from "./MobileSidebar";
 import { signOut, useSession } from "next-auth/react";
 import { Button } from "./ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 const hotSearches = [
   "sunglasses",
@@ -369,6 +371,18 @@ export function Header({ topbarData, menuData, categories }: Props) {
 
   const menuItems = use(menuData);
 
+
+   const [recentProducts, setRecentProducts] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (showHistoryModal) {
+      fetch("/api/recently-viewed")
+        .then((res) => res.json())
+        .then((data) => setRecentProducts(data.data || []));
+    }
+  }, [showHistoryModal]);
+
+
   return (
     <div className="relative -mb-2">
       {/* Top Header with smooth hide/show animation */}
@@ -539,7 +553,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
 
       {/* Main Navbar - Smaller height */}
       <div
-        className={`w-full z-[99999] ${
+        className={`w-full z-[9999] ${
           isScrolled
             ? "fixed top-0 left-0 right-0  shadow-2xl backdrop-blur-md"
             : "relative bottom-1.5"
@@ -995,7 +1009,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                   {/* User Dropdown Menu */}
                   {showUserDropdown && (
                     <div className="absolute -right-10">
-                      <div className="z-[999999]  mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
+                      <div className="z-[99999]  mt-1 w-80 bg-white rounded-xl shadow-2xl border border-gray-200  animate-in slide-in-from-top-2 duration-200">
                         {!session ? (
                           <div>
                             {/* Promotion Section */}
@@ -1184,20 +1198,45 @@ export function Header({ topbarData, menuData, categories }: Props) {
 
                   {/* Modal */}
                   <AnimatePresence>
-                    {showHistoryModal && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 50 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-64 bg-white text-slate-900 rounded-md p-4 shadow-sm"
-                      >
-                        <p className="text-sm font-medium text-center">
-                          View your browsing or purchase history here.
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+      {showHistoryModal && (
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 50 }}
+          transition={{ duration: 0.3 }}
+          className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-72 bg-white text-slate-900 rounded-md h-60 overflow-y-auto top-full p-4 mt-3 shadow-lg"
+        >
+          {recentProducts.length > 0 ? (
+            <div>
+              <p className="text-sm font-semibold text-start mb-4 flex items-center gap-1">
+                <History size={15}></History>
+                Recently Viewed
+              </p>
+              <div className="grid grid-cols-1 items-center gap-2 overflow-x-auto">
+                {recentProducts.map((p) => (
+                  <Link key={p.id} href={`/products/${p.id}`} className="flex items-center gap-2">
+                    <Image
+                      src={p?.image_path || noImage}
+                      alt={p?.name}
+                      width={60}
+                      height={60}
+                      className="rounded-sm border"
+                    />
+                    <span className="text-xs text-start font-medium poppins line-clamp-1 mt-1 text-black">
+                      {p.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm font-medium text-center">
+              View your browsing or purchase history here.
+            </p>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
                 </div>
 
                 {/* Wishlist */}
