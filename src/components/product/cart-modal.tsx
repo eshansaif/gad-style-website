@@ -4,6 +4,7 @@ import { useCartActions } from "@/hooks/useCartActions";
 import { formatPrice } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
 import { motion, AnimatePresence } from "framer-motion";
+import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { RxCross2 } from "react-icons/rx";
@@ -90,7 +91,8 @@ export const CartModal = ({ isOpen, onClose }) => {
           >
             {/* Header */}
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-semibold text-base">
+              <h2 className="font-semibold text-base flex items-center gap-1">
+                <ShoppingCart size={20}></ShoppingCart>
                 Successfully added to your cart.
               </h2>
               <button
@@ -182,8 +184,9 @@ export const CartModal = ({ isOpen, onClose }) => {
                               </p>
                             </>
                           )} */}
-                          <div className="mt-2 flex items-center gap-2">
-                            <button
+                          <div className="mt-2 flex items-center gap-2 ">
+                            <div className="border rounded-full space-x-5 border-gray-300">
+                              <button
                               className={`border px-1.5 rounded-full cursor-pointer ${
                                 item.quantity <= 1
                                   ? "bg-gray-100 text-gray-400"
@@ -209,6 +212,7 @@ export const CartModal = ({ isOpen, onClose }) => {
                             >
                               +
                             </button>
+                            </div>
                             <span>
                               ×{" "}
                               {formatPrice(

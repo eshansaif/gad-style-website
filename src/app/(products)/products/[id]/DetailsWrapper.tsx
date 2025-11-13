@@ -16,7 +16,6 @@ import { BundleProducts } from "@/components/product/bundle-products";
 import { ProductTabs } from "@/components/product/product-tabs";
 import {
   RelatedProducts,
-  YouMayLike,
 } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
 import ProductDes from "@/components/product/product-desc";
