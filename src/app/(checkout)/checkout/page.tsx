@@ -465,7 +465,7 @@ const handleApplyCoupon = () => {
       variants: [],
       imeis: [],
       created_at: "",
-      customer_id: "",
+      customer_id: session?.customer?.id || 0,
       customer_name: formData.fullName,
       customer_phone: formData.phone,
       sales_id: 215,

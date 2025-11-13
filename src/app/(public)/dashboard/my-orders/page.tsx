@@ -14,6 +14,7 @@ import {
   Clock,
   Copy,
 } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 interface ProductInfo {
   name: string;
@@ -90,7 +91,9 @@ const MyOrders: React.FC = () => {
     }
   }, []);
 
-  const customer_id = userData?.id;
+    const { data: session } = useSession();
+
+  const customer_id = session?.customer.id;
 
   const toggleOrderExpand = (orderId: string | number) => {
     setExpandedOrders((prev) => ({
