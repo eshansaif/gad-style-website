@@ -801,7 +801,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                                   <div className="relative w-full h-28 bg-slate-800/50 rounded-lg overflow-hidden mb-2">
                                     <Image
                                       src={
-                                        item?.images?.[0] ||
+                                        item?.image_paths?.[0] ||
                                         item?.image_path ||
                                         "/placeholder.svg?height=112&width=112" ||
                                         "/placeholder.svg" ||
@@ -1410,7 +1410,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                           <div className="relative w-14 h-14 bg-slate-800/50 rounded-lg overflow-hidden flex-shrink-0 border border-slate-700/50">
                             <Image
                               src={
-                                item?.images?.[0] ||
+                                item?.image_paths?.[0] ||
                                 item?.image_path ||
                                 "/placeholder.svg?height=56&width=56" ||
                                 "/placeholder.svg" ||
