@@ -1,6 +1,6 @@
 import AllSearchClient from "./AllSearchClient";
 
-export const revalidate = 60; // optional ISR
+export const revalidate = 60;
 
 export default function Page({ searchParams }: { searchParams: any }) {
   const keyword = searchParams.q || "";

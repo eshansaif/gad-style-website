@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Grid3X3, List, Filter } from "lucide-react";
 import {
@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Pagination,
@@ -29,14 +28,12 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 import FilterProductCard from "@/components/FilterProductCard";
-import { useGetSearchProductsQuery } from "@/store/services/searchApi";
+import {
+  useGetSearchProductsQuery,
+  useGetFilteredProductsQuery,
+} from "@/store/services/searchApi";
 import SearchPageSkeleton from "./SearchPageSkeleton";
-
-interface FilterOptions {
-  attributes?: Record<string, Record<string, string>>;
-  price_range?: { min: number; max: number };
-  brands?: Record<string, string>;
-}
+import { Slider } from "@/components/ui/slider";
 
 export default function AllSearchClient({
   keyword,
@@ -51,151 +48,147 @@ export default function AllSearchClient({
   const [showCount, setShowCount] = useState(String(initialLimit));
   const [sortBy, setSortBy] = useState("latest");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [selectedAttrs, setSelectedAttrs] = useState<Record<string, string[]>>(
-    {}
-  );
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // --- RTK QUERY Hook ---
-  const { data, isFetching, isLoading } = useGetSearchProductsQuery({
-    keyword,
-    page,
-    limit: Number(showCount),
-  });
+  const [selectedBrandId, setSelectedBrandId] = useState<string | undefined>();
+  const [selectedAttrValueIds, setSelectedAttrValueIds] = useState<string[]>(
+    []
+  );
 
-  const products = data?.data?.data?.data || data?.data?.data || [];
-  const filterOptions: FilterOptions = data?.filter_options || {};
-  const totalPages = data?.data?.last_page || 1;
+  // — fetch initial filters
+  const { data: searchData, isLoading: filtersLoading } =
+    useGetSearchProductsQuery({ keyword, limit: Number(showCount), page: 1 });
 
-  // --- Filtering & Sorting ---
-  const filteredProducts = useMemo(() => {
-    let list = [...products];
-    if (selectedBrands.length)
-      list = list.filter(
-        (p) => p.brands && selectedBrands.includes(p.brands.name)
-      );
-    Object.entries(selectedAttrs).forEach(([attr, vals]) => {
-      if (vals.length)
-        list = list.filter((p: any) =>
-          p.items?.some((it: any) =>
-            it.attributes?.some(
-              (a: any) =>
-                a.attribute.name === attr &&
-                vals.includes(a.attribute_value.value)
-            )
-          )
-        );
-    });
-    if (minPrice || maxPrice) {
-      const min = minPrice ? parseFloat(minPrice) : 0;
-      const max = maxPrice ? parseFloat(maxPrice) : Number.POSITIVE_INFINITY;
-      list = list.filter(
-        (p) => p.retails_price >= min && p.retails_price <= max
-      );
-    }
-    switch (sortBy) {
-      case "price-low":
-        list.sort((a, b) => a.retails_price - b.retails_price);
-        break;
-      case "price-high":
-        list.sort((a, b) => b.retails_price - a.retails_price);
-        break;
-      default:
-        break;
-    }
-    return list;
-  }, [products, selectedBrands, selectedAttrs, minPrice, maxPrice, sortBy]);
-
-  const handleAttrToggle = (attr: string, val: string) => {
-    setSelectedAttrs((prev) => {
-      const copy = { ...prev };
-      const vals = copy[attr] || [];
-      copy[attr] = vals.includes(val)
-        ? vals.filter((v) => v !== val)
-        : [...vals, val];
-      return copy;
-    });
+  const filterOptions = searchData?.filter_options || {
+    attributes: {},
+    brands: {},
+    price_range: { min: 0, max: 100000 },
   };
 
-  const handleBrandToggle = (brand: string) => {
-    setSelectedBrands((prev) =>
-      prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
+  // — slider state + debounce
+  const [priceRange, setPriceRange] = useState<[number, number]>([
+    filterOptions.price_range.min,
+    filterOptions.price_range.max,
+  ]);
+  const [debouncedPriceRange, setDebouncedPriceRange] = useState(priceRange);
+
+  // Reset slider on new keyword
+  useEffect(() => {
+    const { min, max } = filterOptions.price_range;
+    setPriceRange([min, max]);
+    setDebouncedPriceRange([min, max]);
+  }, [filterOptions.price_range.min, filterOptions.price_range.max]);
+
+  // Debounce 400 ms after slider stop
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedPriceRange(priceRange), 400);
+    return () => clearTimeout(timer);
+  }, [priceRange]);
+
+  // — filtered products
+  const {
+    data: filteredData,
+    isFetching,
+    isLoading,
+  } = useGetFilteredProductsQuery({
+    keyword,
+    page,
+    per_page: Number(showCount),
+    sort_by: sortBy,
+    min_price: debouncedPriceRange[0],
+    max_price: debouncedPriceRange[1],
+    brand_id: selectedBrandId,
+    attribute_value_ids: selectedAttrValueIds,
+  });
+
+  const products = filteredData?.data?.data || [];
+  const totalPages = filteredData?.data?.last_page || 1;
+
+  // — filter toggles
+  const handleBrandToggle = (brandId: string) => {
+    setSelectedBrandId((prev) => (prev === brandId ? undefined : brandId));
+    setPage(1);
+  };
+  const handleAttrToggle = (valId: string) => {
+    setSelectedAttrValueIds((prev) =>
+      prev.includes(valId) ? prev.filter((v) => v !== valId) : [...prev, valId]
     );
+    setPage(1);
   };
 
   const FilterContent = () => (
     <div className="space-y-6">
+      {/* Brand */}
       {filterOptions?.brands && (
         <div>
-          <h3 className="font-semibold mb-4">Brands</h3>
+          <h3 className="font-semibold mb-4">Brand</h3>
           <div className="space-y-2">
-            {Object.values(filterOptions.brands).map((brand) => (
+            {Object.entries(filterOptions.brands).map(([id, name]) => (
               <Label
-                key={brand}
+                key={id}
                 className="flex items-center gap-2 cursor-pointer"
               >
                 <Checkbox
-                  checked={selectedBrands.includes(brand)}
-                  onCheckedChange={() => handleBrandToggle(brand)}
+                  checked={selectedBrandId === id}
+                  onCheckedChange={() => handleBrandToggle(id)}
                 />
-                <span className="text-sm">{brand}</span>
+                <span className="text-sm">{name}</span>
               </Label>
             ))}
           </div>
         </div>
       )}
+
+      {/* Attributes */}
       {filterOptions?.attributes &&
         Object.entries(filterOptions.attributes).map(([attr, values]) => (
           <div key={attr}>
             <h3 className="font-semibold mb-4">{attr}</h3>
             <div className="space-y-2">
-              {Object.values(values).map((val) => (
+              {Object.entries(values).map(([valId, valName]) => (
                 <Label
-                  key={val}
+                  key={valId}
                   className="flex items-center gap-2 cursor-pointer"
                 >
                   <Checkbox
-                    checked={selectedAttrs[attr]?.includes(val) || false}
-                    onCheckedChange={() => handleAttrToggle(attr, val)}
+                    checked={selectedAttrValueIds.includes(valId)}
+                    onCheckedChange={() => handleAttrToggle(valId)}
                   />
-                  <span className="text-sm">{val}</span>
+                  <span className="text-sm">{valName}</span>
                 </Label>
               ))}
             </div>
           </div>
         ))}
+
+      {/* Price Range slider */}
       {filterOptions?.price_range && (
         <div>
-          <h3 className="font-semibold mb-4">Price</h3>
-          <div className="flex gap-2 mb-3">
-            <Input
-              placeholder={`Min (${filterOptions.price_range.min})`}
-              value={minPrice}
-              onChange={(e) => setMinPrice(e.target.value)}
-              type="number"
+          <h3 className="font-semibold mb-4">Price Range</h3>
+          <div className="px-1 pb-2">
+            <Slider
+              value={priceRange}
+              min={filterOptions.price_range.min}
+              max={filterOptions.price_range.max}
+              step={50}
+              onValueChange={(v: number[]) => setPriceRange([v[0], v[1]])}
+              className="w-full"
             />
-            <Input
-              placeholder={`Max (${filterOptions.price_range.max})`}
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-              type="number"
-            />
+            <div className="flex justify-between mt-2 text-xs sm:text-sm font-medium text-gray-700">
+              <span>৳{priceRange[0].toLocaleString()}</span>
+              <span>৳{priceRange[1].toLocaleString()}</span>
+            </div>
           </div>
-          <Button size="sm" variant="outline">
-            Apply
-          </Button>
         </div>
       )}
     </div>
   );
 
-  // --- UI ---
+  if (isLoading || filtersLoading || isFetching) return <SearchPageSkeleton />;
+
   return (
-    <div className="bg-white md:w-10/12 w-full mx-auto px-5 pt-6 pb-10">
-      <nav className="text-sm text-gray-600 mb-6 flex items-center gap-2">
+    <div className="bg-white md:w-10/12 w-full max-w-screen-xl mx-auto px-2 sm:px-5 pt-6 pb-10">
+      <nav className="text-sm text-gray-600 mb-6 flex flex-wrap items-center gap-2">
         <Link href="/" className="hover:text-gray-900">
           Home
         </Link>
@@ -203,160 +196,163 @@ export default function AllSearchClient({
         <span className="text-gray-900 font-semibold">Search Results</span>
       </nav>
 
-      <h1 className="text-3xl font-bold text-center mb-8">
-        Showing Results for “{keyword}”
+      <h1 className="text-3xl font-bold text-center mb-8 break-words">
+        Showing results for “{keyword}”
       </h1>
 
-      {isLoading || isFetching ? (
-        <SearchPageSkeleton />
-      ) : (
-        <div className="flex flex-col lg:flex-row gap-8">
-          <div className="hidden lg:block w-64">
-            <FilterContent />
-          </div>
-          <div className="flex-1">
-            {/* Filter bar */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4 text-gray-600 text-sm">
-                {filteredProducts.length} Products Found
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+        {/* Sidebar */}
+        <aside className="hidden lg:block w-full lg:w-64 flex-shrink-0">
+          <FilterContent />
+        </aside>
+
+        {/* Main */}
+        <section className="flex-1 w-full">
+          {/* top bar */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <span className="text-gray-600 text-sm">
+              {products.length} Products Found
+            </span>
+
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 justify-end w-full sm:w-auto">
+              {/* Sort + Show (unchanged) */}
+              <div className="flex items-center gap-2">
+                <span className="hidden md:block text-sm">Show:</span>
+                <Select value={showCount} onValueChange={setShowCount}>
+                  <SelectTrigger className="w-20">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="10">10</SelectItem>
+                    <SelectItem value="20">20</SelectItem>
+                    <SelectItem value="50">50</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 items-center justify-end justify-items-end">
-                <div className="md:hidden block">
-                  <Sheet
-                    open={mobileFiltersOpen}
-                    onOpenChange={setMobileFiltersOpen}
-                  >
-                    <SheetTrigger asChild>
-                      <Button variant="outline" size="sm">
-                        <Filter className="w-4 h-4 mr-2" />
-                        Filters
-                      </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" className="w-80 overflow-y-auto">
-                      <SheetHeader>
-                        <SheetTitle>Filters</SheetTitle>
-                      </SheetHeader>
-                      <div className="mt-6">
-                        <FilterContent />
-                      </div>
-                    </SheetContent>
-                  </Sheet>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="hidden md:block text-sm">Show:</span>
-                  <Select value={showCount} onValueChange={setShowCount}>
-                    <SelectTrigger className="w-20">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="10">10</SelectItem>
-                      <SelectItem value="20">20</SelectItem>
-                      <SelectItem value="50">50</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="flex items-center gap-2">
+                <span className="hidden md:block text-sm">Sort:</span>
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="latest">Latest</SelectItem>
+                    <SelectItem value="price_low_to_high">
+                      Price Low→High
+                    </SelectItem>
+                    <SelectItem value="price_high_to_low">
+                      Price High→Low
+                    </SelectItem>
+                    <SelectItem value="by_rating">By Rating</SelectItem>
+                    <SelectItem value="a_to_z">A → Z</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="hidden md:block text-sm">Sort:</span>
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-40">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="latest">Latest</SelectItem>
-                      <SelectItem value="price-low">Price Low→High</SelectItem>
-                      <SelectItem value="price-high">Price High→Low</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="w-fit flex overflow-hidden rounded border">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                >
+                  <Grid3X3 className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant={viewMode === "list" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                >
+                  <List className="w-4 h-4" />
+                </Button>
+              </div>
 
-                <div className="w-fit flex overflow-hidden rounded border">
-                  <Button
-                    variant={viewMode === "grid" ? "default" : "ghost"}
-                    size="sm"
-                    className="rounded-none cursor-pointer"
-                    onClick={() => setViewMode("grid")}
+              <div className="lg:hidden">
+                {/* Mobile filter toggle */}
+                <Sheet
+                  open={mobileFiltersOpen}
+                  onOpenChange={setMobileFiltersOpen}
+                >
+                  <SheetTrigger asChild>
+                    <Button variant="outline" size="sm">
+                      <Filter className="w-4 h-4 mr-2" /> Filters
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent
+                    side="left"
+                    className="w-80 max-w-[90%] overflow-y-auto"
                   >
-                    <Grid3X3 className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "ghost"}
-                    size="sm"
-                    className="rounded-none cursor-pointer border-l"
-                    onClick={() => setViewMode("list")}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                </div>
+                    <SheetHeader>
+                      <SheetTitle>Filters</SheetTitle>
+                    </SheetHeader>
+                    <div className="mt-6">
+                      <FilterContent />
+                    </div>
+                  </SheetContent>
+                </Sheet>
               </div>
             </div>
+          </div>
 
-            {/* Products */}
-            <div
-              className={
-                viewMode === "grid"
-                  ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 border p-2"
-                  : "grid grid-cols-1 gap-y-4"
-              }
-            >
-              {filteredProducts.map((p) => (
-                <FilterProductCard
-                  key={p.id}
-                  product={{
-                    id: p.id,
-                    title: p.name,
-                    price: p.retails_price,
-                    image:
-                      p.image_path || p.image_paths?.[0] || "/placeholder.svg",
-                    brand: p.brands?.name,
-                    category: p.category?.name,
-                    rating: 4,
-                  }}
-                  isWishlisted={false}
-                  onWishlistToggle={() => {}}
-                  viewMode={viewMode}
+          {/* product grid */}
+          <div
+            className={
+              viewMode === "grid"
+                ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-0 sm:gap-0 border border-gray-200 rounded-md p-2 sm:p-3"
+                : "grid grid-cols-1 gap-y-0"
+            }
+          >
+            {products.map((p: any) => (
+              <FilterProductCard
+                key={p.id}
+                product={{
+                  id: p.id,
+                  title: p.name,
+                  price: p.retails_price,
+                  image: p.image_path || p.image_paths?.[0] || "/no-image.jpg",
+                  brand: p.brand_name,
+                  category: p.category?.name,
+                  rating: 4,
+                }}
+                isWishlisted={false}
+                onWishlistToggle={() => {}}
+                viewMode={viewMode}
+              />
+            ))}
+          </div>
+
+          {/* pagination */}
+          <Pagination className="mt-10">
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() => setPage((p) => Math.max(p - 1, 1))}
+                  className={page <= 1 ? "pointer-events-none opacity-50" : ""}
                 />
+              </PaginationItem>
+              {Array.from({ length: totalPages }, (_, i) => (
+                <PaginationItem key={i}>
+                  <PaginationLink
+                    isActive={page === i + 1}
+                    onClick={() => setPage(i + 1)}
+                    className="cursor-pointer"
+                  >
+                    {i + 1}
+                  </PaginationLink>
+                </PaginationItem>
               ))}
-            </div>
-
-            {/* Pagination */}
-            <Pagination className="mt-10">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious
-                    onClick={() => setPage((p) => Math.max(p - 1, 1))}
-                    className={
-                      page <= 1 ? "pointer-events-none opacity-50" : ""
-                    }
-                  />
-                </PaginationItem>
-
-                {Array.from({ length: totalPages }, (_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink
-                      isActive={page === i + 1}
-                      onClick={() => setPage(i + 1)}
-                      className="cursor-pointer"
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-
-                <PaginationItem>
-                  <PaginationNext
-                    onClick={() => setPage((p) => (p < totalPages ? p + 1 : p))}
-                    className={
-                      page >= totalPages ? "pointer-events-none opacity-50" : ""
-                    }
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          </div>
-        </div>
-      )}
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() => setPage((p) => (p < totalPages ? p + 1 : p))}
+                  className={
+                    page >= totalPages ? "pointer-events-none opacity-50" : ""
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </section>
+      </div>
     </div>
   );
 }

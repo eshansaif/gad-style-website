@@ -1,7 +1,5 @@
-import { ApiResponse } from "@/components/Footer"
-import { ApiResponseMenuData, ApiResponseTopBar } from "@/components/Header"
-
-
+import { ApiResponse } from "@/components/Footer";
+import { ApiResponseMenuData, ApiResponseTopBar } from "@/components/Header";
 
 export async function getCategoriesFromServer() {
   const res = await fetch(
@@ -12,7 +10,7 @@ export async function getCategoriesFromServer() {
   );
 
   if (!res.ok) {
-    throw new Error("Failed to fetch categories")
+    throw new Error("Failed to fetch categories");
   }
 
   return res.json();
@@ -27,27 +25,26 @@ export async function getNewArrivalsFromServer() {
   );
 
   if (!res.ok) {
-    throw new Error("Failed to fetch new arrivals")
+    throw new Error("Failed to fetch new arrivals");
   }
 
-  return res.json()
+  return res.json();
 }
-
 
 export async function getNewUserProductFromServer() {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/new-customer-discount/${process.env.NEXT_PUBLIC_USER_ID}`,
     {
       // next: { revalidate: 60 * 10 },
-      cache:"no-cache"
+      cache: "no-cache",
     }
   );
 
   if (!res.ok) {
-    throw new Error("Failed to fetch new arrivals")
+    throw new Error("Failed to fetch new arrivals");
   }
 
-  return res.json()
+  return res.json();
 }
 
 export async function getSlidersFromServer() {
@@ -57,7 +54,7 @@ export async function getSlidersFromServer() {
       next: { revalidate: 300 },
     }
   );
-  
+
   if (!res.ok) {
     const errorText = await res.text();
     console.error("Failed to fetch sliders:", res.status, errorText);
@@ -76,15 +73,15 @@ export async function getBannerFromServer() {
   );
 
   if (!res.ok) {
-    const errorText = await res.text()
-    console.error("Failed to fetch banners:", res.status, errorText)
-    throw new Error("Failed to fetch banners")
+    const errorText = await res.text();
+    console.error("Failed to fetch banners:", res.status, errorText);
+    throw new Error("Failed to fetch banners");
   }
 
   return res.json();
 }
 
-export const getRelatedProduct = async ( product_id : string) => {
+export const getRelatedProduct = async (product_id: string) => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/get-related-products`,
     {
@@ -111,16 +108,16 @@ export const getTopbarData = async (): Promise<ApiResponseTopBar> => {
   return data;
 };
 
-export const getMenuData = async () : Promise<ApiResponseMenuData> => {
+export const getMenuData = async (): Promise<ApiResponseMenuData> => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/headers/${process.env.NEXT_PUBLIC_USER_ID}`,
     { next: { revalidate: 300 } }
   );
   const data = res.json();
   return data;
-}
+};
 
-export const getFooterData = async () : Promise<ApiResponse> => {
+export const getFooterData = async (): Promise<ApiResponse> => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API}/public/footers/${process.env.NEXT_PUBLIC_USER_ID}`,
     { next: { revalidate: 300 } }
@@ -132,12 +129,11 @@ export const getFooterData = async () : Promise<ApiResponse> => {
   }
   const data = res.json();
   return data;
-}
+};
 
-
-export const getProducts = async (page = 1,category_id=0) => {
+export const getProducts = async (page = 1, category_id = 0) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API}/v1/publlic/products/userwise?user_id=${process.env.NEXT_PUBLIC_USER_ID}&page=${page}&per_page=20&category_id=${category_id}`
+    `${process.env.NEXT_PUBLIC_API}/publlic/filter-products?user_id=${process.env.NEXT_PUBLIC_USER_ID}&page=${page}&per_page=20&category_id=${category_id}`
   );
   const data = await res.json();
   return data;
