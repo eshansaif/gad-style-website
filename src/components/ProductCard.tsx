@@ -30,9 +30,20 @@ export default function ProductCard({
   //   ((product.originalPrice - product.price) / product.originalPrice) * 100
   // );
 
+  const handleProductClick = async () => {
+    try {
+      await fetch("/api/recently-viewed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product }),
+      });
+    } catch (err) {
+      console.error("Failed to save recent view:", err);
+    }
+  };
 
   return (
-    <Link href={`/products/${product.id}`}>
+    <div>
       <div className="flex-shrink-0 xl:w-52 lg:w-48 md:w-44 w-40 bg-white rounded-md shadow-sm border border-gray-100 hover:scale-105 transition ease-in-out duration-300 cursor-pointer overflow-hidden relative">
         {/* Wishlist Icon */}
         <div className="absolute top-2 right-2 z-10">
@@ -53,7 +64,7 @@ export default function ProductCard({
         </div>
 
         {/* Product Image */}
-        <div className="relative flex justify-center items-center xl:pt-4 pt-0">
+        <Link onClick={handleProductClick} href={`/products/${product.id}`} className="relative flex justify-center items-center xl:pt-4 pt-0">
           <Image
             src={product.image_path || "/placeholder.svg"}
             alt={product.name}
@@ -66,9 +77,10 @@ export default function ProductCard({
             -{discountPercentage}%
           </div>
         )} */}
-        </div>
+        </Link>
 
         {/* Product Details */}
+        <Link onClick={handleProductClick} href={`/products/${product.id}`} >
         <div className="p-3">
           <h3 className="text-sm truncate open-sans font-medium text-gray-900 mb-2 line-clamp-2 leading-tight">
             {product.name}
@@ -97,7 +109,8 @@ export default function ProductCard({
            
           </div>
         </div>
+        </Link>
       </div>
-    </Link>
+    </div>
   );
 }

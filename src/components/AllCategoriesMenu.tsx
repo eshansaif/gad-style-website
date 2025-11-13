@@ -335,7 +335,7 @@ export default function AllCategoriesMegaMenu({
                             {/* Hover popup for child categories */}
                             {hoveredSub === subcat.id &&
                               subcat.child_categories?.length > 0 && (
-                                <div className="absolute z-50 top-full mt-0 w-60 bg-background border rounded-lg shadow-xl p-3 animate-in fade-in slide-in-from-top-2">
+                                <div className="absolute z-50 top-full  left-5 mt-5 w-60 bg-background border rounded-lg shadow-xl p-3 animate-in fade-in slide-in-from-top-2">
                                   <h4 className="text-sm font-medium mb-2 text-primary text-center">
                                     {subcat.child_categories.length > 1
                                       ? "Child Categories"

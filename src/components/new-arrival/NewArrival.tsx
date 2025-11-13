@@ -58,6 +58,18 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
   }, [products]);
 
 
+  const handleProductClick = async () => {
+    try {
+      await fetch("/api/recently-viewed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product }),
+      });
+    } catch (err) {
+      console.error("Failed to save recent view:", err);
+    }
+  };
+
 
   return (
     <div className="w-full md:bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
@@ -91,6 +103,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                 {products.map((p, idx) => (
                   <CarouselItem key={idx} className="basis-1/2 lg:basis-1/6">
                     <Link
+                    onClick={handleProductClick}
                       href={`/products/${p.id}`}
                       className="bg-white rounded-lg overflow-hidden shadow-sm group md:h-80
                                hover:shadow-lg hover:-translate-y-1.5 border border-gray-200 transition

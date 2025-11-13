@@ -197,7 +197,7 @@ const MyOrders: React.FC = () => {
         </div>
       )}
 
-      <h2 className="text-xl font-bold my-6 text-[#191919] text-center md:text-left">
+      <h2 className="text-xl font-bold my-6 text-[#002df5] text-center md:text-left">
         My Orders
       </h2>
 
@@ -209,7 +209,7 @@ const MyOrders: React.FC = () => {
               key={tab.type}
               onClick={() => setActiveTab(tab.type)}
               className={`relative px-2 md:px-3 py-2 text-xs md:text-sm font-medium transition-colors duration-300 whitespace-nowrap flex items-center gap-1
-                ${activeTab === tab.type ? "text-[#191919]" : "text-gray-500"}`}
+                ${activeTab === tab.type ? "text-[#002df5]" : "text-gray-500"}`}
             >
               {tab.icon}
               <span className="hidden md:inline">{tab.label}</span>
@@ -217,7 +217,7 @@ const MyOrders: React.FC = () => {
               {activeTab === tab.type && (
                 <motion.div
                   layoutId="underline"
-                  className="absolute left-0 right-0 bottom-0 h-1 bg-[#191919]"
+                  className="absolute left-0 right-0 bottom-0 h-1 bg-[#002df5]"
                 />
               )}
             </button>
@@ -237,7 +237,7 @@ const MyOrders: React.FC = () => {
                 className="text-center text-gray-500 py-8"
               >
                 <div className="flex justify-center">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#191919]" />
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#002df5]" />
                 </div>
                 <p className="mt-2">Loading your orders...</p>
               </motion.div>
@@ -306,7 +306,7 @@ const MyOrders: React.FC = () => {
                                 <p className="text-sm font-medium">
                                   Total Amount
                                 </p>
-                                <p className="text-lg font-bold text-[#191919]">
+                                <p className="text-lg font-bold text-[#002df5]">
                                   ৳{order.sub_total}
                                 </p>
                               </div>
