@@ -12,7 +12,7 @@ const PRODUCTS_PER_PAGE = 20;
 
 export default function InfiniteProducts() {
   const [pageFetchLimit, setPageFetchLimit] = useState(5);
-  const [wishlist, setWishlist] = useState<number []>([]);
+  const [wishlist, setWishlist] = useState<number[]>([]);
   const [activeCategoryId, setActiveCategoryId] = useState<number>(0);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
 
@@ -21,7 +21,7 @@ export default function InfiniteProducts() {
     data: products,
     hasNextPage,
     fetchNextPage,
-    isFetchingNextPage, 
+    isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["products", "infinite", activeCategoryId],
     queryFn: async ({ pageParam = 1 }) =>
@@ -37,7 +37,6 @@ export default function InfiniteProducts() {
       return undefined;
     },
   });
-
 
   const sectionRef = useRef(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -82,27 +81,22 @@ export default function InfiniteProducts() {
     };
   }, [isSectionVisible]);
 
-
   const handleLoadMore = useCallback(() => {
     if (products?.pages[0].pagination.last_page > pageFetchLimit)
       setPageFetchLimit((prev) => prev + 1);
   }, [pageFetchLimit]);
 
-
-    const handleWishlistToggle = (id: number) => {
-      setWishlist((prev) =>
-        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-      );
-    };
-
+  const handleWishlistToggle = (id: number) => {
+    setWishlist((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+    );
+  };
 
   const pathname = usePathname();
 
   const isHomePage = pathname === "/";
 
   const paginatedProduct = products?.pages.flatMap((item) => item.data) || [];
-
-  
 
   return (
     <div
@@ -127,7 +121,7 @@ export default function InfiniteProducts() {
         </>
 
         {/* ✅ Fixed Tab UI */}
-          
+
         <CategoryTabs
           activeCategoryId={activeCategoryId}
           setActiveCategoryId={setActiveCategoryId}

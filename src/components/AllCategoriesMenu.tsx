@@ -10,6 +10,8 @@ type ChildCategory = {
   id: number;
   sub_category_id: number;
   name: string;
+  description?: string | null;
+  image_url?: string | null;
 };
 
 type SubCategory = {
@@ -45,6 +47,7 @@ function SubcategoryView({
   subcategory,
   onBack,
 }: SubcategoryViewProps) {
+  // unchanged
   return (
     <div className="min-h-screen absolute bg-background w-full">
       <div className="w-full mx-auto px-4 py-6">
@@ -131,6 +134,7 @@ export default function AllCategoriesMegaMenu({
     React.useState<CategoryFromApi | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] =
     React.useState<SubCategory | null>(null);
+  const [hoveredSub, setHoveredSub] = React.useState<number | null>(null);
 
   const openTimer = React.useRef<number | null>(null);
   const closeTimer = React.useRef<number | null>(null);
@@ -139,7 +143,7 @@ export default function AllCategoriesMegaMenu({
   );
 
   const activeCategory = React.useMemo(
-    () => CATEGORIES.find((c) => c.id === activeCatId) ?? CATEGORIES[0],
+    () => CATEGORIES.find((c: any) => c.id === activeCatId) ?? CATEGORIES[0],
     [activeCatId, CATEGORIES]
   );
 
@@ -168,6 +172,12 @@ export default function AllCategoriesMegaMenu({
       setOpen(false);
     }
   };
+
+  const slugify = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^\w-]+/g, "");
 
   const handleBackToMenu = () => {
     setViewMode("menu");
@@ -241,24 +251,29 @@ export default function AllCategoriesMegaMenu({
                     style={{ maxHeight: "70vh" }}
                   >
                     <ul className="space-y-1">
-                      {CATEGORIES.map((cat) => {
+                      {CATEGORIES.map((cat: CategoryFromApi) => {
                         const active = activeCatId === cat.id;
                         return (
-                          <li key={cat.id}>
-                            <button
-                              className={cn(
-                                "w-full flex items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
-                                active
-                                  ? "bg-muted font-medium border-l-4 border-black"
-                                  : "hover:bg-muted text-muted-foreground"
-                              )}
-                              onMouseEnter={() => setActiveCatId(cat.id)}
-                              onFocus={() => setActiveCatId(cat.id)}
-                              aria-current={active ? "true" : undefined}
-                            >
-                              <span className="truncate">{cat.name}</span>
-                            </button>
-                          </li>
+                          <Link
+                            href={`/products/category/${cat?.id}`}
+                            key={cat.id}
+                          >
+                            <li>
+                              <button
+                                className={cn(
+                                  "w-full flex items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
+                                  active
+                                    ? "bg-muted font-medium border-l-4 border-black"
+                                    : "hover:bg-muted text-muted-foreground"
+                                )}
+                                onMouseEnter={() => setActiveCatId(cat.id)}
+                                onFocus={() => setActiveCatId(cat.id)}
+                                aria-current={active ? "true" : undefined}
+                              >
+                                <span className="truncate">{cat.name}</span>
+                              </button>
+                            </li>
+                          </Link>
                         );
                       })}
                     </ul>
@@ -286,12 +301,17 @@ export default function AllCategoriesMegaMenu({
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-6">
-                      {activeCategory.sub_category?.length > 0
-                        ? activeCategory.sub_category.map((subcat) => (
+                      {activeCategory.sub_category?.length > 0 ? (
+                        activeCategory.sub_category.map((subcat) => (
+                          <div
+                            key={subcat.id}
+                            className="relative group grid justify-items-center gap-2 rounded-md p-2 transition border hover:shadow-sm"
+                            onMouseEnter={() => setHoveredSub(subcat.id)}
+                            onMouseLeave={() => setHoveredSub(null)}
+                          >
                             <Link
-                              key={subcat.id}
-                              href="#"
-                              className="group grid justify-items-center gap-2 rounded-md p-2 transition"
+                              href={`/products/subcategory/${subcat.id}`}
+                              className="flex flex-col items-center gap-2"
                             >
                               <div className="relative h-28 w-28">
                                 <div className="absolute inset-0 rounded-full bg-muted" />
@@ -311,15 +331,50 @@ export default function AllCategoriesMegaMenu({
                                 {subcat.name}
                               </span>
                             </Link>
-                          ))
-                        : [
-                            <div
-                              key="no-subcat"
-                              className="text-sm text-muted-foreground col-span-full text-center"
-                            >
-                              No subcategories found.
-                            </div>,
-                          ]}
+
+                            {/* Hover popup for child categories */}
+                            {hoveredSub === subcat.id &&
+                              subcat.child_categories?.length > 0 && (
+                                <div className="absolute z-50 top-full mt-0 w-60 bg-background border rounded-lg shadow-xl p-3 animate-in fade-in slide-in-from-top-2">
+                                  <h4 className="text-sm font-medium mb-2 text-primary text-center">
+                                    {subcat.child_categories.length > 1
+                                      ? "Child Categories"
+                                      : "Child Category"}
+                                  </h4>
+                                  <div className="grid grid-cols-2 gap-2">
+                                    {subcat.child_categories.map((child) => (
+                                      <Link
+                                        key={child.id}
+                                        href={`/products/child-category/${child.id}`}
+                                        className="flex flex-col items-center gap-1 rounded-md p-2 hover:bg-muted transition-colors"
+                                      >
+                                        <div className="relative w-16 h-16 rounded-md overflow-hidden bg-muted">
+                                          <Image
+                                            src={
+                                              child.image_url ||
+                                              "/placeholder.svg"
+                                            }
+                                            alt={child.name}
+                                            fill
+                                            className="object-cover"
+                                          />
+                                        </div>
+                                        <span className="text-xs text-center line-clamp-2">
+                                          {child.name}
+                                        </span>
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            {/* End hover popup */}
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-sm text-muted-foreground col-span-full text-center">
+                          No subcategories found.
+                        </div>
+                      )}
                     </div>
                   </div>
                 </section>
