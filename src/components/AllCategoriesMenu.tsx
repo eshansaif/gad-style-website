@@ -231,7 +231,7 @@ export default function AllCategoriesMegaMenu({
               role="menu"
               aria-hidden={!open}
               className={cn(
-                "absolute -left-36 top-[calc(100%+2px)] z-[9999] w-[100vw] rounded-lg border bg-background shadow-xl overflow-hidden transition-all duration-300 ease-out origin-top",
+                "absolute  top-[calc(100%+2px)] z-[999999] w-[90vw] mx-auto rounded-lg border bg-background shadow-xl overflow-hidden transition-all duration-300 ease-out origin-top",
                 open
                   ? "opacity-100 scale-y-100 translate-y-0 pointer-events-auto h-screen"
                   : "opacity-0 scale-y-0 -translate-y-2 pointer-events-none"

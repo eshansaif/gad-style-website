@@ -234,11 +234,11 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                     }
                   }}
                   // pagination={{ clickable: true }}
-                  className="md:bg-white rounded-b-md relative "
+                  className="md:bg-white rounded-b-md relative"
                 >
                   {/* First Slide */}
                   <SwiperSlide>
-                    <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
+                    <div className="grid grid-cols-3 gap-2 md:gap-x-4 md:gap-y-4 md:grid-cols-2 xl:grid-cols-2 md:p-4 mt-4 pb-0 mr-2">
                      <div className="relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden flex flex-col">
   <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto w-full">
     <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>

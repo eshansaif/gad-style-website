@@ -5,6 +5,7 @@ import Image from "next/image"
 // import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/utils"
 import { ProductDetails } from "@/app/(products)/products/[id]/DetailsWrapper"
+import { noImage } from "@/app/(products)/products/[id]/layout"
 
 
 interface StickyCartBarProps {
@@ -32,7 +33,7 @@ export const StickyCartBar = memo(function StickyCartBar({
 
   return (
     <div className="fixed md:top-20 top-12 left-0 right-0 z-[9999] bg-white border-b shadow-lg backdrop-blur-sm">
-      <div className="w-10/12 mx-auto py-2 pt-3">
+      <div className="container py-2 pt-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Image
@@ -40,7 +41,7 @@ export const StickyCartBar = memo(function StickyCartBar({
                 product?.product_item_id
                   ? product.items_values.find((v) => v.id === product.product_item_id)
                       .images[0]
-                  : product.images[0] || "/placeholder.svg"
+                  : product.images[0] || noImage
               }
               alt={product?.name}
               width={50}

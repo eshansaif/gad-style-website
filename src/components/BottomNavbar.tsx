@@ -222,7 +222,7 @@ const BottomNavbar = ({
 
               {/* Megamenu Dropdown */}
               {showCategory && (
-                <div className="absolute top-full left-0 mt-2 w-[80vw] max-h-[80vh] bg-slate-800/95 backdrop-blur-md rounded-xl shadow-2xl border border-slate-700/50 overflow-hidden animate-in slide-in-from-top-2 duration-300 z-[99999]">
+                <div className="absolute top-full left-0 mt-2 container bg-slate-800/95 backdrop-blur-md rounded-xl shadow-2xl border border-slate-700/50 overflow-hidden animate-in slide-in-from-top-2 duration-300 z-[999999]">
                   <div className="p-6 max-h-[80vh] overflow-y-auto">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-700/50">

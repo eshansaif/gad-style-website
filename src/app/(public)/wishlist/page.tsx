@@ -10,7 +10,7 @@ import ProductCard from "@/components/ProductCard"
 import { useAppDispatch, useAppSelector } from "@/store/hooks"
 import { clearWishlist, loadWishlistFromStorage, removeFromWishlist } from "@/store/slices/wishlistSlice"
 import { useCartActions } from "@/hooks/useCartActions"
-import { Product, WishlistItem } from "@/types/product"
+import { Product } from "@/types"
 
 // Mock recommended products
 const recommendedProducts: Product[] = [
@@ -145,6 +145,8 @@ export default function WishlistPage() {
   const filteredWishlistItems = wishlistItems.filter((item) =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase()),
   )
+
+  console.log(filteredWishlistItems);
 
   if (!mounted) {
     return (
@@ -284,19 +286,23 @@ export default function WishlistPage() {
                   {/* Remove from Wishlist */}
                   <div className="absolute top-3 right-3 z-10">
                     <button
-                      className="w-8 h-8 flex items-center justify-center bg-white/90 backdrop-blur-sm hover:bg-white border border-gray-200 rounded-full shadow-md transition-colors cursor-pointer"
-                      onClick={() =>
-                        handleToggleWishlist({
-                          id: item.productId,
-                          name: item.name,
-                          price: item.price,
-                          image: item.image,
-                        })
-                      }
-                      aria-label="Remove from wishlist"
-                    >
-                      <X className="h-4 w-4 text-red-500" />
-                    </button>
+  className="w-8 h-8 flex items-center justify-center bg-white/90 backdrop-blur-sm hover:bg-white border border-gray-200 rounded-full shadow-md transition-colors cursor-pointer"
+  onClick={() =>
+    handleToggleWishlist({
+      id: item.productId,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      discount: item.discount,
+      originalPrice: item.originalPrice,
+      brand: item.brand,
+    })
+  }
+  aria-label="Remove from wishlist"
+>
+  <X className="h-4 w-4 text-red-500" />
+</button>
+
                   </div>
                   {/* Product Image */}
                   <Link href={`/products/${item.productId}`} className="block w-full h-44 relative overflow-hidden">
