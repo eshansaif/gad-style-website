@@ -39,7 +39,7 @@ const FlippingCard = ({ item } : {item : product}) => {
   }, []);
 
 
-  console.log(item);
+  // console.log(item);
 
   return (
     <Link href={`/products/${item?.id}`} className="p-2 border bg-white rounded-md shadow-sm text-center hover:shadow transition">

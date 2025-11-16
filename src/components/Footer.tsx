@@ -71,7 +71,7 @@ const {footers} = use(footerPromise);
 
       <div className="relative z-10">
         {/* Main Content */}
-        <div className="mx-auto w-10/12 pt-14 md:pb-5">
+        <div className="container pt-14 md:pb-5">
           {/* Header Section */}
           <div className="md:mb-10 md:text-start text-center">
             <h3 className="text-xl lg:text-2xl font-semibold mb-6">
@@ -253,7 +253,7 @@ const {footers} = use(footerPromise);
           </div>
 
           {/* Payment Banner Section */}
-          <div className="flex flex-col lg:flex-row w-full md:w-11/12 mx-auto gap-5 items-center mb-5 mt-6 text-center">
+          <div className="flex flex-col lg:flex-row w-full container gap-5 items-center mb-5 mt-6 text-center">
             <div className="flex md:flex-row flex-col items-center gap-2">
               <Image
                 width={100}
@@ -277,7 +277,7 @@ const {footers} = use(footerPromise);
 
         {/* Copyright */}
         <div className="border-t border-slate-700/50">
-          <div className="mx-auto w-11/12 py-8">
+          <div className="container py-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 text-sm text-gray-400 text-center md:text-left">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full animate-pulse"></div>

@@ -26,7 +26,7 @@ interface Props {
 const BannerSection = async ({ bannerPromise } : Props) => {
   const {banners} = await bannerPromise;
   return (
-    <div className="w-11/12 mx-auto py-10 hidden md:block">
+    <div className="container py-10 hidden md:block">
       
       <div className=" md:grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center justify-between">
         {/* First Banner Image */}

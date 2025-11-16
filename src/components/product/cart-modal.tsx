@@ -244,31 +244,32 @@ export const CartModal = ({ isOpen, onClose }) => {
                             </span>
                           </div>
                           <p className="mt-2 font-bold text-xl">
-                            {formatPrice(
-                              item.product
-                                ? item?.discount_type === "percentage"
-                                  ? item.product.retails_price -
-                                    ((item.product.retails_price *
-                                      parseInt(item.discount_value)) /
-                                      100) *
-                                      item.quantity
-                                  : item.product.retails_price -
-                                    parseInt(item.discount_value) *
-                                      item.quantity
-                                : item.product_item
-                                ? item?.discount_type === "percentage"
-                                  ? parseInt(item.product_item.sell_price) -
-                                    ((parseInt(item.product_item.sell_price) *
-                                      parseInt(item.discount_value)) /
-                                      100) *
-                                      item.quantity
-                                  : parseInt(item.product_item.sell_price) -
-                                    parseInt(item.discount_value) *
-                                      item.quantity
-                                : item.discounted_id
-                                ? getDiscountedPrice(item) * item.quantity
-                                : item.retails_price * item.quantity
-                            )}
+                           {formatPrice(
+  (
+    item.discounted_id && !item.bundle_id
+      ? getDiscountedPrice(item)
+      : item.product
+      ? item.discount_type === "percentage"
+        ? item.product.retails_price -
+          (item.product.retails_price * parseInt(item.discount_value)) / 100
+        : item.product.retails_price -
+          parseInt(item.discount_value)
+      : item.product_item
+      ? item.discount_type === "percentage"
+        ? parseInt(item.product_item.sell_price) -
+          (parseInt(item.product_item.sell_price) *
+            parseInt(item.discount_value)) /
+            100
+        : parseInt(item.product_item.sell_price) -
+          parseInt(item.discount_value)
+      : item.discount // generic discount fallback
+      ? item.discount_type === "amount"
+        ? item.retails_price - item.discount
+        : item.retails_price - (item.retails_price * item.discount) / 100
+      : item.retails_price // no discount
+  ) * item.quantity
+)}
+
                           </p>
                         </div>
                       </div>

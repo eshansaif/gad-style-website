@@ -103,11 +103,11 @@ export default function InfiniteProducts() {
       ref={sectionRef}
       className="w-full md:bg-gradient-to-br from-gray-50 to-white pb-6 sm:py-8 lg:py-10"
     >
-      <div className="mx-auto ">
+      <div>
         <>
           {/* md:w-11/12 */}
           {isHomePage && (
-            <div className="mb-6 text-center mx-auto md:w-11/12">
+            <div className="mb-6 text-center container">
               <div className="mb-3 hidden md:flex items-center gap-2">
                 <div className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 p-1.5 sm:p-2">
                   <Sparkles className="h-3 w-3 text-white sm:h-5 sm:w-5" />
@@ -131,7 +131,7 @@ export default function InfiniteProducts() {
         {/* Product Grid */}
         <div
           ref={sentinelRef}
-          className="md:w-11/12 mx-auto grid grid-cols-2 gap-3 gap-y-8 sm:grid-cols-3 justify-between items-center justify-items-center sm:gap-4 md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
+          className="container grid grid-cols-2 gap-3 md:gap-y-8 gap-y-5 sm:grid-cols-3 justify-between items-center justify-items-center  md:grid-cols-4 lg:grid-cols-6 lg:gap-y-5 xl:grid-cols-6"
         >
           {isLoading && !isFetchingNextPage ? (
             <LoaderCircle

@@ -60,7 +60,7 @@ export default function CategoryTabs({
         scrolled
           ? " sticky top-12 lg:top-20 bg-white rounded-none w-full"
           : "  rounded-full"
-      }  mb-10 z-10 lg:shadow-xl  w-11/12 mx-auto`}
+      }  md:mb-10 z-10 lg:shadow-xl  container`}
     >
       <div className="p-3 md:w-full ">
         <Tabs className="w-full open-sans">
@@ -127,7 +127,7 @@ export default function CategoryTabs({
                 >
                   {c.image_url && (
                     <Image
-                      src={c.image_url || noImage}
+                      src={c?.image_url || noImage}
                       alt={c.name}
                       width={35}
                       height={35}

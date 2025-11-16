@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 type Product = {
   id : number,
@@ -66,8 +67,8 @@ export default function ProductCard({
         {/* Product Image */}
         <Link onClick={handleProductClick} href={`/products/${product.id}`} className="relative flex justify-center items-center xl:pt-4 pt-0">
           <Image
-            src={product.image_path || "/placeholder.svg"}
-            alt={product.name}
+            src={product.image_path || noImage}
+            alt={product?.name}
             width={192}
             height={144}
             className="h-40 w-44 object-cover rounded-t-sm"
