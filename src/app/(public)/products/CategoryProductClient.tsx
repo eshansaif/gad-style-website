@@ -39,11 +39,13 @@ import { Slider } from "@/components/ui/slider";
 
 export default function CategoryProductClient({
   id,
+  slug,
   type,
   initialPage,
   initialLimit,
 }: {
   id: string;
+  slug: string;
   type: "category" | "subcategory" | "childcategory";
   initialPage: number;
   initialLimit: number;
@@ -203,13 +205,13 @@ export default function CategoryProductClient({
         </Link>
         <span>›</span>
         <span className="text-gray-900 font-semibold capitalize">
-          {type} Products
+          {`${slug ? slug : type}`}
         </span>
       </nav>
 
-      <h1 className="text-3xl font-bold text-center mb-8 break-words capitalize">
+      {/* <h1 className="text-3xl font-bold text-center mb-8 break-words capitalize">
         {type} Products
-      </h1>
+      </h1> */}
 
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
         <aside className="hidden lg:block w-full lg:w-64">
@@ -220,7 +222,7 @@ export default function CategoryProductClient({
           {/* top bar & controls identical */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <span className="text-gray-600 text-sm">
-              {products.length} Products Found
+              {products.length} Products Found
             </span>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 justify-end">
               <Select value={showCount} onValueChange={setShowCount}>
@@ -241,10 +243,10 @@ export default function CategoryProductClient({
                 <SelectContent>
                   <SelectItem value="latest">Latest</SelectItem>
                   <SelectItem value="price_low_to_high">
-                    Price Low→High
+                    Price Low→High
                   </SelectItem>
                   <SelectItem value="price_high_to_low">
-                    Price High→Low
+                    Price High→Low
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -254,6 +256,7 @@ export default function CategoryProductClient({
                   variant={viewMode === "grid" ? "default" : "ghost"}
                   size="sm"
                   onClick={() => setViewMode("grid")}
+                  className="cursor-pointer"
                 >
                   <Grid3X3 className="w-4 h-4" />
                 </Button>
@@ -261,6 +264,7 @@ export default function CategoryProductClient({
                   variant={viewMode === "list" ? "default" : "ghost"}
                   size="sm"
                   onClick={() => setViewMode("list")}
+                  className="cursor-pointer"
                 >
                   <List className="w-4 h-4" />
                 </Button>

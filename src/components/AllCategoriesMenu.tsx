@@ -255,13 +255,15 @@ export default function AllCategoriesMegaMenu({
                         const active = activeCatId === cat.id;
                         return (
                           <Link
-                            href={`/products/category/${cat?.id}`}
+                            href={`/products/category/${cat?.id}/${slugify(
+                              cat?.name
+                            )}`}
                             key={cat.id}
                           >
                             <li>
                               <button
                                 className={cn(
-                                  "w-full flex items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
+                                  "w-full flex items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors cursor-pointer",
                                   active
                                     ? "bg-muted font-medium border-l-4 border-black"
                                     : "hover:bg-muted text-muted-foreground"
@@ -310,7 +312,9 @@ export default function AllCategoriesMegaMenu({
                             onMouseLeave={() => setHoveredSub(null)}
                           >
                             <Link
-                              href={`/products/subcategory/${subcat.id}`}
+                              href={`/products/subcategory/${
+                                subcat.id
+                              }/${slugify(subcat.name)}`}
                               className="flex flex-col items-center gap-2"
                             >
                               <div className="relative h-28 w-28">
@@ -335,7 +339,7 @@ export default function AllCategoriesMegaMenu({
                             {/* Hover popup for child categories */}
                             {hoveredSub === subcat.id &&
                               subcat.child_categories?.length > 0 && (
-                                <div className="absolute z-50 top-full  left-5 mt-5 w-60 bg-background border rounded-lg shadow-xl p-3 animate-in fade-in slide-in-from-top-2">
+                                <div className="absolute z-50 top-full  left-5 mt-0 w-60 bg-background border rounded-lg shadow-xl p-3 animate-in fade-in slide-in-from-top-2">
                                   <h4 className="text-sm font-medium mb-2 text-primary text-center">
                                     {subcat.child_categories.length > 1
                                       ? "Child Categories"
@@ -345,7 +349,9 @@ export default function AllCategoriesMegaMenu({
                                     {subcat.child_categories.map((child) => (
                                       <Link
                                         key={child.id}
-                                        href={`/products/child-category/${child.id}`}
+                                        href={`/products/child-category/${
+                                          child.id
+                                        }/${slugify(child.name)}`}
                                         className="flex flex-col items-center gap-1 rounded-md p-2 hover:bg-muted transition-colors"
                                       >
                                         <div className="relative w-16 h-16 rounded-md overflow-hidden bg-muted">
