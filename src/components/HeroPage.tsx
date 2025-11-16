@@ -141,7 +141,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
 
   return (
     <div className="w-full md:bg-white py-2 sm:py-4 lg:py-4">
-      <div className="w-11/12 mx-auto">
+      <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 xl:gap-6 md:auto-rows-fr">
           {/* Slider + Promo */}
           <div className="col-span-1 lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 gap-4 h-full">
@@ -239,45 +239,41 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                   {/* First Slide */}
                   <SwiperSlide>
                     <div className="grid grid-cols-3 gap-2 md:grid-cols-2 xl:grid-cols-2 md:p-4 pb-0 mr-2">
-                      <div className=" relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden">
-                        <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto">
-                          <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
-                          <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
+                     <div className="relative rounded-md bg-gradient-to-b from-blue-700 to-blue-500 px-1 text-center shadow-lg overflow-hidden flex flex-col">
+  <div className="bg-white mt-1 rounded-b-3xl md:pt-4 pt-3 md:pb-3 pb-2 mx-auto w-full">
+    <div className="absolute z-10 left-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
+    <div className="absolute z-10 right-[-5] top-12 md:top-14 w-4 h-4 bg-blue-700 rounded-full"></div>
 
-                          {/* <hr className="absolute mt-0.5 md:top-[3.8rem] top-[3.2rem] border-dashed w-full border-t border-blue-800 opacity-80" /> */}
+    <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">
+      {coupon?.coupon_name || "New user benifits"}
+    </p>
 
-                          <p className="md:text-sm text-xs font-semibold text-blue-800 leading-tight">
-                            {coupon?.coupon_name || "New user benifits"}
-                          </p>
+    <p className="md:text-2xl text-lg font-bold text-blue-800">
+      ৳{coupon?.amount || 0}
+    </p>
 
-                          <p className="md:text-2xl text-lg font-bold text-blue-800">
-                            ৳{coupon?.amount || 0}
-                          </p>
-                          <p className="md:text-sm text-xs text-blue-700/80">
-                            Coupon Pack
-                          </p>
-                        </div>
+    <p className="md:text-sm text-xs text-blue-700/80">
+      Coupon Pack
+    </p>
+  </div>
 
-                        <button
-                          disabled={isCollecting || collected}
-                          onClick={() =>
-                            status === "authenticated"
-                              ? handleCollect(coupon?.coupon_code)
-                              : handleSignInClick()
-                          }
-                          className={`mt-3 md:mt-5 md:mb-2 mb-1  rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
-                            collected
-                              ? "bg-gray-50 opacity-60 text-blue-500 cursor-not-allowed"
-                              : "bg-white text-blue-800 opacity-100 hover:bg-blue-50 cursor-pointer"
-                          }`}
-                        >
-                          {isCollecting
-                            ? "Collecting..."
-                            : collected
-                            ? "Collected"
-                            : "Collect"}
-                        </button>
-                      </div>
+  <button
+    disabled={isCollecting || collected}
+    onClick={() =>
+      status === "authenticated"
+        ? handleCollect(coupon?.coupon_code)
+        : handleSignInClick()
+    }
+    className={`mt-auto md:mt-5 md:mb-2 mb-3 rounded-full md:text-sm text-xs font-semibold py-1 w-11/12 mx-auto transition-all duration-200 ${
+      collected
+        ? "bg-gray-50 opacity-60 text-blue-500 cursor-not-allowed"
+        : "bg-white text-blue-800 opacity-100 hover:bg-blue-50 cursor-pointer"
+    }`}
+  >
+    {isCollecting ? "Collecting..." : collected ? "Collected" : "Collect"}
+  </button>
+</div>
+
 
                       {firstSlideProducts.map((item: product) => (
                         <FlippingCard key={item.id} item={item} />

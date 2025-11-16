@@ -25,7 +25,7 @@ export default function EventSection({ campaignsPromise }: campaignsProps) {
   )[0];
 
   return (
-    <section className="relative group w-11/12 mx-auto min-h-[60vh] overflow-hidden md:mt-6 lg:mt-10 md:rounded-[100px] rounded-3xl">
+    <section className="relative group container min-h-[60vh] overflow-hidden mt-5 lg:mt-10 md:rounded-[100px] rounded-3xl">
       {/* Background */}
       <div
         className="absolute inset-0"

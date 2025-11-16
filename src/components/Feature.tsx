@@ -11,7 +11,7 @@ const Feature = () => {
   ]
 
     return (
-        <div className='w-11/12 mx-auto hidden md:block'>
+        <div className='container hidden md:block'>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {features.map((feature, index) => (
               <div

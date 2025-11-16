@@ -212,7 +212,7 @@ const BottomNavbar = ({
         style={{ backgroundColor: menuItems?.headers[0].bg_color }}
         className="hidden lg:block  backdrop-blur-sm border-b border-slate-700/50 relative inset-0"
       >
-        <div className="w-10/12 relative mx-auto">
+        <div className="container md:px-12 xl:px-0 2xl:px-0 relative">
           <div className="flex items-center gap-0 py-1">
             {/* All Categories Dropdown */}
             <div className="relative">

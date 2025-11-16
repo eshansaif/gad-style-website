@@ -220,7 +220,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
     recentViews.unshift({
       id: product.id,
       name: product.name,
-      image: product.image_path || product.images?.[0] || "/placeholder.svg",
+      image: product.image_path || product.images?.[0] || noImage,
       price: product.retails_price,
       discount: product.discount || 0,
     });
@@ -228,6 +228,8 @@ export function Header({ topbarData, menuData, categories }: Props) {
     if (recentViews.length > 6) recentViews.pop();
     localStorage.setItem("recentlyViewed", JSON.stringify(recentViews));
   };
+
+  
 
   // Enhanced search function that uses both API and local filtering
   const searchedItems = (value: string) => {
@@ -383,6 +385,19 @@ export function Header({ topbarData, menuData, categories }: Props) {
   }, [showHistoryModal]);
 
 
+  const handleRecentProductClick = async () => {
+    try {
+      await fetch("/api/recently-viewed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product }),
+      });
+    } catch (err) {
+      console.error("Failed to save recent view:", err);
+    }
+  };
+
+
   return (
     <div className="relative -mb-2">
       {/* Top Header with smooth hide/show animation */}
@@ -464,7 +479,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
           style={{ backgroundColor: menuItems?.headers[0].bg_color }}
           className={`backdrop-blur-sm border-b border-slate-700/50`}
         >
-          <div className="w-11/12 hidden md:block mx-auto px-4 py-0">
+          <div className="container hidden md:block  py-0">
             <div className="flex items-center justify-between">
               {/* <div className="flex items-center gap-4">
                 <Link
@@ -590,7 +605,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
             <div className="lg:hidden block" onClick={toggleSidebar}>
               <div>
                 <RiMenu2Line
-                  className="text-black transition-colors duration-300"
+                  className="text-white transition-colors duration-300"
                   size={18}
                 />
               </div>
@@ -615,8 +630,8 @@ export function Header({ topbarData, menuData, categories }: Props) {
             <Link href="/" className="flex-shrink-0 group hidden md:block">
               <div className="">
                 <Image
-                  src="/gadcheap-white-logo.png"
-                  alt="ECommerce"
+                  src="https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1763275801.png"
+                  alt="logo"
                   height={83}
                   width={192}
                   className=" group-hover:scale-105 transition-transform duration-300 "
@@ -627,7 +642,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
             {!isScrolled ? (
               <Link href="/" className="flex-shrink-0 group block md:hidden">
                 <Image
-                  src="/gadcheap-02.png"
+                  src="https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1763275801.png"
                   alt="gadcheap"
                   height={40}
                   width={176}
@@ -809,17 +824,14 @@ export function Header({ topbarData, menuData, categories }: Props) {
                                 <Link
                                   key={idx}
                                   href={`/products/${item?.id}`}
-                                  onClick={() => handleProductClick(item)}
+                                  onClick={() => handleRecentProductClick(item)}
                                   className="flex flex-col border border-slate-400/30 rounded-lg p-3 hover:shadow-xl transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 group"
                                 >
                                   <div className="relative w-full h-28 bg-slate-800/50 rounded-lg overflow-hidden mb-2">
                                     <Image
                                       src={
                                         item?.image_paths?.[0] ||
-                                        item?.image_path ||
-                                        "/placeholder.svg?height=112&width=112" ||
-                                        "/placeholder.svg" ||
-                                        "/placeholder.svg"
+                                        item?.image_path || noImage
                                       }
                                       alt={item.name}
                                       fill
@@ -928,10 +940,10 @@ export function Header({ topbarData, menuData, categories }: Props) {
                   <User></User>
                 ) : (
                   <>
-                    <div className="bg-white text-black flex relative md:w-11/12 w-full mx-auto rounded-3xl mt-2 md:hidden">
+                    <div className="bg-white text-black flex relative container rounded-3xl mt-2 md:hidden">
                       <input
                         onClick={() => setOpen(true)}
-                        className="px-4 pr-28 py-2 rounded-3xl w-full border placeholder:text-gray-800 text-sm"
+                        className="px-4 pr-28 py-2 rounded-3xl w-full placeholder:text-gray-800 text-sm"
                         placeholder={placeholder}
                       />
                       <IoSearchOutline
@@ -947,7 +959,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                     <div className="relative">
                       <ShoppingCart
                         size={24}
-                        className=" group-hover:text-cyan-400 transition-colors duration-300"
+                        className=" group-hover:text-cyan-400 text-white transition-colors duration-300"
                       />
                       <span className="absolute -top-0.5 -right-1 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[8px] rounded-full h-3 w-3 flex items-center justify-center font-medium shadow-lg border border-blue-400/30">
                         {isClient ? cartItemCount : 0}
@@ -1284,7 +1296,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
       </div>
       {/* search for mobile */}
       <>
-        <div className="bg-white rounded-3xl text-black flex relative w-11/12 mx-auto mt-2 md:hidden">
+        <div className="bg-white rounded-3xl text-black flex relative container mt-2 md:hidden">
           <input
             onClick={() => setOpen(true)}
             className="px-4 py-2 rounded-3xl w-full border placeholder:text-gray-800 shadow"
@@ -1298,78 +1310,115 @@ export function Header({ topbarData, menuData, categories }: Props) {
 
         {/* Fullscreen Modal */}
         {open && (
-          <div className="fixed inset-0 bg-white text-black p-4 overflow-y-auto animate-in slide-in-from-bottom-2 z-[99999]">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-4">
-              <input
-                autoFocus
-                type="text"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                onKeyDown={(e) =>
-                  e.key === "Enter" && handleSearchChange(keyword)
-                }
-                placeholder="Search products, brands, categories..."
-                className="w-full px-4 py-2 border rounded-full bg-white shadow focus:outline-none"
+  <div className="fixed inset-0 bg-white text-black p-4 overflow-y-auto animate-in slide-in-from-bottom-2 z-[99999]">
+
+    {/* Header */}
+    <div className="flex items-center justify-between mb-4">
+      <input
+        autoFocus
+        type="text"
+      onChange={handleSearchChange}
+                      value={keyword}
+        onKeyDown={(e) => e.key === "Enter" && handleSearchChange(keyword)}
+        placeholder="Search products, brands, categories..."
+        className="w-full px-4 py-2 border rounded-full bg-white shadow focus:outline-none"
+      />
+      <button
+        onClick={() => setOpen(false)}
+        className="ml-2 text-sm text-gray-800 font-semibold"
+      >
+        Cancel
+      </button>
+    </div>
+
+    {/* Search History */}
+    {history.length > 0 && (
+      <div className="mb-6">
+        <div className="flex justify-between items-center mb-2">
+          <h4 className="text-sm font-semibold">Search History</h4>
+          <button
+            onClick={() => {
+              localStorage.removeItem("searchHistory");
+              setHistory([]);
+            }}
+          >
+            <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-500" />
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {history.map((item, idx) => (
+            <button
+              key={idx}
+              onClick={() => handleSearchChange(item)}
+              className="text-sm px-3 py-1.5 bg-gray-200 rounded-full hover:bg-gray-300"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* Hot Searches */}
+    {
+      searchedItems.length < 0 ? (
+         <div>
+      <div className="flex justify-between items-center mb-2">
+        <h4 className="text-sm font-semibold">Hot Searches</h4>
+        <button>
+          <RefreshCcw className="w-4 h-4 text-gray-400 hover:text-black" />
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {hotSearches.map((item, idx) => (
+          <button
+            key={idx}
+            onClick={() => handleSearchChange(item)}
+            className="text-sm px-3 py-1.5 bg-gray-100 rounded-full hover:bg-gray-200"
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </div>
+      ): ""
+    }
+   
+
+    {/* Search Results */}
+    {searchedItems.length > 0 && (
+      <div className="mt-6">
+        <h4 className="text-sm font-semibold mb-2">Search Results</h4>
+
+        <div className="grid grid-cols-1 gap-4">
+          {searchedItem.map((product) => (
+            <Link
+            onClick={handleProductClick} href={`/products/${product.id}`}
+              key={product.id}
+              className="border rounded-lg p-2 shadow-sm bg-white flex items-start gap-2"
+            >
+              <Image
+              width={100}
+              height={100}
+                src={ product?.image_paths ? product?.image_paths[0] : noImage || noImage}
+                alt={product.name}
+                className="w-16 h-16 object-cover rounded-md"
               />
-              <button
-                onClick={() => setOpen(false)}
-                className="ml-2 text-sm text-gray-800 font-semibold"
-              >
-                Cancel
-              </button>
-            </div>
+              <div className="space-y-1">
+                <h4 className="text-xs font-semibold mt-1 text-ellipsis line-clamp-2">{product.name || "n/a"}</h4>
+              <p className="text-sm font-bold text-blue-800">
+                ৳{product.price || 0}
+              </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+)}
 
-            {/* Search History */}
-            {history.length > 0 && (
-              <div className="mb-6">
-                <div className="flex justify-between items-center mb-2">
-                  <h4 className="text-sm font-semibold">Search History</h4>
-                  <button
-                    onClick={() => {
-                      localStorage.removeItem("searchHistory");
-                      setHistory([]);
-                    }}
-                  >
-                    <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-500" />
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {history.map((item, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => handleSearchChange(item)}
-                      className="text-sm px-3 py-1.5 bg-gray-200 rounded-full hover:bg-gray-300"
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Hot Searches */}
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <h4 className="text-sm font-semibold">Hot Searches</h4>
-                <button>
-                  <RefreshCcw className="w-4 h-4 text-gray-400 hover:text-black" />
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {hotSearches.map((item, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSearchChange(item)}
-                    className="text-sm px-3 py-1.5 bg-gray-100 rounded-full hover:bg-gray-200"
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </>
 
       {/* Mobile Search Modal */}
@@ -1392,16 +1441,18 @@ export function Header({ topbarData, menuData, categories }: Props) {
               <input
                 autoFocus
                 type="text"
-                onChange={handleSearchChange}
+                 onChange={handleSearchChange}
+                      value={keyword}
+        onKeyDown={(e) => e.key === "Enter" && handleSearchChange(keyword)}
                 placeholder="Search products, brands, categories..."
                 className="w-full p-3 pl-12 border-2 border-slate-700 rounded-lg focus:outline-none focus:ring-4 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all duration-300 text-sm bg-slate-700/50 backdrop-blur-sm text-white placeholder:text-slate-400"
-                value={keyword}
+                
               />
               <IoSearchOutline
                 className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"
                 size={18}
               />
-              {keyword && (
+              {/* {keyword && (
                 <button
                   onClick={() => {
                     setKeyword("");
@@ -1412,7 +1463,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                 >
                   <X size={14} />
                 </button>
-              )}
+              )} */}
             </div>
 
             {/* pc Search Results */}
@@ -1456,10 +1507,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
                             <Image
                               src={
                                 item?.image_paths?.[0] ||
-                                item?.image_path ||
-                                "/placeholder.svg?height=56&width=56" ||
-                                "/placeholder.svg" ||
-                                "/placeholder.svg"
+                                item?.image_path || noImage
                               }
                               alt={item.name}
                               fill

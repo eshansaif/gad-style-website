@@ -1074,38 +1074,46 @@ const calculateDiscount = () => {
     )
     return item.quantity_discounts[currProductDiscount].per_unit_price
   }
+const subtotal = cartItems.reduce((sum, item) => {
+  // Case 1: Discounted item (not bundle)
+  if (item.discounted_id && !item.bundle_id) {
+    return sum + getDiscountedPrice(item) * item.quantity;
+  }
 
-  const subtotal = cartItems.reduce((sum, item) => {
-    if (item.discounted_id && !item.bundle_id) {
-      return sum + getDiscountedPrice(item) * item.quantity
+  let price = 0;
+
+  // Case 2: Normal product
+  if (item.product) {
+    price = Number(item.product.retails_price);
+
+    if (item.discount_type === "percentage") {
+      price = price - (price * Number(item.discount_value)) / 100;
     } else {
-      if (item.product) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (item.product.retails_price -
-              ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) * item.quantity)
-          )
-        } else {
-          return sum + (item.product.retails_price - Number.parseInt(item.discount_value) * item.quantity)
-        }
-      }
-      if (item.product_item) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (Number.parseInt(item.product_item.sell_price) -
-              ((Number.parseInt(item.product_item.sell_price) * Number.parseInt(item.discount_value)) / 100) *
-                item.quantity)
-          )
-        }
-        return (
-          sum + (Number.parseInt(item.product_item.sell_price) - Number.parseInt(item.discount_value) * item.quantity)
-        )
-      }
-      return sum + item.retails_price * item.quantity
+      price = price - Number(item.discount_value || 0);
     }
-  }, 0)
+
+    return sum + price * item.quantity;
+  }
+
+  // Case 3: product_item (variants)
+  if (item.product_item) {
+    price = Number(item.product_item.sell_price);
+
+    if (item.discount_type === "percentage") {
+      price = price - (price * Number(item.discount_value)) / 100;
+    } else {
+      price = price - Number(item.discount_value || 0);
+    }
+
+    return sum + price * item.quantity;
+  }
+
+  // Case 4: Fallback retail price
+  return sum + Number(item.retails_price) * item.quantity;
+}, 0);
+
+
+console.log(subtotal);
 
   const discount = calculateDiscount()
   const total = subtotal + shippingCost - discount
@@ -1327,25 +1335,34 @@ const calculateDiscount = () => {
                           <div className="col-span-2 text-center">
                             <span className="font-bold text-gray-800">
                               {formatPrice(
-                                item.product
-                                  ? item?.discount_type === "percentage"
-                                    ? item.product.retails_price -
-                                      ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) *
-                                        item.quantity
-                                    : item.product.retails_price - Number.parseInt(item.discount_value) * item.quantity
-                                  : item.product_item
-                                    ? item?.discount_type === "percentage"
-                                      ? Number.parseInt(item.product_item.sell_price) -
-                                        ((Number.parseInt(item.product_item.sell_price) *
-                                          Number.parseInt(item.discount_value)) /
-                                          100) *
-                                          item.quantity
-                                      : Number.parseInt(item.product_item.sell_price) -
-                                        Number.parseInt(item.discount_value) * item.quantity
-                                    : item.discounted_id
-                                      ? getDiscountedPrice(item) * item.quantity
-                                      : item.retails_price * item.quantity,
-                              )}
+  item.discounted_id && !item.bundle_id
+    ? getDiscountedPrice(item) * item.quantity
+    : item.product
+      ? item?.discount_type === "percentage"
+        ? (item.product.retails_price -
+            (item.product.retails_price * Number(item.discount_value)) / 100) *
+          item.quantity
+        : (item.product.retails_price - Number(item.discount_value)) *
+          item.quantity
+      : item.product_item
+        ? item?.discount_type === "percentage"
+          ? (Number(item.product_item.sell_price) -
+              (Number(item.product_item.sell_price) *
+                Number(item.discount_value)) /
+                100) *
+            item.quantity
+          : (Number(item.product_item.sell_price) -
+              Number(item.discount_value)) *
+            item.quantity
+        : item.discount
+          ? item.discount_type === "amount"
+            ? (item.retails_price - item.discount) * item.quantity
+            : (item.retails_price -
+                (item.retails_price * item.discount) / 100) *
+              item.quantity
+          : item.retails_price * item.quantity
+)}
+
                             </span>
                           </div>
 
@@ -1466,26 +1483,7 @@ const calculateDiscount = () => {
                                 <span className="text-sm text-gray-600">Subtotal</span>
                                 <span className="font-bold text-gray-800">
                                   {formatPrice(
-                                    item.product
-                                      ? item?.discount_type === "percentage"
-                                        ? item.product.retails_price -
-                                          ((item.product.retails_price * Number.parseInt(item.discount_value)) / 100) *
-                                            item.quantity
-                                        : item.product.retails_price -
-                                          Number.parseInt(item.discount_value) * item.quantity
-                                      : item.product_item
-                                        ? item?.discount_type === "percentage"
-                                          ? Number.parseInt(item.product_item.sell_price) -
-                                            ((Number.parseInt(item.product_item.sell_price) *
-                                              Number.parseInt(item.discount_value)) /
-                                              100) *
-                                              item.quantity
-                                          : Number.parseInt(item.product_item.sell_price) -
-                                            Number.parseInt(item.discount_value) * item.quantity
-                                        : item.discounted_id
-                                          ? getDiscountedPrice(item) * item.quantity
-                                          : item.retails_price * item.quantity,
-                                  )}
+                                    subtotal )}
                                 </span>
                               </div>
                             </div>

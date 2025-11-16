@@ -333,3 +333,39 @@ font-family: "Oswald", sans-serif;
     @apply bg-background text-foreground;
   }
 }
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 100%;
+
+  /* For tablets and up */
+  @variant sm {
+   
+    max-width: 640px;
+  }
+
+  /* For medium screens (like laptops) */
+  @variant md {
+  
+    max-width: 768px;
+  }
+
+  /* For large desktops */
+  @variant lg {
+ 
+    max-width: 1024px;
+  }
+
+  /* For extra large */
+  @variant xl {
+  
+    max-width: 1280px;
+  }
+
+  /* For ultra-wide screens */
+  @variant 2xl {
+
+    max-width: 1400px;
+  }
+}

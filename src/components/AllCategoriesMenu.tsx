@@ -208,7 +208,7 @@ export default function AllCategoriesMegaMenu({
 
   return (
     <div className="text-black">
-      <div className="flex gap-2 px-4">
+      <div className="flex gap-2">
         <nav className="flex w-full items-center gap-2">
           <div className="relative">
             <Link

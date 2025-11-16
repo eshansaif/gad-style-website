@@ -26,10 +26,10 @@ export default async function Categories() {
   );
 
   return (
-    <div className="w-full hidden md:block bg-white py-2 lg:py-4">
-      <div className="w-full max-w-11/12 mx-auto px-4">
+    <div className="w-full hidden md:block bg-white py-2 lg:py-4 lg:pt-6">
+      <div className="w-full container px-4">
         {/* Section Header */}
-        <div className="text-center mb-2 lg:mb-4">
+        <div className="text-center">
           <h2 className="text-lg  lg:text-xl font-bold text-gray-800 mb-1">
             Shop by Category
           </h2>
@@ -39,7 +39,7 @@ export default async function Categories() {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden lg:flex  justify-center items-center gap-6  pt-5">
+        <div className="hidden lg:flex  justify-center items-center gap-6">
           <Carousel className="w-full ">
             <CarouselContent className="-ml-2 py-10">
               {categories.map((category: category) => (

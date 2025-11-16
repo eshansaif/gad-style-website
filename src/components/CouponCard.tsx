@@ -47,7 +47,7 @@ export default function CouponCard() {
   // ✅ Logged-in view (Profile dashboard style)
   if (session && status === "authenticated") {
     return (
-      <div className="bg-white rounded-xl border-2 border-blue-600 border-dotted p-6 w-full shadow-sm max-w-md mx-auto h-[65vh]">
+      <div className="bg-white rounded-xl border-2 border-blue-600 border-dotted p-6 w-full shadow-sm md:max-w-lg xl:max-w-md mx-auto h-[65vh]">
         {/* Profile Header */}
         <div className="flex flex-col items-center mb-6">
           <div className="w-20 h-20 bg-[linear-gradient(156deg,rgba(0,212,255,1)_14%,rgba(5,5,245,1)_65%,rgba(0,0,20,1)_100%)] rounded-full flex items-center justify-center text-white font-semibold poppins text-2xl">
@@ -106,7 +106,7 @@ export default function CouponCard() {
 
   // ❌ Not logged in → show original coupon card
   return (
-    <div className="bg-gradient-to-b from-cyan-500/20 to-blue-700/20 relative overflow-hidden rounded-xl h-fit">
+    <div className="bg-gradient-to-b from-cyan-500/20 to-blue-700/20 relative overflow-hidden  rounded-xl h-fit">
       <div className="relative z-10 flex flex-col justify-between items-center h-full px-4 sm:px-6 md:px-10 py-6 text-center">
 
         

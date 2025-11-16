@@ -73,7 +73,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
 
   return (
     <div className="w-full md:bg-gray-50 text-black py-4 sm:py-6 mt-4 sm:mt-5">
-      <div className="w-11/12 mx-auto">
+      <div className="container">
         <div className="flex justify-between mb-3">
           <h4 className="md:text-xl font-semibold text-gray-800 md:mb-4 jamjuree uppercase">
             New Arrivals
