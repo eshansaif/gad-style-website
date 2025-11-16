@@ -10,7 +10,7 @@ import ProductCard from "@/components/ProductCard"
 import { useAppDispatch, useAppSelector } from "@/store/hooks"
 import { clearWishlist, loadWishlistFromStorage, removeFromWishlist } from "@/store/slices/wishlistSlice"
 import { useCartActions } from "@/hooks/useCartActions"
-import { Product, WishlistItem } from "@/types/product"
+import { Product } from "@/types"
 
 // Mock recommended products
 const recommendedProducts: Product[] = [
