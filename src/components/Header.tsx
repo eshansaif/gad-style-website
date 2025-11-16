@@ -129,7 +129,7 @@ export function Header({ topbarData, menuData, categories }: Props) {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [scrollDirection, setScrollDirection] = useState("up");
   const [showPromoBanner, setShowPromoBanner] = useState(true);
-
+  const wishlistCount = useAppSelector((state) => state.wishlist.itemCount)
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchResultsRef = useRef<HTMLDivElement | null>(null);
@@ -1254,10 +1254,20 @@ export function Header({ topbarData, menuData, categories }: Props) {
                 {/* Wishlist */}
                 <Link href="/wishlist" className="group">
                   <div className="p-2.5 rounded-xl transition-all duration-300">
-                    <Heart
-                      size={30}
-                      className="text-slate-200 group-hover:text-red-400 transition-colors duration-300"
-                    />
+                    <div className="relative">
+                      <Heart
+                        size={28}
+                        className="text-slate-200 group-hover:text-red-400 transition-colors duration-300"
+                      />
+
+                      {wishlistCount > 0 ? (
+                        <span className="absolute -top-1.5 -right-1.5 bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white text-[9px] rounded-full h-4 w-4 flex items-center justify-center font-semibold shadow-lg border border-blue-400/30">
+                          {isClient ? wishlistCount : 0}
+                        </span>
+                      ) : (
+                        ""
+                      )}
+                    </div>
                   </div>
                 </Link>
 

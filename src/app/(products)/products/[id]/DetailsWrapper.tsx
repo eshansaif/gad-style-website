@@ -134,9 +134,9 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
     getCartItem,
   } = useCartActions();
 
-  const inCart = isInCart(productData.id.toString());
-  const inWishlist = isInWishlist(productData.id.toString());
-  const cartItem = getCartItem(productData.id.toString());
+  const inCart = isInCart(product.data.id.toString());
+  const inWishlist = isInWishlist(product.data.id.toString());
+  const cartItem = getCartItem(product.data.id.toString());
 
   // Calculate bundle total
   const bundleTotal = useMemo(() => {
@@ -393,7 +393,7 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen container bg-gray-50">
         <StickyCartBar
           show={showStickyCart}
           product={product?.data}
@@ -460,7 +460,7 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
           }
         />
 
-        <div className="mx-auto py-6 max-w-10/12">
+        <div className="py-6">
           <div className="hidden md:block">
             <Breadcrumb items={breadcrumbItems} />
           </div>
@@ -545,7 +545,7 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
                           quantity
                         )
                 }
-                onWishlistToggle={() => handleToggleWishlist(productData)}
+                onWishlistToggle={() => handleToggleWishlist(product?.data)}
                 onImageChange={handleSyncVariant}
                 isInWishlist={inWishlist}
               />

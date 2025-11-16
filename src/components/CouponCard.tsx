@@ -22,7 +22,6 @@ export default function CouponCard() {
   const { data: session, status } = useSession();
   const [coupon, setCoupon] = useState(null);
 
-
   useEffect(() => {
     const fetchData = async () => {
       const coupons = await getCoupons(userId);
@@ -32,178 +31,121 @@ export default function CouponCard() {
     fetchData();
   }, [userId]);
 
-  
-
-  // console.log(coupon);
   const handleSignInClick = () => {
     window.dispatchEvent(new CustomEvent("openSignInModal"));
   };
 
   // Loading state
   if (status === "loading") {
-    return <div className="text-center"><ProfileCardSkeleton></ProfileCardSkeleton></div>;
-  }
-
-  // ✅ Logged-in view (Profile dashboard style)
-  if (session && status === "authenticated") {
     return (
-      <div className="bg-white rounded-xl border-2 border-blue-600 border-dotted p-6 w-full shadow-sm md:max-w-lg xl:max-w-md mx-auto h-[65vh]">
-        {/* Profile Header */}
-        <div className="flex flex-col items-center mb-6">
-          <div className="w-20 h-20 bg-[linear-gradient(156deg,rgba(0,212,255,1)_14%,rgba(5,5,245,1)_65%,rgba(0,0,20,1)_100%)] rounded-full flex items-center justify-center text-white font-semibold poppins text-2xl">
-            {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
-          </div>
-          <h2 className="text-lg font-semibold mt-3">{session?.user?.name}</h2>
-          <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full mt-1">
-            🥇 V1 Member
-          </span>
-        </div>
-
-       <div  className="mt-auto">
-         {/* Top Menu */}
-        <div className="grid grid-cols-4 gap-4 mb-6 text-center mt-16">
-          <div className="flex flex-col items-center">
-            <Mail className="w-6 h-6 text-yellow-500 mb-1" />
-            <span className="text-xs font-medium text-gray-700">Messages</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <ShoppingBag className="w-6 h-6 text-orange-500 mb-1" />
-            <span className="text-xs font-medium text-gray-700">Orders</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <Heart className="w-6 h-6 text-pink-500 mb-1" />
-            <span className="text-xs font-medium text-gray-700">Favorites</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <TicketPercent className="w-6 h-6 text-green-500 mb-1" />
-            <span className="text-xs font-medium text-gray-700">Coupons</span>
-          </div>
-        </div>
-
-        {/* Order Status Row */}
-        <div className="grid grid-cols-4 gap-3 text-center border-t border-gray-100 pt-4">
-          <div className="flex flex-col items-center">
-            <CreditCard className="w-6 h-6 text-blue-600 mb-1" />
-            <span className="text-xs text-gray-700">To Pay</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <Truck className="w-6 h-6 text-blue-600 mb-1" />
-            <span className="text-xs text-gray-700">To Ship</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <PackageCheck className="w-6 h-6 text-blue-600 mb-1" />
-            <span className="text-xs text-gray-700">Shipped</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <MessageSquare className="w-6 h-6 text-blue-600 mb-1" />
-            <span className="text-xs text-gray-700">To Review</span>
-          </div>
-        </div>
-       </div>
+      <div className="text-center">
+        <ProfileCardSkeleton />
       </div>
     );
   }
 
-  // ❌ Not logged in → show original coupon card
-  return (
-    <div className="bg-gradient-to-b from-cyan-500/20 to-blue-700/20 relative overflow-hidden  rounded-xl h-fit">
-      <div className="relative z-10 flex flex-col justify-between items-center h-full px-4 sm:px-6 md:px-10 py-6 text-center">
-
-        
-        {/* Top Content */}
-        <div className="flex flex-col items-center">
-          {/* Logo */}
-          <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-white text-white rounded-full flex items-center justify-center mb-7 shadow-md">
-            <Image
-              alt="logo"
-              width={100}
-              height={100}
-              src="/gadcheap-07.png"
-              className="w-10"
-            />
+  // 🔵 AUTHENTICATED VIEW
+  if (session && status === "authenticated") {
+    return (
+      <div
+        className="
+        bg-white rounded-xl border-2 border-blue-600 border-dotted 
+        p-6 w-full shadow-sm mx-auto
+        min-h-[380px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px]
+        max-w-full md:max-w-lg xl:max-w-md
+      "
+      >
+        {/* Profile Header */}
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-20 h-20 bg-gradient-to-br from-cyan-400 to-blue-700 rounded-full flex items-center justify-center text-white font-semibold poppins text-3xl">
+            {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
+          <h2 className="text-lg font-semibold mt-3">{session?.user?.name}</h2>
+          <span className="text-xs text-gray-600 bg-gray-100 px-3 py-1 rounded-full mt-1">
+            🥇 V1 Member
+          </span>
+        </div>
 
-          {/* Welcome Text */}
-          <h1 className="text-sm md:text-base xl:text-lg font-semibold text-black mb-10">
-            Welcome to Gadget Cheap
-          </h1>
+        {/* Main Grid Menu */}
+        <div className="grid grid-cols-4 gap-4 mb-8 text-center">
+          <MenuItem icon={<Mail className="w-6 h-6 text-yellow-500" />} label="Messages" />
+          <MenuItem icon={<ShoppingBag className="w-6 h-6 text-orange-500" />} label="Orders" />
+          <MenuItem icon={<Heart className="w-6 h-6 text-pink-500" />} label="Favorites" />
+          <MenuItem icon={<TicketPercent className="w-6 h-6 text-green-500" />} label="Coupons" />
+        </div>
 
-          {/* Coupon Banner */}
-          <div className="w-full max-w-md">
-            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-xs p-3 px-20 xl:px-4 xl:p-5 mb-4 relative overflow-hidden w-full">
+        {/* Order Status Grid */}
+        <div className="grid grid-cols-4 gap-3 text-center border-t border-gray-200 pt-4">
+          <MenuItem icon={<CreditCard className="w-6 h-6 text-blue-600" />} label="To Pay" />
+          <MenuItem icon={<Truck className="w-6 h-6 text-blue-600" />} label="To Ship" />
+          <MenuItem icon={<PackageCheck className="w-6 h-6 text-blue-600" />} label="Shipped" />
+          <MenuItem icon={<MessageSquare className="w-6 h-6 text-blue-600" />} label="To Review" />
+        </div>
+      </div>
+    );
+  }
 
-               {/* Decorative edges */}
-            
-              <div className="absolute -left-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
-              </div>
-              <div className="absolute -left-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
-              </div>
-              <div className="absolute -left-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
-              </div>
-              <div className="absolute -left-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
-              </div>
-              <div className="absolute -left-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
-              </div>
-              
+  // 🔴 GUEST VIEW (NOT LOGGED IN)
+  return (
+    <div
+      className="
+      bg-gradient-to-b from-cyan-500/20 to-blue-700/20 
+      relative overflow-hidden rounded-xl
+      min-h-[380px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px]
+      p-6 flex flex-col justify-between 
+    "
+    >
+      <div className="flex flex-col items-center">
+        {/* Logo */}
+        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md mb-6">
+          <Image alt="logo" width={100} height={100} src="/gadcheap-07.png" className="w-12" />
+        </div>
 
-              {/* right side */}
-              <div className="absolute -right-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
-              </div>
-              <div className="absolute -right-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
-              </div>
-              <div className="absolute -right-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
-              </div>
-              <div className="absolute -right-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
-              </div>
-              <div className="absolute -right-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
-                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
-              </div>
+        <h1 className="text-base sm:text-lg font-semibold text-black mb-8">Welcome to Gadget Cheap</h1>
 
-              {/* Content */}
-              <div className="flex items-center justify-between">
-                <div className="flex-1 text-left">
-                  <div className="text-white text-xl sm:text-xl lg:text-2xl font-semibold mb-1">
-                    ৳{coupon?.amount || 0}
-                  </div>
-                  <div className="text-white text-sm opacity-90">
-                    {coupon?.name || "Coupon Pack"}
-                  </div>
-                </div>
-                <div>
-                  <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 sm:px-5 sm:py-2 rounded-full text-sm sm:text-base font-medium">
-                    Get Now
-                  </Button>
-                </div>
+        {/* Coupon Box */}
+        <div className="w-full max-w-md">
+          <div className="bg-gradient-to-br from-blue-600 to-cyan-400 rounded-md p-5 relative overflow-hidden">
+
+            {/* Coupon Content */}
+            <div className="flex items-center justify-between">
+              <div className="flex-1 text-left">
+                <div className="text-white text-2xl font-semibold mb-1">৳{coupon?.amount || 0}</div>
+                <div className="text-white text-sm opacity-90">{coupon?.name || "Coupon Pack"}</div>
               </div>
+              <Button className="bg-white text-blue-800 px-5 py-2 rounded-full font-medium hover:bg-blue-100">
+                Get Now
+              </Button>
             </div>
           </div>
         </div>
-
-        {/* Bottom Buttons */}
-        <div className="w-full max-w-md flex flex-col gap-3 mt-4">
-          <button
-            onClick={handleSignInClick}
-            className="w-full bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:opacity-95 text-white font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg cursor-pointer"
-          >
-            Join Free
-          </button>
-          <button
-            onClick={handleSignInClick}
-            className="w-full border border-cyan-700 bg-white hover:bg-cyan-50 text-cyan-800 cursor-pointer font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg"
-          >
-            Sign In
-          </button>
-        </div>
       </div>
+
+      {/* Bottom Buttons */}
+      <div className="w-full max-w-md mx-auto flex flex-col gap-3 mt-6">
+        <button
+          onClick={handleSignInClick}
+          className="w-full bg-gradient-to-br from-blue-700 to-cyan-500 text-white font-semibold py-3 rounded-full"
+        >
+          Join Free
+        </button>
+        <button
+          onClick={handleSignInClick}
+          className="w-full border border-cyan-700 bg-white text-cyan-800 font-semibold py-3 rounded-full hover:bg-cyan-100"
+        >
+          Sign In
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* Reusable Menu Item Component */
+function MenuItem({ icon, label }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      {icon}
+      <span className="text-xs font-medium text-gray-700">{label}</span>
     </div>
   );
 }

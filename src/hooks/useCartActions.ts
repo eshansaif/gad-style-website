@@ -9,10 +9,8 @@ import {
   incrementQuantity,
   decrementQuantity,
 } from "../store/slices/cartSlice"
-// import { toggleWishlist } from "../store/slices/wishlistSlice"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-// import { toggleWishlist } from "../store/slices/wishListSlice"
 
 export const useCartActions = () => {
   const dispatch = useAppDispatch()
@@ -20,26 +18,19 @@ export const useCartActions = () => {
   const cartItems = useAppSelector((state) => state.cart.items)
   const wishlistItems = useAppSelector((state) => state.wishlist.items)
 
-  // Add to cart function
+  // Add to cart
   const handleAddToCart = (product: any, quantity = 1) => {
     try {
-      dispatch(
-        addToCart({...product,quantity}),
-      )
-      // toast.success(`${product.name} added to cart!`)
+      dispatch(addToCart({ ...product, quantity }))
     } catch (error) {
       toast.error("Failed to add item to cart")
     }
   }
 
-  // Buy now function
+  // Buy now
   const handleBuyNow = (product: any, quantity = 1) => {
     try {
-      // Add to cart first
-      dispatch(addToCart({ ...product, quantity }));
-      
-      // router.push("/checkout")
-      // toast.success("Redirecting to checkout...")
+      dispatch(addToCart({ ...product, quantity }))
     } catch (error) {
       toast.error("Failed to proceed to checkout")
     }
@@ -54,7 +45,7 @@ export const useCartActions = () => {
     }
   }
 
-  // Increment quantity
+  // Increment
   const handleIncrementQuantity = (productId: number) => {
     try {
       dispatch(incrementQuantity(productId))
@@ -63,7 +54,7 @@ export const useCartActions = () => {
     }
   }
 
-  // Decrement quantity
+  // Decrement
   const handleDecrementQuantity = (productId: number) => {
     try {
       dispatch(decrementQuantity(productId))
@@ -82,39 +73,51 @@ export const useCartActions = () => {
     }
   }
 
-  // Toggle wishlist
+  // --- Wishlist FIXED ---
   const handleToggleWishlist = (product: any) => {
     try {
+      const productId = product.id?.toString();
+      if (!productId) return toast.error("Invalid product");
+
+      const alreadyInWishlist = wishlistItems.some(
+        (item) => item.productId.toString() === productId
+      );
+
       dispatch(
         toggleWishlist({
-          id: `wishlist-${product.id}`,
-          productId: product.id.toString(),
+          id: `wishlist-${productId}`,
+          productId,
           name: product.name,
-          price: product.retails_price || product.price,
-          image: product.image_path || product.image,
-          originalPrice: product.originalPrice,
+          price: product.price || product.retails_price,
+          image:
+            product?.image_path ||
+            product?.images?.[0] ||
+            product?.image ||
+            "",
           discount: product.discount,
-          category: product.category?.name || product.category_name,
-          brand: product.brands?.name || product.brand_name,
+          brand: product?.brands?.name || product?.brand_name || "",
           addedAt: new Date().toISOString(),
-        }),
-      )
+        })
+      );
 
-      const isInWishlist = wishlistItems.some((item) => item.productId === product.id.toString())
-      toast.success(isInWishlist ? "Removed from wishlist" : "Added to wishlist")
+      toast.success(
+        alreadyInWishlist ? "Removed from wishlist" : "Added to wishlist"
+      );
     } catch (error) {
       toast.error("Failed to update wishlist")
     }
-  }
+  };
 
-  // Check if item is in cart
+  // Check if in wishlist
+  const isInWishlist = (productId: string | number) => {
+    return wishlistItems.some(
+      (item) => item.productId.toString() === productId.toString()
+    );
+  };
+
+  // Check if in cart
   const isInCart = (productId: string) => {
     return cartItems.some((item) => item.productId === productId.toString())
-  }
-
-  // Check if item is in wishlist
-  const isInWishlist = (productId: string) => {
-    return wishlistItems.some((item) => item.productId === productId.toString())
   }
 
   // Get cart item
