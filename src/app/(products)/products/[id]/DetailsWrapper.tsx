@@ -14,9 +14,7 @@ import { CountdownTimer } from "@/components/product/countdown-timer";
 import { ProductInfo } from "@/components/product/product-info";
 import { BundleProducts } from "@/components/product/bundle-products";
 import { ProductTabs } from "@/components/product/product-tabs";
-import {
-  RelatedProducts,
-} from "@/components/product/related-products";
+import { RelatedProducts } from "@/components/product/related-products";
 import { BrandInfo } from "@/components/product/brand-info";
 import ProductDes from "@/components/product/product-desc";
 import { ProductAttributes } from "@/components/product/product-attributes";
@@ -98,11 +96,17 @@ type ApiResponse = {
 
 type ProductProps = {
   productPromise: Promise<ApiResponse>;
+  productReviewsPromise: Promise<ApiResponse>;
 };
 
-export default function DetailsWrapper({ productPromise }: ProductProps) {
+export default function DetailsWrapper({
+  productPromise,
+  productReviewsPromise,
+  productId,
+}: ProductProps) {
   const product = use(productPromise);
-  console.log(product);
+  const reviewsData = use(productReviewsPromise);
+  // console.log({ reviewsData });
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedStorage, setSelectedStorage] = useState(
@@ -257,12 +261,11 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
   const handleAddToCartWithBundles = useCallback(() => {
     handleAddToCart(product.data, quantity);
     selectedBundles.forEach((bundleId) => {
-      const bundle = product.data?.bundles?.[0]?.items.find((b) => b.id === bundleId);
+      const bundle = product.data?.bundles?.[0]?.items.find(
+        (b) => b.id === bundleId
+      );
       if (bundle) {
-        handleAddToCart(
-         bundle,
-          bundleQuantities[bundleId] || 1
-        );
+        handleAddToCart(bundle, bundleQuantities[bundleId] || 1);
       }
     });
   }, [
@@ -566,7 +569,11 @@ export default function DetailsWrapper({ productPromise }: ProductProps) {
             quantity={quantity}
           />
 
-          <ProductTabs product={product?.data} reviewsData={reviewsData} />
+          <ProductTabs
+            product={product?.data}
+            reviewsData={reviewsData}
+            productId={productId}
+          />
 
           <RelatedProducts
             products={product?.data?.related_products}
