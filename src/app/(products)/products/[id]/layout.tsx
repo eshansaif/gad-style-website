@@ -4,6 +4,8 @@ import authSession from "@/utils/authSession";
 import { Header } from "@/components/Header";
 import ProductDetailsFooter from "@/components/ProductDetailsFooter";
 import { getMenuData, getTopbarData } from "@/lib/api";
+import { Suspense } from "react";
+import SignInPopUp from "@/components/SignInPopUp";
 
 export const noImage =
   "https://www.outletexpense.xyz/uploads/243-MD-Akter-Hossain/1762454083.jpg";
@@ -50,6 +52,9 @@ export default async function ProductLayout({ children }: Props) {
         categories={categories}
       />
       <div>{children}</div>
+      <Suspense>
+        <SignInPopUp />
+      </Suspense>
       <ProductDetailsFooter />
     </ClientProviders>
   );

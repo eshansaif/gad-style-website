@@ -92,7 +92,7 @@ const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <Card className="bg-white border border-gray-200 shadow-sm">
+    <Card className="bg-white border border-gray-200 shadow-sm z-[999]">
       <CardHeader>
         <div className="flex justify-between items-center">
           <CardTitle className="text-start text-2xl font-bold text-gray-900">

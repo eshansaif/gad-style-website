@@ -142,7 +142,7 @@ export default function CategoryTabs({
                   onClick={() => setActiveCategoryId(c.id)}
                   className={`lg:hidden flex flex-col lg:flex-row items-center gap-2 rounded-full text-sm font-medium transition-all py-3 h-full lg:py-1 px-2 lg:w-full cursor-pointer ${
                     activeCategoryId === c.id
-                      ? "bg-gradient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white  font-semibold"
+                      ? "ient-to-r from-gray-800/90 to-blue-600 lg:bg-gradient-to-r lg:from-blue-600 lg:to-cyan-600 text-white  font-semibold"
                       : "border border-gray-100 bg-gray-50 hover:border-gray-300 hover:bg-gray-50"
                   }`}
                 >

@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import { Star } from "lucide-react";
+import { FilePenLine, ImageUp, Send, Star } from "lucide-react";
 import { useSession } from "next-auth/react";
 import dynamic from "next/dynamic";
 import { useParams, useSearchParams } from "next/navigation";
@@ -131,7 +131,7 @@ const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-xl sm:max-w-2xl p-6 sm:p-8 overflow-auto">
+      <DialogContent className="max-w-xl mt-5 sm:max-w-2xl p-6 sm:p-8 overflow-auto z-[999]">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-gray-900">
             Write a Review
@@ -146,9 +146,7 @@ const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
           <div className="space-y-6">
             {/* Rating */}
             <div>
-              <Label className="text-sm font-semibold mb-2 block text-gray-700">
-                Your Rating
-              </Label>
+             
               <div className="flex gap-2">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
@@ -167,24 +165,33 @@ const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
 
             {/* Comment */}
             <div>
-              <Label className="text-sm font-semibold mb-2 block text-gray-700">
+              <Label className="text-sm font-semibold mb-2 space-x-1 text-gray-700">
+                <FilePenLine size={15}></FilePenLine>
                 Your Review
               </Label>
               <ReactQuill
                 value={comment}
                 onChange={setComment}
                 modules={modules}
+                style={{height:90}}
                 theme="snow"
                 placeholder="Write your experience here..."
-                className="bg-white rounded-md"
+                className="bg-white rounded-md pb-7"
               />
             </div>
 
             {/* File Upload */}
             <div>
-              <Label className="text-sm font-semibold mb-2 block text-gray-700">
+              <Label className="text-sm font-semibold my-2 block text-gray-800">
+               <div className="flex items-center gap-1.5">
+                 <ImageUp size={15}></ImageUp>
                 Upload Images / Videos
+               </div>
+                <span className="block text-xs font-normal text-gray-600">
+                 Select multiple images/videos to upload at once.
+                </span>
               </Label>
+
               <Input
                 type="file"
                 accept="image/*,video/*"
@@ -203,9 +210,10 @@ const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
               <Button
                 onClick={handleSubmit}
                 disabled={loading}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md"
+                className="bg-gradient w-full hover:scale-95 transition ease-in-out duration-300 text-white px-5 rounded-sm cursor-pointer"
               >
                 {loading ? "Submitting..." : "Submit Review"}
+                <Send size={15}></Send>
               </Button>
             </div>
           </div>
