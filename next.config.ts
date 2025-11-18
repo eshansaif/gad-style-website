@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["www.outletexpense.xyz", "picsum.photos", "i.ibb.co.com"],
-   
+    domains: [
+      "www.outletexpense.xyz",
+      "picsum.photos",
+      "i.ibb.co.com",
+      "www.fb.com",
+      "www.youtube.com",
+    ],
   },
   typescript: {
     ignoreBuildErrors: true,
@@ -13,6 +18,6 @@ const nextConfig = {
   devIndicators: {
     position: "bottom-right",
   },
-}
+};
 
-export default nextConfig
+export default nextConfig;
