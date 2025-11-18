@@ -243,7 +243,7 @@ const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
                                         isVideo,
                                       })
                                     }
-                                    className="relative group w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-gray-200 focus:outline-none"
+                                    className="relative group w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-gray-200 focus:outline-none  cursor-pointer"
                                   >
                                     {isVideo ? (
                                       <>
