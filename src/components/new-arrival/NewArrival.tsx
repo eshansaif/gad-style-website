@@ -81,7 +81,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
           <div className="items-center flex gap-1.5">
             <Link
               className="text-xs hover:scale-105 duration-300 transition ease-linear font-semibold"
-              href="/"
+              href="/new-arrivals"
             >
               View More
             </Link>
