@@ -28,7 +28,7 @@ export type campaignsProps = { campaignsPromise: Promise<campaignsResponse> };
 
 export default function FlashDeals({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
-  const campaigns = data?.campaigns ?? [];
+  const campaigns = data?.campaigns?.data ?? [];
   console.log(campaigns);
   const flashDeal = campaigns?.find((item) => item?.name?.includes("Flash"));
   const prevRef = useRef(null);

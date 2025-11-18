@@ -13,7 +13,7 @@ import { campaignsProps } from "./flash-deals/FlashDeals";
 
 export default function BigSave({ campaignsPromise }: campaignsProps) {
   const data = use(campaignsPromise);
-  const campaigns = data?.campaigns ?? [];
+  const campaigns = data?.campaigns?.data ?? [];
   const bigSaveDeals = campaigns?.find((item) => item?.name?.includes("Big"));
   console.log({ campaigns, bigSaveDeals });
 

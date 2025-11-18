@@ -6,6 +6,7 @@ type ProductDetailsPageProps = {
     id: string;
   };
 };
+
 export default async function ProductDetailsPage({params} : ProductDetailsPageProps) {
   const {id} = await params;
   const getProductPromise =  serverFetchPromise(`public/product-details-user/${process.env.NEXT_PUBLIC_USER_ID}/${id}`

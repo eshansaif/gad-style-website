@@ -36,6 +36,7 @@ import {
 } from "@/store/services/categoryProductsApi";
 import SearchPageSkeleton from "../all-search-result/SearchPageSkeleton";
 import { Slider } from "@/components/ui/slider";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 export default function CategoryProductClient({
   id,
@@ -117,7 +118,7 @@ export default function CategoryProductClient({
 
   const products = filtered?.data?.data || [];
   const totalPages = filtered?.pagination?.last_page || 1;
-
+  console.log(products);
   const handleBrandToggle = (id: string) => {
     setSelectedBrandId((prev) => (prev === id ? undefined : id));
     setPage(1);
@@ -198,7 +199,7 @@ export default function CategoryProductClient({
     return <SearchPageSkeleton />;
 
   return (
-    <div className="bg-white md:w-10/12 w-full max-w-screen-xl mx-auto px-2 sm:px-5 pt-6 pb-10">
+    <div className="bg-white container px-2 sm:px-5 pt-6 pb-10">
       <nav className="text-sm text-gray-600 mb-6 flex flex-wrap items-center gap-2">
         <Link href="/" className="hover:text-gray-900">
           Home
@@ -300,7 +301,7 @@ export default function CategoryProductClient({
           <div
             className={
               viewMode === "grid"
-                ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 border border-gray-200 rounded-md p-2 sm:p-3"
+                ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-3 border border-gray-200 rounded-md p-2 sm:p-3"
                 : "grid grid-cols-1 gap-y-4"
             }
           >
@@ -311,7 +312,7 @@ export default function CategoryProductClient({
                   id: p.id,
                   title: p.name,
                   price: p.retails_price,
-                  image: p.image_url || "/placeholder.svg",
+                  image: p.image_paths[0] || noImage,
                   brand: p.brand_name,
                   category: p.category_name ?? "",
                   rating: 4,

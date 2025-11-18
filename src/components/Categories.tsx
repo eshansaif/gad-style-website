@@ -25,6 +25,12 @@ export default async function Categories() {
     `public/featured-categories/${process.env.NEXT_PUBLIC_USER_ID}`
   );
 
+  const slugify = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^\w-]+/g, "");
+
   return (
     <div className="w-full hidden md:block bg-white py-2 lg:py-4 lg:pt-6">
       <div className="w-full container px-4">
@@ -45,7 +51,9 @@ export default async function Categories() {
               {categories.map((category: category) => (
                 <CarouselItem key={category.id} className="basis-[10%]">
                   <Link
-                    href="/product-category"
+                     href={`/products/category/${category?.id}/${slugify(
+                              category?.name
+                            )}`}
                     className="flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:-translate-y-2"
                   >
                     <div className="w-20 h-20 xl:w-28 xl:h-28 rounded-full bg-gray-200 flex items-center justify-center mb-3 group-hover:shadow-sm group-hover:shadow-blue-100 transition-all duration-300 p-2">

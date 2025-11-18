@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star, StarHalf, Check, Eye, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 interface Product {
   id: number;
@@ -70,7 +71,7 @@ export default function FilterProductCard({
 
         <div className="w-full sm:w-32 h-32 flex-shrink-0 relative mx-auto sm:mx-0">
           <Image
-            src={product.image || "/placeholder.svg"}
+            src={product.image || noImage}
             alt={product.title}
             width={128}
             height={128}
@@ -80,7 +81,7 @@ export default function FilterProductCard({
 
         <div className="flex-1 flex flex-col justify-between">
           <div>
-            <h3 className="font-medium text-base sm:text-lg">
+            <h3 className="font-medium text-sm">
               {product.title}
             </h3>
             <div className="flex items-center gap-1 text-sm mt-1">
@@ -145,7 +146,7 @@ export default function FilterProductCard({
       </div>
 
       <div className="p-3 flex flex-col justify-between flex-grow">
-        <h3 className="text-sm sm:text-base font-semibold text-gray-900 line-clamp-2">
+        <h3 className="text-sm font-medium text-gray-900 line-clamp-2">
           {product.title}
         </h3>
         <div className="flex items-center gap-2 mt-1">
