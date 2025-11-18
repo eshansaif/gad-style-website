@@ -102,6 +102,7 @@ type ProductProps = {
 export default function DetailsWrapper({
   productPromise,
   productReviewsPromise,
+  productId,
 }: ProductProps) {
   const product = use(productPromise);
   const reviewsData = use(productReviewsPromise);
@@ -568,7 +569,11 @@ export default function DetailsWrapper({
             quantity={quantity}
           />
 
-          <ProductTabs product={product?.data} reviewsData={reviewsData} />
+          <ProductTabs
+            product={product?.data}
+            reviewsData={reviewsData}
+            productId={productId}
+          />
 
           <RelatedProducts
             products={product?.data?.related_products}
