@@ -28,6 +28,7 @@ interface ProductTabsProps {
 export const ProductTabs = memo(function ProductTabs({
   product,
   reviewsData,
+  productId,
 }: ProductTabsProps) {
   return (
     <Tabs defaultValue="description" className="my-8">
@@ -163,7 +164,7 @@ export const ProductTabs = memo(function ProductTabs({
       </TabsContent>
 
       <TabsContent value="reviews" className="mt-6">
-        <CustomerReviews reviewsData={reviewsData} />
+        <CustomerReviews reviewsData={reviewsData} productId={productId} />
       </TabsContent>
 
       <TabsContent value="shipping" className="mt-6">

@@ -22,6 +22,7 @@ export default async function ProductDetailsPage({
       <DetailsWrapper
         productPromise={getProductPromise}
         productReviewsPromise={getProductReviewsPromise}
+        productId={Number(id)}
       />
     </div>
   );

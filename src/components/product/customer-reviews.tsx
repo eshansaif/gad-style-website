@@ -1,8 +1,10 @@
+"use client";
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { LucidePenLine, Star } from "lucide-react";
 import { Badge } from "../ui/badge";
 import Image from "next/image";
+import WriteReviewModal from "./write-review-modal";
 
 interface ApiReview {
   id: number;
@@ -45,7 +47,7 @@ interface ProductTabsProps {
   reviewsData: ApiResponse | null;
 }
 
-const CustomerReviews = ({ reviewsData }: ProductTabsProps) => {
+const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
   // fallback safe destructuring
   const summary = reviewsData?.summary ?? {
     average_rating: 0,
@@ -74,6 +76,8 @@ const CustomerReviews = ({ reviewsData }: ProductTabsProps) => {
     if (currentPage > 1) setCurrentPage((prev) => prev - 1);
   };
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <Card className="bg-white border border-gray-200 shadow-sm">
       <CardHeader>
@@ -81,10 +85,18 @@ const CustomerReviews = ({ reviewsData }: ProductTabsProps) => {
           <CardTitle className="text-start text-2xl font-bold text-gray-900">
             Customer Reviews
           </CardTitle>
-          <button className=" text-blue-800 flex items-center gap-2 text-sm font-semibold cursor-pointer">
+          <button
+            className=" text-blue-800 flex items-center gap-2 text-sm font-semibold cursor-pointer"
+            onClick={() => setIsModalOpen(true)}
+          >
             <LucidePenLine size={20} />
             Write a Review
           </button>
+          <WriteReviewModal
+            open={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            productId={productId}
+          />
         </div>
       </CardHeader>
 
