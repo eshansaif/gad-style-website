@@ -5,6 +5,9 @@ import { LucidePenLine, Star } from "lucide-react";
 import { Badge } from "../ui/badge";
 import Image from "next/image";
 import WriteReviewModal from "./write-review-modal";
+import { Dialog, DialogContent } from "../ui/dialog";
+import DOMPurify from "isomorphic-dompurify";
+import { PlayCircle } from "lucide-react";
 
 interface ApiReview {
   id: number;
@@ -59,6 +62,16 @@ const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
 
   // Calculate total for rating breakdown progress bars
   const totalReviews = Number(summary.total_reviews) || 1; // avoid division by zero
+
+  const [viewer, setViewer] = useState<{
+    open: boolean;
+    url: string;
+    isVideo: boolean;
+  }>({
+    open: false,
+    url: "",
+    isVideo: false,
+  });
 
   // ---------- Pagination Logic ----------
   const [currentPage, setCurrentPage] = useState(1);
@@ -201,27 +214,95 @@ const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
                             </span>
                           </div>
 
-                          <p className="text-gray-700 mb-4 leading-relaxed">
-                            {review.comment}
-                          </p>
+                          <div
+                            className="prose prose-sm max-w-none text-gray-700 mb-4 leading-relaxed"
+                            dangerouslySetInnerHTML={{
+                              __html: DOMPurify.sanitize(review.comment || ""),
+                            }}
+                          />
 
+                          {/* -------- Review Images / Videos -------- */}
                           {images.length > 0 && (
-                            <div className="flex gap-2 mb-4">
-                              {images.map((imgUrl, index) => (
-                                <Image
-                                  key={index}
-                                  src={
-                                    imgUrl.startsWith("http")
-                                      ? imgUrl
-                                      : `https://${imgUrl}`
-                                  }
-                                  alt={`Review image ${index + 1}`}
-                                  width={80}
-                                  height={80}
-                                  className="rounded-lg object-cover border border-gray-200"
-                                />
-                              ))}
+                            <div className="flex gap-2 flex-wrap mb-4">
+                              {images.map((mediaUrl, index) => {
+                                const lower = mediaUrl.toLowerCase();
+                                const isVideo =
+                                  lower.endsWith(".mp4") ||
+                                  lower.endsWith(".mov") ||
+                                  lower.endsWith(".webm") ||
+                                  lower.endsWith(".ogg");
+
+                                return (
+                                  <button
+                                    key={index}
+                                    title="View"
+                                    onClick={() =>
+                                      setViewer({
+                                        open: true,
+                                        url: mediaUrl,
+                                        isVideo,
+                                      })
+                                    }
+                                    className="relative group w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-gray-200 focus:outline-none"
+                                  >
+                                    {isVideo ? (
+                                      <>
+                                        <video
+                                          src={mediaUrl}
+                                          className="w-full h-full object-cover pointer-events-none"
+                                        />
+                                        <PlayCircle className="absolute inset-0 m-auto h-6 w-6 text-white opacity-90 drop-shadow group-hover:opacity-100" />
+                                      </>
+                                    ) : (
+                                      <Image
+                                        src={
+                                          mediaUrl.startsWith("http")
+                                            ? mediaUrl
+                                            : `https://${mediaUrl}`
+                                        }
+                                        alt={`Review media ${index + 1}`}
+                                        width={80}
+                                        height={80}
+                                        className="w-full h-full object-cover"
+                                      />
+                                    )}
+                                  </button>
+                                );
+                              })}
                             </div>
+                          )}
+
+                          {/* ---------- Media Viewer Popup ---------- */}
+                          {viewer.open && (
+                            <Dialog
+                              open={viewer.open}
+                              onOpenChange={(v) =>
+                                setViewer({ ...viewer, open: v })
+                              }
+                            >
+                              <DialogContent className="max-w-4xl p-3 sm:p-4 bg-black/90">
+                                {viewer.isVideo ? (
+                                  <video
+                                    src={viewer.url}
+                                    controls
+                                    autoPlay
+                                    className="w-full h-auto rounded-md"
+                                  />
+                                ) : (
+                                  <Image
+                                    src={
+                                      viewer.url.startsWith("http")
+                                        ? viewer.url
+                                        : `https://${viewer.url}`
+                                    }
+                                    alt="preview"
+                                    width={900}
+                                    height={600}
+                                    className="w-full h-auto rounded-md"
+                                  />
+                                )}
+                              </DialogContent>
+                            </Dialog>
                           )}
 
                           {/* <div className="flex items-center gap-4 text-sm text-gray-600">
