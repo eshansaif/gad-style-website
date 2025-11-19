@@ -35,6 +35,20 @@ async function getCategories() {
   // Depending on real API structure, maybe json.data instead
   return json.data || [];
 }
+async function getPopupBanner() {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/public/popups/${process.env.NEXT_PUBLIC_USER_ID}`,
+    // {
+    //   next: { revalidate: 3600 }, // optional caching
+    // }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch categories");
+
+  const json = await res.json();
+  // Depending on real API structure, maybe json.data instead
+  return json.data || [];
+}
 
 export default async function Layout({
   children,
@@ -53,6 +67,7 @@ export default async function Layout({
     console.error("Session error:", error);
   }
   const categories = await getCategories();
+  const popupBanner = await getPopupBanner();
 
   return (
     <div>
@@ -65,7 +80,7 @@ export default async function Layout({
               categories={categories}
             />
           </Suspense>
-          <WelcomePopupProvider>{children}</WelcomePopupProvider>
+          <WelcomePopupProvider popupBanner={popupBanner}>{children}</WelcomePopupProvider>
           <ScrollToTop />
           <Suspense>
             <SignInPopUp />

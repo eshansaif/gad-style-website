@@ -6,7 +6,7 @@ const WELCOME_POPUP_KEY = "welcome-popup-shown"
 const POPUP_COOLDOWN_KEY = "welcome-popup-cooldown"
 
 export function useWelcomePopup() {
-  const [isOpen, setIsOpen] = useState(false) 
+  const [isOpen, setIsOpen] = useState(true) 
  
 
   useEffect(() => {
