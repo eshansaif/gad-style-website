@@ -199,6 +199,11 @@ font-family: "Oswald", sans-serif;
   border-radius: 5px;
 }
 
+.bg-gradient{
+  background: linear-gradient(330deg, rgba(17, 0, 255, 1) 41%, rgba(38, 217, 253, 1) 100%);
+}
+
+
 .custom-swiper .swiper-pagination-bullet {
   @apply w-3 h-3 bg-black opacity-70 rounded-full;
 }

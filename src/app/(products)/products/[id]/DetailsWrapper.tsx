@@ -258,6 +258,7 @@ export default function DetailsWrapper({
     []
   );
 
+
   const handleAddToCartWithBundles = useCallback(() => {
     handleAddToCart(product.data, quantity);
     selectedBundles.forEach((bundleId) => {
@@ -392,7 +393,7 @@ export default function DetailsWrapper({
     return matched;
   }, [quantity]);
 
-  console.log(cartItem);
+  console.log(product);
 
   return (
     <>
@@ -485,12 +486,14 @@ export default function DetailsWrapper({
             />
 
             <div className="space-y-4">
-              <CountdownTimer />
+              <CountdownTimer product={product} />
 
               <ProductInfo
+               reviewsData={reviewsData}
                 activeDiscountQuantity={activeDiscountQuantity}
                 selectedStorage={selectedStorage}
                 product={product?.data}
+                data={product}
                 quantity={quantity}
                 selectedColor={selectedColor}
                 selectedSize={selectedSize}
