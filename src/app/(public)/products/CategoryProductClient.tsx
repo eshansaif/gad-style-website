@@ -177,21 +177,25 @@ export default function CategoryProductClient({
         ))}
 
       {/* Price slider */}
-      <div>
-        <h3 className="font-semibold mb-4">Price Range</h3>
-        <Slider
-          value={priceRange}
-          min={filterOptions.price_range.min}
-          max={filterOptions.price_range.max}
-          step={50}
-          onValueChange={(v: number[]) => setPriceRange([v[0], v[1]])}
-          className="w-full"
-        />
-        <div className="flex justify-between mt-2 text-xs sm:text-sm font-medium text-gray-700">
-          <span>৳{priceRange[0].toLocaleString()}</span>
-          <span>৳{priceRange[1].toLocaleString()}</span>
+      {priceRange?.[0] != null && priceRange?.[1] != null && (
+        <div>
+          <h3 className="font-semibold mb-4">Price Range</h3>
+
+          <Slider
+            value={priceRange}
+            min={filterOptions.price_range.min}
+            max={filterOptions.price_range.max}
+            step={50}
+            onValueChange={(v: number[]) => setPriceRange([v[0], v[1]])}
+            className="w-full"
+          />
+
+          <div className="flex justify-between mt-2 text-xs sm:text-sm font-medium text-gray-700">
+            <span>৳{priceRange[0].toLocaleString()}</span>
+            <span>৳{priceRange[1].toLocaleString()}</span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 
@@ -312,8 +316,13 @@ export default function CategoryProductClient({
                   id: p.id,
                   title: p.name,
                   price: p.retails_price,
-                  image: p.image_paths[0] || noImage,
-                  brand: p.brand_name,
+                  image:
+                    p?.image_paths?.[0] ||
+                    p?.image_path ||
+                    p?.image_path1 ||
+                    noImage,
+
+                  brand: p?.brand_name,
                   category: p.category_name ?? "",
                   rating: 4,
                 }}
