@@ -3,15 +3,17 @@
 import { useState, useEffect } from "react"
 import { X, Sparkles, Gift } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import Link from "next/link"
 
 interface WelcomePopupProps {
   isOpen: boolean
   onClose: () => void
 }
 
-export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
+export function WelcomePopup({ isOpen, onClose,popupBanner }: WelcomePopupProps) {
   const [isVisible, setIsVisible] = useState(false)
-
+console.log(popupBanner);
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => setIsVisible(true), 100)
@@ -38,78 +40,18 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
         onClick={onClose}
       />
 
-      {/* Popup Container */}
+    
       <div
         className={`relative w-full max-w-sm mx-auto transform transition-all duration-500 ${
           isVisible ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 translate-y-4"
         }`}
       >
-        {/* Main Popup */}
-        <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl md:w-full w-10/12 mx-auto">
-          {/* Header Section */}
-          <div className="relative bg-gradient-to-r from-gray-800 via-gray-900 to-black md:px-8 px-5 py-8 text-center overflow-hidden">
-            {/* Sparkle Effects */}
-            <div className="absolute top-4 left-6">
-              <Sparkles className="w-4 h-4 text-blue-600 animate-pulse" />
-            </div>
-            <div className="absolute top-6 right-8">
-              <Sparkles className="w-3 h-3 text-cyan-400 animate-pulse delay-300" />
-            </div>
-            <div className="absolute bottom-4 left-8">
-              <Sparkles className="w-3 h-3 text-blue-600 animate-pulse delay-700" />
-            </div>
-            <div className="absolute bottom-6 right-6">
-              <Sparkles className="w-4 h-4 text-cyan-600 animate-pulse delay-500" />
-            </div>
-            <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
-              <Sparkles className="w-2 h-2 text-blue-600 animate-pulse delay-1000" />
-            </div>
+       
+     <Link href={popupBanner[0]?.url || '/'}>
+      <Image className="rounded-xl" alt="pop-up-banner" width={1000} height={1000} src={popupBanner[0].image}></Image>
+     </Link>
 
-            {/* Additional sparkles */}
-            <div className="absolute top-12 right-12">
-              <div className="w-1 h-1 bg-blue-600 rounded-full animate-pulse delay-200"></div>
-            </div>
-            <div className="absolute bottom-8 left-12">
-              <div className="w-1 h-1 bg-blue-600 rounded-full animate-pulse delay-600"></div>
-            </div>
-            <div className="absolute top-10 left-10">
-              <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse delay-800"></div>
-            </div>
-
-            {/* Header Text */}
-            <div className="relative z-10">
-              <h2 className="text-white text-2xl font-bold leading-tight">Exclusive Coupon Pack</h2>
-              <p className="text-white text-xl font-bold mt-1">For You</p>
-            </div>
-          </div>
-
-          {/* Coupon Section */}
-          <div className="bg-gradient-to-r from-blue-600 to-cyan-400 px-8 py-8 text-center text-white relative overflow-hidden">
-            <div className="absolute -left-4 top-0 bottom-0 w-8">
-              <div className="w-full h-full bg-white rounded-r-full opacity-20"></div>
-            </div>
-            <div className="absolute -right-4 top-0 bottom-0 w-8">
-              <div className="w-full h-full bg-white rounded-l-full opacity-20"></div>
-            </div>
-
-            <div className="relative z-10">
-              <p className="text-lg font-semibold mb-2">Congratulations You Win</p>
-              <div className="text-5xl font-black">$15</div>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="bg-white px-8 py-8">
-            <Button
-              onClick={handleGetNow}
-              className="w-full h-14 bg-black hover:bg-gray-800 text-white text-lg font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg"
-            >
-              Get Now
-            </Button>
-          </div>
-        </div>
-
-        {/* Close Button Positioned Outside */}
+      
         <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 z-[10000]">
           <button
             onClick={onClose}
@@ -120,7 +62,7 @@ export function WelcomePopup({ isOpen, onClose }: WelcomePopupProps) {
         </div>
 
         {/* Floating Gift Icon */}
-        <div className="absolute hidden md:flex -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-full  items-center justify-center shadow-lg animate-bounce">
+        <div className="absolute hidden md:flex -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-800 to-cyan-600 rounded-full  items-center justify-center shadow-lg animate-bounce">
           <Gift className="w-6 h-6 text-white" />
         </div>
       </div>
