@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import SignInPopUp from "@/components/SignInPopUp";
 
 export const noImage =
-  "https://www.outletexpense.xyz/uploads/243-MD-Akter-Hossain/1762454083.jpg";
+  "https://www.outletexpense.xyz/uploads/215-Rifat-Hasan/1763530083_691d5563b9ce1.jpg";
 export const userId = 215;
 
 // Server-side data fetch

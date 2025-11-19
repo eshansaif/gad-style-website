@@ -17,6 +17,7 @@ import {
 import { userId } from "@/app/(products)/products/[id]/layout";
 import { getCoupons } from "@/lib/get-coupons";
 import ProfileCardSkeleton from "./ProfileCardSkeleton";
+import Link from "next/link";
 
 export default function CouponCard() {
   const { data: session, status } = useSession();
@@ -68,18 +69,18 @@ export default function CouponCard() {
 
         {/* Main Grid Menu */}
         <div className="grid grid-cols-4 gap-4 mb-8 text-center">
-          <MenuItem icon={<Mail className="w-6 h-6 text-yellow-500" />} label="Messages" />
-          <MenuItem icon={<ShoppingBag className="w-6 h-6 text-orange-500" />} label="Orders" />
-          <MenuItem icon={<Heart className="w-6 h-6 text-pink-500" />} label="Favorites" />
-          <MenuItem icon={<TicketPercent className="w-6 h-6 text-green-500" />} label="Coupons" />
+          <MenuItem href='/' icon={<Mail className="w-6 h-6 text-yellow-500" />} label="Messages" />
+          <MenuItem href='/dashboard/my-orders' icon={<ShoppingBag className="w-6 h-6 text-orange-500" />} label="Orders" />
+          <MenuItem href='/' icon={<Heart className="w-6 h-6 text-pink-500" />} label="Favorites" />
+          <MenuItem href='/dashboard/my-coupon' icon={<TicketPercent className="w-6 h-6 text-green-500" />} label="Coupons" />
         </div>
 
         {/* Order Status Grid */}
         <div className="grid grid-cols-4 gap-3 text-center border-t border-gray-200 pt-4">
-          <MenuItem icon={<CreditCard className="w-6 h-6 text-blue-600" />} label="To Pay" />
-          <MenuItem icon={<Truck className="w-6 h-6 text-blue-600" />} label="To Ship" />
-          <MenuItem icon={<PackageCheck className="w-6 h-6 text-blue-600" />} label="Shipped" />
-          <MenuItem icon={<MessageSquare className="w-6 h-6 text-blue-600" />} label="To Review" />
+          <MenuItem href='/' icon={<CreditCard className="w-6 h-6 text-blue-600" />} label="To Pay" />
+          <MenuItem href='/' icon={<Truck className="w-6 h-6 text-blue-600" />} label="To Ship" />
+          <MenuItem href='/' icon={<PackageCheck className="w-6 h-6 text-blue-600" />} label="Shipped" />
+          <MenuItem href='/' icon={<MessageSquare className="w-6 h-6 text-blue-600" />} label="To Review" />
         </div>
       </div>
     );
@@ -87,65 +88,118 @@ export default function CouponCard() {
 
   // 🔴 GUEST VIEW (NOT LOGGED IN)
   return (
-    <div
-      className="
-      bg-gradient-to-b from-cyan-500/20 to-blue-700/20 
-      relative overflow-hidden rounded-xl
-      min-h-[380px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px]
-      p-6 flex flex-col justify-between 
-    "
-    >
-      <div className="flex flex-col items-center">
-        {/* Logo */}
-        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md mb-6">
-          <Image alt="logo" width={100} height={100} src="/gadcheap-07.png" className="w-12" />
-        </div>
+    <div className="bg-gradient-to-b from-cyan-500/20 to-blue-700/20 relative overflow-hidden  rounded-xl h-fit">
+      <div className="relative flex flex-col justify-between items-center h-full px-4 sm:px-6 md:px-10 py-6 text-center">
 
-        <h1 className="text-base sm:text-lg font-semibold text-black mb-8">Welcome to Gadget Cheap</h1>
+        
+        {/* Top Content */}
+        <div className="flex flex-col items-center">
+          {/* Logo */}
+          <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-white text-white rounded-full flex items-center justify-center mb-7 shadow-md">
+            <Image
+              alt="logo"
+              width={100}
+              height={100}
+              src="/gadcheap-07.png"
+              className="w-10"
+            />
+          </div>
 
-        {/* Coupon Box */}
-        <div className="w-full max-w-md">
-          <div className="bg-gradient-to-br from-blue-600 to-cyan-400 rounded-md p-5 relative overflow-hidden">
+          {/* Welcome Text */}
+          <h1 className="text-sm md:text-base xl:text-lg font-semibold text-black mb-6">
+            Welcome to Gadget Cheap
+          </h1>
 
-            {/* Coupon Content */}
-            <div className="flex items-center justify-between">
-              <div className="flex-1 text-left">
-                <div className="text-white text-2xl font-semibold mb-1">৳{coupon?.amount || 0}</div>
-                <div className="text-white text-sm opacity-90">{coupon?.name || "Coupon Pack"}</div>
+          {/* Coupon Banner */}
+          <div className="w-full max-w-md">
+            <div className="bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] rounded-xs p-3 px-20 xl:px-4 xl:p-5 mb-4 relative overflow-hidden w-full">
+
+               {/* Decorative edges */}
+            
+              <div className="absolute -left-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
               </div>
-              <Button className="bg-white text-blue-800 px-5 py-2 rounded-full font-medium hover:bg-blue-100">
-                Get Now
-              </Button>
+              <div className="absolute -left-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+              <div className="absolute -left-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+              <div className="absolute -left-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+              <div className="absolute -left-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-r-full"></div>
+              </div>
+              
+
+              {/* right side */}
+              <div className="absolute -right-3 top-4 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-8 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-12 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-16 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+              <div className="absolute -right-3 top-20 -translate-y-1/2 w-4 md:h-3 h-3">
+                <div className="w-full h-full bg-blue-100 rounded-l-full"></div>
+              </div>
+
+              {/* Content */}
+              <div className="flex items-center justify-between">
+                <div className="flex-1 text-left">
+                  <div className="text-white text-xl sm:text-xl lg:text-2xl font-semibold mb-1">
+                    ৳{coupon?.amount || 0}
+                  </div>
+                  <div className="text-white text-sm opacity-90">
+                    {coupon?.name || "Coupon Pack"}
+                  </div>
+                </div>
+                <div>
+                  <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 sm:px-5 sm:py-2 rounded-full text-sm sm:text-base font-medium">
+                    Get Now
+                  </Button>
+                </div>
+              </div>
+
+
+
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Buttons */}
-      <div className="w-full max-w-md mx-auto flex flex-col gap-3 mt-6">
-        <button
-          onClick={handleSignInClick}
-          className="w-full bg-gradient-to-br from-blue-700 to-cyan-500 text-white font-semibold py-3 rounded-full"
-        >
-          Join Free
-        </button>
-        <button
-          onClick={handleSignInClick}
-          className="w-full border border-cyan-700 bg-white text-cyan-800 font-semibold py-3 rounded-full hover:bg-cyan-100"
-        >
-          Sign In
-        </button>
+
+        {/* Bottom Buttons */}
+        <div className="w-full max-w-md flex flex-col gap-3 mt-4">
+          <button
+            onClick={handleSignInClick}
+            className="w-full bg-[linear-gradient(330deg,rgba(18,3,244,1)_41%,rgba(38,217,253,1)_100%)] hover:opacity-95 text-white font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg cursor-pointer"
+          >
+            Join Free
+          </button>
+          <button
+            onClick={handleSignInClick}
+            className="w-full border border-cyan-700 bg-white hover:bg-cyan-50 text-cyan-800 cursor-pointer font-semibold py-2 sm:py-3 xl:py-3 rounded-full text-sm sm:text-base lg:text-lg"
+          >
+            Sign In
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
 /* Reusable Menu Item Component */
-function MenuItem({ icon, label }) {
+function MenuItem({ icon, href, label }) {
   return (
-    <div className="flex flex-col items-center gap-1">
+    <Link href={href} className="flex flex-col items-center gap-1">
       {icon}
       <span className="text-xs font-medium text-gray-700">{label}</span>
-    </div>
+    </Link>
   );
 }

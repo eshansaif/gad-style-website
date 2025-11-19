@@ -34,7 +34,7 @@ export default function BigSave({ campaignsPromise }: campaignsProps) {
           {/* Flash Deals Sidebar */}
           <DealsCountdown
             title="Big Saves"
-            url="/big-saves"
+            url="/big-save"
             image={bigSaveDeals?.bg_image || "no-image.jpg"}
             endDate={bigSaveDeals?.end_at || new Date().toISOString()}
           />

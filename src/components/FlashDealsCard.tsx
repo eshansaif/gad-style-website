@@ -4,6 +4,7 @@ import { IoMdFlash } from "react-icons/io";
 import React, { useEffect, useState } from "react";
 import getDiscount from "@/utils/getDiscount";
 import Link from "next/link";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 export type productType = {
   id: number;
@@ -44,7 +45,7 @@ export default function FlashDealsCard({ product } : productProps) {
             {/* Front side */}
             <div className="absolute w-full h-full backface-hidden">
               <Image
-                src={product?.image_path || noImg}
+                src={product?.image_path || noImage}
                 alt={product.name}
                 width={192}
                 height={144}

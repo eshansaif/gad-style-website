@@ -393,7 +393,7 @@ export default function DetailsWrapper({
     return matched;
   }, [quantity]);
 
-  console.log(cartItem);
+  console.log(product);
 
   return (
     <>
@@ -489,9 +489,11 @@ export default function DetailsWrapper({
               <CountdownTimer product={product} />
 
               <ProductInfo
+               reviewsData={reviewsData}
                 activeDiscountQuantity={activeDiscountQuantity}
                 selectedStorage={selectedStorage}
                 product={product?.data}
+                data={product}
                 quantity={quantity}
                 selectedColor={selectedColor}
                 selectedSize={selectedSize}

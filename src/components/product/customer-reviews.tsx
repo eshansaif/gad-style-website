@@ -60,6 +60,8 @@ const CustomerReviews = ({ reviewsData, productId }: ProductTabsProps) => {
 
   const reviews = reviewsData?.data ?? [];
 
+  console.log(reviewsData);
+
   // Calculate total for rating breakdown progress bars
   const totalReviews = Number(summary.total_reviews) || 1; // avoid division by zero
 

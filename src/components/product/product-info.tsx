@@ -44,8 +44,10 @@ interface ProductInfoProps {
 
 export const ProductInfo = memo(function ProductInfo({
   product,
+  data,
   quantity,
   selectedColor,
+  reviewsData,
   onImageChange,
   selectedStorage,
   selectedSize,
@@ -71,7 +73,6 @@ export const ProductInfo = memo(function ProductInfo({
   const stockStatus = getStockStatus();
 
   const [modalOpen, setModalOpen] = useState(false);
-
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState(null); // 'cart' or 'buy'
 
@@ -82,13 +83,19 @@ export const ProductInfo = memo(function ProductInfo({
 
   const shippingThreshold = 4900; // $49.00 in cents
   const shippingCost = cartTotal >= shippingThreshold ? 0 : 1900;
-
+console.log(data);
   const openDrawer = (mode) => {
     if (window.innerWidth < 768) {
       // Only mobile
       setDrawerMode(mode);
       setDrawerOpen(true);
     }
+  };
+
+  const summary = reviewsData?.summary ?? {
+    average_rating: 0,
+    total_reviews: 0,
+    rating_counts: { "5": "0", "4": "0", "3": "0", "2": "0", "1": "0" },
   };
 
   return (
@@ -103,34 +110,44 @@ export const ProductInfo = memo(function ProductInfo({
       </div>
 
       <div className="flex md:flex-row flex-col md:items-center gap-4 md:mb-7">
+       {
+        product.brand_id !== null ?  <>
         <div className="text-sm text-gray-800">
           <span className="font-semibold">Brand:</span>{" "}
           <Link href="/">{product?.brand_name}</Link>
         </div>
 
         <hr className="w-px hidden md:block h-4 bg-gray-700 opacity-50" />
-        <div className="flex items-center gap-2">
+        </> : ""
+       }
+        {
+          summary?.total_reviews > 0 ? (
+            <>
+            <div className="flex items-center gap-2">
           <div className="flex">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                className={`h-4 w-4 ${
-                  i < Math.floor(product?.rating?.average)
-                    ? "fill-yellow-400 text-yellow-400"
-                    : "text-gray-300"
-                }`}
-              />
-            ))}
+             {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`h-5 w-5 ${
+                                  i < Math.floor(Number(summary.average_rating))
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-gray-300"
+                                }`}
+                              />
+                            ))}
           </div>
           <span className="text-sm font-medium text-gray-700">
-            {product?.rating?.average}
+            {summary.average_rating?.toFixed(1) ?? "0.0"}
           </span>
           <span className="text-sm text-gray-500">
-            ({product?.rating?.count.toLocaleString()} reviews)
+            ({summary.total_reviews} reviews)
           </span>
         </div>
 
         <hr className="w-px hidden md:block h-4 bg-gray-700 opacity-50" />
+            </>
+          ) : ""
+        }
 
         <div className="text-sm text-gray-800">
           <span className="font-semibold">SKU:</span>{" "}

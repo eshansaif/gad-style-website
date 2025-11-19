@@ -12,6 +12,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ProductImageZoom from "../ProductImageZoom";
+import ReactPlayer from "react-player";
 import { noImage } from "@/app/(products)/products/[id]/layout";
 
 interface ProductGalleryProps {
@@ -37,6 +38,8 @@ export const ProductGallery = memo(function ProductGallery({
 }: ProductGalleryProps) {
   const [thumbnailScrollTop, setThumbnailScrollTop] = useState(0);
   const [thumbnailScrollPosition, setThumbnailScrollPosition] = useState(0);
+
+  const isVideo = (url: string) => url?.toLowerCase().endsWith(".mp4");
 
   const scrollThumbnails = useCallback(
     (direction: "up" | "down" | "left" | "right") => {
@@ -72,6 +75,42 @@ export const ProductGallery = memo(function ProductGallery({
     },
     [thumbnailScrollTop, thumbnailScrollPosition]
   );
+
+  const renderMainMedia = (isMobile = false) => {
+  const current = images[selectedImage];
+  const fallbackThumb = images[1] || noImage;
+
+  if (isVideo(current)) {
+    return (
+      <div className="relative w-full h-full">
+        <video
+          src={current}
+          poster={fallbackThumb}
+          controls
+          className="w-full h-full object-cover rounded-xl"
+        />
+      </div>
+    );
+  }
+
+  return isMobile ? (
+    <Image
+      src={current || noImage}
+      alt="product-image"
+      fill
+      className="object-cover"
+      priority
+    />
+  ) : (
+    <ProductImageZoom
+      src={current || noImage}
+      productName={productName}
+      categoryName={categoryName}
+      brandName={brandName}
+    />
+  );
+};
+
 
   return (
     <div>
@@ -118,7 +157,13 @@ export const ProductGallery = memo(function ProductGallery({
                                 : "border-gray-200 hover:border-blue-300"
                             }`}
               >
-                <Image src={image || noImage} alt="" fill className="object-cover" />
+                <Image
+                  src={image || noImage}
+                  alt="product-image"
+                  width={1000}
+                  height={1000}
+                  className="w-full object-cover"
+                />
               </button>
             ))}
           </div>
@@ -127,18 +172,10 @@ export const ProductGallery = memo(function ProductGallery({
         {/* MAIN IMAGE */}
         <div className="flex-1">
           <div
-            className="
-              relative overflow-hidden rounded-xl border bg-white 
-              aspect-square sm:aspect-[4/5] md:aspect-[4/5] xl:aspect-[5/6]
-              w-full
-            "
+            className="relative overflow-hidden rounded-xl border bg-white 
+              aspect-square sm:aspect-[4/5] md:aspect-[4/5] xl:aspect-[5/6] w-full"
           >
-            <ProductImageZoom
-              src={images[selectedImage] || noImage}
-              productName={productName}
-              categoryName={categoryName}
-              brandName={brandName}
-            />
+            {renderMainMedia()}
 
             {discountPercentage && discountPercentage > 0 && (
               <Badge className="absolute top-4 left-4 bg-red-600 text-white">
@@ -159,18 +196,10 @@ export const ProductGallery = memo(function ProductGallery({
       <div className="lg:hidden space-y-4">
         {/* MAIN IMAGE */}
         <div
-          className="
-            relative overflow-hidden rounded-xl border bg-white
-            aspect-square sm:aspect-[4/5]
-          "
+          className="relative overflow-hidden rounded-xl border bg-white
+            aspect-square sm:aspect-[4/5]"
         >
-          <Image
-            src={images[selectedImage] || noImage}
-            alt=""
-            fill
-            className="object-cover"
-            priority
-          />
+          {renderMainMedia(true)}
 
           {discountPercentage && discountPercentage > 0 && (
             <Badge className="absolute top-4 left-4 bg-red-600 text-white">
@@ -226,7 +255,12 @@ export const ProductGallery = memo(function ProductGallery({
                                 : "border-gray-200 hover:border-blue-300"
                             }`}
               >
-                <Image src={image || noImage} alt="" fill className="object-cover" />
+                <Image
+                  src={image || noImage}
+                  alt="product-image"
+                  fill
+                  className="object-cover"
+                />
               </button>
             ))}
           </div>

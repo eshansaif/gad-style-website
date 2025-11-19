@@ -12,7 +12,7 @@ export const CountdownTimer = memo(function CountdownTimer({ className, product 
   // Get the active campaign for the product
   const activeCampaign = product?.data.campaigns?.find((c: any) => c.status === "active")
 
-  console.log(activeCampaign);
+  // console.log(activeCampaign);
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft())
 

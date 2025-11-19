@@ -13,6 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "../ui/carousel";
+import { noImage } from "@/app/(products)/products/[id]/layout";
 
 interface ArrivalItem {
   id: string;
@@ -120,7 +121,7 @@ export default function NewArrival({ newArrivalPromise }: NewArrivalProps) {
                           <div className="absolute inset-0 backface-hidden">
                             <Image
                               src={
-                                p.image || "/placeholder.svg?height=60&width=60"
+                                p.image || noImage
                               }
                               alt={p.title}
                               fill

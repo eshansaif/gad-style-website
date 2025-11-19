@@ -1,39 +1,114 @@
-import InfiniteProducts from '@/components/InfiniteProducts';
-import Timer from '@/components/Timer';
-import Image from 'next/image';
-import React from 'react';
+"use client";
 
-const Page = () => {
-    return (
-        <div>
-           <div className='w-11/12 mx-auto'>
-             <section className="relative w-full h-[15vh] md:h-[30vh] lg:h-[50vh] flex items-center justify-center text-center overflow-hidden rounded-sm my-5 md:my-0">
-      
-      {/* Background Image */}
-      <Image
-      fill
-        src="/big-save-banner.jpg"
-        alt="Massive Savings Event"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      {/* Overlay for text readability */}
-      <div className="absolute inset-0 bg-black/50" />
+import { useEffect, useRef, useState } from "react";
+import { LoaderCircle } from "lucide-react";
+import FlashDealsCard from "@/components/FlashDealsCard";
+import CategoryTabs from "@/components/CategoryTabs";
+import { getCampaigns } from "@/lib/api";
+import Timer from "@/components/Timer";
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl poppins font-extrabold text-white tracking-tight drop-shadow-lg">
-          BIGGEST SAVINGS EVER!
-        </h1>
-        <p className="mt-2 text-sm sm:text-lg md:text-xl text-white/90 max-w-2xl drop-shadow-md poppins">
-          Up to 70% Off on All Collections - Limited Time Offer!
-        </p>
-        
-      </div>
-    </section>
-           </div>
-            <InfiniteProducts></InfiniteProducts>
-        </div>
-    );
+type BigsaveProduct = {
+  id: number;
+  [key: string]: any;
 };
 
-export default Page;
+export default function BigsavesPage() {
+  const [bigSave, setBigsave] = useState<BigsaveProduct[]>([]);
+  const [bigsaveData, setBigsaveData] = useState<BigsaveProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeCategoryId, setActiveCategoryId] = useState<number>(0);
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+console.log(bigsaveData);
+  useEffect(() => {
+    const fetchBigsave = async () => {
+      setLoading(true);
+      try {
+        const res = await getCampaigns();
+        const campaigns = res?.campaigns?.data ?? [];
+        console.log(campaigns);
+        const bigSave = campaigns.find((c: any) =>
+          c?.name?.toLowerCase().includes("big")
+        );
+
+        if (bigSave?.products) {
+          if (activeCategoryId === 0) {
+            setBigsaveData(bigSave);
+            setBigsave(bigSave.products);
+          } else {
+            // Filter products by selected category if category exists
+            const filtered = bigSave.products.filter(
+              (p: any) => p.category_id === activeCategoryId
+            );
+            setBigsave(filtered);
+          }
+        } else {
+          setBigsave([]);
+        }
+      } catch (err) {
+        console.error(err);
+        setBigsave([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBigsave();
+  }, [activeCategoryId]);
+
+  return (
+    <div className="">
+
+        <Timer data={bigsaveData}></Timer>
+        {/* Category Tabs */}
+        <div >
+  <CategoryTabs
+    activeCategoryId={activeCategoryId}
+    setActiveCategoryId={setActiveCategoryId}
+    tabsRef={tabsRef}
+  />
+</div>
+
+      <div className="container">
+
+        {/* Flash Deals Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 mb-5 lg:grid-cols-5 2xl:grid-cols-6 gap-3 mt-4">
+          {loading ? (
+            <LoaderCircle className="mx-auto animate-spin text-red-500 col-span-full" size={40} />
+          ) : bigSave.length ? (
+            bigSave.map((product: BigsaveProduct, index: number) => (
+              <div
+                key={`${product.id}-${index}`}
+                className="animate-fadeInUp opacity-0"
+                style={{
+                  animationDelay: `${index * 0.05}s`,
+                  animationFillMode: "forwards",
+                }}
+              >
+                <FlashDealsCard product={product} />
+              </div>
+            ))
+          ) : (
+            <p className="col-span-full text-center">No Big save data found!</p>
+          )}
+        </div>
+      </div>
+
+      {/* Animations */}
+      <style jsx>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fadeInUp {
+          animation: fadeInUp 0.6s ease-out;
+        }
+      `}</style>
+    </div>
+  );
+}
