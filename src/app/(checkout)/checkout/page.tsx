@@ -49,28 +49,28 @@ import AddressSelect from "@/components/AddressSelect";
 /* eslint-disable */
 
 type StateOption = {
-  value: string
-  label: string
-  type: "state"
-}
+  value: string;
+  label: string;
+  type: "state";
+};
 
 type CityOption = {
-  value: string
-  label: string
-  type: "city"
-  stateId: string
-  cityId: string
-  stateName: string
-  cityName: string
-}
+  value: string;
+  label: string;
+  type: "city";
+  stateId: string;
+  cityId: string;
+  stateName: string;
+  cityName: string;
+};
 
 type CombinedOption = {
-  value: string
-  label: string
-  type: "combined"
-}
+  value: string;
+  label: string;
+  type: "combined";
+};
 
-type AddressOption = StateOption | CityOption | CombinedOption
+type AddressOption = StateOption | CityOption | CombinedOption;
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -103,7 +103,6 @@ export default function CheckoutPage() {
   }, [selected]); // ✅ only run when `selected` changes
 
   // console.log(selected[0]?.value?.substring(0, 5));
-
 
   const handleSelect = (type) => {
     setPaymentType(type);
@@ -164,15 +163,17 @@ export default function CheckoutPage() {
     },
   ];
 
-  const [allCoupon, setAllCoupon] = useState([])
-    useEffect(() => {
+  const [allCoupon, setAllCoupon] = useState([]);
+  useEffect(() => {
     const fetchCoupons = async () => {
       setLoading(true);
       try {
-        const response = await axios.get("https://www.outletexpense.xyz/api/public/coupon-list/215");
-        setAllCoupon(response?.data); 
+        const response = await axios.get(
+          "https://www.outletexpense.xyz/api/public/coupon-list/215"
+        );
+        setAllCoupon(response?.data);
       } catch (err: any) {
-       toast.error(err.message)
+        toast.error(err.message);
       } finally {
         setLoading(false);
       }
@@ -189,11 +190,6 @@ export default function CheckoutPage() {
     handleRemoveFromCart,
   } = useCartActions();
 
-  const selectedShipping = shippingOptions.find(
-    (option) => option.id === shippingMethod
-  );
-  const shippingCost = selectedShipping?.price || 0;
-
   const getDiscountedPrice = (item) => {
     const [currProductDiscount] = cartItems.map((p) =>
       p.quantity_discounts.findIndex((d) => d.id === item.discounted_id)
@@ -201,90 +197,81 @@ export default function CheckoutPage() {
     return item.quantity_discounts[currProductDiscount].per_unit_price;
   };
 
-  const subtotal = cartItems.reduce((sum, item) => {
-    if (item.discounted_id && !item.bundle_id) {
-      return sum + getDiscountedPrice(item) * item.quantity;
-    } else {
-      if (item.product) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (item.product.retails_price -
-              ((item.product.retails_price *
-                Number.parseInt(item.discount_value)) /
-                100) *
-                item.quantity)
-          );
-        } else {
-          return (
-            sum +
-            (item.product.retails_price -
-              Number.parseInt(item.discount_value) * item.quantity)
-          );
-        }
-      }
-      if (item.product_item) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (Number.parseInt(item.product_item.sell_price) -
-              ((Number.parseInt(item.product_item.sell_price) *
-                Number.parseInt(item.discount_value)) /
-                100) *
-                item.quantity)
-          );
-        }
-        return (
-          sum +
-          (Number.parseInt(item.product_item.sell_price) -
-            Number.parseInt(item.discount_value) * item.quantity)
-        );
-      }
-      return sum + item.retails_price * item.quantity;
+  // ---------------------- SHARED PRICE HELPER ----------------------
+  // identical logic to cart modal/cart page so all three stay aligned
+  const getLineUnitPrice = (item: any) => {
+    // 1️⃣ quantity-discounted product (non-bundle)
+    if (item.discounted_id && !item.bundle_id && item.quantity_discounts) {
+      const match = item.quantity_discounts.find(
+        (q) => q.id === item.discounted_id
+      );
+      if (match) return Number(match.per_unit_price);
     }
-  }, 0);
 
-  
+    // 2️⃣ bundle products
+    if (item.bundle_id && (item.product_item || item.product)) {
+      const base = item.product_item
+        ? Number(item.product_item.sell_price)
+        : Number(item.product?.retails_price || item.retails_price || 0);
+      const discVal = Number(item.discount_value || 0);
+      if (item.discount_type === "percentage")
+        return base - (base * discVal) / 100;
+      if (item.discount_type === "amount") return base - discVal;
+      return base;
+    }
 
+    // 3️⃣ normal/variant product
+    return Number(
+      item.sell_price ||
+        item.product_item?.sell_price ||
+        item.retails_price ||
+        item.product?.retails_price ||
+        0
+    );
+  };
 
-  // calculate discount based on coupon type
-const calculateDiscount = () => {
-  if (!appliedCoupon) return 0; // no coupon applied
-
-  const discountValue = parseFloat(appliedCoupon.amount);
-
-  if (appliedCoupon.coupon_amount_type === "percentage") {
-    return Math.round(cartTotal * (discountValue / 100));
-  }
-
-  return discountValue; // fixed amount
-};
-
-const handleApplyCoupon = () => {
-  if (!couponCode) {
-    toast.error("Please enter a coupon code");
-    return;
-  }
-
-  const appliedCouponData = allCoupon?.data.find(
-    (coupon) => coupon.coupon_code === couponCode
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + getLineUnitPrice(item) * item.quantity,
+    0
   );
 
-  if (!appliedCouponData) {
-    toast.error("Coupon not found!");
-    setAppliedCoupon(null);
-    return;
-  }
+  // calculate discount based on coupon type
+  const calculateDiscount = () => {
+    if (!appliedCoupon) return 0; // no coupon applied
 
-  // set the applied coupon state
-  setAppliedCoupon(appliedCouponData);
-  toast.success(`Coupon ${appliedCouponData.coupon_code} applied!`);
+    const discountValue = parseFloat(appliedCoupon.amount);
 
-  // optionally calculate discount immediately
-  const discount = calculateDiscount();
-  console.log("Discount Applied:", discount);
-};
+    if (appliedCoupon.coupon_amount_type === "percentage") {
+      return Math.round(cartTotal * (discountValue / 100));
+    }
 
+    return discountValue; // fixed amount
+  };
+
+  const handleApplyCoupon = () => {
+    if (!couponCode) {
+      toast.error("Please enter a coupon code");
+      return;
+    }
+
+    const appliedCouponData = allCoupon?.data.find(
+      (coupon) => coupon.coupon_code === couponCode
+    );
+
+    if (!appliedCouponData) {
+      toast.error("Coupon not found!");
+      setAppliedCoupon(null);
+      return;
+    }
+
+    // set the applied coupon state
+    setAppliedCoupon(appliedCouponData);
+    toast.success(`Coupon ${appliedCouponData.coupon_code} applied!`);
+
+    // optionally calculate discount immediately
+    const discount = calculateDiscount();
+    console.log("Discount Applied:", discount);
+  };
 
   const shippingThreshold = 1000;
   // const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
@@ -330,8 +317,6 @@ const handleApplyCoupon = () => {
 
     fetchCoupons();
   }, []);
-
-  
 
   const handleApplyAvailableCoupon = () => {
     const selectedCoupon = coupons.find(
@@ -392,31 +377,32 @@ const handleApplyCoupon = () => {
       product: cartItems.map((item) => {
         if (item.product_item_id) {
           return {
-            product_id: item.id,
+            product_id: item.productId,
             qty: item.quantity,
-            price: item.discounted_id
-              ? getDiscountedPrice(item)
-              : item.product
-              ? item?.discount_type === "percentage"
-                ? item.product.retails_price -
-                  (item.product.retails_price *
-                    Number.parseInt(item.discount_value)) /
-                    100
-                : item.product.retails_price -
-                  Number.parseInt(item.discount_value)
-              : item.product_item
-              ? item?.discount_type === "percentage"
-                ? Number.parseInt(item.product_item.sell_price) -
-                  (Number.parseInt(item.product_item.sell_price) *
-                    Number.parseInt(item.discount_value)) /
-                    100
-                : Number.parseInt(item.product_item.sell_price) -
-                  Number.parseInt(item.discount_value)
-              : item.retails_price,
+            // price: item.discounted_id
+            //   ? getDiscountedPrice(item)
+            //   : item.product
+            //   ? item?.discount_type === "percentage"
+            //     ? item.product.retails_price -
+            //       (item.product.retails_price *
+            //         Number.parseInt(item.discount_value)) /
+            //         100
+            //     : item.product.retails_price -
+            //       Number.parseInt(item.discount_value)
+            //   : item.product_item
+            //   ? item?.discount_type === "percentage"
+            //     ? Number.parseInt(item.product_item.sell_price) -
+            //       (Number.parseInt(item.product_item.sell_price) *
+            //         Number.parseInt(item.discount_value)) /
+            //         100
+            //     : Number.parseInt(item.product_item.sell_price) -
+            //       Number.parseInt(item.discount_value)
+            //   : item.retails_price,
+            price: getLineUnitPrice(item),
             mode: 1,
             size: 1,
             sales_id: 3,
-            product_item_id: item.product_item_id,
+            product_item_id: item.product_item_id || null,
           };
         } else {
           return {
@@ -485,7 +471,6 @@ const handleApplyCoupon = () => {
       if (res.data?.data?.invoice_id) {
         toast.success("Order placed successfully!");
         dispatch(clearCart());
-      
 
         router.push(`/order-success/${res.data.data.invoice_id}`);
       }
@@ -523,7 +508,7 @@ const handleApplyCoupon = () => {
       phone_number: string,
       otp_code: string | null = null
     ) => {
-      if(session?.user) {
+      if (session?.user) {
         return;
       }
       const res = await axios.post(
@@ -531,7 +516,6 @@ const handleApplyCoupon = () => {
         {
           phone: phone_number,
           user_id: process.env.NEXT_PUBLIC_USER_ID,
-        
         }
       );
       // console.log(res.data);
@@ -541,38 +525,37 @@ const handleApplyCoupon = () => {
   }, [formData.phone]);
 
   const handleVerifyOtp = async () => {
-      if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
-  
-      setLoading(true);
-      try {
-        const res = await fetch(
-          "https://www.outletexpense.xyz/api/public/set-customer-otp",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              phone: formData.phone,
-              user_id: 215,
-              otp_code: otp,
-            }),
-          }
-        );
-  
-        const data = await res.json();
-  
-        if (data.status === 200 && data.token) {
-          toast.success("OTP verified!");
-          
-        } else {
-          toast.error(data.message || "Invalid OTP");
+    if (otp.length !== 4) return toast.error("Enter 4-digit OTP");
+
+    setLoading(true);
+    try {
+      const res = await fetch(
+        "https://www.outletexpense.xyz/api/public/set-customer-otp",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: formData.phone,
+            user_id: 215,
+            otp_code: otp,
+          }),
         }
-      } catch (err) {
-        console.error(err);
-        toast.error("OTP verification failed");
-      } finally {
-        setLoading(false);
+      );
+
+      const data = await res.json();
+
+      if (data.status === 200 && data.token) {
+        toast.success("OTP verified!");
+      } else {
+        toast.error(data.message || "Invalid OTP");
       }
-    };
+    } catch (err) {
+      console.error(err);
+      toast.error("OTP verification failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleOTPChange = (index: number, value: string) => {
     if (!/^\d?$/.test(value)) return;
@@ -737,17 +720,15 @@ const handleApplyCoupon = () => {
                       <button
                         type="button"
                         disabled={status === "authenticated"}
-                      onClick={() => {
-  const cleaned = sanitizeBDPhoneNumber(formData.phone);
-  if (cleaned) {
-    setShowModal(true);
-    handleApplyAvailableCoupon();
-  } else {
-    toast.error("Invalid phone number format!");
-  }
-}}
-
-                        
+                        onClick={() => {
+                          const cleaned = sanitizeBDPhoneNumber(formData.phone);
+                          if (cleaned) {
+                            setShowModal(true);
+                            handleApplyAvailableCoupon();
+                          } else {
+                            toast.error("Invalid phone number format!");
+                          }
+                        }}
                         className={`absolute right-2 top-1/2 -translate-y-1/2     ${
                           sanitizeBDPhoneNumber(formData.phone) &&
                           status === "authenticated"
@@ -820,7 +801,10 @@ const handleApplyCoupon = () => {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <AddressSelect selected={selected} setSelected={setSelected}></AddressSelect>
+                  <AddressSelect
+                    selected={selected}
+                    setSelected={setSelected}
+                  ></AddressSelect>
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="address">
@@ -837,7 +821,6 @@ const handleApplyCoupon = () => {
                     required
                   />
                 </div>
-                
               </CardContent>
             </Card>
           )}
@@ -1037,35 +1020,7 @@ const handleApplyCoupon = () => {
                               <div className="text-right">
                                 <span className="font-semibold text-gray-900">
                                   {formatPrice(
-                                    (cart.discounted_id
-                                      ? getDiscountedPrice(cart)
-                                      : cart.product
-                                      ? cart?.discount_type === "percentage"
-                                        ? cart.product.retails_price -
-                                          (cart.product.retails_price *
-                                            Number.parseInt(
-                                              cart.discount_value
-                                            )) /
-                                            100
-                                        : cart.product.retails_price -
-                                          Number.parseInt(cart.discount_value)
-                                      : cart.product_item
-                                      ? cart?.discount_type === "percentage"
-                                        ? Number.parseInt(
-                                            cart.product_item.sell_price
-                                          ) -
-                                          (Number.parseInt(
-                                            cart.product_item.sell_price
-                                          ) *
-                                            Number.parseInt(
-                                              cart.discount_value
-                                            )) /
-                                            100
-                                        : Number.parseInt(
-                                            cart.product_item.sell_price
-                                          ) -
-                                          Number.parseInt(cart.discount_value)
-                                      : cart.retails_price) * cart.quantity
+                                    getLineUnitPrice(cart) * cart.quantity
                                   )}
                                 </span>
                               </div>
@@ -1148,9 +1103,8 @@ const handleApplyCoupon = () => {
                               </div>
                               <div className="text-xs text-gray-400">
                                 {new Date(coupon.expire_date)
-  .toLocaleDateString("en-GB")
-  .replace(/\//g, "-")}
-
+                                  .toLocaleDateString("en-GB")
+                                  .replace(/\//g, "-")}
                               </div>
                             </motion.div>
                           ))}
@@ -1174,7 +1128,7 @@ const handleApplyCoupon = () => {
                       <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Shipping</span>
                         <span className="font-semibold text-gray-900">
-                        {formatPrice(shippingFee)}
+                          {formatPrice(shippingFee)}
                         </span>
                       </div>
                       {paymentAmount > 0 && (
@@ -1457,32 +1411,32 @@ const handleApplyCoupon = () => {
                       );
                     };
 
-                    const getPrice = () => {
-                      if (cart.discounted_id) return getDiscountedPrice(cart);
-                      if (cart.product) {
-                        return cart?.discount_type === "percentage"
-                          ? cart.product.retails_price -
-                              (cart.product.retails_price *
-                                Number.parseInt(cart.discount_value)) /
-                                100
-                          : cart.product.retails_price -
-                              Number.parseInt(cart.discount_value);
-                      }
-                      if (cart.product_item) {
-                        return cart?.discount_type === "percentage"
-                          ? Number.parseInt(cart.product_item.sell_price) -
-                              (Number.parseInt(cart.product_item.sell_price) *
-                                Number.parseInt(cart.discount_value)) /
-                                100
-                          : Number.parseInt(cart.product_item.sell_price) -
-                              Number.parseInt(cart.discount_value);
-                      }
-                      return cart.retails_price || 0;
-                    };
+                    // const getPrice = () => {
+                    //   if (cart.discounted_id) return getDiscountedPrice(cart);
+                    //   if (cart.product) {
+                    //     return cart?.discount_type === "percentage"
+                    //       ? cart.product.retails_price -
+                    //           (cart.product.retails_price *
+                    //             Number.parseInt(cart.discount_value)) /
+                    //             100
+                    //       : cart.product.retails_price -
+                    //           Number.parseInt(cart.discount_value);
+                    //   }
+                    //   if (cart.product_item) {
+                    //     return cart?.discount_type === "percentage"
+                    //       ? Number.parseInt(cart.product_item.sell_price) -
+                    //           (Number.parseInt(cart.product_item.sell_price) *
+                    //             Number.parseInt(cart.discount_value)) /
+                    //             100
+                    //       : Number.parseInt(cart.product_item.sell_price) -
+                    //           Number.parseInt(cart.discount_value);
+                    //   }
+                    //   return cart.retails_price || 0;
+                    // };
 
                     const imageSrc = getImage();
                     const name = getName();
-                    const price = getPrice();
+                    const price = getLineUnitPrice(cart);
 
                     return (
                       <div key={idx} className="flex w-full">
@@ -1516,7 +1470,9 @@ const handleApplyCoupon = () => {
                                 {name}
                               </span>
                               <span className="font-bold text-base block">
-                                {price > 0 ? formatPrice(price) : "No price"}
+                                {formatPrice(
+                                  getLineUnitPrice(cart) * cart.quantity
+                                )}
                               </span>
                             </div>
                           </div>
@@ -1658,8 +1614,8 @@ const handleApplyCoupon = () => {
                             <div className="text-xs text-gray-400">
                               Exp:{" "}
                               {new Date(coupon.expire_date)
-  .toLocaleDateString("en-GB")
-  .replace(/\//g, "-")}
+                                .toLocaleDateString("en-GB")
+                                .replace(/\//g, "-")}
                             </div>
                           </div>
                         ))}
@@ -1722,7 +1678,7 @@ const handleApplyCoupon = () => {
               <div className="flex justify-between">
                 <span>Shipping</span>
                 <span className="font-semibold">
-                  BDT {shippingFee ? shippingFee : 70}
+                  BDT {formatPrice(shippingFee)}
                 </span>
               </div>
               {paymentAmount ? (
