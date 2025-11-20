@@ -76,6 +76,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cart.items);
+  const cartTotal = useAppSelector((state) => state.cart.total);
   const selectedCouponData = useAppSelector((state) => state.coupon.current);
   const couponDiscountAmount = parseInt(selectedCouponData?.amount) || 0;
   const cartItemCount = useAppSelector((state) => state.cart.itemCount);
@@ -90,7 +91,7 @@ export default function CheckoutPage() {
   const [paymentType, setPaymentType] = useState("full");
   const [paymentAmount, setPaymentAmount] = useState(0);
   const [selected, setSelected] = useState([]);
-  const [shippingFee, setShippingFee] = useState(0);
+  const [shippingFee, setShippingFee] = useState(70);
 
   useEffect(() => {
     const cityCode = selected[0]?.value?.substring(0, 5);
@@ -273,7 +274,10 @@ export default function CheckoutPage() {
     console.log("Discount Applied:", discount);
   };
 
-  const shippingThreshold = 1000;
+  const shippingThreshold = 4900;
+
+  // effective shipping charge: free over threshold, otherwise use city-based fee
+  const shippingCost = cartTotal >= shippingThreshold ? 0 : shippingFee || 70;
   // const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
   const discount = calculateDiscount();
   console.log(discount);
@@ -440,7 +444,7 @@ export default function CheckoutPage() {
       delivery_customer_name: formData.fullName,
       delivery_customer_address: formData.address,
       delivery_customer_phone: formData.phone,
-      delivery_fee: 70,
+      delivery_fee: shippingCost,
       payment_method: [
         {
           payment_type_category_id: 392,
@@ -1128,7 +1132,7 @@ export default function CheckoutPage() {
                       <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Shipping</span>
                         <span className="font-semibold text-gray-900">
-                          {formatPrice(shippingFee)}
+                          {formatPrice(shippingCost)}
                         </span>
                       </div>
                       {paymentAmount > 0 && (
@@ -1240,7 +1244,7 @@ export default function CheckoutPage() {
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Shipping</span>
               <span className="font-semibold text-gray-900">
-                {formatPrice(shippingFee)}
+                {formatPrice(shippingCost)}
               </span>
             </div>
             {paymentAmount > 0 && (
@@ -1678,7 +1682,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between">
                 <span>Shipping</span>
                 <span className="font-semibold">
-                  BDT {formatPrice(shippingFee)}
+                  BDT {formatPrice(shippingCost)}
                 </span>
               </div>
               {paymentAmount ? (
