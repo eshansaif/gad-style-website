@@ -24,45 +24,83 @@ export const CartModal = ({ isOpen, onClose }) => {
     return item?.quantity_discounts[currProductDiscount]?.per_unit_price || 0;
   };
 
+  // const subtotal = cartItems.reduce((sum, item) => {
+  //   if (item.discounted_id && !item.bundle_id) {
+  //     return sum + getDiscountedPrice(item) * item.quantity;
+  //   } else {
+  //     if (item.product) {
+  //       if (item?.discount_type === "percentage") {
+  //         return (
+  //           sum +
+  //           (item.product.retails_price -
+  //             ((item.product.retails_price * parseInt(item.discount_value)) /
+  //               100) *
+  //               item.quantity)
+  //         );
+  //       } else {
+  //         return (
+  //           sum +
+  //           (item.product.retails_price -
+  //             parseInt(item.discount_value) * item.quantity)
+  //         );
+  //       }
+  //     }
+  //     if (item.product_item) {
+  //       if (item?.discount_type === "percentage") {
+  //         return (
+  //           sum +
+  //           (parseInt(item.product_item.sell_price) -
+  //             ((parseInt(item.product_item.sell_price) *
+  //               parseInt(item.discount_value)) /
+  //               100) *
+  //               item.quantity)
+  //         );
+  //       }
+  //       return (
+  //         sum +
+  //         (parseInt(item.product_item.sell_price) -
+  //           parseInt(item.discount_value) * item.quantity)
+  //       );
+  //     }
+  //     return sum + item.retails_price * item.quantity;
+  //   }
+  // }, 0);
+
+  // added by saif
+
+  // ------------------------------ subtotal ------------------------------
+  // Same structure, but respects variant sell_price when available
   const subtotal = cartItems.reduce((sum, item) => {
     if (item.discounted_id && !item.bundle_id) {
+      // Quantity-discounted item
       return sum + getDiscountedPrice(item) * item.quantity;
-    } else {
-      if (item.product) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (item.product.retails_price -
-              ((item.product.retails_price * parseInt(item.discount_value)) /
-                100) *
-                item.quantity)
-          );
-        } else {
-          return (
-            sum +
-            (item.product.retails_price -
-              parseInt(item.discount_value) * item.quantity)
-          );
-        }
-      }
+    } else if (item.bundle_id && (item.product || item.product_item)) {
+      // Bundle item (keep existing discount logic)
       if (item.product_item) {
-        if (item?.discount_type === "percentage") {
-          return (
-            sum +
-            (parseInt(item.product_item.sell_price) -
-              ((parseInt(item.product_item.sell_price) *
-                parseInt(item.discount_value)) /
-                100) *
-                item.quantity)
-          );
-        }
-        return (
-          sum +
-          (parseInt(item.product_item.sell_price) -
-            parseInt(item.discount_value) * item.quantity)
-        );
+        const base = parseFloat(item.product_item.sell_price || 0);
+        const discount =
+          item.discount_type === "percentage"
+            ? (base * parseFloat(item.discount_value || 0)) / 100
+            : parseFloat(item.discount_value || 0);
+        return sum + (base - discount) * item.quantity;
       }
-      return sum + item.retails_price * item.quantity;
+      if (item.product) {
+        const base = parseFloat(item.product.retails_price || 0);
+        const discount =
+          item.discount_type === "percentage"
+            ? (base * parseFloat(item.discount_value || 0)) / 100
+            : parseFloat(item.discount_value || 0);
+        return sum + (base - discount) * item.quantity;
+      }
+      return sum + parseFloat(item.retails_price || 0) * item.quantity;
+    } else {
+      // Normal or variant product
+      const price = item.sell_price
+        ? parseFloat(item.sell_price)
+        : item.product_item?.sell_price
+        ? parseFloat(item.product_item.sell_price)
+        : parseFloat(item.retails_price || item.product?.retails_price || 0);
+      return sum + price * item.quantity;
     }
   }, 0);
 
@@ -115,21 +153,12 @@ export const CartModal = ({ isOpen, onClose }) => {
                         className="flex justify-start gap-4 items-center "
                       >
                         <div className="relative  rounded-xl">
-                          {(item?.product_item_id &&
-                            !item?.bundle_id &&
-                            item.items_values.find(
-                              (v) => v.id === item.product_item_id
-                            )?.images?.[0]) ||
-                          item?.images?.[0] ? (
+                          {item?.images?.[0] || item?.image_paths?.[0] ? (
                             <Image
                               src={
-                                item.product_item_id && item?.bundles.length > 0
-                                  ? item.items_values.find(
-                                      (v) => v.id === item.product_item_id
-                                    )?.images?.[0]
-                                  : item?.images?.[0] ||
-                                    item?.image_paths[0] ||
-                                    noImage
+                                item.images?.[0] ||
+                                item.image_paths?.[0] ||
+                                noImage
                               }
                               alt={item?.name || "Product image"}
                               height={60}
@@ -144,9 +173,17 @@ export const CartModal = ({ isOpen, onClose }) => {
                               width={60}
                               className="object-contain rounded-xl"
                             />
-                          ) : (
+                          ) : item?.product ? (
                             <Image
                               src={item?.product?.image_paths?.[0] || noImage}
+                              alt={item?.name || "Product image"}
+                              height={60}
+                              width={60}
+                              className="object-contain rounded-xl"
+                            />
+                          ) : (
+                            <Image
+                              src={noImage}
                               alt={item?.name || "Product image"}
                               height={60}
                               width={60}
@@ -160,6 +197,14 @@ export const CartModal = ({ isOpen, onClose }) => {
                               item?.product?.name ||
                               item?.product_item?.product?.name}
                           </p>
+                          {item.attributes &&
+                            Object.keys(item.attributes).length > 0 && (
+                              <p className="text-xs text-gray-500">
+                                {Object.entries(item.attributes)
+                                  .map(([key, val]) => `${key}: ${val}`)
+                                  .join(" • ")}
+                              </p>
+                            )}
                           {/* {item.attributes && (
                             <>
                               <p className="text-gray-500 text-sm">
@@ -187,31 +232,31 @@ export const CartModal = ({ isOpen, onClose }) => {
                           <div className="mt-2 flex items-center gap-2 ">
                             <div className="border rounded-full space-x-5 border-gray-300">
                               <button
-                              className={`border px-1.5 rounded-full cursor-pointer ${
-                                item.quantity <= 1
-                                  ? "bg-gray-100 text-gray-400"
-                                  : "bg-slate-100"
-                              }`}
-                              onClick={() => handleDecrementQuantity(item.id)}
-                              disabled={item.quantity <= 1 || item.bundle_id}
-                            >
-                              -
-                            </button>
-                            <span>{item.quantity}</span>
-                            <button
-                              disabled={
-                                item.current_stock <= item.quantity ||
-                                item.bundle_id
-                              }
-                              className={`border px-1.5 rounded-full cursor-pointer ${
-                                item.quantity >= item.current_stock
-                                  ? "bg-gray-100 text-gray-400"
-                                  : "bg-slate-100"
-                              } `}
-                              onClick={() => handleIncrementQuantity(item.id)}
-                            >
-                              +
-                            </button>
+                                className={`border px-1.5 rounded-full cursor-pointer ${
+                                  item.quantity <= 1
+                                    ? "bg-gray-100 text-gray-400"
+                                    : "bg-slate-100"
+                                }`}
+                                onClick={() => handleDecrementQuantity(item.id)}
+                                disabled={item.quantity <= 1 || item.bundle_id}
+                              >
+                                -
+                              </button>
+                              <span>{item.quantity}</span>
+                              <button
+                                disabled={
+                                  item.current_stock <= item.quantity ||
+                                  item.bundle_id
+                                }
+                                className={`border px-1.5 rounded-full cursor-pointer ${
+                                  item.quantity >= item.current_stock
+                                    ? "bg-gray-100 text-gray-400"
+                                    : "bg-slate-100"
+                                } `}
+                                onClick={() => handleIncrementQuantity(item.id)}
+                              >
+                                +
+                              </button>
                             </div>
                             <span>
                               ×{" "}
@@ -244,32 +289,33 @@ export const CartModal = ({ isOpen, onClose }) => {
                             </span>
                           </div>
                           <p className="mt-2 font-bold text-xl">
-                           {formatPrice(
-  (
-    item.discounted_id && !item.bundle_id
-      ? getDiscountedPrice(item)
-      : item.product
-      ? item.discount_type === "percentage"
-        ? item.product.retails_price -
-          (item.product.retails_price * parseInt(item.discount_value)) / 100
-        : item.product.retails_price -
-          parseInt(item.discount_value)
-      : item.product_item
-      ? item.discount_type === "percentage"
-        ? parseInt(item.product_item.sell_price) -
-          (parseInt(item.product_item.sell_price) *
-            parseInt(item.discount_value)) /
-            100
-        : parseInt(item.product_item.sell_price) -
-          parseInt(item.discount_value)
-      : item.discount // generic discount fallback
-      ? item.discount_type === "amount"
-        ? item.retails_price - item.discount
-        : item.retails_price - (item.retails_price * item.discount) / 100
-      : item.retails_price // no discount
-  ) * item.quantity
-)}
-
+                            {formatPrice(
+                              (item.discounted_id && !item.bundle_id
+                                ? getDiscountedPrice(item)
+                                : item.product
+                                ? item.discount_type === "percentage"
+                                  ? item.product.retails_price -
+                                    (item.product.retails_price *
+                                      parseInt(item.discount_value)) /
+                                      100
+                                  : item.product.retails_price -
+                                    parseInt(item.discount_value)
+                                : item.product_item
+                                ? item.discount_type === "percentage"
+                                  ? parseInt(item.product_item.sell_price) -
+                                    (parseInt(item.product_item.sell_price) *
+                                      parseInt(item.discount_value)) /
+                                      100
+                                  : parseInt(item.product_item.sell_price) -
+                                    parseInt(item.discount_value)
+                                : item.discount // generic discount fallback
+                                ? item.discount_type === "amount"
+                                  ? item.retails_price - item.discount
+                                  : item.retails_price -
+                                    (item.retails_price * item.discount) / 100
+                                : item.retails_price) * // no discount
+                                item.quantity
+                            )}
                           </p>
                         </div>
                       </div>

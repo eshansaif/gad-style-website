@@ -109,22 +109,46 @@ export default function DetailsWrapper({
   // console.log({ reviewsData });
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedStorage, setSelectedStorage] = useState(
-    product.data?.attributes && Object.entries(product.data.attributes).length
-      ? product.data.items_values[0].attributes["Storage"]
-      : 0
+  const [selectedAttributes, setSelectedAttributes] = useState<
+    Record<string, number>
+  >(() => {
+    const obj: Record<string, number> = {};
+    if (product.data.attributes && product.data.items_values.length > 0) {
+      const firstVariant = product.data.items_values[0];
+      // Populate initial selections based on first variant
+      for (const [attrKey, attrVal] of Object.entries(
+        firstVariant.attributes
+      )) {
+        obj[attrKey] = attrVal;
+      }
+    }
+    return obj;
+  });
+
+  // Track the currently selected variant
+  const [selectedVariant, setSelectedVariant] = useState(
+    product.data.items_values[0]
   );
+
+  const findMatchingVariant = useCallback(
+    (updatedAttributes: Record<string, number>) => {
+      const variant = product.data.items_values.find((item) =>
+        Object.entries(updatedAttributes).every(
+          ([key, val]) => item.attributes[key] === val
+        )
+      );
+      return variant || null;
+    },
+    [product.data.items_values]
+  );
+
   const [selectedBundles, setSelectedBundles] = useState<string[]>([]);
   const [wishlist, setWishlist] = useState(new Set<string>());
   const [bundleQuantities, setBundleQuantities] = useState<{
     [key: string]: number;
   }>({});
   const [showStickyCart, setShowStickyCart] = useState(false);
-  const [selectedColor, setSelectedColor] = useState(
-    product.data?.attributes && Object.entries(product.data.attributes).length
-      ? product.data.items_values[0].attributes["Color"]
-      : 0
-  );
+
   const [selectedSize, setSelectedSize] = useState(
     productData.variants.sizes.find((s) => s.available)?.id || "m"
   );
@@ -138,9 +162,43 @@ export default function DetailsWrapper({
     getCartItem,
   } = useCartActions();
 
-  const inCart = isInCart(product.data.id.toString());
+  const currentVariantId = selectedVariant?.id?.toString() || null;
+  const inCart = isInCart(product.data.id.toString(), currentVariantId);
   const inWishlist = isInWishlist(product.data.id.toString());
   const cartItem = getCartItem(product.data.id.toString());
+
+  const handleAddSelectedFromBundleSection = useCallback(() => {
+    // 1️⃣ main product: add only if not already in cart
+    if (!inCart) {
+      const mainPayload =
+        product.data.attributes && Object.keys(product.data.attributes).length
+          ? {
+              ...product.data,
+              product_item_id: selectedVariant?.id, // variant-aware
+            }
+          : product.data;
+
+      handleAddToCart(mainPayload, quantity);
+    }
+
+    // 2️⃣ add each selected bundle item
+    selectedBundles.forEach((bundleId) => {
+      const bundleItem = product.data?.bundles?.[0]?.items.find(
+        (b) => b.id === bundleId
+      );
+      if (!bundleItem) return;
+
+      handleAddToCart(bundleItem, bundleQuantities[bundleId] || 1);
+    });
+  }, [
+    inCart,
+    handleAddToCart,
+    product.data,
+    selectedVariant,
+    quantity,
+    selectedBundles,
+    bundleQuantities,
+  ]);
 
   // Calculate bundle total
   const bundleTotal = useMemo(() => {
@@ -258,7 +316,6 @@ export default function DetailsWrapper({
     []
   );
 
-
   const handleAddToCartWithBundles = useCallback(() => {
     handleAddToCart(product.data, quantity);
     selectedBundles.forEach((bundleId) => {
@@ -340,44 +397,27 @@ export default function DetailsWrapper({
     { label: product?.data?.name },
   ];
 
-  const handleSyncVariant = useCallback(
+  const handleAttributeChange = useCallback(
     (key: string, id: number) => {
-      if (key === "Color") {
-        const currIdx = product.data.items_values.findIndex(
-          (item) =>
-            item.attributes[key] === id &&
-            selectedStorage === item.attributes["Storage"]
-        );
-        const selectedUrl =
-          currIdx > -1 ? product.data.items_values[currIdx].images[0] : null;
-        const findFromParentIdx = product.data.images.findIndex(
-          (item) => item === selectedUrl
-        );
-        if (findFromParentIdx > -1) {
-          setSelectedImage(findFromParentIdx);
-          setSelectedColor(id);
-        } else {
-          toast.error("this variant is not available");
+      const updated = { ...selectedAttributes, [key]: id };
+      const variant = findMatchingVariant(updated);
+
+      if (variant) {
+        setSelectedAttributes(updated);
+        setSelectedVariant(variant);
+        // update image index (if image exists)
+        if (variant.images?.length) {
+          const primaryImage = variant.images[0];
+          const i = product.data.images.findIndex(
+            (img) => img === primaryImage
+          );
+          setSelectedImage(i >= 0 ? i : 0);
         }
-      } else if (key === "Storage") {
-        const currIdx = product.data.items_values.findIndex(
-          (item) =>
-            item.attributes[key] === id &&
-            item.attributes["Color"] === selectedColor
-        );
-        const selected = product.data.items_values[currIdx];
-        const findFromParent = selected
-          ? selected.attributes[key] === id &&
-            selected.attributes["Color"] === selectedColor
-          : null;
-        if (findFromParent) {
-          setSelectedStorage(id);
-        } else {
-          toast.error("this variant is not available");
-        }
+      } else {
+        toast.error("This combination is not available");
       }
     },
-    [selectedColor, selectedStorage]
+    [selectedAttributes, findMatchingVariant, product.data.images]
   );
 
   const activeDiscountQuantity = useCallback(() => {
@@ -415,8 +455,9 @@ export default function DetailsWrapper({
                           ...product?.data,
                           product_item_id: product.data.items_values.find(
                             (item) =>
-                              item.attributes.Color === selectedColor &&
-                              item.attributes.Storage === selectedStorage
+                              Object.entries(selectedAttributes).every(
+                                ([key, val]) => item.attributes[key] === val
+                              )
                           )?.id,
                         }
                       : product?.data.quantity_discounts?.length
@@ -441,16 +482,18 @@ export default function DetailsWrapper({
                             ...product?.data,
                             product_item_id: product.data.items_values.find(
                               (item) =>
-                                item.attributes.Color === selectedColor &&
-                                item.attributes.Storage === selectedStorage
+                                Object.entries(selectedAttributes).every(
+                                  ([key, val]) => item.attributes[key] === val
+                                )
                             )?.id,
                           }
                         : {
                             ...product?.data,
                             product_item_id: product.data.items_values.find(
                               (item) =>
-                                item.attributes.Color === selectedColor &&
-                                item.attributes.Storage === selectedStorage
+                                Object.entries(selectedAttributes).every(
+                                  ([key, val]) => item.attributes[key] === val
+                                )
                             )?.id,
                           }
                       : product?.data.quantity_discounts?.length
@@ -489,20 +532,20 @@ export default function DetailsWrapper({
               <CountdownTimer product={product} />
 
               <ProductInfo
-               reviewsData={reviewsData}
+                reviewsData={reviewsData}
                 activeDiscountQuantity={activeDiscountQuantity}
-                selectedStorage={selectedStorage}
                 product={product?.data}
                 data={product}
                 quantity={quantity}
-                selectedColor={selectedColor}
                 selectedSize={selectedSize}
                 inCart={inCart}
                 inWishlist={inWishlist}
                 cartItemQuantity={cartItem?.quantity}
                 onQuantityChange={setQuantity}
-                onColorChange={setSelectedColor}
                 onSizeChange={setSelectedSize}
+                selectedAttributes={selectedAttributes}
+                selectedVariant={selectedVariant}
+                onAttributeChange={handleAttributeChange}
                 onAddToCart={
                   selectedBundles.length > 0
                     ? handleAddToCartWithBundles
@@ -514,8 +557,10 @@ export default function DetailsWrapper({
                                 ...product?.data,
                                 product_item_id: product.data.items_values.find(
                                   (item) =>
-                                    item.attributes.Color === selectedColor &&
-                                    item.attributes.Storage === selectedStorage
+                                    Object.entries(selectedAttributes).every(
+                                      ([key, val]) =>
+                                        item.attributes[key] === val
+                                    )
                                 )?.id,
                               }
                             : product?.data.quantity_discounts?.length
@@ -538,8 +583,10 @@ export default function DetailsWrapper({
                                 ...product?.data,
                                 product_item_id: product.data.items_values.find(
                                   (item) =>
-                                    item.attributes.Color === selectedColor &&
-                                    item.attributes.Storage === selectedStorage
+                                    Object.entries(selectedAttributes).every(
+                                      ([key, val]) =>
+                                        item.attributes[key] === val
+                                    )
                                 )?.id,
                               }
                             : product?.data.quantity_discounts?.length
@@ -552,7 +599,6 @@ export default function DetailsWrapper({
                         )
                 }
                 onWishlistToggle={() => handleToggleWishlist(product?.data)}
-                onImageChange={handleSyncVariant}
                 isInWishlist={inWishlist}
               />
 
@@ -570,6 +616,7 @@ export default function DetailsWrapper({
             onBundleQuantityChange={handleBundleQuantityChange}
             activeDiscountQuantity={activeDiscountQuantity}
             quantity={quantity}
+            onAddSelectedToCart={handleAddSelectedFromBundleSection}
           />
 
           <ProductTabs
