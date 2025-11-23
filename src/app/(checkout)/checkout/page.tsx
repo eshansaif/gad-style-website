@@ -378,65 +378,78 @@ export default function CheckoutPage() {
       tax: 0,
       discount: "",
       coupon_code: "",
-      product: cartItems.map((item) => {
-        if (item.product_item_id) {
-          return {
-            product_id: item.productId,
-            qty: item.quantity,
-            // price: item.discounted_id
-            //   ? getDiscountedPrice(item)
-            //   : item.product
-            //   ? item?.discount_type === "percentage"
-            //     ? item.product.retails_price -
-            //       (item.product.retails_price *
-            //         Number.parseInt(item.discount_value)) /
-            //         100
-            //     : item.product.retails_price -
-            //       Number.parseInt(item.discount_value)
-            //   : item.product_item
-            //   ? item?.discount_type === "percentage"
-            //     ? Number.parseInt(item.product_item.sell_price) -
-            //       (Number.parseInt(item.product_item.sell_price) *
-            //         Number.parseInt(item.discount_value)) /
-            //         100
-            //     : Number.parseInt(item.product_item.sell_price) -
-            //       Number.parseInt(item.discount_value)
-            //   : item.retails_price,
-            price: getLineUnitPrice(item),
-            mode: 1,
-            size: 1,
-            sales_id: 3,
-            product_item_id: item.product_item_id || null,
-          };
-        } else {
-          return {
-            product_id: item.id,
-            qty: item.quantity,
-            price: item.discounted_id
-              ? getDiscountedPrice(item)
-              : item.product
-              ? item?.discount_type === "percentage"
-                ? item.product.retails_price -
-                  (item.product.retails_price *
-                    Number.parseInt(item.discount_value)) /
-                    100
-                : item.product.retails_price -
-                  Number.parseInt(item.discount_value)
-              : item.product_item
-              ? item?.discount_type === "percentage"
-                ? Number.parseInt(item.product_item.sell_price) -
-                  (Number.parseInt(item.product_item.sell_price) *
-                    Number.parseInt(item.discount_value)) /
-                    100
-                : Number.parseInt(item.product_item.sell_price) -
-                  Number.parseInt(item.discount_value)
-              : item.retails_price,
-            mode: 1,
-            size: 1,
-            sales_id: 3,
-          };
-        }
-      }),
+      // product: cartItems.map((item) => {
+      //   if (item.product_item_id) {
+      //     return {
+      //       product_id: item.productId,
+      //       qty: item.quantity,
+      //       // price: item.discounted_id
+      //       //   ? getDiscountedPrice(item)
+      //       //   : item.product
+      //       //   ? item?.discount_type === "percentage"
+      //       //     ? item.product.retails_price -
+      //       //       (item.product.retails_price *
+      //       //         Number.parseInt(item.discount_value)) /
+      //       //         100
+      //       //     : item.product.retails_price -
+      //       //       Number.parseInt(item.discount_value)
+      //       //   : item.product_item
+      //       //   ? item?.discount_type === "percentage"
+      //       //     ? Number.parseInt(item.product_item.sell_price) -
+      //       //       (Number.parseInt(item.product_item.sell_price) *
+      //       //         Number.parseInt(item.discount_value)) /
+      //       //         100
+      //       //     : Number.parseInt(item.product_item.sell_price) -
+      //       //       Number.parseInt(item.discount_value)
+      //       //   : item.retails_price,
+      //       price: getLineUnitPrice(item),
+      //       mode: 1,
+      //       size: 1,
+      //       sales_id: 3,
+      //       product_item_id: item.product_item_id || null,
+      //     };
+      //   } else {
+      //     return {
+      //       product_id: item.id,
+      //       qty: item.quantity,
+      //       price: item.discounted_id
+      //         ? getDiscountedPrice(item)
+      //         : item.product
+      //         ? item?.discount_type === "percentage"
+      //           ? item.product.retails_price -
+      //             (item.product.retails_price *
+      //               Number.parseInt(item.discount_value)) /
+      //               100
+      //           : item.product.retails_price -
+      //             Number.parseInt(item.discount_value)
+      //         : item.product_item
+      //         ? item?.discount_type === "percentage"
+      //           ? Number.parseInt(item.product_item.sell_price) -
+      //             (Number.parseInt(item.product_item.sell_price) *
+      //               Number.parseInt(item.discount_value)) /
+      //               100
+      //           : Number.parseInt(item.product_item.sell_price) -
+      //             Number.parseInt(item.discount_value)
+      //         : item.retails_price,
+      //       mode: 1,
+      //       size: 1,
+      //       sales_id: 3,
+      //     };
+      //   }
+      // }),
+
+      product: cartItems.map((item) => ({
+        // use productId if present, fall back to id for old/simple items
+        product_id: item.productId || item.id,
+        qty: item.quantity,
+        price: getLineUnitPrice(item), // ✅ single source of truth
+        mode: 1,
+        size: 1,
+        sales_id: 3,
+        product_item_id: item.product_item_id || null,
+        // optional if you want backend to know it's from a bundle:
+        bundle_id: item.bundle_id || null,
+      })),
       delivery_method_id: 1,
       delivery_note: formData.orderNotes,
       email: formData.email,
