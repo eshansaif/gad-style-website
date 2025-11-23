@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -98,6 +98,68 @@ export const ProductInfo = memo(function ProductInfo({
     rating_counts: { "5": "0", "4": "0", "3": "0", "2": "0", "1": "0" },
   };
 
+  // compute display price, old price, and savings
+  const getDisplayPrice = () => {
+    // when a variant (items_values) is active
+    if (selectedVariant) {
+      const sell = Number(selectedVariant.sell_price || 0);
+      const disc = Number(selectedVariant.discount || 0);
+      const discType = (selectedVariant.discount_type || "").toLowerCase();
+
+      // prefer backend-calculated discounted_price
+      if (selectedVariant.discounted_price && discType) {
+        const main = Number(selectedVariant.discounted_price);
+        const save = sell - main;
+        return { main, old: sell, save };
+      }
+
+      if (disc && discType) {
+        if (discType === "percentage" || discType === "percent") {
+          const main = sell - (sell * disc) / 100;
+          const save = sell - main;
+          return { main, old: sell, save };
+        }
+        const main = sell - disc;
+        return { main, old: sell, save: disc };
+      }
+
+      return { main: sell, old: null, save: 0 };
+    }
+
+    // normal product (no items_values)
+    const base = Number(product.retails_price || 0);
+    const disc = Number(product.discount || 0);
+    const discType = (product.discount_type || "").toLowerCase();
+
+    if (disc && discType) {
+      if (discType === "percentage" || discType === "percent") {
+        const main = base - (base * disc) / 100;
+        const save = base - main;
+        return { main, old: base, save };
+      }
+      const main = base - disc;
+      return { main, old: base, save: disc };
+    }
+
+    return { main: base, old: null, save: 0 };
+  };
+
+  const {
+    main: displayPrice,
+    old: originalPrice,
+    save: savingAmount,
+  } = getDisplayPrice();
+
+  const hasQtyDiscounts = !!product?.quantity_discounts?.length;
+
+  const [minPerUnit, maxPerUnit] = useMemo(() => {
+    if (!hasQtyDiscounts) return [null, null] as [number | null, number | null];
+    const prices = product?.quantity_discounts.map((d) =>
+      Number(d.per_unit_price)
+    );
+    return [Math.min(...prices), Math.max(...prices)] as [number, number];
+  }, [hasQtyDiscounts, product.quantity_discounts]);
+
   /* --------------------------------------------------
     RENDER SECTION
   -------------------------------------------------- */
@@ -160,26 +222,54 @@ export const ProductInfo = memo(function ProductInfo({
       </div>
 
       {/* ---------------- Price Display ---------------- */}
-      <div className="flex items-center gap-4 md:mb-5">
-        <div className="flex md:items-center gap-3 items-start">
-          <span className="md:text-3xl text-2xl font-bold">
-            {selectedVariant
-              ? formatPrice(Number(selectedVariant.sell_price))
-              : formatPrice(product?.retails_price)}
-          </span>
-
-          {/* Discount badge logic */}
-          {product?.discount ? (
-            <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
-              Save{" "}
-              {formatPrice(
-                product.discount_type === "Fixed"
-                  ? product.discount
-                  : (product.retails_price * product.discount) / 100
-              )}
-            </Badge>
+      {/* <div className="flex md:items-center gap-3 items-start md:mb-5">
+        <span className="md:text-3xl text-2xl font-bold">
+          {formatPrice(displayPrice)}
+        </span>
+        <div className="flex md:flex-row md:gap-2 flex-col justify-start">
+          {originalPrice ? (
+            <span className="text-base text-gray-500 line-through">
+              {formatPrice(originalPrice)}
+            </span>
           ) : null}
+          {savingAmount > 0 && (
+            <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
+              (Save {formatPrice(savingAmount)})
+            </Badge>
+          )}
         </div>
+      </div> */}
+
+      {/* ---------------- Price Display ---------------- */}
+      <div className="flex md:items-center gap-3 items-start md:mb-5">
+        {hasQtyDiscounts && minPerUnit !== null && maxPerUnit !== null ? (
+          // Quantity discount range: BDT ৳min-max / item
+          <div className="flex flex-col">
+            <span className="md:text-3xl text-2xl font-bold">
+              BDT ৳{minPerUnit.toLocaleString()}-{maxPerUnit.toLocaleString()}
+              <span className="text-sm text-gray-400 ml-2">/ item</span>
+            </span>
+          </div>
+        ) : (
+          // Normal / variant display
+          <>
+            <span className="md:text-3xl text-2xl font-bold">
+              {formatPrice(displayPrice)}
+            </span>
+            <div className="flex md:flex-row md:gap-2 flex-col justify-start">
+              {originalPrice ? (
+                <span className="text-base text-gray-500 line-through">
+                  {formatPrice(originalPrice)}
+                </span>
+              ) : null}
+              {savingAmount > 0 && (
+                <Badge className="text-green-700 bg-transparent font-medium text-start pl-0 hidden md:block">
+                  (Save {formatPrice(savingAmount)})
+                </Badge>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       {/* ---------------- Quantity discount boxes ---------------- */}

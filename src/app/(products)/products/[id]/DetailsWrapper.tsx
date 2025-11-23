@@ -167,6 +167,39 @@ export default function DetailsWrapper({
   const inWishlist = isInWishlist(product.data.id.toString());
   const cartItem = getCartItem(product.data.id.toString());
 
+  const handleAddSelectedFromBundleSection = useCallback(() => {
+    // 1️⃣ main product: add only if not already in cart
+    if (!inCart) {
+      const mainPayload =
+        product.data.attributes && Object.keys(product.data.attributes).length
+          ? {
+              ...product.data,
+              product_item_id: selectedVariant?.id, // variant-aware
+            }
+          : product.data;
+
+      handleAddToCart(mainPayload, quantity);
+    }
+
+    // 2️⃣ add each selected bundle item
+    selectedBundles.forEach((bundleId) => {
+      const bundleItem = product.data?.bundles?.[0]?.items.find(
+        (b) => b.id === bundleId
+      );
+      if (!bundleItem) return;
+
+      handleAddToCart(bundleItem, bundleQuantities[bundleId] || 1);
+    });
+  }, [
+    inCart,
+    handleAddToCart,
+    product.data,
+    selectedVariant,
+    quantity,
+    selectedBundles,
+    bundleQuantities,
+  ]);
+
   // Calculate bundle total
   const bundleTotal = useMemo(() => {
     return selectedBundles.reduce((total, bundleId) => {
@@ -583,6 +616,7 @@ export default function DetailsWrapper({
             onBundleQuantityChange={handleBundleQuantityChange}
             activeDiscountQuantity={activeDiscountQuantity}
             quantity={quantity}
+            onAddSelectedToCart={handleAddSelectedFromBundleSection}
           />
 
           <ProductTabs

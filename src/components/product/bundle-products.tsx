@@ -17,6 +17,7 @@ interface BundleProductsProps {
   onBundleQuantityChange: (bundleId: string, quantity: number) => void;
   activeDiscountQuantity: () => number | null;
   quantity: number;
+  onAddSelectedToCart: () => void;
 }
 
 export const BundleProducts = memo(function BundleProducts({
@@ -29,6 +30,7 @@ export const BundleProducts = memo(function BundleProducts({
   activeDiscountQuantity,
   quantity,
   onBundleQuantityChange,
+  onAddSelectedToCart,
 }: BundleProductsProps) {
   const disQty = useMemo(() => {
     return product.quantity_discounts.find(
@@ -60,7 +62,6 @@ export const BundleProducts = memo(function BundleProducts({
     isCurrentProduct?: boolean;
     disabled?: boolean;
   }) => {
-
     return (
       <div
         className={`flex flex-col items-start bg-gray-50 rounded-lg p-2 sm:p-3 w-full min-w-[130px] max-w-[140px] sm:max-w-[170px] h-52 sm:h-64 relative border border-gray-300 transition-all duration-200 ${
@@ -128,7 +129,6 @@ export const BundleProducts = memo(function BundleProducts({
     );
   };
 
-
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-3 sm:p-4 lg:p-6">
       <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 text-gray-900">
@@ -181,7 +181,7 @@ export const BundleProducts = memo(function BundleProducts({
                         price={
                           bundle.product_item
                             ? bundle?.discount_type === "percentage"
-                              ?parseInt( bundle.product_item.sell_price) -
+                              ? parseInt(bundle.product_item.sell_price) -
                                 (parseInt(bundle.product_item.sell_price) *
                                   parseInt(bundle.discount_value)) /
                                   100
@@ -254,24 +254,24 @@ export const BundleProducts = memo(function BundleProducts({
                         bundle?.product?.name
                       }
                       price={
-                          bundle.product_item
-                            ? bundle?.discount_type === "percentage"
-                              ?parseInt( bundle.product_item.sell_price) -
-                                (parseInt(bundle.product_item.sell_price) *
-                                  parseInt(bundle.discount_value)) /
-                                  100
-                              : parseInt(bundle.product_item.sell_price) -
-                                parseInt(bundle.discount_value)
-                            : bundle.product
-                            ? bundle?.discount_type === "percentage"
-                              ? bundle.product.retails_price -
-                                (bundle.product.retails_price *
-                                  parseInt(bundle.discount_value)) /
-                                  100
-                              : bundle.product.retails_price -
-                                parseInt(bundle.discount_value)
-                            : 0
-                        }
+                        bundle.product_item
+                          ? bundle?.discount_type === "percentage"
+                            ? parseInt(bundle.product_item.sell_price) -
+                              (parseInt(bundle.product_item.sell_price) *
+                                parseInt(bundle.discount_value)) /
+                                100
+                            : parseInt(bundle.product_item.sell_price) -
+                              parseInt(bundle.discount_value)
+                          : bundle.product
+                          ? bundle?.discount_type === "percentage"
+                            ? bundle.product.retails_price -
+                              (bundle.product.retails_price *
+                                parseInt(bundle.discount_value)) /
+                                100
+                            : bundle.product.retails_price -
+                              parseInt(bundle.discount_value)
+                          : 0
+                      }
                       originalPrice={
                         bundle.product_item?.sell_price ||
                         bundle?.product?.retails_price
@@ -334,12 +334,14 @@ export const BundleProducts = memo(function BundleProducts({
                       className="flex justify-between items-center text-xs sm:text-sm gap-2"
                     >
                       <span className="flex-1 pr-2 line-clamp-1 text-ellipsis">
-                        {bundle?.product?.name || bundle?.product_item?.product?.name}
+                        {bundle?.product?.name ||
+                          bundle?.product_item?.product?.name}
                       </span>
                       <span className="font-semibold whitespace-nowrap">
-                        {formatPrice(bundle.product_item
+                        {formatPrice(
+                          bundle.product_item
                             ? bundle?.discount_type === "percentage"
-                              ?parseInt( bundle.product_item.sell_price) -
+                              ? parseInt(bundle.product_item.sell_price) -
                                 (parseInt(bundle.product_item.sell_price) *
                                   parseInt(bundle.discount_value)) /
                                   100
@@ -353,7 +355,8 @@ export const BundleProducts = memo(function BundleProducts({
                                   100
                               : bundle.product.retails_price -
                                 parseInt(bundle.discount_value)
-                            : 0)}
+                            : 0
+                        )}
                       </span>
                     </div>
                   ))}
@@ -384,6 +387,7 @@ export const BundleProducts = memo(function BundleProducts({
               </div>
 
               <button
+                onClick={onAddSelectedToCart}
                 className="w-full bg-[linear-gradient(327deg,rgba(18,3,244,1)_0%,rgba(0,93,242,1)_75%,rgba(38,217,253,1)_100%)] text-white font-semibold py-2 text-xs sm:text-sm rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
                 disabled={selectedCount === 0}
               >
