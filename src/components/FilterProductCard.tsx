@@ -31,25 +31,14 @@ export default function FilterProductCard({
   onWishlistToggle,
   viewMode,
 }: Props) {
-  const renderStars = (rating: number) => {
-    const stars = [];
-    const full = Math.floor(rating);
-    const half = rating % 1 !== 0;
-    for (let i = 0; i < full; i++)
-      stars.push(
-        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-      );
-    if (half)
-      stars.push(
-        <StarHalf
-          key="half"
-          className="w-4 h-4 fill-yellow-400 text-yellow-400"
-        />
-      );
-    for (let i = 0; i < 5 - Math.ceil(rating); i++)
-      stars.push(<Star key={`e-${i}`} className="w-4 h-4 text-gray-300" />);
-    return stars;
+
+   const summary = product?.rating ?? {
+    average_rating: 0,
+    total_reviews: 0,
+    rating_counts: { "5": "0", "4": "0", "3": "0", "2": "0", "1": "0" },
   };
+
+  console.log(summary);
 
   const discount =
     product.originalPrice && product.originalPrice > product.price
@@ -58,6 +47,18 @@ export default function FilterProductCard({
             100
         )
       : 0;
+
+       const handleProductClick = async () => {
+    try {
+      await fetch("/api/recently-viewed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product }),
+      });
+    } catch (err) {
+      console.error("Failed to save recent view:", err);
+    }
+  };
 
   // --- List View ---
   if (viewMode === "list") {
@@ -85,10 +86,34 @@ export default function FilterProductCard({
               {product.title}
             </h3>
             <div className="flex items-center gap-1 text-sm mt-1">
-              {renderStars(product.rating)}
-              {product.reviews && (
-                <span className="text-gray-500">({product.reviews})</span>
-              )}
+              {
+          summary?.total_reviews > 0 ? (
+            <>
+            <div className="flex items-center gap-2">
+          <div className="flex">
+             {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`h-5 w-5 ${
+                                  i < Math.floor(Number(summary.average_rating))
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-gray-300"
+                                }`}
+                              />
+                            ))}
+          </div>
+          <span className="text-sm font-medium text-gray-700">
+            {summary.average_rating?.toFixed(1) ?? "0.0"}
+          </span>
+          <span className="text-sm text-gray-500">
+            ({summary.total_reviews} reviews)
+          </span>
+        </div>
+
+        <hr className="w-px hidden md:block h-4 bg-gray-700 opacity-50" />
+            </>
+          ) : ""
+        }
             </div>
             <div className="flex items-baseline gap-2 mt-2">
               <span className="text-xl font-bold text-gray-900">
@@ -110,13 +135,17 @@ export default function FilterProductCard({
               ))}
             </ul>
           )}
-          <div className="flex flex-wrap gap-2 mt-4">
-            <Button variant="outline" className="flex-1 sm:w-auto">
+          <div className="flex gap-2 mt-4">
+            <Link className="w-full " onClick={handleProductClick} href={`/products/${product.id}`}>
+            <Button className="w-full cursor-pointer" variant="outline" >
               <Eye className="w-4 h-4 mr-1" /> Quick View
             </Button>
-            <Button className="flex-1 sm:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
+            </Link>
+            <div className="w-full">
+              <Button className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
               <Plus className="w-4 h-4 mr-1" /> Add to Cart
             </Button>
+            </div>
           </div>
         </div>
       </div>

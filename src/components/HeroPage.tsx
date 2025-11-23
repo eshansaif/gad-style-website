@@ -13,7 +13,7 @@ import FlippingCard, { product } from "@/components/FlippingCard";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { getCoupons } from "@/lib/get-coupons";
-import { userId } from "@/app/(products)/products/[id]/layout";
+import { noImage, userId } from "@/app/(products)/products/[id]/layout";
 import axios from "axios";
 
 interface SliderData {
@@ -168,7 +168,7 @@ const HeroPage = ({ slider, products }: HeroPageProps) => {
                       <Image
                         src={
                           item.image_path ||
-                          "/placeholder.svg?height=400&width=800"
+                          noImage
                         }
                         alt={`slide ${idx + 1}`}
                         fill
