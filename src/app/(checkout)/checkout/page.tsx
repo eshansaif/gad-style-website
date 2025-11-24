@@ -274,10 +274,12 @@ export default function CheckoutPage() {
     console.log("Discount Applied:", discount);
   };
 
-  const shippingThreshold = 4900;
+  // const shippingThreshold = 4900;
+
+  const shippingCost = shippingFee || 70;
 
   // effective shipping charge: free over threshold, otherwise use city-based fee
-  const shippingCost = cartTotal >= shippingThreshold ? 0 : shippingFee || 70;
+  // const shippingCost = cartTotal >= shippingThreshold ? 0 : shippingFee || 70;
   // const shippingFee = subtotal >= shippingThreshold ? 0 : 70;
   const discount = calculateDiscount();
   console.log(discount);
